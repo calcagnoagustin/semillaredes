@@ -391,9 +391,14 @@ table.histA th{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;co
 .prodF .pmon{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:13.5px;color:#6F6B7C}
 .prodF .pmon select{border:1px solid var(--linea);border-radius:9px;padding:7px 9px;font:inherit;font-size:14px;background:#FDFCF9}
 .prodF .pacc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.phist details.php>summary{list-style:none;cursor:pointer}.phist details.php>summary::-webkit-details-marker{display:none}
+.phist details.php>summary .p::before{content:'▸';display:inline-block;width:14px;color:#87863A;transition:transform .2s}.phist details.php[open]>summary .p::before{transform:rotate(90deg)}
+.phist .p em{font-style:normal;font-size:11px;font-weight:700;color:#87863A;margin-left:4px;text-transform:uppercase;letter-spacing:.04em}
+.phist .psub .p{padding-left:14px;font-weight:500;opacity:.85}
 .prodF button{border:0;background:var(--navy);color:var(--crema);font:inherit;font-weight:600;font-size:14px;border-radius:9px;padding:10px 16px;cursor:pointer}
 .prodF .formv .pfila.phd span:not(:first-child),.prodF .formv .pfila .pn{padding-right:10px}
 .prodT .pfila{grid-template-columns:minmax(0,1fr) 54px 92px 58px}
+.phist .pfila{grid-template-columns:minmax(0,1fr) 50px 80px 48px}
 .vnota{flex-basis:100%;margin:8px 0 0;font-size:13.5px;color:#6F6B7C;line-height:1.4}.vnota.mal{color:#9B2C36}.vnota.bien{color:#2F6B2A}
 .srAcc{display:flex;width:max-content;max-width:100%;align-items:center;margin-top:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 13px;font:600 13.5px/1 Inter,sans-serif;cursor:pointer}
 .srFlash{animation:srFl 1.8s ease}@keyframes srFl{0%,60%{background:#F6EFC8}100%{background:transparent}}
@@ -2479,6 +2484,16 @@ function bloqueProductos(d, L, u, inv, camp, R, et, ini){
       ${L.map(p=>{ const v=vk(p)||{}, i=Number(v.ingreso||0); return `<div class="pfila"><span class="p">${p}</span><span class="pn">${num(v.ventas||0)}</span><span class="pn">${num(i)}</span><span class="pn">${ti>0?num(i/ti*100,1)+'%':'—'}</span></div>`; }).join('')}
       <div class="pfila ptot"><span>Total</span><span class="pn">${num(tv)}</span><span class="pn">${num(ti)}</span><span class="pn">${ti>0?'100%':'—'}</span></div></div>`;
   }
+  // 30/11 (Agus, Piku Yoga): historial de ventas cargadas, período por período, con el detalle por producto desplegable
+  { const PER={}; Object.keys(V).forEach(k=>{ const m=k.match(/^Producto · (.+) · (\d{4}-\d{2}-\d{2}\/\d{4}-\d{2}-\d{2})$/); if(m) (PER[m[2]]=PER[m[2]]||{})[m[1]]=V[k]; });
+    const KS=Object.keys(PER).sort().reverse();
+    if(KS.length){ const INV={}; (R||[]).forEach(r=>{ if(r.metricas) INV[r.desde+'/'+r.hasta]=Number(r.metricas.msj_inversion||0); });
+      h+=`<div class="desglose prodF phist ventaBox" style="margin-top:14px"><h3>Historial de ventas</h3><p class="leyenda">Lo cargado en cada período, en dólares (USD). Tocá un período para ver cada producto.</p>
+        <div class="pfila phd"><span>Período</span><span>Ventas</span><span>Facturado</span><span>ROAS</span></div>
+        ${KS.map((k,i)=>{ const P=PER[k], ps=Object.keys(P), tv=ps.reduce((a,x)=>a+Number(P[x].ventas||0),0), ti=ps.reduce((a,x)=>a+Number(P[x].ingreso||0),0), iv=INV[k], [d1,d2]=k.split('/');
+          return `<details class="php"${i===0?' open':''}><summary class="pfila"><span class="p">${fecha(d1)} al ${fecha(d2)}${i===0?' <em>último</em>':''}</span><span class="pn">${num(tv)}</span><span class="pn">${num(ti)}</span><span class="pn">${iv>0?num(ti/iv,2):'—'}</span></summary>
+            ${ps.sort((x,y)=>Number(P[y].ingreso||0)-Number(P[x].ingreso||0)).map(x=>`<div class="pfila psub"><span class="p">${x}</span><span class="pn">${num(P[x].ventas||0)}</span><span class="pn">${num(P[x].ingreso||0)}</span><span class="pn"></span></div>`).join('')}
+            ${iv>0?`<p class="leyenda" style="margin:4px 0 8px">Publicidad del período: USD ${num(iv,2)}.</p>`:''}</details>`; }).join('')}</div>`; } }
   if(ini) return h;
   const RP=R.filter(r=>r.metricas&&r.metricas.prod);
   h+=`<h2>Ventas por producto</h2><p class="sub">La línea de cada producto, período a período: cuánto facturó en dólares (USD).</p>`;

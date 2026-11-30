@@ -144,6 +144,10 @@
   #v4 .circ{width:26px;height:26px;border-radius:50%;border:2px solid #B7B1A6;flex:none;background:none;padding:0;display:grid;place-items:center}
   #v4 .circ.ok{background:var(--oliva);border-color:var(--oliva);color:#fff}
   #v4 .circ .i{width:16px;height:16px}
+  #v4 details.dsp+details.dsp{border-top:1px solid var(--linea)}
+  #v4 details.dsp>summary{list-style:none;cursor:pointer}#v4 details.dsp>summary::-webkit-details-marker{display:none}
+  #v4 details.dsp>summary .go .i{transition:transform .2s}#v4 details.dsp[open]>summary .go .i{transform:rotate(90deg)}
+  #v4 details.dsp .dspin{border-top:1px solid var(--linea);background:rgba(0,0,0,.015)}
   #v4 .row.tarea{padding:12px 16px;gap:12px}
   #v4 .row.tarea b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #v4 .row.tarea small{display:flex;align-items:center;gap:5px;font-size:13.5px;margin-top:1px}
@@ -523,6 +527,9 @@
       const evo=H.length>1?`<div class="tt"><h2>Cómo creció</h2></div><div class="box evo"><div class="bars">${H.map(r=>{ const v=Number(r.metricas.ig_followers_total); return `<div><span>${nf(v/1000,1)}k</span><i style="height:${Math.round(18+82*(v-mn)/Math.max(1,mx-mn))}%"></i><small>${fCorta(r.hasta)}</small></div>`; }).join('')}</div><p class="pie3">Seguidores en Instagram al cierre de cada reporte</p></div>`:'';
       const CJ=(CTA&&CTA.conjuntos)||[], P=CTA&&CTA.pago;
       const lista=(L,n)=>{ L=L.map(z=>({...z,nombre:PA[z.nombre]||z.nombre}));  const t=Number(U.ig_followers_total)||0, m=Math.max(...L.map(z=>Number(z.seguidores)||0))||1; return `<div class="box">${L.slice(0,10).map(z=>`<div class="row"><span class="tx"><b>${esc(z.nombre)}</b><span class="pb"><i style="width:${Math.max(3,Math.round((Number(z.seguidores)||0)*100/m))}%"></i></span></span><span class="costo"><b>${z.seguidores==null?'—':nf(z.seguidores)}</b>${t&&z.seguidores?`<small>${nf(z.seguidores*100/t,1)}%</small>`:''}</span></div>`).join('')}</div>`; };
+      // 30/11 (Agus): país y ciudad sintéticos; se ve el primero y se despliega la lista
+      const desp=(t,L)=>{ if(!L||!L.length) return ''; L=L.map(z=>({...z,nombre:PA[z.nombre]||z.nombre})); const tt=Number(U.ig_followers_total)||0, z0=L[0];
+        return `<details class="dsp"><summary class="row"><span class="tx"><b>${t}</b><small>${esc(z0.nombre)}${tt&&z0.seguidores?' · '+nf(z0.seguidores*100/tt,1)+'%':''} y ${L.length>10?'9 más':(L.length-1)+' más'}</small></span><span class="go">${I('chev')}</span></summary>${lista(L).replace(/^<div class="box">/,'<div class="dspin">')}</details>`; };
       const paises=M.R.slice().reverse().map(r=>r.metricas.ig_paises).find(x=>x&&x.length), ciudades=M.R.slice().reverse().map(r=>r.metricas.ig_ciudades||r.metricas.ig_ciudades_camp).find(x=>x&&x.length);
       rep=`${CARD}${resumenMes()}${curvasIG()}${panelPeriodo()}${bloqueCampanas('graf')}
         ${bloqueWeb()}
@@ -531,8 +538,7 @@
         ${M.R.length>=2?`<p class="pie3" style="margin-top:10px">Las barras muestran cada métrica en los últimos ${Math.min(8,M.R.length)} reportes; la última, en azul, es la de este período.</p>`:''}
         <details class="todo4" id="v4todo"><summary>Ver todas las gráficas ${I('chev')}</summary></details>
         ${metas()}
-        ${paises?`<div class="tt"><h2>Dónde están tus seguidores</h2></div><div class="sub2" style="margin-top:0">Países</div>${lista(paises)}`:''}
-        ${ciudades?`<div class="sub2">Ciudades</div>${lista(ciudades)}`:''}
+        ${paises||ciudades?`<div class="tt"><h2>Dónde están tus seguidores</h2></div><div class="box">${desp('País',paises)}${desp('Ciudad',ciudades)}</div>`:''}
         ${CJ.length?`<div class="tt"><h2>Públicos de anuncios</h2>${CTA.act?`<a class="lk" href="https://adsmanager.facebook.com/adsmanager/manage/adsets?act=${encodeURIComponent(CTA.act)}" target="_blank" rel="noopener">Ver en Meta ${I('ext')}</a>`:''}</div>
           <div class="box">${CJ.map(z=>`<div class="row"><span class="tile ${z.resultado==='ventas'?'':'c'}">${I(z.resultado==='ventas'?'bolsa':'gente')}</span><span class="tx"><b>${esc(z.nombre)}</b><small>${nf(z.resultados)} ${esc(z.resultado||'resultados')} · ${nf(z.alcance)} de alcance · ${plata(z.diaria)} por día</small></span><span class="costo"><b>${z.costo!=null?plata(z.costo):'—'}</b><small>${esc(z.por||'')}</small></span></div>`).join('')}</div>`:''}
         ${P?`<div class="tt"><h2>Cuenta publicitaria</h2></div><div class="dgrid">
