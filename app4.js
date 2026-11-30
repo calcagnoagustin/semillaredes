@@ -66,6 +66,7 @@
   #v4{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased;max-width:520px;margin:0 auto;min-height:100vh;background:var(--crema);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   #v4 *{box-sizing:border-box}
   #v4 button{font:inherit;color:inherit;cursor:pointer}
+  #v4 .prodF button{color:#fff}   /* 30/11: el Guardar de Cargar ventas quedaba azul sobre azul */
   #v4 .i{width:22px;height:22px;flex:none}
   #v4 .hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;background:var(--crema);border-bottom:1px solid var(--linea)}
   #v4 .hd .marca{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;padding:0}
