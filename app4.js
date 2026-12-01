@@ -329,7 +329,8 @@
   // ---------- datos ----------
   function metricas(){
     const R=(D.reportes||[]).filter(r=>r.metricas).slice().sort((a,b)=>a.hasta<b.hasta?-1:1);
-    R.forEach(r=>{ const m=r.metricas; if(m.ig_conv==null&&Number(m.ig_visitas)>0&&m.ig_followers_nuevos!=null) m.ig_conv=Math.round(Number(m.ig_followers_nuevos)*1000/Number(m.ig_visitas))/10; });   // 18/11 (Agus): tasa de conversión = seguidores nuevos ÷ visitas al perfil
+    R.forEach(r=>{ const m=r.metricas; if(m.ig_conv==null&&Number(m.ig_visitas)>0&&m.ig_followers_nuevos!=null) m.ig_conv=Math.round(Number(m.ig_followers_nuevos)*1000/Number(m.ig_visitas))/10;
+      const wc=m.stm_wl_campana&&m.stm_wl_campana.wishlists; if(m.stm_conv==null&&wc!=null&&Number(m.stm_visitas)>0) m.stm_conv=Math.round(Number(wc)*1000/Number(m.stm_visitas))/10; });   // 1/12 (Agus, Spam): tasa de conversión de la campaña de Steam = wishlists de la campaña ÷ visitas a Steam desde los anuncios   // 18/11 (Agus): tasa de conversión = seguidores nuevos ÷ visitas al perfil
     const U=(R[R.length-1]||{}).metricas||{}, prev=R.slice(-5,-1).map(r=>r.metricas||{});
     const prom=k=>{ const v=prev.map(m=>Number(m[k])).filter(x=>!isNaN(x)&&x!==0); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; };
     const ult=k=>{ for(let i=R.length-1;i>=0;i--){ const v=(R[i].metricas||{})[k]; if(v!=null) return Number(v); } return null; };
@@ -504,7 +505,7 @@
           <div style="text-align:right">${h0.delta?`<span class="chip ${h0.bien===false?'mal':''}">${I(String(h0.delta).startsWith('-')?'baja':'sube')}${esc(h0.delta)}</span>`:''}
           ${p0!=null?`<div class="cmp"><span>Este período</span><i style="width:${Math.max(18,Math.min(76,Math.round(76*Math.min(1,(100+p0)/Math.max(100,100+p0)))))}px"></i><span>Promedio</span><i class="p" style="width:${Math.max(18,Math.min(76,Math.round(76*Math.min(1,100/Math.max(100,100+p0)))))}px"></i></div>`:''}</div></div>
           <div class="sub">${sub(h1)}${sub(m0)}</div><div class="vs">Cambios vs. el promedio ${tj.cadencia&&tj.cadencia>8?'de los 4 reportes anteriores':'de las últimas 4 semanas'}</div></div>`:`<div class="box"><div class="vacio">Tu primer reporte se arma con la próxima medición.</div></div>`}`;
-      if(SUBM==='reporte') rep=`${CARD}${curvasIG()}
+      if(SUBM==='reporte') rep=`${CARD}${convSteam()}${curvasIG()}
         ${ht?`<div class="tt"><h2>Qué explica el cambio</h2></div><div class="box exp"><span class="tile" style="margin-top:0">${I('foco')}</span><p>${escB(ht)}</p></div>`:''}
         ${acc?`<div class="hacer" style="margin-top:16px"><div class="kk">${I('lista')}Qué hacer ${tj.cadencia&&tj.cadencia>8?'ahora':'esta semana'}</div><h3>${esc(acc.titulo)}</h3><button class="bt n" data-agendar="${esc(acc.titulo)}">${I('cal')}Agendar esta prueba</button></div>`:''}
         <button class="bt n" data-subm="datos" style="width:100%;margin-top:16px">${I('barras')}Métricas completas</button>
@@ -731,7 +732,16 @@
     if(it.length<2) return '';
     return `<div class="mesp"><div class="k">Resumen de ${ML}</div><div class="g">${it.slice(0,6).map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div><p>La suma de todos los reportes de ${ML}. Si un período cruza de un mes a otro, se reparte por días.</p></div>`; }
   // 19/11 (Agus): curvas de seguidores, costo por seguidor y tasa de conversión, en todas las apps, con el valor de cada período
-  function curvasIG(){ const M=metricas(), Rr=M.R.slice(-8); if(Rr.filter(r=>r.metricas.ig_followers_nuevos!=null).length<2) return '';
+  // 1/12 (Agus, Spam): tasa de conversión de Steam en el reporte, con link al gráfico
+  function convSteam(){ const M=metricas(), L=M.R.filter(r=>r.metricas.stm_conv!=null); if(!L.length) return '';
+    const c=Number(L[L.length-1].metricas.stm_conv), p=L.length>1?Number(L[L.length-2].metricas.stm_conv):null, d=p?Math.round((c-p)*100/p):null;
+    return `<div class="box" style="margin-top:12px"><div style="font-size:14px;font-weight:700;color:#4B4958">Tasa de conversión en Steam</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:4px"><b style="font-size:28px;line-height:34px;color:#1E2350">${nf(c,1)}%</b>${d?`<span class="chip ${d<0?'mal':''}">${I(d<0?'baja':'sube')}${d>0?'+':''}${d}% vs. el período anterior</span>`:''}</div>
+      <p style="margin:6px 0 0;font-size:14px;line-height:20px;color:#4B4958">De cada 100 personas que entraron a Steam desde los anuncios, ${nf(c,1)} agregaron el juego a su wishlist.</p>
+      ${L.length>1?`<button class="lk" style="margin-top:10px;padding:0" onclick="var g=document.getElementById('v4cvSteam');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})">Ver el gráfico de la tasa ${I('flecha')}</button>`:''}</div>`; }
+  function curvaSteam(graf,S){ const v=S('stm_conv'); const g=graf(v,'#2F5D62',x=>nf(x,1)+'%'); if(!g) return '';
+    return `<div class="tt" id="v4cvSteam" style="scroll-margin-top:80px"><h2>Tu curva en Steam</h2></div><div class="cv4"><div class="ct">Tasa de conversión en Steam</div>${g}<p>${esc('De cada 100 personas que entraron a Steam desde los anuncios, cuántas agregaron el juego a su wishlist')}</p></div>`; }
+  function curvasIG(){ const M=metricas(), Rr=M.R.slice(-8); const hayIG=Rr.filter(r=>r.metricas.ig_followers_nuevos!=null).length>=2; if(!hayIG&&Rr.filter(r=>r.metricas.stm_conv!=null).length<2) return '';
     const S=k=>Rr.map(r=>{ const v=r.metricas[k]; return v==null||v===''?null:Number(v); });
     const money=v=>(SIM()==='USD'?'USD ':'$ ')+nf(v,Math.abs(v)<100?2:0), mon2=v=>(SIM()==='USD'?'':'$')+nf(v,Math.abs(v)<100?2:0);
     const graf=(vals,col,fmt)=>{ const V=vals.map((v,i)=>[i,v]).filter(x=>x[1]!=null); if(V.length<2) return '';
@@ -745,7 +755,7 @@
       ['Costo por seguidor',S('ig_costo_follower'),ROSA,mon2,U.ig_costo_follower!=null?`Este período: ${money(Number(U.ig_costo_follower))}`:''],
       ['Tasa de conversión',S('ig_conv'),OLI,v=>nf(v,v<10?1:0)+'%',S('ig_conv').some(x=>Number(x&&x.v!=null?x.v:x)>100)?'Seguidores nuevos por cada 100 visitas al perfil. Más de 100% quiere decir que mucha gente te sigue directo desde un reel o un anuncio, sin entrar al perfil':'De cada 100 personas que visitaron tu perfil, cuántas te siguieron']];   // 25/11 (Agus): mostrar también cuando hay más seguidores que visitas
     const cards=C.map(([t,v,col,fmt,pie])=>{ const g=graf(v,col,fmt); return g?`<div class="cv4"><div class="ct">${t}</div>${g}${pie?`<p>${esc(pie)}</p>`:''}</div>`:''; }).filter(Boolean);
-    return cards.length?`<div class="tt"><h2>Tus curvas de Instagram</h2></div>${cards.join('')}`:''; }
+    return (hayIG&&cards.length?`<div class="tt"><h2>Tus curvas de Instagram</h2></div>${cards.join('')}`:'')+curvaSteam(graf,S); }
   function panelPeriodo(){ const M=metricas(), Rr=M.R, U=M.U; if(!Rr.length) return '';
     const tiene=k=>Rr.slice(-4).some(r=>r.metricas[k]!=null);
     const spk=['sp_oyentes_perfil','sp_monthly','sp_oyentes','sp_listeners'].find(tiene)||'sp_oyentes';

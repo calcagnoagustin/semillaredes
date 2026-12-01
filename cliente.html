@@ -685,6 +685,11 @@ function grafico(titulo, leyenda, datos, etiquetas, color, invertido){
     ${svg||`<div class="aviso">Con un solo período cargado todavía no hay línea de tendencia. A partir del segundo reporte vas a ver cómo evoluciona.</div>`}</div>`;
 }
 
+// 1/12 (Spam): tasa de conversion de la campaña de Steam = wishlists atribuidas a la campaña / visitas a Steam desde los anuncios
+const convStm=(x)=>{ const w=x&&x.stm_wl_campana&&x.stm_wl_campana.wishlists, v=Number(x&&x.stm_visitas); return (w!=null&&v>0)?Number(w)/v*100:null; };
+const convSteam=(R)=>{ const L=(R||[]).filter(r=>convStm(r.metricas)!=null); if(!L.length) return '';
+  const c=convStm(L[L.length-1].metricas), p=L.length>1?convStm(L[L.length-2].metricas):null;
+  return card('Tasa de conversión en Steam', fmt(c,1)+'%', [c,p],1); };
 // tasa de conversion visita -> seguidor, siempre con nuevos y visitas del mismo reporte
 const convIG=(R)=>{ const L=(R||[]).filter(r=>Number(r.metricas.ig_visitas)>0&&r.metricas.ig_followers_nuevos!=null);
   if(!L.length) return '';
@@ -1849,10 +1854,12 @@ function pintarSteam(d){
       ${SU.stm_visitas_steam!=null?card('Visitas totales en Steam', fmt(SU.stm_visitas_steam), [SU.stm_visitas_steam, SA.stm_visitas_steam]):''}
       ${SU.stm_wishlist!=null?card('Wishlists', fmt(SU.stm_wishlist), [SU.stm_wishlist, SA.stm_wishlist],0,true):''}
       ${SU.stm_costo_wishlist!=null?card('Costo por wishlist', mon(SU.stm_costo_wishlist,2), [SU.stm_costo_wishlist, SA.stm_costo_wishlist],2,false,true):''}
-    </div>`;
+      ${convSteam(R)}
+    </div>${R.filter(r=>convStm(r.metricas)!=null).length>1?`<p style="margin:10px 0 0"><a href="#g-conv-steam" onclick="var g=document.getElementById('g-conv-steam');if(g){g.scrollIntoView({behavior:'smooth',block:'start'});return false;}" style="font-weight:600;color:#1A2456">Ver el gráfico de la tasa de conversión ↓</a></p>`:''}`;
     h+=grafico('Visitas a Steam desde la pauta','Cu&aacute;nta gente entr&oacute; a la p&aacute;gina del juego gracias a los anuncios.',R.map(r=>r.metricas.stm_visitas),et,'#87863A');
     h+=grafico('Wishlists','El n&uacute;mero que importa: cu&aacute;nta gente agreg&oacute; el juego a su lista de deseados.',R.map(r=>r.metricas.stm_wishlist),et,'#E2767C');
     h+=grafico('Costo por wishlist','Cu&aacute;nto cuesta cada wishlist. Mientras m&aacute;s baja la l&iacute;nea, mejor.',R.map(r=>r.metricas.stm_costo_wishlist),et,'#1A2456',true);
+    if(R.filter(r=>convStm(r.metricas)!=null).length>1) h+='<div id="g-conv-steam" style="scroll-margin-top:70px">'+grafico('Tasa de conversión en Steam','De cada 100 personas que entraron a Steam desde los anuncios, cuántas agregaron el juego a su wishlist (en %). Cuanto más alta la línea, mejor.',R.map(r=>{const v=convStm(r.metricas);return v==null?null:Math.round(v*10)/10;}),et,'#2F5D62')+'</div>';
   }
 
   h+=`<h2>Inversi&oacute;n</h2><p class="sub">Lo que se puso en pauta en este per&iacute;odo.</p><div class="tarj">
