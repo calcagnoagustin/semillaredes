@@ -88,6 +88,16 @@ nav.menu{display:none;gap:30px;font-size:14px}
 .esp .img img{width:100%}
 .esp .cta{padding:28px 0 52px}
 
+.car{position:relative;background:none!important}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pista::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.sl img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.sl figcaption{position:absolute;left:14px;bottom:14px;background:rgba(17,17,17,.78);color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px}
+.puntos{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.puntos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#5a5852;cursor:pointer}
+.puntos button.on{background:#fff}
+
 /* artista */
 .art{padding:16px 0 48px}
 .art .foto{width:100%;aspect-ratio:1/1;object-fit:cover;margin-bottom:22px}
@@ -215,8 +225,12 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
     <div class="panel on" id="p-pop">
       <img src="img/pop-elton-hd.webp" alt="Elton John, serie Pop" loading="lazy" data-e="41">
       <img src="img/pop-amy-hd.webp" alt="Amy Winehouse, serie Pop" loading="lazy" data-e="42">
-      <img src="img/pop-cher-hd.webp" alt="Cher, serie Pop" loading="lazy" data-e="43">
+      <img src="img/pop-whitney.webp" alt="Whitney Houston, serie Pop" loading="lazy" data-e="43">
       <img src="img/pop-axl-hd.webp" alt="Axl Rose, serie Pop" loading="lazy" data-e="44">
+      <img src="img/pop-cerati.webp" alt="Gustavo Cerati, serie Pop" loading="lazy" data-e="79">
+      <img src="img/pop-messi.webp" alt="Lionel Messi, serie Pop" loading="lazy" data-e="80">
+      <img src="img/pop-jagger.webp" alt="Mick Jagger, serie Pop" loading="lazy" data-e="81">
+      <img src="img/pop-kravitz.webp" alt="Lenny Kravitz, serie Pop" loading="lazy" data-e="82">
     </div>
     <div class="panel" id="p-comics">
       <img src="img/comics-deadpool.webp" alt="Deadpool, serie Comics" loading="lazy" style="object-position:50% 30%" data-e="45">
@@ -247,7 +261,7 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
       <h2 class="serif" data-e="54">Pensada para habitar un <span class="it blue">espacio.</span></h2>
       <p data-e="18">Obra para casas, oficinas y proyectos de interiorismo.</p>
     </div>
-    <div class="img"><img src="img/pop-pared.webp" alt="Serie Pop colgada en una pared" loading="lazy" data-e="55"></div>
+    <div class="img car"><div class="pista" id="pista"><figure class="sl"><img src="img/esp-living-katana.webp" alt="Obra de Miri Marchese en un living" loading="lazy" data-e="83"><figcaption data-e="84">Living</figcaption></figure><figure class="sl"><img src="img/esp-comedor-sifones.webp" alt="Obra de Miri Marchese en un comedor" loading="lazy" data-e="85"><figcaption data-e="86">Comedor</figcaption></figure><figure class="sl"><img src="img/esp-bano-pantys.webp" alt="Obra de Miri Marchese en un baño" loading="lazy" data-e="87"><figcaption data-e="88">Baño</figcaption></figure><figure class="sl"><img src="img/esp-dormitorio-feathers.webp" alt="Obra de Miri Marchese en un dormitorio" loading="lazy" data-e="89"><figcaption data-e="90">Dormitorio</figcaption></figure><figure class="sl"><img src="img/esp-living-retrato.webp" alt="Obra de Miri Marchese en un living" loading="lazy" data-e="91"><figcaption data-e="92">Living</figcaption></figure><figure class="sl"><img src="img/esp-escritorio-amy.webp" alt="Obra de Miri Marchese en un escritorio" loading="lazy" data-e="93"><figcaption data-e="94">Escritorio</figcaption></figure><figure class="sl"><img src="img/esp-recibidor-rock.webp" alt="Obra de Miri Marchese en un recibidor" loading="lazy" data-e="95"><figcaption data-e="96">Recibidor</figcaption></figure><figure class="sl"><img src="img/esp-sala-retrato.webp" alt="Obra de Miri Marchese en un sala" loading="lazy" data-e="97"><figcaption data-e="98">Sala</figcaption></figure></div><div class="puntos" id="puntos"><button aria-label="Ver Living"></button><button aria-label="Ver Comedor"></button><button aria-label="Ver Baño"></button><button aria-label="Ver Dormitorio"></button><button aria-label="Ver Living"></button><button aria-label="Ver Escritorio"></button><button aria-label="Ver Recibidor"></button><button aria-label="Ver Sala"></button></div></div>
     <div class="cta"><a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra." target="_blank" rel="noopener" class="btn" data-e="19">Consultar por mi espacio <span class="ar">→</span></a></div>
   </div>
 </section>
@@ -293,6 +307,12 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
     document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});
   }
   document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+  (function(){var p=document.getElementById('pista'),d=[].slice.call(document.querySelectorAll('#puntos button')),n=d.length,i=0,t;
+    function ir(k){i=(k+n)%n;p.scrollTo({left:p.clientWidth*i,behavior:'smooth'})}
+    function marca(){var k=Math.round(p.scrollLeft/p.clientWidth);d.forEach(function(b,j){b.classList.toggle('on',j===k)});i=k}
+    function auto(){clearInterval(t);t=setInterval(function(){ir(i+1)},3500)}
+    d.forEach(function(b,j){b.onclick=function(){ir(j);auto()}});p.addEventListener('scroll',function(){clearTimeout(p._t);p._t=setTimeout(marca,80)});
+    p.addEventListener('touchstart',auto,{passive:true});marca();auto();})();
   document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.tab)})});
 })();
 </script>
