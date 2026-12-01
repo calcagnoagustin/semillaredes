@@ -599,7 +599,7 @@ const $=id=>document.getElementById(id);
 const rpc=(fn,a)=>fetch(`${API}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)}).then(r=>r.json());
 
 let MON='USD';
-const mon=(n,d=2)=>n==null?'—':(MON==='ARS'?'$ '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:0}):'USD '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}));
+const mon=(n,d=2)=>n==null?'—':MON==='EUR'?'€ '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):(MON==='ARS'?'$ '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:0}):'USD '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}));
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fecha=s=>{const [a,m,d]=s.split('-');return `${d}/${m}`;};
 

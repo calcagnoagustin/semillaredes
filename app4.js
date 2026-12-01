@@ -339,8 +339,9 @@
   }
   const pct=(v,p)=>(v==null||!p)?null:Math.round((v-p)*100/Math.abs(p));
   const chip=(p,menos)=>{ if(p==null) return ''; const bien=(p>=0)!==!!menos; return `<span class="chip ${bien?'':'mal'}">${I(p>=0?'sube':'baja')}${p>0?'+':''}${p}%</span>`; };
-  const SIM=()=>((D.cliente||{}).moneda==='USD'?'USD':'$');
-  const plata=v=>v==null?'—':(SIM()==='USD'?'USD '+nf(v,v<100?2:0):'$ '+nf(v,0));
+  const SIM=()=>{ const m=(D.cliente||{}).moneda; return m==='USD'?'USD':m==='EUR'?'€':'$'; };   // 1/12: EUR (Xoán Curiel, cuenta en euros)
+  const ESX=()=>['USD','EUR'].includes((D.cliente||{}).moneda), XP=()=>((D.cliente||{}).moneda==='EUR'?'€ ':'USD ');
+  const plata=v=>v==null?'—':(ESX()?XP()+nf(v,v<100?2:0):'$ '+nf(v,0));
   const META=()=>{ const H=(D.hitos||[]).filter(x=>x.metrica==='ig_followers_total').map(x=>Number(x.objetivo)).sort((a,b)=>a-b); if(!H.length) return null; const t=metricas().ult('ig_followers_total')||0; return H.find(o=>o>t)||H[H.length-1]; };
   const PA={AR:'Argentina',UY:'Uruguay',CL:'Chile',MX:'México',ES:'España',US:'Estados Unidos',CO:'Colombia',PE:'Perú',BR:'Brasil',PY:'Paraguay',BO:'Bolivia',EC:'Ecuador',VE:'Venezuela',IT:'Italia',FR:'Francia',DE:'Alemania',GB:'Reino Unido',CR:'Costa Rica',GT:'Guatemala',DO:'Rep. Dominicana',PA:'Panamá',CU:'Cuba',CA:'Canadá',PT:'Portugal',NL:'Países Bajos',CH:'Suiza',IL:'Israel',AU:'Australia',SV:'El Salvador',HN:'Honduras',NI:'Nicaragua',PR:'Puerto Rico'};
 
@@ -435,7 +436,7 @@
     const ob=new MutationObserver(()=>{ if(!document.body.contains(h)){ ob.disconnect(); if(TAB==='inicio') pintar(); } }); ob.observe(h.parentNode,{childList:true}); }
   function bloqueEntradas(){   // 24/11 (Agus): costo por entrada "posta" = invertido / entradas vendidas en la ticketera (sin invitados)
     const LR=(D.reportes||[]).filter(r=>r.metricas&&r.metricas.tk_tickets!=null).sort((x,y)=>x.hasta<y.hasta?-1:1).pop(); if(!LR) return '';
-    const m=LR.metricas, us=SIM()==='USD', din=v=>v==null?'—':(us?'USD ':'$ ')+nf(Number(v),us||Number(v)<100?2:0), f=x=>{ const d=new Date(String(x).slice(0,10)+'T12:00:00'); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
+    const m=LR.metricas, us=ESX(), din=v=>v==null?'—':(us?XP():'$ ')+nf(Number(v),us||Number(v)<100?2:0), f=x=>{ const d=new Date(String(x).slice(0,10)+'T12:00:00'); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
     const VT=tkUlt(), tk=VT&&VT.nuevas_pauta!=null&&VT.semana_hasta&&String(VT.semana_hasta)>=String(LR.hasta)?VT:null;
     const vend=tk?Number(tk.nuevas_pauta):Number(m.tk_tickets), costo=tk?(vend>0&&m.tk_inversion!=null?Number(m.tk_inversion)/vend:null):m.tk_costo_ticket;
     const det=tk?`Entradas vendidas en ${esc(tk.ticketera||'la ticketera')}, sin contar ${nf(tk.invitadas||0)} ${Number(tk.invitadas)===1?'invitada':'invitadas'}. Invertido en el período: ${din(m.tk_inversion)}. Meta atribuye ${nf(m.tk_tickets)} ${Number(m.tk_tickets)===1?'compra':'compras'} a la pauta.`
@@ -517,7 +518,7 @@
         frm_visitas:['Visitas a la web','n'],frm_clics:['Clics al link','n'],frm_alcance:['Alcance de la campaña web','n'],frm_mensajes:['Mensajes','n'],frm_costo_visita:['Costo por visita','$2'],frm_inversion:['Invertido en la web','$'],
         pres_gastado:['Invertido en el período','$'],ig_inversion_diaria:['Inversión diaria en seguidores','$'],tk_tickets:['Entradas vendidas por la pauta','n'],tk_costo_ticket:['Costo por entrada','$2'],tk_inversion:['Invertido en entradas','$'],tk_roas:['Retorno de lo invertido','x'],pres_diario:['Presupuesto diario','$'],sp_oyentes:['Oyentes en Spotify','n'],sp_oyentes_perfil:['Oyentes mensuales','n'],sp_seguidores:['Seguidores en Spotify','n'],sp_streams:['Reproducciones','n'],
         yt_subs:['Suscriptores en YouTube','n'],yt_subs_nuevos:['Suscriptores nuevos','n'],yt_vistas:['Vistas en YouTube','n'],vta_ventas:['Ventas','n'],vta_costo_venta:['Costo por venta','$2'],msj_mensajes:['Conversaciones','n'],msj_costo_mensaje:['Costo por conversación','$2']};
-      const val=(k,t)=>{ const v=Number(U[k]); return t==='n'?nf(v):t==='%'?nf(v,1)+'%':t==='x'?nf(v,2)+'x':SIM()==='USD'?'USD '+nf(v,t==='$2'?2:(v<100?2:0)):'$ '+nf(v,0); };
+      const val=(k,t)=>{ const v=Number(U[k]); return t==='n'?nf(v):t==='%'?nf(v,1)+'%':t==='x'?nf(v,2)+'x':ESX()?XP()+nf(v,t==='$2'?2:(v<100?2:0)):'$ '+nf(v,0); };
       const grupos=[['Entradas'+(U.tk_nombre?' · '+U.tk_nombre:''),'ticket','',k=>/^tk_[a-z]+$/.test(k)&&!/^tk_p\d/.test(k)],['Instagram','camara','r',k=>/^ig_/.test(k)],['Web y Formación','web','c',k=>/^frm_/.test(k)],['Spotify','musica','',k=>/^sp_/.test(k)],['YouTube','clip','r',k=>/^yt_/.test(k)],['Ventas y mensajes','bolsa','',k=>/^(vta|msj)_/.test(k)],['Inversión','billetera','c',k=>/^pres_/.test(k)]];
       const tiles=f=>Object.keys(LAB).filter(k=>f(k)&&U[k]!=null&&k!=='ig_followers_total'&&!(k==='sp_oyentes'&&U.sp_oyentes_perfil!=null)).map(k=>{ const pp=pct(Number(U[k]),M.prom(k)), menos=/costo/.test(k);
         // 18/11 (Agus): cada métrica con su gráfica (barras de los últimos reportes; la última en azul)
@@ -721,7 +722,7 @@
     const fu=DD(ult.hasta), ini=new Date(Date.UTC(fu.getUTCFullYear(),fu.getUTCMonth()-1,1)), fin=new Date(Date.UTC(fu.getUTCFullYear(),fu.getUTCMonth(),1));
     const sum=fn=>{ let t=0,hay=false; Rr.forEach(r=>{ const v=fn(r.metricas||{}); if(v==null||isNaN(Number(v))) return; const d0=DD(r.desde); let d1=DD(r.hasta); if(Math.round((d1-d0)/dia)===6) d1=new Date(+d1+dia);
       const tot=Math.max(1,(d1-d0)/dia), den=Math.max(0,(Math.min(d1,fin)-Math.max(d0,ini))/dia); if(den>0){ t+=Number(v)*den/tot; hay=true; } }); return hay?t:null; };
-    const ML=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][ini.getUTCMonth()], S=SIM()==='USD'?'USD ':'$ ', it=[];
+    const ML=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][ini.getUTCMonth()], S=ESX()?XP():'$ ', it=[];
     const vV=sum(m=>m.vta_ventas), vF=sum(m=>m.vta_ingreso!=null?m.vta_ingreso:m.vta_ingreso_pixel), vI=sum(m=>m.vta_inversion), tT=sum(m=>m.tk_tickets), sN=sum(m=>m.ig_followers_nuevos), mM=sum(m=>m.msj_mensajes), fV=sum(m=>m.frm_visitas);
     const inv=sum(m=>{ let t=0,h=false; Object.keys(m).forEach(k=>{ if(/^(ig|msj|vta|tk|frm|stm|ld|tr|spad|ytad|lan)_inversion$/.test(k)&&m[k]!=null){ t+=Number(m[k]); h=true; } }); return h?t:null; });
     if(vV!=null) it.push([nf(Math.round(vV)),'ventas']); if(vF!=null) it.push([S+nf(Math.round(vF)),'facturado']);
@@ -743,7 +744,7 @@
     return `<div class="tt" id="v4cvSteam" style="scroll-margin-top:80px"><h2>Tu curva en Steam</h2></div><div class="cv4"><div class="ct">Tasa de conversión en Steam</div>${g}<p>${esc('De cada 100 personas que entraron a Steam desde los anuncios, cuántas agregaron el juego a su wishlist')}</p></div>`; }
   function curvasIG(){ const M=metricas(), Rr=M.R.slice(-8); const hayIG=Rr.filter(r=>r.metricas.ig_followers_nuevos!=null).length>=2; if(!hayIG&&Rr.filter(r=>r.metricas.stm_conv!=null).length<2) return '';
     const S=k=>Rr.map(r=>{ const v=r.metricas[k]; return v==null||v===''?null:Number(v); });
-    const money=v=>(SIM()==='USD'?'USD ':'$ ')+nf(v,Math.abs(v)<100?2:0), mon2=v=>(SIM()==='USD'?'':'$')+nf(v,Math.abs(v)<100?2:0);
+    const money=v=>(ESX()?XP():'$ ')+nf(v,Math.abs(v)<100?2:0), mon2=v=>(ESX()?'':'$')+nf(v,Math.abs(v)<100?2:0);
     const graf=(vals,col,fmt)=>{ const V=vals.map((v,i)=>[i,v]).filter(x=>x[1]!=null); if(V.length<2) return '';
       const W=340,H=150,n=Math.max(1,vals.length-1),mn=Math.min(...V.map(x=>x[1])),mx=Math.max(...V.map(x=>x[1])),rg=(mx-mn)||1,X=i=>22+i*(W-44)/n,Y=v=>H-30-(v-mn)/rg*(H-62);
       return `<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="10" x2="${W-10}" y1="${H-22}" y2="${H-22}" stroke="#E6DED1"/>
@@ -769,7 +770,7 @@
     Object.keys(RED).forEach(k=>{ if(!tiene(RED[k][1])) delete RED[k]; }); const K=Object.keys(RED); if(!K.length) return '';
     let red=LS('red'); if(!RED[red]) red=K[0]; const [nom,key,lab,col,A,B,ex]=RED[red];
     const serie=k=>Rr.slice(-8).map(r=>r.metricas[k]).map(v=>v==null?null:Number(v));
-    const money=(v,d)=>v==null?'—':(SIM()==='USD'?'USD ':'$ ')+nf(v,d!=null?d:(Math.abs(v)<100?2:0));
+    const money=(v,d)=>v==null?'—':(ESX()?XP():'$ ')+nf(v,d!=null?d:(Math.abs(v)<100?2:0));
     const linea=S=>{ const V=S.map((v,i)=>[i,v]).filter(x=>x[1]!=null); if(V.length<2) return ''; const W=200,H=96,n=S.length-1||1,mn=Math.min(...V.map(x=>x[1])),mx=Math.max(...V.map(x=>x[1])),rg=(mx-mn)||1, X=i=>8+i*(W-16)/n, Y=v=>H-10-(v-mn)/rg*(H-22);
       return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${V.map((p,j)=>(j?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${V.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.6" fill="${col}"/>`).join('')}</svg>`; };
     const barras=(S,c)=>{ const V=S.filter(v=>v!=null); if(V.length<2) return ''; const mx=Math.max(...V.map(Math.abs))||1; return `<div class="bb">${S.map((v,i)=>v==null?'<i style="height:0"></i>':`<i style="height:${Math.max(6,Math.round(Math.abs(v)*100/mx))}%;background:${c};opacity:${(0.45+0.55*i/(S.length-1)).toFixed(2)}"></i>`).join('')}</div>`; };
