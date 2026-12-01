@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xoán Curiel · Cantante, compositor e músico</title>
+<meta name="description" content="Xoán Curiel, cantante, compositor e músico galego. Treides comigo!, cantigas medievais de trobadores galegos. Concertos e contratación.">
+<meta property="og:title" content="Xoán Curiel">
+<meta property="og:description" content="Cantante, compositor, músico, actor e director. Treides comigo!">
+<meta property="og:image" content="https://semillaredes.com/xoancuriellanding/img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#141210;--tinta2:#2a2622;--papel:#F2EBDF;--kraft:#D9C3A0;--oxido:#A4502E;--gris:#7c7368;--linea:rgba(20,18,16,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:-.01em}
+.it{font-style:italic;font-weight:500}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.eti{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--oxido)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.pri{background:var(--oxido);color:#fff}
+.btn.cla{background:var(--papel);color:var(--tinta)}
+.btn.lin{border:1px solid currentColor}
+section{padding:80px 0}
+h2{font-size:48px;line-height:1.02;margin:10px 0 22px}
+
+/* nav */
+nav.top{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+nav.top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+nav.top .marca{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;text-decoration:none}
+nav.top .links{display:none;gap:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+nav.top .links a{text-decoration:none;opacity:.85}
+nav.top .links a:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;background:#000;color:#fff;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero picture img{position:absolute;left:0;right:0;top:0;width:100%;height:66%;object-fit:cover;object-position:50% 15%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0%,#000 36%,rgba(0,0,0,.6) 44%,rgba(0,0,0,0) 62%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:56px}
+.hero h1{font-size:64px;line-height:.92;margin:14px 0 16px}
+.hero .sub{font-size:17px;color:#e6dfd3;max-width:420px;margin-bottom:28px}
+.hero .acc{display:flex;flex-direction:column;gap:12px}
+.hero .eti{color:var(--kraft)}
+
+/* treides */
+.treides{background:var(--kraft)}
+.treides .grid{display:grid;gap:34px}
+.treides .tapa{box-shadow:0 24px 50px rgba(20,18,16,.28)}
+.treides .lead{font-size:20px;line-height:1.5;margin-bottom:8px}
+.treides .dato{font-size:14px;color:var(--tinta2);margin-bottom:26px}
+.treides .acc{display:flex;flex-direction:column;gap:12px}
+
+/* escoitar */
+.escoitar{background:var(--tinta);color:var(--papel)}
+.escoitar .eti{color:var(--kraft)}
+.sp{display:block;width:100%;height:452px;border:0;border-radius:12px}
+.redes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.redes a{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border:1px solid rgba(242,235,223,.25);text-decoration:none;font-size:14px;font-weight:500;transition:background .2s}
+.redes a:hover{background:rgba(242,235,223,.08)}
+.redes svg{width:19px;height:19px}
+
+/* videos */
+.vids{display:grid;gap:26px}
+.vid{margin:0}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.yt:hover img{transform:scale(1.04)}
+.yt .pl{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(242,235,223,.92);display:grid;place-items:center}
+.yt .pl svg{width:24px;height:24px;margin-left:3px;color:var(--tinta)}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vid figcaption{font-size:15px;font-weight:500;margin-top:10px;line-height:1.4}
+.vid figcaption span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:500;margin-top:2px}
+.canal{margin-top:30px}
+
+/* discos */
+.discos{background:#E8DECF}
+.sub2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:6px 0 16px;color:var(--tinta2)}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-bottom:44px}
+.dg figure{margin:0}
+.dg img{width:100%;aspect-ratio:1/1;object-fit:cover;box-shadow:0 10px 24px rgba(20,18,16,.16)}
+.dg figcaption{margin-top:10px;font-size:15px;font-weight:500;line-height:1.35}
+.dg figcaption span{display:block;font-size:13px;color:var(--gris);font-weight:400}
+
+/* bio */
+.bio .grid{display:grid;gap:34px}
+.bio p{margin-bottom:16px;color:var(--tinta2)}
+.bio .cita{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;line-height:1.25;color:var(--tinta);margin:6px 0 22px}
+.premios{list-style:none;margin-top:26px;border-top:1px solid var(--linea)}
+.premios li{display:grid;grid-template-columns:16px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:15px;line-height:1.45}
+.premios li:before{content:"";width:8px;height:8px;margin-top:6px;background:var(--oxido);border-radius:50%}
+
+/* galeria */
+.gal{background:var(--tinta);padding:0}
+.gal .tira{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.gal img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
+
+/* contacto */
+.cont{text-align:center}
+.cont .bajada{max-width:460px;margin:0 auto 34px;color:var(--tinta2)}
+.fichas{display:grid;gap:14px;max-width:760px;margin:0 auto 30px;text-align:left}
+.ficha{background:#fff;border:1px solid var(--linea);padding:22px}
+.ficha .rol{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--oxido);margin-bottom:6px}
+.ficha .nom{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.1;margin-bottom:10px}
+.ficha a{display:flex;align-items:center;gap:10px;font-size:15px;text-decoration:none;padding:6px 0}
+.ficha a svg{width:18px;height:18px;flex:none;color:var(--oxido)}
+.mail{font-size:16px}
+footer{background:var(--tinta);color:#9a9086;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:34px 20px}
+
+@media(min-width:760px){
+  .hero .acc,.treides .acc{flex-direction:row}
+  .vids{grid-template-columns:1fr 1fr}
+  .dg{grid-template-columns:repeat(4,1fr)}
+  .redes{grid-template-columns:repeat(4,1fr)}
+  .gal .tira{grid-template-columns:repeat(4,1fr)}
+  .fichas{grid-template-columns:1fr 1fr}
+}
+@media(min-width:980px){
+  .wrap{padding:0 40px}
+  nav.top .links{display:flex}
+  section{padding:110px 0}
+  h2{font-size:64px}
+  .hero{align-items:center}
+  .hero picture img{height:100%;object-position:60% 30%}
+  .hero:after{background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 42%,rgba(0,0,0,0) 65%)}
+  .hero .wrap{padding-bottom:0}
+  .hero h1{font-size:118px}
+  .hero .sub{font-size:19px}
+  .treides .grid{grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+  .treides .lead{font-size:23px}
+  .escoitar .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+  .bio .grid{grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" data-b="1"><div class="wrap"><a class="marca" href="#" data-e="1">Xoán Curiel</a><div class="links"><a href="#treides" data-e="2">Treides comigo!</a><a href="#videos" data-e="3">Vídeos</a><a href="#discos" data-e="4">Discos</a><a href="#bio" data-e="5">Bio</a><a href="#contacto" data-e="6">Contratación</a></div></div></nav>
+
+<header class="hero" data-b="2">
+  <picture><source media="(max-width:700px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="Xoán Curiel coa guitarra" fetchpriority="high" data-e="7"></picture>
+  <div class="wrap">
+    <div class="eti">Cantante · Compositor · Músico</div>
+    <h1 class="serif" data-e="8">Xoán<br>Curiel</h1>
+    <p class="sub" data-e="9">Cantigas medievais galegas, canción de autor e vinte anos mudando de pel disco a disco.</p>
+    <div class="acc">
+      <a class="btn pri" href="https://open.spotify.com/artist/49X2CYCsPvxOFgg6if54ku" target="_blank" rel="noopener" data-e="10"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1Zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.8-1.1 9.9-.9 13.8 1.4a1 1 0 1 1-1 1.7Z"/></svg>Escoitar</a>
+      <a class="btn cla" href="#contacto" data-e="11">Contratación</a>
+    </div>
+  </div>
+</header>
+
+<section class="treides" id="treides" data-b="3">
+  <div class="wrap grid">
+    <img class="tapa" src="img/treides.webp" alt="Portada de Treides comigo!" loading="lazy" data-e="12">
+    <div>
+      <div class="eti">O disco</div>
+      <h2 class="serif" data-e="13">Treides <span class="it">comigo!</span></h2>
+      <p class="lead" data-e="14">Cantigas medievais compostas por trobadores galegos, levadas ao presente.</p>
+      <p class="dato" data-e="15">Nomeado nos Premios Opinión da Música de Raíz e nos Premios Martín Códax da Música Galega.</p>
+      <div class="acc">
+        <a class="btn pri" href="mailto:xoancurielxestion@gmail.com?subject=Quero%20o%20disco%20Treides%20comigo!" data-e="16">Solicitar o disco</a>
+        <a class="btn lin" href="#videos" data-e="17">Velo en directo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escoitar" id="escoitar" data-b="4">
+  <div class="wrap grid">
+    <div>
+      <div class="eti">Escoitar</div>
+      <h2 class="serif" data-e="18">A música, <span class="it">onde estés</span></h2>
+      <div class="redes">
+        <a href="https://open.spotify.com/artist/49X2CYCsPvxOFgg6if54ku" target="_blank" rel="noopener" data-e="19"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1Zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.8-1.1 9.9-.9 13.8 1.4a1 1 0 1 1-1 1.7Z"/></svg>Spotify</a>
+        <a href="https://www.youtube.com/user/xoancuriel" target="_blank" rel="noopener" data-e="20"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>YouTube</a>
+        <a href="https://www.instagram.com/xoan_curiel/" target="_blank" rel="noopener" data-e="21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=100063598897094" target="_blank" rel="noopener" data-e="22"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.3L14.1 2.3C10.9 2.3 10.3 4.7 10.3 6.2v2.3H8v3.6h2.3V22H14v-9.9h3l.4-3.6H14Z"/></svg>Facebook</a>
+      </div>
+    </div>
+    <iframe class="sp" src="https://open.spotify.com/embed/artist/49X2CYCsPvxOFgg6if54ku?utm_source=generator&amp;theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Xoán Curiel en Spotify"></iframe>
+  </div>
+</section>
+
+<section id="videos" data-b="5">
+  <div class="wrap">
+    <div class="eti">Vídeos</div>
+    <h2 class="serif" data-e="23">En <span class="it">directo</span></h2>
+    <div class="vids">
+      <figure class="vid"><button class="yt" data-id="go0WgsdfzS0" aria-label="Ver Tal home coitado d'amor"><img src="https://i.ytimg.com/vi/go0WgsdfzS0/hqdefault.jpg" alt="" loading="lazy" data-e="24"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption data-e="25">Tal home coitado d’amor<span>Música medieval en directo</span></figcaption></figure>
+      <figure class="vid"><button class="yt" data-id="TajvlnP39uE" aria-label="Ver Canto ao meu Chipese"><img src="https://i.ytimg.com/vi/TajvlnP39uE/hqdefault.jpg" alt="" loading="lazy" data-e="26"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption data-e="27">Canto ao meu Chipese<span>Directo</span></figcaption></figure>
+      <figure class="vid"><button class="yt" data-id="qmgGsFK3NXI" aria-label="Ver o single con banda"><img src="https://i.ytimg.com/vi/qmgGsFK3NXI/hqdefault.jpg" alt="" loading="lazy" data-e="71"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption data-e="72">Novo single con banda<span>Avance</span></figcaption></figure>
+      <figure class="vid"><button class="yt" data-id="_P_ZHdMhGyw" aria-label="Ver Senhor bem cousida"><img src="https://i.ytimg.com/vi/_P_ZHdMhGyw/hqdefault.jpg" alt="" loading="lazy" data-e="73"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption data-e="74">Senhor bem cousida<span>Directo · inédito</span></figcaption></figure>
+    </div>
+    <a class="btn lin canal" href="https://www.youtube.com/user/xoancuriel" target="_blank" rel="noopener" data-e="32">Ver a canle de YouTube</a>
+  </div>
+</section>
+
+<section class="discos" id="discos" data-b="6">
+  <div class="wrap">
+    <div class="eti">Discografía</div>
+    <h2 class="serif" data-e="33">De disco <span class="it">en disco</span></h2>
+    <div class="sub2">Discos</div>
+    <div class="dg">
+      <figure><img src="img/treides.webp" alt="Treides comigo!" loading="lazy" data-e="34"><figcaption data-e="35">Treides comigo!<span>2021</span></figcaption></figure>
+      <figure><img src="img/ecuacions.webp" alt="Ecuacións" loading="lazy" data-e="36"><figcaption data-e="37">Ecuacións<span>2016</span></figcaption></figure>
+      <figure><img src="img/magnetico-zen.webp" alt="Magnético Zen" loading="lazy" data-e="38"><figcaption data-e="39">Magnético Zen<span>2011 · Mellor Álbum en Lingua Galega, Premios MIN</span></figcaption></figure>
+      <figure><img src="img/nai.webp" alt="Nai" loading="lazy" data-e="40"><figcaption data-e="41">Nai<span>2008</span></figcaption></figure>
+    </div>
+    <div class="sub2">Público infantil</div>
+    <div class="dg">
+      <figure><img src="img/canta-mina-pedra.webp" alt="Canta miña pedra, canta" loading="lazy" data-e="42"><figcaption data-e="43">Canta miña pedra, canta<span>2019 · Libro-disco</span></figcaption></figure>
+      <figure><img src="img/a-casa-do-terror.webp" alt="A Casa do Terror" loading="lazy" data-e="44"><figcaption data-e="45">A Casa do Terror<span>2018 · Coa Banda do Verán</span></figcaption></figure>
+      <figure><img src="img/estamos-no-veran.webp" alt="Estamos no verán!!!" loading="lazy" data-e="46"><figcaption data-e="47">Estamos no verán!!!<span>Coa Banda do Verán</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bio" id="bio" data-b="7">
+  <div class="wrap grid">
+    <img src="img/bio.webp" alt="Retrato de Xoán Curiel" loading="lazy" data-e="48">
+    <div>
+      <div class="eti">Bio</div>
+      <h2 class="serif" data-e="49">Xoán <span class="it">Curiel</span></h2>
+      <p class="cita" data-e="50">Nado en Fonsagrada a noite de San Xoán de 1975.</p>
+      <p data-e="51">Cantante, compositor, músico, actor e director. Dende hai vinte anos desenvolve a súa carreira en Santiago de Compostela, sempre experimentando con novas sonoridades, cores e ritmos. Como artista independente, ten por bandeira a liberdade creativa.</p>
+      <p data-e="52">Xirou por Brasil, Portugal, Arxentina, Italia e Francia. En Italia tocou no Museo Nazionale d’Arte Moderna e Contemporanea de Roma e no Teatro Blu de Milán. Gravou as cancións que Silvio Rodríguez creou para a película Maimiño.</p>
+      <ul class="premios" data-b="8">
+        <li data-e="53">Mellor Álbum en Lingua Galega nos Premios de la Música Independiente por Magnético Zen</li>
+        <li data-e="54">Premiado nos VI Premios Martín Códax da Música Galega</li>
+        <li data-e="55">Nomeado en Canción de Autor nos II, III e IX Premios Martín Códax</li>
+        <li data-e="56">Premios Frei Martín Sarmiento por A Casa do Terror</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-label="Galería" data-b="9">
+  <div class="tira">
+    <img src="img/g1.webp" alt="Xoán Curiel en concerto" loading="lazy" data-e="57">
+    <img src="img/g3.webp" alt="Xoán Curiel en concerto" loading="lazy" data-e="58">
+    <img src="img/g2.webp" alt="Banda de Treides comigo!" loading="lazy" data-e="59">
+    <img src="img/g4.webp" alt="Xoán Curiel e Iria Estévez" loading="lazy" data-e="60">
+    <img src="img/g5.webp" alt="Concerto ao aire libre" loading="lazy" data-e="61">
+    <img src="img/g6.webp" alt="Banda nas ruínas de San Domingos" loading="lazy" data-e="62">
+    <img src="img/g7.webp" alt="Concerto na Guarda" loading="lazy" data-e="63">
+    <img src="img/g8.webp" alt="Retrato de Xoán Curiel" loading="lazy" data-e="64">
+  </div>
+</section>
+
+<section class="cont" id="contacto" data-b="10">
+  <div class="wrap">
+    <div class="eti">Contratación e prensa</div>
+    <h2 class="serif" data-e="65">Levámolo <span class="it">ao teu escenario</span></h2>
+    <p class="bajada" data-e="66">Concertos, festivais, ciclos e proxectos educativos.</p>
+    <div class="fichas">
+      <div class="ficha"><div class="rol">Contratación</div><div class="nom">Xoán Curiel</div>
+        <a href="https://wa.me/34658263199" target="_blank" rel="noopener" data-e="67"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>+34 658 263 199</a>
+      </div>
+      <div class="ficha"><div class="rol">Xestión e prensa</div><div class="nom">Paloma Hernández</div>
+        <a href="https://wa.me/34661889260" target="_blank" rel="noopener" data-e="68"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>+34 661 889 260</a>
+        <a href="mailto:xoancurielxestion@gmail.com" data-e="69"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5.5h18v13H3zM3 6l9 7 9-7"/></svg>xoancurielxestion@gmail.com</a>
+      </div>
+    </div>
+    <a class="btn pri" href="mailto:xoancurielxestion@gmail.com?subject=Contrataci%C3%B3n%20Xo%C3%A1n%20Curiel" data-e="70">Escribir para contratar</a>
+  </div>
+</section>
+
+<footer data-b="11">Xoán Curiel · Selo Faro do Norte · Fotos © Juan Luis Rúa</footer>
+
+<script>
+document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);})});
+</script>
+<script src="https://vm.semillaredes.com/web/editor.js" defer></script>
+</body>
+</html>
