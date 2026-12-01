@@ -552,7 +552,7 @@
   // 17/11: estado de la cuenta publicitaria en Inicio (clave para Agus): activa, campañas, inversión diaria, saldo y cuándo se cobra
   function bloqueCuenta(){ if(!CTA||!CTA.hay) return '';
     const DS=['dom','lun','mar','mié','jue','vie','sáb'], fch=f=>{ const x=new Date(String(f).slice(0,10)+'T12:00:00'); return DS[x.getDay()]+' '+x.getDate()+' '+MES[x.getMonth()]; };
-    const una=(c,titulo)=>{ const P=c.pago||{}, us=P.moneda==='USD', pl=v=>v==null?'—':us?'USD '+nf(v,2):'$ '+nf(v,0), met=String(P.metodo||'').replace(/\s*\*+\s*/,' ••'), px=P.proximo, N=(c.nombres||[]).filter(Boolean);
+    const una=(c,titulo)=>{ const P=c.pago||{}, us=P.moneda==='USD'||P.moneda==='EUR', pl=v=>v==null?'—':us?(P.moneda==='EUR'?'€ ':'USD ')+nf(v,2):'$ '+nf(v,0), met=String(P.metodo||'').replace(/\s*\*+\s*/,' ••'), px=P.proximo, N=(c.nombres||[]).filter(Boolean);
       const est=c.activa?'Activa':cap(c.estado||'');
       const como=P.prepago?'Cuenta prepaga: se descuenta de los fondos cargados.':P.diario?`Se cobra todos los días${met?' a la '+esc(met):''}${P.umbral!=null?`, o antes si el saldo llega a ${pl(P.umbral)}`:''}.`
         :`Se cobra sola${met?' a la '+esc(met):''} cuando el saldo llega ${P.umbral!=null?'a '+pl(P.umbral):'al límite que fija Meta'}${P.fecha_ciclo?` o el ${fch(P.fecha_ciclo)}, lo que pase primero`:''}.`;
@@ -766,6 +766,7 @@
       vta:['Ventas','vta_ventas','ventas en el período','#2F7A4F',['vta_costo_venta','costo por venta',1,ROSA],['vta_inversion','inversión en el período',1,OLI],()=>''],
       frm:['Web','frm_visitas','visitas a la página','#2E3A7A',['frm_costo_visita','costo por visita',1,ROSA],['frm_inversion','inversión en el período',1,OLI],()=>U.frm_mensajes!=null?`${nf(U.frm_mensajes)} consultas en el período`:''],
       sp:['Spotify',spk,'oyentes mensuales','#1DB954',['sp_streams','reproducciones',0,'#1DB954'],['sp_followers','seguidores en Spotify',0,OLI],()=>''],
+      fb:['Facebook','fb_followers','seguidores en Facebook','#1877F2',['fb_nuevos','seguidores nuevos',0,ROSA],['ig_followers_total','seguidores en Instagram',0,OLI],()=>''],   // 01/12 (Xoán Curiel): página de Facebook
       yt:['YouTube','yt_views','vistas','#FF0000',['yt_subs_nuevos','suscriptores nuevos',0,ROSA],['yt_horas','horas vistas',0,OLI],()=>U.yt_subs!=null?`${nf(U.yt_subs)} suscriptores`:'']};
     Object.keys(RED).forEach(k=>{ if(!tiene(RED[k][1])) delete RED[k]; }); const K=Object.keys(RED); if(!K.length) return '';
     let red=LS('red'); if(!RED[red]) red=K[0]; const [nom,key,lab,col,A,B,ex]=RED[red];
