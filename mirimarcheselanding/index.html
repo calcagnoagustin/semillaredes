@@ -109,6 +109,8 @@ nav.menu{display:none;gap:30px;font-size:14px}
 .tray h3{font-size:40px;margin-bottom:16px}
 .tray ul{list-style:none}
 .tray li{padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.art .p2{margin-top:14px;color:#55524c;font-size:17px}
+.tray li.banco{font-weight:600}
 
 /* contacto */
 .cont{padding:56px 0 64px}
@@ -158,10 +160,9 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
   .art .top{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
   .art .foto{order:2;margin:0;aspect-ratio:4/3}
   .art h2{font-size:72px}
-  .tray ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
-  .tray li{border-bottom:0;border-right:1px solid var(--line);padding:6px 28px}
-  .tray li:first-child{padding-left:0}
-  .tray li:last-child{border-right:0}
+  .tray ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}
+  .tray li{padding:14px 0}
+  .tray li.banco{grid-column:1/-1;border-bottom:0}
   .cont h2{font-size:76px}
   .cont .fila{flex-direction:row;align-items:center;gap:44px}
   .cont .fila .btn{width:auto}
@@ -272,17 +273,22 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
       <img class="foto" src="img/miri-obra.webp" alt="Miri Marchese frente a una de sus obras" loading="lazy" data-e="56">
       <div>
         <h2 class="serif" data-e="20">Miri<br>Marchese</h2>
-        <p data-e="21">Pintora figurativa argentina y licenciada en Diseño de Interiores.</p>
+        <p data-e="21">Artista visual argentina radicada en Buenos Aires, licenciada en Diseño de Interiores y especializada en pintura figurativa.</p>
+        <p class="p2" data-e="99">Su obra recorre dos universos: la figura femenina, con su introspección y su fuerza silenciosa, y la cultura pop, donde reinterpreta íconos del imaginario contemporáneo. Óleo, realismo, dominio de la luz y detalle para imágenes de fuerte impacto visual y emocional.</p>
         <div class="raya"></div>
         <p class="cita" data-e="22">“Admiro profundamente a la mujer.”</p>
       </div>
     </div>
     <div class="tray">
-      <h3 class="serif it" data-e="23">De Buenos Aires a Miami y París.</h3>
+      <h3 class="serif it" data-e="23">De Buenos Aires a Miami, Nueva York y París.</h3>
       <ul data-b="10">
-        <li data-e="24">Lucid Art Gallery · Miami</li>
-        <li data-e="25">Carrousel du Louvre · París · 2023</li>
         <li data-e="26">Spectrum Miami · 2017–2023</li>
+        <li data-e="100">Art Expo New York</li>
+        <li data-e="101">Art San Diego</li>
+        <li data-e="25">Carrousel du Louvre · París · 2023</li>
+        <li data-e="24">Lucid Art Gallery · Miami</li>
+        <li data-e="102">BADA y Palacio Barolo · Buenos Aires</li>
+        <li class="banco" data-e="103">Exhibición permanente en el Banco Ciudad de Buenos Aires desde 2025</li>
       </ul>
     </div>
   </div>
