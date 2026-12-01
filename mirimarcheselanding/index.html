@@ -69,15 +69,38 @@ nav.menu{display:none;gap:30px;font-size:14px}
 .panel img.ancha{grid-column:1/-1;aspect-ratio:4/3}
 
 /* muestra */
-.mue{padding:52px 0 60px;background:#fff;border-bottom:1px solid var(--line)}
-.mue .eb2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:600}
-.mue h2{font-size:46px;line-height:1.05;margin:12px 0 14px}
-.mue .dat{font-family:'DM Serif Display',serif;font-style:italic;font-size:21px;line-height:1.35;margin-bottom:26px}
-.mue .fly{width:100%;margin-bottom:28px}
-.mue h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
-.mue .obras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
-.mue .obras img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#ddd}
-.mue .btn{width:100%;background:var(--ink);color:#fff;border-color:var(--ink)}
+.mue{padding:44px 0 56px;background:#F6F3EC;border-bottom:1px solid var(--line)}
+.mtop{display:grid;gap:30px}
+.mfoto{margin:0;max-width:300px}
+.mfoto img{width:100%;display:block}
+.mfoto figcaption{font-family:'DM Serif Display',serif;font-style:italic;font-size:19px;text-align:center;margin-top:8px}
+.eb2{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.mtxt h2{font-size:44px;line-height:1.02;margin:12px 0 10px}
+.mtxt .ed{font-size:18px;margin:0}
+.fecha{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding:4px 0 16px;border-bottom:1px solid var(--ink)}
+.fecha .num{font-size:60px;line-height:1.1}
+.fecha .mes{font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.lugar{font-size:18px;margin:14px 0 24px}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--blue);color:#fff;font-size:17px;font-weight:500;padding:18px 26px;text-decoration:none}
+.mbtn span{font-size:20px}
+.mobras{margin-top:48px}
+.mcab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.mcab h3{font-size:28px;font-weight:400}
+.mcab span{font-size:13px;color:var(--blue)}
+.obras{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ob{padding:0;border:0;background:#ddd;cursor:zoom-in;display:block}
+.ob img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .3s}
+.ob:hover img{transform:scale(1.03)}
+.panel img{cursor:zoom-in}
+/* visor */
+.visor{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center}
+.visor.on{display:flex}
+.visor img{max-width:94vw;max-height:86vh;object-fit:contain}
+.visor button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:14px;line-height:1}
+.visor .cerrar{top:8px;right:10px}
+.visor .ant{left:6px;top:50%;transform:translateY(-50%)}
+.visor .sig{right:6px;top:50%;transform:translateY(-50%)}
+.visor .pie{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#cfcbc4;font-size:14px;padding:0 20px}
 .panel img.dos{aspect-ratio:3/4}
 
 /* espacios */
@@ -145,12 +168,18 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
   .panel.on{grid-template-columns:repeat(4,1fr)}
   .panel img.ancha{grid-column:span 2;aspect-ratio:auto}
   .panel img.dos{grid-column:span 2;aspect-ratio:4/3}
-  .mue{padding:72px 0}
-  .mue .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
-  .mue .fly{margin:0}
-  .mue h2{font-size:60px}
-  .mue .obras{grid-template-columns:repeat(3,1fr)}
-  .mue .btn{width:auto}
+  .mue{padding:56px 0 72px}
+  .mtop{grid-template-columns:400px 1fr;gap:64px;align-items:center}
+  .mfoto{max-width:none}
+  .mtxt h2{font-size:clamp(48px,4.5vw,66px)}
+  .mtxt .ed{font-size:22px}
+  .fecha .num{font-size:clamp(72px,6.6vw,96px)}
+  .fecha .mes{font-size:clamp(18px,1.6vw,22px)}
+  .lugar{font-size:22px}
+  .mbtn{display:inline-flex;font-size:21px;padding:20px 34px}
+  .mobras{margin-top:56px}
+  .mcab h3{font-size:36px}
+  .obras{grid-template-columns:repeat(6,1fr);gap:16px}
   .esp{padding:60px 0}
   .esp .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
   .esp .img{order:-1}
@@ -186,21 +215,20 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
 
 <section class="mue" id="muestra" data-b="12">
   <div class="wrap">
-    <img class="fly" src="img/muestra-pde.webp" alt="Flyer de Miri Marchese en Magg's Gallery Expo, Punta del Este, 5 al 8 de enero de 2027" data-e="61">
-    <div>
-      <div class="eb2">Próxima muestra</div>
-      <h2 class="serif" data-e="62">Magg's Gallery Expo · <span class="it blue">Punta del Este</span></h2>
-      <p class="dat" data-e="63">2.ª edición · del 5 al 8 de enero de 2027</p>
-      <h3 data-e="64">Obras que viajan a la muestra</h3>
-      <div class="obras">
-        <img src="img/fig-rodillas.webp" alt="Figura sentada abrazando las rodillas, óleo" loading="lazy" data-e="65">
-        <img src="img/fig-drapeado.webp" alt="Figura sobre tela drapeada, óleo" loading="lazy" data-e="66">
-        <img src="img/fig-katana.webp" alt="Mujer de espaldas con katana, óleo" loading="lazy" data-e="67">
-        <img src="img/fig-arena.webp" alt="Figura recostada en la arena, óleo" loading="lazy" data-e="68">
-        <img src="img/comics-deadpool.webp" alt="Deadpool, serie Comics" loading="lazy" style="object-position:50% 30%" data-e="69">
-        <img src="img/comics-panty-verde.webp" alt="Serie Pantys, bombacha verde" loading="lazy" data-e="70">
+    <div class="mtop">
+      <figure class="mfoto"><img src="img/muestra-miri.webp" alt="Miri Marchese" data-e="104"><figcaption data-e="105">Miri Marchese</figcaption></figure>
+      <div class="mtxt">
+        <div class="eb2">Próxima muestra</div>
+        <h2 class="serif" data-e="106">Magg’s Gallery Expo<br><span class="it blue">Punta del Este</span></h2>
+        <p class="ed" data-e="107">2.ª edición</p>
+        <div class="fecha"><span class="serif num" data-e="108">05 — 08</span><span class="mes" data-e="109">Enero 2027</span></div>
+        <p class="lugar" data-e="110">Hotel Locanda Punta del Este · Cipriani</p>
+        <a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra%20de%20la%20muestra%20en%20Punta%20del%20Este." target="_blank" rel="noopener" class="mbtn" data-e="111">Consultar por una obra <span>↗</span></a>
       </div>
-      <a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra%20de%20la%20muestra%20en%20Punta%20del%20Este." target="_blank" rel="noopener" class="btn" data-e="71">Consultar por una obra <span class="ar">→</span></a>
+    </div>
+    <div class="mobras">
+      <div class="mcab"><h3 class="serif" data-e="112">Obras que viajan a la muestra</h3><span data-e="113">Figurativo · Comics &amp; More</span></div>
+      <div class="obras"><button class="ob" aria-label="Ver grande: Figura sentada abrazando las rodillas, óleo"><img src="img/fig-rodillas.webp" alt="Figura sentada abrazando las rodillas, óleo" loading="lazy" data-e="114"></button><button class="ob" aria-label="Ver grande: Figura sobre tela drapeada, óleo"><img src="img/fig-drapeado.webp" alt="Figura sobre tela drapeada, óleo" loading="lazy" data-e="115"></button><button class="ob" aria-label="Ver grande: Mujer de espaldas con katana, óleo"><img src="img/fig-katana.webp" alt="Mujer de espaldas con katana, óleo" loading="lazy" data-e="116"></button><button class="ob" aria-label="Ver grande: Figura recostada en la arena, óleo"><img src="img/fig-arena.webp" alt="Figura recostada en la arena, óleo" loading="lazy" data-e="117"></button><button class="ob" aria-label="Ver grande: Deadpool, serie Comics"><img src="img/comics-deadpool.webp" alt="Deadpool, serie Comics" loading="lazy" style="object-position:50% 30%" data-e="118"></button><button class="ob" aria-label="Ver grande: Serie Pantys, bombacha verde"><img src="img/comics-panty-verde.webp" alt="Serie Pantys, bombacha verde" loading="lazy" data-e="119"></button></div>
     </div>
   </div>
 </section>
@@ -304,6 +332,7 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
     </div>
   </div>
 </section>
+<div class="visor" id="visor" role="dialog" aria-label="Obra en grande"><button class="cerrar" aria-label="Cerrar" data-e="120">×</button><button class="ant" aria-label="Anterior" data-e="121">‹</button><img alt="" data-e="122"><button class="sig" aria-label="Siguiente" data-e="123">›</button><div class="pie"></div></div>
 <footer data-b="11"><div class="wrap">© Miri Marchese · mirimarchese@gmail.com</div></footer>
 
 <script>
@@ -320,6 +349,20 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
     d.forEach(function(b,j){b.onclick=function(){ir(j);auto()}});p.addEventListener('scroll',function(){clearTimeout(p._t);p._t=setTimeout(marca,80)});
     p.addEventListener('touchstart',auto,{passive:true});marca();auto();})();
   document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.tab)})});
+})();
+</script>
+<script>
+(function(){var v=document.getElementById('visor'),im=v.querySelector('img'),pie=v.querySelector('.pie'),lista=[],k=0,x0=null;
+  function abrir(arr,i){lista=arr;mostrar(i);v.classList.add('on');document.body.style.overflow='hidden'}
+  function mostrar(i){k=(i+lista.length)%lista.length;im.src=lista[k].src;pie.textContent=lista[k].alt}
+  function cerrar(){v.classList.remove('on');document.body.style.overflow=''}
+  function grupo(el){var c=el.closest('.obras,.panel');return [].slice.call(c.querySelectorAll('img'))}
+  document.querySelectorAll('.obras img,.panel img').forEach(function(img){(img.closest('.ob')||img).addEventListener('click',function(){var g=grupo(img);abrir(g,g.indexOf(img))})});
+  v.querySelector('.cerrar').onclick=cerrar;v.querySelector('.ant').onclick=function(e){e.stopPropagation();mostrar(k-1)};v.querySelector('.sig').onclick=function(e){e.stopPropagation();mostrar(k+1)};
+  v.addEventListener('click',function(e){if(e.target===v)cerrar()});
+  document.addEventListener('keydown',function(e){if(!v.classList.contains('on'))return;if(e.key==='Escape')cerrar();if(e.key==='ArrowLeft')mostrar(k-1);if(e.key==='ArrowRight')mostrar(k+1)});
+  v.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  v.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)mostrar(k+(d<0?1:-1));x0=null});
 })();
 </script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
