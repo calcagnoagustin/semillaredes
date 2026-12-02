@@ -95,6 +95,7 @@ th{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ol
 .ventaBox .formv button{border:0;background:var(--navy);color:var(--crema);font:inherit;font-weight:600;font-size:14px;border-radius:9px;padding:10px 16px;cursor:pointer}
 .ventaBox .roas.bien{color:var(--oliva)}.ventaBox .roas.mal{color:var(--vino)}
 .ventaBox .act{font-size:12px;color:var(--mute);margin-top:8px}
+.vmes select{border:1px solid var(--linea);border-radius:9px;padding:9px 11px;font:inherit;font-size:14.5px;background:#FDFCF9}.vmhist{margin-top:14px;padding-top:10px;border-top:1px dashed var(--linea)}.vmtit{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--oliva);font-weight:700;margin-bottom:6px}.vmrow{display:grid;grid-template-columns:1.3fr 1.2fr 1fr .9fr;gap:6px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--linea)}.vmm{text-transform:capitalize;font-weight:600}.vmt{font-weight:700;color:var(--navy)}.vmr{color:var(--oliva);text-align:right}
 /* indice de secciones: todo visible de una, en varias lineas */
 .indice{margin:4px 0 22px}
 .indice .fila{display:flex;flex-wrap:wrap;gap:6px}
@@ -2204,6 +2205,7 @@ function pintarResto(d,h){
     if(vv!=null && inv>0) h+=`<div class="tarj" style="margin-top:12px">${card('Total vendido', monK(vv), null,0)}${card('ROAS', nfK(vv/inv,2), null,2,true)}</div>`;
   }
 
+  if(VENTAS_MES[slug]) h+=bloqueVentasMes(d);   // 02/12 (Agus): ventas totales por mes calendario
   const VL=d.ventas_log||[];
   if((d.cliente.ventas_log_on||VL.length) && d.cliente.tipo!=='semilla'){
     const escV=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -2466,6 +2468,46 @@ function armarIndice(){
 }
 
 // 09/11/2026 (Piku Yoga): ventas del período producto por producto; se suman solas y cada producto tiene su línea
+
+/* 02/12/2026 (Agus): VENTAS TOTALES POR MES (no por período). El cliente elige el mes y carga el total vendido y la cantidad.
+   Se guarda en cliente.ventas['Ventas del mes · AAAA-MM'] con el mismo /venta de siempre. La inversión del mes sale de los reportes, prorrateada por días. */
+const VENTAS_MES=window.VENTAS_MES={'jimena-mercedes':1};
+const NOM_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function invDelMes(d, k){   // k = 'AAAA-MM'
+  const y=+k.slice(0,4), mo=+k.slice(5,7), ini=new Date(Date.UTC(y,mo-1,1)), fin=new Date(Date.UTC(y,mo,1)); let tot=0, hasta=null;
+  (d.reportes||[]).forEach(r=>{ const m=r.metricas||{}, inv=Number(m.msj_inversion||0)+Number(m.ig_inversion||0)+Number(m.vta_inversion||0)+Number(m.frm_inversion||0)+Number(m.tk_inversion||0);
+    if(!inv) return; const a=new Date(r.desde+'T00:00:00Z'), b=new Date(new Date(r.hasta+'T00:00:00Z').getTime()+86400000), dias=(b-a)/86400000;
+    const ov=(Math.min(b,fin)-Math.max(a,ini))/86400000; if(ov<=0) return; tot+=inv*ov/dias; const hh=new Date(Math.min(b,fin)-86400000); if(!hasta||hh>hasta) hasta=hh; });
+  return {inv:Math.round(tot), hasta, completo:hasta&&hasta.getTime()>=fin.getTime()-86400000};
+}
+function bloqueVentasMes(d){
+  const VT=d.cliente.ventas||{}, cl=k=>'Ventas del mes · '+k, nm=k=>NOM_MES[+k.slice(5,7)-1]+' '+k.slice(0,4);
+  const hoy=new Date(), M=[]; for(let i=1;i<=12;i++){ const dt=new Date(hoy.getFullYear(),hoy.getMonth()-i,1); M.push(dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')); }
+  const k0=M[0], v0=VT[cl(k0)], I0=invDelMes(d,k0);
+  const fila=k=>{ const v=VT[cl(k)]; if(!v) return ''; const I=invDelMes(d,k), r=I.inv?Number(v.ingreso)/I.inv:null;
+    return `<div class="vmrow"><span class="vmm">${nm(k)}</span><span class="vmt">$ ${fmt(v.ingreso,0)}</span><span class="vmn">${fmt(v.ventas||0,0)} ventas</span><span class="vmr">${r!=null?'ROAS '+fmt(r,2):''}</span></div>`; };
+  const hist=M.map(fila).join('');
+  const datos=JSON.stringify(Object.fromEntries(M.map(k=>{ const v=VT[cl(k)], I=invDelMes(d,k); return [k,{ing:v?Number(v.ingreso):null,n:v?Number(v.ventas||0):null,inv:I.inv,hasta:I.hasta?I.hasta.toISOString().slice(0,10):null,completo:!!I.completo,nom:nm(k)}]; })));
+  return `<h2>Ventas del mes</h2><p class="sub">Cargá el total de lo que vendiste en cada mes (todas las ventas, no solo las de la campaña).</p>
+  <div class="camp ventaBox vmes"><h3>Ventas del mes</h3>
+    <div class="formv" style="border-top:0;margin-top:0;padding-top:0">
+      <div><label>Mes</label><select id="vmSel" data-meses='${datos.replace(/'/g,'&#39;')}'>${M.map(k=>`<option value="${k}">${nm(k)}${VT[cl(k)]?' ✓':''}</option>`).join('')}</select></div>
+      <div><label>Total vendido ($)</label><input type="text" inputmode="decimal" id="vmIng" data-vi="${cl(k0)}" data-inv="${I0.inv}" data-prev="${v0?v0.ingreso:''}" data-prevmon="ARS" placeholder="${v0?fmt(v0.ingreso,0):'Ej: 850.000'}"></div>
+      <div><label>Cantidad de ventas</label><input type="text" inputmode="numeric" id="vmN" data-vn="${cl(k0)}" data-prev="${v0?(v0.ventas||0):''}" placeholder="${v0?(v0.ventas||0):'Ej: 12'}" style="width:110px"></div>
+      <button id="vmBtn" data-vguardar="${cl(k0)}">Guardar</button>
+      <p class="vnota" id="vmNota" data-vnota="${cl(k0)}">${I0.inv?`Inversión en publicidad de ${nm(k0)}: $ ${fmt(I0.inv,0)}${I0.completo?'':` (con datos hasta el ${I0.hasta?I0.hasta.getUTCDate()+'/'+(I0.hasta.getUTCMonth()+1):'—'})`}. El ROAS se calcula solo.`:'Cargalo en pesos.'}</p>
+    </div>
+    ${hist?`<div class="vmhist"><div class="vmtit">Meses cargados</div>${hist}</div>`:''}
+  </div>`;
+}
+document.addEventListener('change', e=>{
+  if(e.target.id!=='vmSel') return; const D=JSON.parse(e.target.dataset.meses), k=e.target.value, x=D[k], c='Ventas del mes · '+k, box=e.target.closest('.vmes');
+  const i=box.querySelector('#vmIng'), n=box.querySelector('#vmN'), b=box.querySelector('#vmBtn'), t=box.querySelector('#vmNota');
+  i.dataset.vi=c; i.dataset.inv=x.inv||0; i.dataset.prev=x.ing!=null?x.ing:''; i.value=''; i.placeholder=x.ing!=null?fmt(x.ing,0):'Ej: 850.000';
+  n.dataset.vn=c; n.dataset.prev=x.n!=null?x.n:''; n.value=''; n.placeholder=x.n!=null?x.n:'Ej: 12';
+  b.dataset.vguardar=c; t.dataset.vnota=c; t.className='vnota';
+  t.textContent=x.inv?`Inversión en publicidad de ${x.nom}: $ ${fmt(x.inv,0)}${x.completo?'':` (con datos hasta el ${x.hasta?+x.hasta.slice(8,10)+'/'+(+x.hasta.slice(5,7)):'—'})`}. El ROAS se calcula solo.`:'Cargalo en pesos.';
+});
 const PRODUCTOS=window.PRODUCTOS={'piku-yoga':['Posgrado','Curso del mes','Grupo','Mentoría','Hatha Yoga','Retiros','Plan Yogui']};
 const PCOL=['#7A1F3A','#1A2456','#87863A','#E2767C','#2F5D62','#C48A2C'];
 function bloqueProductos(d, L, u, inv, camp, R, et, ini){
