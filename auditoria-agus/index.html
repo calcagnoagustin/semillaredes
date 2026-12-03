@@ -256,32 +256,32 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </head>
 <body>
 
-<nav>
+<nav data-b="1">
   <div class="wrap">
     <a href="/" class="logo">
       <svg viewBox="0 0 44 44" fill="none"><g stroke="#D8434F" stroke-width="1.6"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7B8A32"/><g fill="#D8434F"><circle cx="4" cy="22" r="2.6"/><circle cx="40" cy="22" r="2.6"/><circle cx="22" cy="4" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="8" cy="8" r="2.6"/><circle cx="36" cy="36" r="2.6"/><circle cx="36" cy="8" r="2.6"/><circle cx="8" cy="36" r="2.6"/></g></svg>
-      <span class="logo-text">SEMILLA <small>REDES</small></span>
+      <span class="logo-text" data-e="1">SEMILLA <small>REDES</small></span>
     </a>
     <div class="nav-links">
-      <a href="/">Inicio</a>
-      <a href="/#servicios">Servicios</a>
-      <a href="/formacion.html">Formación</a>
-      <a href="/#metodo">Método</a>
-      <a href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20consultar%20por%20la%20Auditor%C3%ADa" target="_blank" rel="noopener">Contacto</a>
+      <a href="/" data-e="2">Inicio</a>
+      <a href="/#servicios" data-e="3">Servicios</a>
+      <a href="/formacion.html" data-e="4">Formación</a>
+      <a href="/#metodo" data-e="5">Método</a>
+      <a href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20consultar%20por%20la%20Auditor%C3%ADa" target="_blank" rel="noopener" data-e="6">Contacto</a>
     </div>
-    <a href="#pagar" data-pagar class="btn btn-red nav-cta">Reservá tu sesión</a>
+    <a href="#pagar" data-pagar class="btn btn-red nav-cta" data-e="7">Reservá tu sesión</a>
     <a href="/" class="burger" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
   </div>
 </nav>
 
 <div class="aviso" id="aviso"></div>
 
-<header class="hero">
+<header class="hero" data-b="2">
   <div class="wrap">
     <div class="hero-txt">
-      <p class="eyebrow">Asesoría 1:1 · Online</p>
-      <h1>Auditoría <span class="r">con Agus</span></h1>
-      <p class="lead">Una hora para ordenar tu proyecto: modelo de negocio, comunicación y publicidad.</p>
+      <p class="eyebrow" data-e="8">Asesoría 1:1 · Online</p>
+      <h1 data-e="9">Auditoría <span class="r">con Agus</span></h1>
+      <p class="lead" data-e="10">Una hora para ordenar tu proyecto: modelo de negocio, comunicación y publicidad.</p>
       <div class="ejes">
         <div class="eje"><span class="ico rose"><svg viewBox="0 0 24 24"><path d="M7 19v-5M12 19V8M17 19v-9"/></svg></span>Estrategia</div>
         <div class="eje"><span class="ico olive"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>Comunicación</div>
@@ -289,34 +289,34 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       </div>
     </div>
     <div class="art">
-      <picture><source media="(max-width:820px)" srcset="/assets/agus-auditoria-m.webp?v=2"/><img src="/assets/agus-auditoria-hero.webp?v=2" width="1116" height="692" alt="Agus Calcagno" fetchpriority="high"/></picture>
+      <picture><source media="(max-width:820px)" srcset="/assets/agus-auditoria-m.webp?v=2"/><img src="/assets/agus-auditoria-hero.webp?v=2" width="1116" height="692" alt="Agus Calcagno" fetchpriority="high" data-e="11"/></picture>
     </div>
-    <aside class="precio" id="precio">
-        <div class="monto" id="pg-monto">$60.000 <small>ARS</small></div>
+    <aside class="precio" id="precio" data-b="3">
+        <div class="monto" id="pg-monto">$60.000 <small data-e="12">ARS</small></div>
         <div class="alt" id="pg-alt">Elegís tu horario y pagás con Mercado Pago</div>
-        <ul>
-          <li><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Sesión de 1 hora por videollamada</li>
-          <li><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>Análisis personalizado</li>
-          <li><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Recomendaciones concretas</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Mapa para tu Proyecto</li>
+        <ul data-b="4">
+          <li data-e="13"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Sesión de 1 hora por videollamada</li>
+          <li data-e="14"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>Análisis personalizado</li>
+          <li data-e="15"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Recomendaciones concretas</li>
+          <li data-e="16"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Mapa para tu Proyecto</li>
         </ul>
-        <a class="btn btn-red" href="#pagar" data-pagar>Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="#detalles">Más detalles</a>
-        <a class="btn btn-olive" href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20consultar%20por%20la%20Auditor%C3%ADa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
-        <a class="usd" id="pg-cambiar" href="https://aguscalcagno.com/s/auditoria-inicial-con-agus">¿Estás fuera de Argentina? Pagá USD 45 con PayPal</a>
+        <a class="btn btn-red" href="#pagar" data-pagar data-e="17">Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="#detalles" data-e="18">Más detalles</a>
+        <a class="btn btn-olive" href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20consultar%20por%20la%20Auditor%C3%ADa" target="_blank" rel="noopener" data-e="19"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+        <a class="usd" id="pg-cambiar" href="https://aguscalcagno.com/s/auditoria-inicial-con-agus" data-e="20">¿Estás fuera de Argentina? Pagá USD 45 con PayPal</a>
       </aside>
 
   </div>
 </header>
 
-<main class="cuerpo" id="detalles">
+<main class="cuerpo" id="detalles" data-b="5">
   <div class="wrap">
     <div class="fila-intro">
       <div class="box rose intro">
         <span class="ico rose"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4.5 3-7.5 7.5-7.5 0 4.5-3 7.5-7.5 7.5zM12 14c0-3.5-2.6-6-6.5-6 0 3.5 2.6 6 6.5 6z"/></svg></span>
         <div>
-          <h2>Para arrancar o para seguir creciendo</h2>
-          <p>La auditoría con Agus sirve tanto si es la primera vez que trabajamos juntos, como si ya venís avanzando y querés una mirada estratégica actualizada.</p>
+          <h2 data-e="21">Para arrancar o para seguir creciendo</h2>
+          <p data-e="22">La auditoría con Agus sirve tanto si es la primera vez que trabajamos juntos, como si ya venís avanzando y querés una mirada estratégica actualizada.</p>
         </div>
       </div>
       <div class="sp"></div>
@@ -324,37 +324,37 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
     <div class="modos">
       <a class="box rose modo" href="#pagar" data-pagar>
-        <div class="head"><span class="ico rose"><svg viewBox="0 0 24 24"><path d="M7 19v-5M12 19V8M17 19v-9"/></svg></span><div><h3>Auditoría inicial</h3><div class="sub">Ideal si es la primera vez que trabajamos.</div></div></div>
-        <p>Analizamos en profundidad tu proyecto, tu modelo de negocio, tu comunicación y tus campañas, y definimos un plan de acción claro y realista.</p>
+        <div class="head"><span class="ico rose"><svg viewBox="0 0 24 24"><path d="M7 19v-5M12 19V8M17 19v-9"/></svg></span><div><h3 data-e="23">Auditoría inicial</h3><div class="sub">Ideal si es la primera vez que trabajamos.</div></div></div>
+        <p data-e="24">Analizamos en profundidad tu proyecto, tu modelo de negocio, tu comunicación y tus campañas, y definimos un plan de acción claro y realista.</p>
         <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="box olive-b modo" href="#pagar" data-pagar>
-        <div class="head"><span class="ico olive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".8"/></svg></span><div><h3>Auditoría de seguimiento</h3><div class="sub">Ideal si ya trabajamos juntos.</div></div></div>
-        <p>Revisamos avances, analizamos resultados, resolvemos dudas y ajustamos la estrategia para seguir creciendo.</p>
+        <div class="head"><span class="ico olive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".8"/></svg></span><div><h3 data-e="25">Auditoría de seguimiento</h3><div class="sub">Ideal si ya trabajamos juntos.</div></div></div>
+        <p data-e="26">Revisamos avances, analizamos resultados, resolvemos dudas y ajustamos la estrategia para seguir creciendo.</p>
         <span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
 
     <div class="fila2">
       <div class="como">
-        <h2>Cómo funciona</h2>
-        <p class="s">Una hora, foco total en tu proyecto.</p>
+        <h2 data-e="27">Cómo funciona</h2>
+        <p class="s" data-e="28">Una hora, foco total en tu proyecto.</p>
         <div class="pasos">
-          <div class="paso"><div class="top"><span class="num r">1</span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="txt"><b>Elegís horario y pagás</b><span>El turno queda confirmado cuando se acredita el pago.</span></div></div>
+          <div class="paso"><div class="top"><span class="num r" data-e="29">1</span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="txt"><b data-e="30">Elegís horario y pagás</b><span data-e="31">El turno queda confirmado cuando se acredita el pago.</span></div></div>
           <svg class="flecha" viewBox="0 0 34 12"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
-          <div class="paso"><div class="top"><span class="num o">2</span><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></div><div class="txt"><b>Nos encontramos</b><span>Sesión de 1 hora por videollamada.</span></div></div>
+          <div class="paso"><div class="top"><span class="num o" data-e="32">2</span><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></div><div class="txt"><b data-e="33">Nos encontramos</b><span data-e="34">Sesión de 1 hora por videollamada.</span></div></div>
           <svg class="flecha" viewBox="0 0 34 12"><path d="M0 6h32M27 1l5 5-5 5"/></svg>
-          <div class="paso"><div class="top"><span class="num r">3</span><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="txt"><b>Te llevás un plan</b><span>Con recomendaciones claras y próximos pasos.</span></div></div>
+          <div class="paso"><div class="top"><span class="num r" data-e="35">3</span><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="txt"><b data-e="36">Te llevás un plan</b><span data-e="37">Con recomendaciones claras y próximos pasos.</span></div></div>
         </div>
       </div>
       <div class="box olive-b conviene">
-        <h3><svg viewBox="0 0 24 24"><path d="M12 21c0-6 2-10 8-13-1 6-4 10-8 13zM12 21c0-5-2-8-7-10 1 5 3 8 7 10z"/></svg>Cuándo te conviene</h3>
-        <ul>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Querés claridad y una mirada externa.</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Estás lanzando un nuevo proyecto.</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Querés mejorar tu comunicación o campañas.</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Sentís que estás estancada/o.</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Necesitás definir próximos pasos concretos.</li>
+        <h3 data-e="38"><svg viewBox="0 0 24 24"><path d="M12 21c0-6 2-10 8-13-1 6-4 10-8 13zM12 21c0-5-2-8-7-10 1 5 3 8 7 10z"/></svg>Cuándo te conviene</h3>
+        <ul data-b="6">
+          <li data-e="39"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Querés claridad y una mirada externa.</li>
+          <li data-e="40"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Estás lanzando un nuevo proyecto.</li>
+          <li data-e="41"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Querés mejorar tu comunicación o campañas.</li>
+          <li data-e="42"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Sentís que estás estancada/o.</li>
+          <li data-e="43"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>Necesitás definir próximos pasos concretos.</li>
         </ul>
       </div>
     </div>
@@ -364,13 +364,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="box olive-b pagos">
         <svg class="card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>
         <div>
-          <h3>Medios de pago</h3>
-          <p id="pg-faq">En pesos con Mercado Pago: tarjeta de crédito, débito o dinero en cuenta. Desde el exterior, USD 45 con PayPal.</p>
+          <h3 data-e="44">Medios de pago</h3>
+          <p id="pg-faq" data-e="45">En pesos con Mercado Pago: tarjeta de crédito, débito o dinero en cuenta. Desde el exterior, USD 45 con PayPal.</p>
           <div class="marcas">
-            <span class="marca m-visa">VISA</span>
+            <span class="marca m-visa" data-e="46">VISA</span>
             <span class="marca m-mc"><i></i><i></i></span>
-            <span class="marca m-mp">mercado<br>pago</span>
-            <span class="marca m-pp">Pay<b>Pal</b></span>
+            <span class="marca m-mp" data-e="47">mercado<br>pago</span>
+            <span class="marca m-pp" data-e="48">Pay<b>Pal</b></span>
           </div>
         </div>
       </div>
@@ -378,15 +378,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="rs-cli-box"><div data-semilla-resenas="clientes"></div></div>
   </div>
 
-  <section class="cta">
-    <img class="h-izq" src="/assets/cta-hojas-izq.webp" alt="" loading="lazy"/>
-    <img class="h-der" src="/assets/cta-hojas-der.webp" alt="" loading="lazy"/>
+  <section class="cta" data-b="7">
+    <img class="h-izq" src="/assets/cta-hojas-izq.webp" alt="" loading="lazy" data-e="49"/>
+    <img class="h-der" src="/assets/cta-hojas-der.webp" alt="" loading="lazy" data-e="50"/>
     <div class="wrap">
       <div>
-        <h2>¿Lista para llevar tu proyecto <span>a otro nivel?</span></h2>
-        <p>Reservá tu auditoría y empecemos a trabajar en tus próximos pasos.</p>
+        <h2 data-e="51">¿Lista para llevar tu proyecto <span>a otro nivel?</span></h2>
+        <p data-e="52">Reservá tu auditoría y empecemos a trabajar en tus próximos pasos.</p>
       </div>
-      <a class="btn btn-red" href="#pagar" data-pagar>Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-red" href="#pagar" data-pagar data-e="53">Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 </main>
@@ -395,47 +395,47 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div class="modal" id="pagar" role="dialog" aria-modal="true" aria-labelledby="pg-t">
   <div class="caja" id="pg-caja">
     <button type="button" class="x" aria-label="Cerrar" data-cerrar>&times;</button>
-    <div class="pasitos"><span id="ps1" class="on">1 · Horario</span><span id="ps2">2 · Tus datos</span><span id="ps3">3 · Pago</span></div>
+    <div class="pasitos"><span id="ps1" class="on" data-e="54">1 · Horario</span><span id="ps2" data-e="55">2 · Tus datos</span><span id="ps3" data-e="56">3 · Pago</span></div>
 
     <div id="pg-1">
-      <h2 id="pg-t">Elegí día y horario</h2>
-      <p class="p"><span id="pg-tzt">Horarios de Argentina.</span> Sesión de 1 hora por Zoom.</p>
+      <h2 id="pg-t" data-e="57">Elegí día y horario</h2>
+      <p class="p" data-e="58"><span id="pg-tzt">Horarios de Argentina.</span> Sesión de 1 hora por Zoom.</p>
       <div class="dias" id="pg-dias"><div class="cargando-cal">Cargando horarios…</div></div>
       <div class="horas" id="pg-horas"></div>
-      <p class="p sin oculto" id="pg-sin">No hay horarios libres en estos días. Escribime por <a href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20una%20auditor%C3%ADa%20y%20no%20encuentro%20horario" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a> y lo coordinamos.</p>
+      <p class="p sin oculto" id="pg-sin" data-e="59">No hay horarios libres en estos días. Escribime por <a href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20una%20auditor%C3%ADa%20y%20no%20encuentro%20horario" target="_blank" rel="noopener" style="text-decoration:underline" data-e="60">WhatsApp</a> y lo coordinamos.</p>
     </div>
 
     <form id="pg-2" class="oculto" novalidate>
-      <button type="button" class="volver" data-volver>← Cambiar horario</button>
-      <h2>Tus datos</h2>
+      <button type="button" class="volver" data-volver data-e="61">← Cambiar horario</button>
+      <h2 data-e="62">Tus datos</h2>
       <p class="elegido" id="pg-elegido"></p>
-      <div class="regla"><b>Importante: el turno se confirma recién cuando pagás.</b> Después de elegir el horario tenés <b>15 minutos</b> para pagar. Si no pagás, el horario se libera para otra persona.</div>
-      <label for="pg-n">Nombre y apellido</label>
+      <div class="regla"><b data-e="63">Importante: el turno se confirma recién cuando pagás.</b> Después de elegir el horario tenés <b data-e="64">15 minutos</b> para pagar. Si no pagás, el horario se libera para otra persona.</div>
+      <label for="pg-n" data-e="65">Nombre y apellido</label>
       <input id="pg-n" name="nombre" autocomplete="name" required maxlength="80"/>
-      <label for="pg-e">Email (ahí te llega la invitación con el Zoom)</label>
+      <label for="pg-e" data-e="66">Email (ahí te llega la invitación con el Zoom)</label>
       <input id="pg-e" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"/>
-      <label for="pg-w">WhatsApp (te mandamos la confirmación y un recordatorio)</label>
+      <label for="pg-w" data-e="67">WhatsApp (te mandamos la confirmación y un recordatorio)</label>
       <input id="pg-w" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="Ej: 11 2345 6789 · desde otro país, con +código"/>
-      <button class="btn btn-red" type="submit" id="pg-r">Reservar horario y pagar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn btn-red" type="submit" id="pg-r" data-e="68">Reservar horario y pagar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="err" id="pg-err2" aria-live="polite"></div>
     </form>
 
     <div id="pg-3" class="oculto paso3">
-      <div class="big">Tu horario está guardado<br><span>por 15 minutos</span></div>
+      <div class="big">Tu horario está guardado<br><span data-e="69">por 15 minutos</span></div>
       <p class="elegido" id="pg-elegido3"></p>
       <div class="reloj" id="pg-reloj">15:00</div>
-      <div class="regla" style="text-align:left"><b>Todavía NO está confirmado.</b> Si no pagás en los próximos 15 minutos, el horario se libera para otra persona. Apenas se acredita el pago, te llega la invitación con el Zoom.</div>
-      <a class="btn btn-red" id="pg-b" href="#"><span id="pg-bt">Pagar $60.000 y confirmar mi turno</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="p" style="margin-top:10px" id="pg-seg">Pago seguro con Mercado Pago: tarjeta de crédito, débito o dinero en cuenta.</p>
+      <div class="regla" style="text-align:left"><b data-e="70">Todavía NO está confirmado.</b> Si no pagás en los próximos 15 minutos, el horario se libera para otra persona. Apenas se acredita el pago, te llega la invitación con el Zoom.</div>
+      <a class="btn btn-red" id="pg-b" href="#"><span id="pg-bt" data-e="71">Pagar $60.000 y confirmar mi turno</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="p" style="margin-top:10px" id="pg-seg" data-e="72">Pago seguro con Mercado Pago: tarjeta de crédito, débito o dinero en cuenta.</p>
     </div>
   </div>
 </div>
 
-<footer>
+<footer data-b="8">
   <div class="wrap">
-    <span class="logo-text">SEMILLA <small>REDES</small></span>
-    <a href="mailto:agus@semillaredes.com">agus@semillaredes.com</a>
-    <a href="https://instagram.com/semillaredes" target="_blank" rel="noopener">@semillaredes</a>
+    <span class="logo-text" data-e="73">SEMILLA <small>REDES</small></span>
+    <a href="mailto:agus@semillaredes.com" data-e="74">agus@semillaredes.com</a>
+    <a href="https://instagram.com/semillaredes" target="_blank" rel="noopener" data-e="75">@semillaredes</a>
   </div>
 </footer>
 
@@ -550,5 +550,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   });
 })();
 </script>
+<script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 </body>
 </html>

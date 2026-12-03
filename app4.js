@@ -985,8 +985,8 @@
       if(window.SRConexiones) ir(); else { const s=document.createElement('script'); s.src='/conexiones.js?v='+(window.SR_VER||Date.now()); s.onload=ir; document.head.appendChild(s); } }); }
   // 18/11: burbuja flotante de SemillaIA (se puede arrastrar; tocarla abre el chat). Vive fuera de #v4 para no perderse al repintar.
   // 02/12/2026: links tocables en el chat; la vista previa de un cambio de web se muestra como botón
-  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u); let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
-    return `<a href="${u}" target="_blank" rel="noopener" class="${prev?'v4prev':'v4a'}">${prev?'Ver cómo queda ↗':h}</a>`; }); }
+  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u), pag=!prev&&(WEBS||[]).some(w=>w.url&&u.replace(/&amp;/g,'&').split('?')[0].replace(/\/$/,'')===w.url.split('?')[0].replace(/\/$/,'')); let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
+    return `<a href="${u}" target="_blank" rel="noopener" class="${prev||pag?'v4prev':'v4a'}">${prev?'Ver cómo queda ↗':pag?'Ver la página ↗':h}</a>`; }); }
   function burbuja(){ if(document.getElementById('v4fab')) return; const b=document.createElement('button'); b.id='v4fab'; b.setAttribute('aria-label','Hablar con SemillaIA');
     b.innerHTML='<img src="/assets/icono-semillaia-192.png" alt="">';
     const st=document.createElement('style'); st.textContent=`#v4fab{position:fixed;z-index:40;width:60px;height:60px;border-radius:50%;border:3px solid #fff;padding:0;background:#1E2350;box-shadow:0 6px 18px rgba(30,35,80,.28);cursor:grab;touch-action:none;overflow:hidden;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px))}
@@ -999,6 +999,7 @@
       #v4fab{animation:v4lat 2.6s ease-out infinite,v4flo 3.4s ease-in-out infinite}#v4fab.mov{animation:none}
       #v4chat svg{animation:v4sal 3.2s ease-in-out infinite;transform-origin:50% 80%}
       .v4esp{display:inline-flex;gap:5px;align-items:center}.v4esp i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:v4pun 1.1s ease-in-out infinite}.v4esp i:nth-child(2){animation-delay:.18s}.v4esp i:nth-child(3){animation-delay:.36s}
+      #v4ver{position:fixed;inset:0;z-index:90;background:#F4EFEA;display:flex;flex-direction:column}#v4ver .b{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1E2350}#v4ver .b button{border:0;background:#fff;color:#1E2350;font:600 15px/1 inherit;padding:11px 16px;border-radius:12px}#v4ver iframe{flex:1;width:100%;border:0;background:#fff}
       .msg a.v4a{color:inherit;text-decoration:underline}.msg a.v4prev{display:inline-block;margin:8px 0 2px;padding:10px 16px;border-radius:12px;background:#1E2350;color:#fff;font-weight:600;text-decoration:none}
       @media (prefers-reduced-motion:reduce){#v4fab,#v4chat svg,.v4esp i{animation:none}}`; document.head.appendChild(st);
     document.body.appendChild(b);
@@ -1012,13 +1013,20 @@
       if(m){ const r=b.getBoundingClientRect(); const x=r.left+30<innerWidth/2?12:innerWidth-72; poner(x,r.top); LS('fab',JSON.stringify([x/innerWidth,r.top/innerHeight])); } else chat(); });
     b.addEventListener('pointercancel',()=>{ d=null; b.classList.remove('mov'); });
     addEventListener('resize',()=>{ const r=b.getBoundingClientRect(); if(b.style.left) poner(r.left,r.top); }); }
-  function chat(){ if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
+  // 02/12/2026: el chat no se pierde si la app se recarga (se guarda 12 h) y los links se abren ADENTRO de la app, sin salir del chat
+  function chatGuardar(){ LS('chat',JSON.stringify({t:Date.now(),m:CHAT.slice(-40)})); }
+  function chatCargar(){ try{ const j=JSON.parse(LS('chat')||'null'); if(j&&Date.now()-j.t<12*3600e3&&Array.isArray(j.m)&&j.m.length) CHAT=j.m; }catch(e){} }
+  function v4ver(u){ const o=document.createElement('div'); o.id='v4ver'; o.innerHTML=`<div class="b"><button type="button">← Volver al chat</button></div><iframe src="${esc(u)}" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    o.querySelector('button').onclick=()=>o.remove(); document.body.appendChild(o); }
+  function chat(){ if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
     hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><form class="chatf" id="v4cf"><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
       const ms=h.querySelector('#v4ms'); let esp=false;
-      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p();
-      h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if(!t||esp) return; i.value=''; CHAT.push({rol:'yo',texto:t}); esp=true; p();
+      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p(); LS('chatAb',String(Date.now()));
+      ms.onclick=e=>{ const a=e.target.closest('a'); if(a){ e.preventDefault(); v4ver(a.href); } };
+      h.querySelector('.cerrar').addEventListener('click',()=>LS('chatAb','0')); h.addEventListener('click',e=>{ if(e.target===h) LS('chatAb','0'); });
+      h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if(!t||esp) return; i.value=''; CHAT.push({rol:'yo',texto:t}); chatGuardar(); LS('chatAb',String(Date.now())); esp=true; p();
         let x=null; try{ x=await fetch(W+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,mensajes:CHAT.slice(1)})}).then(r=>r.json()); }catch(er){}
-        esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); p(); }; }); }
+        esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); chatGuardar(); p(); }; }); }
 
   async function cargarFechas(){ const r=await rpc('sub_fechas_get',{p_slug:slug,p_k:tok}).catch(()=>null); FECHAS=(r&&r.fechas)||[]; }
   function cargarResto(){
@@ -1041,7 +1049,7 @@
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f); }
     document.body.classList.add('v4');
     if(['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
-    pintar(); cargarResto(); burbuja();
+    pintar(); cargarResto(); burbuja(); try{ const ab=+LS('chatAb')||0; if(ab&&Date.now()-ab<15*60e3) setTimeout(chat,400); }catch(e){}
     if(location.hash==='#ventas'&&!window.__v4v){ window.__v4v=1; setTimeout(()=>{ TAB='proyecto'; pintar(); ventas(); },1200); }
   };
 })();
