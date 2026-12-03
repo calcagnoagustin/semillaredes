@@ -987,8 +987,8 @@
       if(window.SRConexiones) ir(); else { const s=document.createElement('script'); s.src='/conexiones.js?v='+(window.SR_VER||Date.now()); s.onload=ir; document.head.appendChild(s); } }); }
   // 18/11: burbuja flotante de SemillaIA (se puede arrastrar; tocarla abre el chat). Vive fuera de #v4 para no perderse al repintar.
   // 02/12/2026: links tocables en el chat; la vista previa de un cambio de web se muestra como botón
-  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u), pag=!prev; let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
-    return `<a href="${u}" target="_blank" rel="noopener" class="${prev||pag?'v4prev':'v4a'}">${prev?'Ver cómo queda ↗':pag?'Ver la página ↗':h}</a>`; }); }
+  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u), pag=!prev, ed=pag&&!!v4web(u); let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
+    return `<a href="${u}" target="_blank" rel="noopener" class="${prev||pag?'v4prev':'v4a'}">${prev?'Ver cómo queda ↗':ed?'Abrir y editar la página ↗':'Abrir '+h+' ↗'}</a>`; }); }
   function burbuja(){ if(document.getElementById('v4fab')) return; const b=document.createElement('button'); b.id='v4fab'; b.setAttribute('aria-label','Hablar con SemillaIA');
     b.innerHTML='<img src="/assets/icono-semillaia-192.png" alt="">';
     const st=document.createElement('style'); st.textContent=`#v4fab{position:fixed;z-index:40;width:60px;height:60px;border-radius:50%;border:3px solid #fff;padding:0;background:#1E2350;box-shadow:0 6px 18px rgba(30,35,80,.28);cursor:grab;touch-action:none;overflow:hidden;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px))}
@@ -1001,7 +1001,7 @@
       #v4fab{animation:v4lat 2.6s ease-out infinite,v4flo 3.4s ease-in-out infinite}#v4fab.mov{animation:none}
       #v4chat svg{animation:v4sal 3.2s ease-in-out infinite;transform-origin:50% 80%}
       .v4esp{display:inline-flex;gap:5px;align-items:center}.v4esp i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:v4pun 1.1s ease-in-out infinite}.v4esp i:nth-child(2){animation-delay:.18s}.v4esp i:nth-child(3){animation-delay:.36s}
-      #v4ver{position:fixed;inset:0;z-index:90;background:#F4EFEA;display:flex;flex-direction:column}#v4ver .b{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1E2350}#v4ver .b button{border:0;background:#fff;color:#1E2350;font:600 15px/1 inherit;padding:11px 16px;border-radius:12px}#v4ver iframe{flex:1;width:100%;border:0;background:#fff}
+      #v4ver{position:fixed;inset:0;z-index:90;background:#F4EFEA;display:flex;flex-direction:column}#v4ver .b{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1E2350;display:flex;align-items:center;gap:12px}#v4ver .b span{color:#fff;font-size:13px;line-height:17px;opacity:.9}#v4ver .b button{flex:none}#v4ver .b button{border:0;background:#fff;color:#1E2350;font:600 15px/1 inherit;padding:11px 16px;border-radius:12px}#v4ver iframe{flex:1;width:100%;border:0;background:#fff}
       #v4 .chatf button.adj{width:48px;background:#fff;color:#1E2350;border:1px solid #E3DCD2}
       #v4 .adjs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}#v4 .adjs:empty{display:none}#v4 .adjs .aj{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EDE7DF;display:grid;place-items:center;color:#1E2350}
       #v4 .adjs .aj img{width:100%;height:100%;object-fit:cover;display:block}#v4 .adjs .aj button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(30,35,80,.85);color:#fff;font:700 14px/1 inherit;padding:0}
@@ -1022,8 +1022,16 @@
   // 02/12/2026: el chat no se pierde si la app se recarga (se guarda 12 h) y los links se abren ADENTRO de la app, sin salir del chat
   function chatGuardar(){ LS('chat',JSON.stringify({t:Date.now(),m:CHAT.slice(-40)})); }
   function chatCargar(){ try{ const j=JSON.parse(LS('chat')||'null'); if(j&&Date.now()-j.t<12*3600e3&&Array.isArray(j.m)&&j.m.length) CHAT=j.m; }catch(e){} }
-  function v4ver(u){ const o=document.createElement('div'); o.id='v4ver'; o.innerHTML=`<div class="b"><button type="button">← Volver al chat</button></div><iframe src="${esc(u)}" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-    o.querySelector('button').onclick=()=>o.remove(); document.body.appendChild(o); }
+  // 02/12/2026 (pedido Agus): las páginas del proyecto se abren en MODO EDICIÓN adentro de la app (se tocan los textos y las fotos como en un documento), con «Volver al chat» siempre a mano.
+  // Al volver al chat la página queda abierta por detrás: no se pierden los cambios sin publicar.
+  const v4n=u=>String(u||'').replace(/&amp;/g,'&').split('#')[0].split('?')[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/(index\.html)?$/,'').toLowerCase();
+  function v4web(u){ const n=v4n(u); return (WEBS||[]).find(w=>w.url&&v4n(w.url)===n)||null; }
+  function v4ver(u){ u=String(u).replace(/&amp;/g,'&'); const w=v4web(u), clave=w?('web:'+w.url):u; let o=document.getElementById('v4ver');
+    if(o&&o.dataset.u===clave){ o.style.display=''; return; } if(o) o.remove();
+    const src=w?(w.url+(w.url.includes('?')?'&':'?')+'editar='+encodeURIComponent(w.slug||slug)+'&k='+encodeURIComponent(tok)):u;
+    o=document.createElement('div'); o.id='v4ver'; o.dataset.u=clave;
+    o.innerHTML=`<div class="b"><button type="button">← Volver al chat</button>${w?'<span>Tocá un texto o una foto para cambiarlo</span>':''}</div><iframe src="${esc(src)}" allow="microphone; clipboard-read; clipboard-write"></iframe>`;
+    o.querySelector('button').onclick=()=>{ o.style.display='none'; }; document.body.appendChild(o); }
   function chat(){ if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
     hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><div class="adjs" id="v4cft"></div><form class="chatf" id="v4cf"><input type="file" id="v4cfi" accept="image/*" multiple hidden><button type="button" class="adj" id="v4cfb" aria-label="Adjuntar imagen">${I('imagen')}</button><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
       const ms=h.querySelector('#v4ms'); let esp=false;
