@@ -57,7 +57,7 @@ h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:
 <body>
 <div class="wrap">
   <h1>Playbook</h1>
-  <p class="lede">Lo que el sistema aprende de todos los proyectos. Nada se aplica hasta que lo apruebes.</p>
+  <p class="lede">Lo que el sistema aprende de todos los proyectos. Se actualiza solo cada lunes y ya queda aplicado; acá podés deshacer, corregir o preguntar.</p>
 
   <div id="gate">
     <input type="password" id="tok" placeholder="Token de admin">
@@ -72,7 +72,7 @@ const API='https://fdrxsjphlvvwwknnrjtx.supabase.co';
 const KEY='sb_publishable_kT7McM9Dt7xP44IlFotsLA_8-b8q_17';
 const $=id=>document.getElementById(id);
 const rpc=(fn,a)=>fetch(`${API}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)}).then(r=>r.json());
-let admin='', items=[];
+let admin='', items=[], cambios=[];
 
 async function entrar(){
   const t=$('tok').value.trim()||sessionStorage.getItem('sr_admin')||'';
@@ -80,6 +80,7 @@ async function entrar(){
   if(r.error){ alert('Token incorrecto'); return; }
   admin=t; sessionStorage.setItem('sr_admin',t);
   items=r.items||[];
+  try{ const c=await rpc('playbook_cambios_ver',{p_admin:t,p_dias:35}); cambios=(c&&c.cambios)||[]; }catch(e){ cambios=[]; }
   $('gate').classList.add('oculto'); $('app').classList.remove('oculto');
   pintar();
 }
@@ -91,6 +92,26 @@ function pintar(){
   const aprobados=items.filter(x=>x.estado==='aprobado');
 
   let h='';
+  // 03/12/2026: lo que el loop semanal cambió solo (ya aplicado). Desde acá se deshace.
+  if(cambios.length){
+    const fch=d=>{ const [a,m,dd]=String(d).split('-'); return dd+'/'+m; };
+    const nom={nuevo:'Incorporó',ajuste:'Ajustó',refutado:'Refutó'};
+    h+=`<div class="sec">Cambió solo · últimas semanas · ${cambios.length}</div>`;
+    h+=cambios.map(c=>{
+      const vivo=c.estado==='aprobado';
+      let acc='';
+      if(c.accion==='nuevo') acc=vivo?`<button class="no" onclick="cambiar('${c.playbook_id}','descartado')">Rechazar</button>`:'<span class="conf">rechazado</span>';
+      if(c.accion==='ajuste') acc=vivo&&c.antes?`<button class="no" onclick="volver('${c.playbook_id}',${c.id})">Volver al texto anterior</button>`:'';
+      if(c.accion==='refutado') acc=!vivo?`<button onclick="cambiar('${c.playbook_id}','aprobado')">Restaurar</button>`:'<span class="conf">restaurado</span>';
+      return `<div class="card">
+        <div class="top"><span class="pil ${c.pilar||'publicidad'}">${nom[c.accion]||c.accion}</span><span class="conf">semana del ${fch(c.semana)}</span></div>
+        <h2>${c.titulo||''}</h2>
+        ${c.accion!=='refutado'&&c.contenido?`<div class="txt" style="margin-top:6px">${limpio(c.contenido)}</div>`:''}
+        ${c.detalle?`<div class="txt" style="margin-top:8px;opacity:.75"><b>Por qué:</b> ${c.detalle}</div>`:''}
+        ${c.accion!=='nuevo'&&c.antes?`<div class="txt" style="margin-top:8px;opacity:.6"><b>Antes decía:</b> ${limpio(c.antes)}</div>`:''}
+        <div class="acc">${acc}</div>
+      </div>`; }).join('');
+  }
   if(nuevos.length){
     h+=`<div class="sec">Para revisar · ${nuevos.length}</div>`;
     h+=nuevos.map(x=>{
@@ -181,6 +202,12 @@ async function enviar(id){
     };
   } else caja.innerHTML='';
   inp.focus();
+}
+
+async function volver(id,cid){
+  const c=cambios.find(x=>x.id===cid); if(!c||!c.antes) return;
+  const r=await rpc('playbook_editar',{p_admin:admin,p_id:id,p_titulo:c.titulo,p_contenido:c.antes});
+  if(r.ok||!r.error) entrar();
 }
 
 async function cambiar(id,estado){
