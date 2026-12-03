@@ -984,6 +984,9 @@
   function conexiones(){ hoja('Redes conectadas','<div id="v4cxm"></div>',h=>{ const ir=()=>window.SRConexiones.montar(h.querySelector('#v4cxm'),{slug,k:tok,plegado:false});
       if(window.SRConexiones) ir(); else { const s=document.createElement('script'); s.src='/conexiones.js?v='+(window.SR_VER||Date.now()); s.onload=ir; document.head.appendChild(s); } }); }
   // 18/11: burbuja flotante de SemillaIA (se puede arrastrar; tocarla abre el chat). Vive fuera de #v4 para no perderse al repintar.
+  // 02/12/2026: links tocables en el chat; la vista previa de un cambio de web se muestra como botón
+  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u); let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
+    return `<a href="${u}" target="_blank" rel="noopener" class="${prev?'v4prev':'v4a'}">${prev?'Ver cómo queda ↗':h}</a>`; }); }
   function burbuja(){ if(document.getElementById('v4fab')) return; const b=document.createElement('button'); b.id='v4fab'; b.setAttribute('aria-label','Hablar con SemillaIA');
     b.innerHTML='<img src="/assets/icono-semillaia-192.png" alt="">';
     const st=document.createElement('style'); st.textContent=`#v4fab{position:fixed;z-index:40;width:60px;height:60px;border-radius:50%;border:3px solid #fff;padding:0;background:#1E2350;box-shadow:0 6px 18px rgba(30,35,80,.28);cursor:grab;touch-action:none;overflow:hidden;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px))}
@@ -996,6 +999,7 @@
       #v4fab{animation:v4lat 2.6s ease-out infinite,v4flo 3.4s ease-in-out infinite}#v4fab.mov{animation:none}
       #v4chat svg{animation:v4sal 3.2s ease-in-out infinite;transform-origin:50% 80%}
       .v4esp{display:inline-flex;gap:5px;align-items:center}.v4esp i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:v4pun 1.1s ease-in-out infinite}.v4esp i:nth-child(2){animation-delay:.18s}.v4esp i:nth-child(3){animation-delay:.36s}
+      .msg a.v4a{color:inherit;text-decoration:underline}.msg a.v4prev{display:inline-block;margin:8px 0 2px;padding:10px 16px;border-radius:12px;background:#1E2350;color:#fff;font-weight:600;text-decoration:none}
       @media (prefers-reduced-motion:reduce){#v4fab,#v4chat svg,.v4esp i{animation:none}}`; document.head.appendChild(st);
     document.body.appendChild(b);
     const lim=(x,y)=>[Math.max(8,Math.min(innerWidth-68,x)),Math.max(70,Math.min(innerHeight-150,y))];
@@ -1011,7 +1015,7 @@
   function chat(){ if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
     hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><form class="chatf" id="v4cf"><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
       const ms=h.querySelector('#v4ms'); let esp=false;
-      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${esc(m.texto)}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p();
+      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p();
       h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if(!t||esp) return; i.value=''; CHAT.push({rol:'yo',texto:t}); esp=true; p();
         let x=null; try{ x=await fetch(W+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,mensajes:CHAT.slice(1)})}).then(r=>r.json()); }catch(er){}
         esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); p(); }; }); }
