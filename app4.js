@@ -1001,7 +1001,7 @@
       #v4fab{animation:v4lat 2.6s ease-out infinite,v4flo 3.4s ease-in-out infinite}#v4fab.mov{animation:none}
       #v4chat svg{animation:v4sal 3.2s ease-in-out infinite;transform-origin:50% 80%}
       .v4esp{display:inline-flex;gap:5px;align-items:center}.v4esp i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:v4pun 1.1s ease-in-out infinite}.v4esp i:nth-child(2){animation-delay:.18s}.v4esp i:nth-child(3){animation-delay:.36s}
-      #v4ver{position:fixed;inset:0;z-index:90;background:#F4EFEA;display:flex;flex-direction:column}#v4ver .b{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1E2350;display:flex;align-items:center;gap:12px}#v4ver .b span{color:#fff;font-size:13px;line-height:17px;opacity:.9}#v4ver .b button{flex:none}#v4ver .b button{border:0;background:#fff;color:#1E2350;font:600 15px/1 inherit;padding:11px 16px;border-radius:12px}#v4ver iframe{flex:1;width:100%;border:0;background:#fff}
+      #v4ver{position:fixed;inset:0;z-index:90;background:#F4EFEA;display:flex;flex-direction:column}#v4ver .b{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1E2350;display:flex;align-items:center;gap:12px}#v4ver .b span{color:#fff;font-size:12.5px;line-height:16px;opacity:.9}body.v4enweb #v4fab{z-index:94}body.v4enweb #v4 .hoja{z-index:95}#v4ver .b button{flex:none}#v4ver .b button{border:0;background:#fff;color:#1E2350;font:600 15px/1 inherit;padding:11px 16px;border-radius:12px}#v4ver iframe{flex:1;width:100%;border:0;background:#fff}
       #v4 .chatf button.adj{width:48px;background:#fff;color:#1E2350;border:1px solid #E3DCD2}
       #v4 .adjs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}#v4 .adjs:empty{display:none}#v4 .adjs .aj{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EDE7DF;display:grid;place-items:center;color:#1E2350}
       #v4 .adjs .aj img{width:100%;height:100%;object-fit:cover;display:block}#v4 .adjs .aj button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(30,35,80,.85);color:#fff;font:700 14px/1 inherit;padding:0}
@@ -1026,13 +1026,22 @@
   // Al volver al chat la página queda abierta por detrás: no se pierden los cambios sin publicar.
   const v4n=u=>String(u||'').replace(/&amp;/g,'&').split('#')[0].split('?')[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/(index\.html)?$/,'').toLowerCase();
   function v4web(u){ const n=v4n(u); return (WEBS||[]).find(w=>w.url&&v4n(w.url)===n)||null; }
-  function v4ver(u){ u=String(u).replace(/&amp;/g,'&'); const w=v4web(u), clave=w?('web:'+w.url):u; let o=document.getElementById('v4ver');
-    if(o&&o.dataset.u===clave){ o.style.display=''; return; } if(o) o.remove();
-    const src=w?(w.url+(w.url.includes('?')?'&':'?')+'editar='+encodeURIComponent(w.slug||slug)+'&k='+encodeURIComponent(tok)):u;
-    o=document.createElement('div'); o.id='v4ver'; o.dataset.u=clave;
-    o.innerHTML=`<div class="b"><button type="button">← Volver al chat</button>${w?'<span>Tocá un texto o una foto para cambiarlo</span>':''}</div><iframe src="${esc(src)}" allow="microphone; clipboard-read; clipboard-write"></iframe>`;
-    o.querySelector('button').onclick=()=>{ o.style.display='none'; }; document.body.appendChild(o); }
-  function chat(){ if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
+  // 02/12/2026 (pedido Agus): UN SOLO CHAT. Con la página abierta en edición, el chat sigue siendo este (la burbuja queda encima) y los cambios que arma se aplican en la página abierta.
+  const visor=()=>{ const o=document.getElementById('v4ver'); return o&&o.style.display!=='none'?o:null; };
+  const cerrarChat=()=>{ const m=document.getElementById('v4ms'); if(m){ const h=m.closest('.hoja'); if(h) h.remove(); } };
+  function visorVer(o,si){ o.style.display=si?'':'none'; document.body.classList.toggle('v4enweb',!!si); }
+  function alVisor(msg,espera){ const o=visor(), f=o&&o._w&&o.querySelector('iframe'); if(!f) return Promise.resolve(null);
+    return new Promise(ok=>{ const id='m'+Date.now()+Math.random().toString(36).slice(2,6); let t=null;
+      const fn=e=>{ if(e.source===f.contentWindow&&e.data&&e.data.id===id){ removeEventListener('message',fn); clearTimeout(t); ok(e.data); } };
+      addEventListener('message',fn); t=setTimeout(()=>{ removeEventListener('message',fn); ok(null); },espera||1800);
+      try{ f.contentWindow.postMessage(Object.assign({id},msg),new URL(f.src).origin); }catch(e){ removeEventListener('message',fn); clearTimeout(t); ok(null); } }); }
+  function v4ver(u){ u=String(u).replace(/&amp;/g,'&'); const w=v4web(u), clave=w?('web:'+w.url):u; let o=document.getElementById('v4ver'); cerrarChat();
+    if(o&&o.dataset.u===clave){ visorVer(o,true); return; } if(o) o.remove();
+    const src=w?(w.url+(w.url.includes('?')?'&':'?')+'editar='+encodeURIComponent(w.slug||slug)+'&k='+encodeURIComponent(tok)+'&app=1'):u;
+    o=document.createElement('div'); o.id='v4ver'; o.dataset.u=clave; o._w=w||null;
+    o.innerHTML=`<div class="b"><button type="button">← Volver</button>${w?'<span>Tocá un texto o una foto para cambiarlo, o pedíselo a SemillaIA</span>':''}</div><iframe src="${esc(src)}" allow="microphone; clipboard-read; clipboard-write"></iframe>`;
+    o.querySelector('button').onclick=()=>{ visorVer(o,false); chat(); }; document.body.appendChild(o); visorVer(o,true); }
+  function chat(){ if(document.getElementById('v4ms')) return; if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
     hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><div class="adjs" id="v4cft"></div><form class="chatf" id="v4cf"><input type="file" id="v4cfi" accept="image/*" multiple hidden><button type="button" class="adj" id="v4cfb" aria-label="Adjuntar imagen">${I('imagen')}</button><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
       const ms=h.querySelector('#v4ms'); let esp=false;
       const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${(m.fotos||[]).length?`<span class="mf">${m.fotos.map(f=>`<img src="${W}/foto/${encodeURIComponent(slug)}/${encodeURIComponent(f)}" alt="">`).join('')}</span>`:''}${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p(); LS('chatAb',String(Date.now()));
@@ -1051,7 +1060,9 @@
             if(r&&r.ok) ADJ.push({foto:r.foto,url:r.url}); else aviso='No pude subir una imagen. Probá de nuevo.'; }catch(er){ aviso='No pude leer esa imagen. Probá con otra o con una captura.'; }
           subiendo--; pintarAdj(aviso); } };
       h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if((!t&&!ADJ.length)||esp||subiendo) return; i.value=''; const fts=ADJ.map(a=>a.foto); ADJ=[]; pintarAdj(); CHAT.push(fts.length?{rol:'yo',texto:t||'(te mando esta imagen)',fotos:fts}:{rol:'yo',texto:t}); chatGuardar(); LS('chatAb',String(Date.now())); esp=true; p();
-        let x=null; try{ x=await fetch(W+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,mensajes:CHAT.slice(1)})}).then(r=>r.json()); }catch(er){}
+        const ov=visor(), wab=ov&&ov._w?ov._w:null, pg=wab?await alVisor({sr:'pagina'}):null;
+        let x=null; try{ x=await fetch(W+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({c:slug,k:tok,mensajes:CHAT.slice(1)},wab?{web_abierta:wab.id,pagina:(pg&&pg.pagina)||'',extras:(pg&&pg.extras)||{}}:{}))}).then(r=>r.json()); }catch(er){}
+        if(x&&x.cambios&&x.cambios.length&&visor()&&visor()._w&&visor()._w.id===x.web){ alVisor({sr:'aplicar',cambios:x.cambios},2500).then(r=>{ if(r&&r.n) setTimeout(cerrarChat,2600); }); }
         esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); chatGuardar(); p(); }; }); }
 
   async function cargarFechas(){ const r=await rpc('sub_fechas_get',{p_slug:slug,p_k:tok}).catch(()=>null); FECHAS=(r&&r.fechas)||[]; }
