@@ -85,6 +85,20 @@ async function entrar(){
   pintar();
 }
 
+// 03/12/2026 (pedido Agus): cada aprendizaje muestra en qué se apoya, con ejemplos concretos (proyecto, número, publicación) o fuentes.
+function respaldo(ev){
+  ev=ev||{}; const E=[];
+  (Array.isArray(ev.ejemplos)?ev.ejemplos:[]).forEach(e=>E.push(`<li><b>${e.quien||''}</b>${e.dato?': '+e.dato:''}${e.link?` · <a href="${e.link}" target="_blank" rel="noopener">ver publicación</a>`:''}${e.que?`<br><span style="opacity:.7">${e.que}</span>`:''}</li>`));
+  (Array.isArray(ev.casos)?ev.casos:[]).forEach(c=>E.push(`<li>${c}</li>`));
+  const F=(Array.isArray(ev.fuentes)?ev.fuentes:[]).map(f=>`<li><a href="${f.url}" target="_blank" rel="noopener">${f.titulo||f.url}</a></li>`);
+  if(!ev.dato&&!E.length&&!F.length) return '<div class="txt" style="margin-top:8px;opacity:.6">Sin ejemplos cargados todavía.</div>';
+  return `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--navy)">En qué se apoya${E.length?` · ${E.length} ejemplo${E.length>1?'s':''}`:''}${F.length?` · ${F.length} fuente${F.length>1?'s':''}`:''}</summary>
+    ${ev.dato?`<div class="txt" style="margin-top:8px"><b>Dato:</b> ${ev.dato}</div>`:''}
+    ${E.length?`<ul class="txt" style="margin:8px 0 0;padding-left:18px">${E.join('')}</ul>`:''}
+    ${F.length?`<div class="txt" style="margin-top:8px"><b>Fuentes:</b></div><ul class="txt" style="margin:4px 0 0;padding-left:18px">${F.join('')}</ul>`:''}
+  </details>`;
+}
+
 function limpio(txt){ return (txt||'').replace(/\n*\[patron:[^\]]*\][\s\S]*$/,'').trim(); }
 
 function pintar(){
@@ -109,6 +123,7 @@ function pintar(){
         ${c.accion!=='refutado'&&c.contenido?`<div class="txt" style="margin-top:6px">${limpio(c.contenido)}</div>`:''}
         ${c.detalle?`<div class="txt" style="margin-top:8px;opacity:.75"><b>Por qué:</b> ${c.detalle}</div>`:''}
         ${c.accion!=='nuevo'&&c.antes?`<div class="txt" style="margin-top:8px;opacity:.6"><b>Antes decía:</b> ${limpio(c.antes)}</div>`:''}
+        ${c.accion!=='refutado'?respaldo(c.evidencia):''}
         <div class="acc">${acc}</div>
       </div>`; }).join('');
   }
@@ -150,6 +165,7 @@ function pintar(){
         ${x.tipo==='principio'?'<span class="conf">principio del Método</span>':''}</div>
       <h2>${x.titulo}</h2>
       <div class="txt" style="margin-top:6px">${limpio(x.contenido)}</div>
+      ${x.tipo!=='principio'?respaldo(x.evidencia):''}
       ${x.tipo!=='principio'?`<div class="acc"><button class="no" data-no="${x.id}">Sacar del playbook</button></div>`:''}
     </div>`).join('');
   }
