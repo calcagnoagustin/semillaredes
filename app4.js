@@ -985,7 +985,7 @@
       if(window.SRConexiones) ir(); else { const s=document.createElement('script'); s.src='/conexiones.js?v='+(window.SR_VER||Date.now()); s.onload=ir; document.head.appendChild(s); } }); }
   // 18/11: burbuja flotante de SemillaIA (se puede arrastrar; tocarla abre el chat). Vive fuera de #v4 para no perderse al repintar.
   // 02/12/2026: links tocables en el chat; la vista previa de un cambio de web se muestra como botón
-  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u), pag=!prev&&(WEBS||[]).some(w=>w.url&&u.replace(/&amp;/g,'&').split('?')[0].replace(/\/$/,'')===w.url.split('?')[0].replace(/\/$/,'')); let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
+  function v4lk(t){ return t.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g,u=>{ const prev=/\/web\/prev\//.test(u), pag=!prev; let h=u; try{ h=new URL(u.replace(/&amp;/g,'&')).hostname.replace(/^www\./,'')+(new URL(u.replace(/&amp;/g,'&')).pathname.length>1?'/…':''); }catch(e){}
     return `<a href="${u}" target="_blank" rel="noopener" class="${prev||pag?'v4prev':'v4a'}">${prev?'Ver cómo queda ↗':pag?'Ver la página ↗':h}</a>`; }); }
   function burbuja(){ if(document.getElementById('v4fab')) return; const b=document.createElement('button'); b.id='v4fab'; b.setAttribute('aria-label','Hablar con SemillaIA');
     b.innerHTML='<img src="/assets/icono-semillaia-192.png" alt="">';
