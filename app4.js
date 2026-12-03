@@ -1006,7 +1006,7 @@
       #v4 .adjs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}#v4 .adjs:empty{display:none}#v4 .adjs .aj{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EDE7DF;display:grid;place-items:center;color:#1E2350}
       #v4 .adjs .aj img{width:100%;height:100%;object-fit:cover;display:block}#v4 .adjs .aj button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(30,35,80,.85);color:#fff;font:700 14px/1 inherit;padding:0}
       #v4 .adjs .av{font-size:13px;color:#8A3B4A;flex-basis:100%}.msg .mf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.msg .mf img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
-      .msg a.v4a{color:inherit;text-decoration:underline}.msg a.v4prev{display:inline-block;margin:8px 0 2px;padding:10px 16px;border-radius:12px;background:#1E2350;color:#fff;font-weight:600;text-decoration:none}
+      .msg .cw{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.55;margin-bottom:3px}.msg a.v4a{color:inherit;text-decoration:underline}.msg a.v4prev{display:inline-block;margin:8px 0 2px;padding:10px 16px;border-radius:12px;background:#1E2350;color:#fff;font-weight:600;text-decoration:none}
       @media (prefers-reduced-motion:reduce){#v4fab,#v4chat svg,.v4esp i{animation:none}}`; document.head.appendChild(st);
     document.body.appendChild(b);
     const lim=(x,y)=>[Math.max(8,Math.min(innerWidth-68,x)),Math.max(70,Math.min(innerHeight-150,y))];
@@ -1041,10 +1041,15 @@
     o=document.createElement('div'); o.id='v4ver'; o.dataset.u=clave; o._w=w||null;
     o.innerHTML=`<div class="b"><button type="button">← Volver</button>${w?'<span>Tocá un texto o una foto para cambiarlo, o pedíselo a SemillaIA</span>':''}</div><iframe src="${esc(src)}" allow="microphone; clipboard-read; clipboard-write"></iframe>`;
     o.querySelector('button').onclick=()=>{ visorVer(o,false); chat(); }; document.body.appendChild(o); visorVer(o,true); }
-  function chat(){ if(document.getElementById('v4ms')) return; if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
+  // 02/12/2026 (pedido Agus): la conversación vive en el servidor: es la misma en cualquier dispositivo y la misma que el WhatsApp de Semilla.
+  let CHAT_T=0, chatPintar=null, CHAT_OCU=false;
+  async function chatServidor(){ if(CHAT_OCU) return; try{ const j=await fetch(W+'/chat-hist?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok),{cache:'no-store'}).then(r=>r.ok?r.json():null);
+      if(!CHAT_OCU&&j&&Array.isArray(j.mensajes)&&j.mensajes.length){ const hola=CHAT[0]&&CHAT[0].hola?CHAT[0]:{rol:'ia',hola:1,texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`};
+        CHAT=[hola].concat(j.mensajes.map(m=>({rol:m.rol==='ia'?'ia':'yo',texto:m.texto,fotos:m.fotos,canal:m.canal}))); CHAT_T=Date.now(); chatGuardar(); if(chatPintar) chatPintar(); } }catch(e){} }
+  function chat(){ if(document.getElementById('v4ms')) return; if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',hola:1,texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
     hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><div class="adjs" id="v4cft"></div><form class="chatf" id="v4cf"><input type="file" id="v4cfi" accept="image/*" multiple hidden><button type="button" class="adj" id="v4cfb" aria-label="Adjuntar imagen">${I('imagen')}</button><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
       const ms=h.querySelector('#v4ms'); let esp=false;
-      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${(m.fotos||[]).length?`<span class="mf">${m.fotos.map(f=>`<img src="${W}/foto/${encodeURIComponent(slug)}/${encodeURIComponent(f)}" alt="">`).join('')}</span>`:''}${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p(); LS('chatAb',String(Date.now()));
+      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${m.canal==='wa'?'<span class="cw">por WhatsApp</span>':''}${(m.fotos||[]).length?`<span class="mf">${m.fotos.map(f=>`<img src="${W}/foto/${encodeURIComponent(slug)}/${encodeURIComponent(f)}" alt="">`).join('')}</span>`:''}${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p(); LS('chatAb',String(Date.now())); chatPintar=()=>{ if(document.body.contains(ms)&&!esp) p(); }; if(Date.now()-CHAT_T>8000) chatServidor();
       ms.onclick=e=>{ const a=e.target.closest('a'); if(a){ e.preventDefault(); v4ver(a.href); } };
       h.querySelector('.cerrar').addEventListener('click',()=>LS('chatAb','0')); h.addEventListener('click',e=>{ if(e.target===h) LS('chatAb','0'); });
       // 02/12/2026 (pedido Agus): imágenes adjuntas en el chat (hasta 4 por mensaje; se achican antes de subir)
@@ -1059,11 +1064,11 @@
           try{ const b64=await achicar(f,1600); const r=await fetch(W+'/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,nombre:f.name,b64})}).then(x=>x.json());
             if(r&&r.ok) ADJ.push({foto:r.foto,url:r.url}); else aviso='No pude subir una imagen. Probá de nuevo.'; }catch(er){ aviso='No pude leer esa imagen. Probá con otra o con una captura.'; }
           subiendo--; pintarAdj(aviso); } };
-      h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if((!t&&!ADJ.length)||esp||subiendo) return; i.value=''; const fts=ADJ.map(a=>a.foto); ADJ=[]; pintarAdj(); CHAT.push(fts.length?{rol:'yo',texto:t||'(te mando esta imagen)',fotos:fts}:{rol:'yo',texto:t}); chatGuardar(); LS('chatAb',String(Date.now())); esp=true; p();
+      h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if((!t&&!ADJ.length)||esp||subiendo) return; i.value=''; const fts=ADJ.map(a=>a.foto); ADJ=[]; pintarAdj(); CHAT_OCU=true; CHAT.push(fts.length?{rol:'yo',texto:t||'(te mando esta imagen)',fotos:fts}:{rol:'yo',texto:t}); chatGuardar(); LS('chatAb',String(Date.now())); esp=true; p();
         const ov=visor(), wab=ov&&ov._w?ov._w:null, pg=wab?await alVisor({sr:'pagina'}):null;
         let x=null; try{ x=await fetch(W+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({c:slug,k:tok,mensajes:CHAT.slice(1)},wab?{web_abierta:wab.id,pagina:(pg&&pg.pagina)||'',extras:(pg&&pg.extras)||{}}:{}))}).then(r=>r.json()); }catch(er){}
         if(x&&x.cambios&&x.cambios.length&&visor()&&visor()._w&&visor()._w.id===x.web){ alVisor({sr:'aplicar',cambios:x.cambios},2500).then(r=>{ if(r&&r.n) setTimeout(cerrarChat,2600); }); }
-        esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); chatGuardar(); p(); }; }); }
+        esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); CHAT_OCU=false; CHAT_T=Date.now(); chatGuardar(); p(); }; }); }
 
   async function cargarFechas(){ const r=await rpc('sub_fechas_get',{p_slug:slug,p_k:tok}).catch(()=>null); FECHAS=(r&&r.fechas)||[]; }
   function cargarResto(){
@@ -1086,7 +1091,8 @@
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f); }
     document.body.classList.add('v4');
     if(['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
-    pintar(); cargarResto(); burbuja(); try{ const ab=+LS('chatAb')||0; if(ab&&Date.now()-ab<15*60e3) setTimeout(chat,400); }catch(e){}
+    pintar(); cargarResto(); burbuja(); try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&document.getElementById('v4ms')) chatServidor(); });
     if(location.hash==='#ventas'&&!window.__v4v){ window.__v4v=1; setTimeout(()=>{ TAB='proyecto'; pintar(); ventas(); },1200); }
   };
 })();
