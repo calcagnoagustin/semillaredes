@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audova · November 2026 report</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0E3BA6;--azul2:#E8EEFA;--naranja:#F29100;--tinta:#2F3033;--suave:#62656E;--linea:#E3E8F0;--fondo:#F6F8FC;--papel:#fff;--celeste:#81ACCB}
+*{box-sizing:border-box}html,body{margin:0;background:var(--fondo);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 40px}
+header{background:var(--papel);border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+header img{height:30px;width:auto;display:block}
+header span{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
+.hero{padding:34px 0 8px}
+.eti{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-1px;margin:0;font-weight:800}
+h1 b{color:var(--azul)}
+.hero p{color:var(--suave);margin:12px 0 0;font-size:17px}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin:44px 0 6px;font-weight:800}
+.sub{color:var(--suave);margin:0 0 16px;font-size:15px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.k{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:16px}
+.k .l{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
+.k .v{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.k .d{font-size:13.5px;color:var(--suave);margin-top:4px}
+.k.top{background:var(--azul);border-color:var(--azul);color:#fff}.k.top .l,.k.top .d{color:#C9D6F5}
+
+/* Transform vs Anibal */
+.vs{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:20px 18px}
+.vs .titular{font-size:20px;font-weight:800;line-height:1.25;margin:0 0 18px}
+.vs .titular b{color:var(--azul)}
+.fila{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-top:14px}
+.fila .n{font-weight:700;font-size:15px}
+.barra{height:44px;border-radius:10px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.barra.t{background:var(--azul)}.barra.a{background:#B9C3D6;color:var(--tinta)}
+.fila small{display:block;grid-column:2;color:var(--suave);font-size:13.5px;margin-top:-6px}
+.vs .nota{font-size:13.5px;color:var(--suave);margin-top:16px;border-top:1px solid var(--linea);padding-top:12px}
+
+/* campañas */
+.camp{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:18px;margin-top:10px}
+.camp h3{margin:0;font-size:17px;font-weight:800}
+.camp .q{font-size:14px;color:var(--suave);margin-top:2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.nums div{background:var(--fondo);border-radius:12px;padding:10px 12px}
+.nums b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.nums span{font-size:12.5px;color:var(--suave);line-height:1.3;display:block}
+
+/* hecho */
+.hecho{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hecho li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:14px}
+.hecho li i{width:28px;height:28px;border-radius:50%;background:var(--azul2);color:var(--azul);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;margin-top:-1.5px}
+.hecho b{display:block;font-size:15.5px;line-height:25px}
+.hecho span{display:block;font-size:14px;color:var(--suave);margin-top:2px}
+
+/* presupuesto */
+.plan{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:20px 14px 16px}
+.barras{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:260px;margin-top:8px}
+.col{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%}
+.col .tot{text-align:center;font-weight:800;font-size:15px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.col .tot small{display:block;font-weight:500;font-size:11px;color:var(--suave);letter-spacing:.3px}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.seg:first-of-type{border-radius:8px 8px 0 0}
+.s-p{background:var(--azul)}.s-f{background:var(--celeste)}.s-e{background:#9AA3B5}.s-t{background:var(--naranja)}
+.ejes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.ejes span{text-align:center;font-size:12px;font-weight:600;color:var(--suave);line-height:1.3}
+.ley{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 4px 0;font-size:13px}
+.ley span{display:inline-flex;align-items:center;gap:6px}
+.ley i{width:10px;height:10px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--linea);text-align:left}
+th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--suave);font-weight:700}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:800;border-bottom:0}
+.prueba{margin-top:12px;background:#FFF5E6;border:1px solid #F7D9A8;border-radius:16px;padding:16px}
+.prueba b{display:block;font-size:16px}
+.prueba p{margin:6px 0 0;font-size:14.5px;color:#5B4A2E}
+footer{text-align:center;color:var(--suave);font-size:12.5px;padding:30px 18px 40px}
+footer img{height:22px;opacity:.75;display:block;margin:8px auto 0}
+@media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}.barras{height:300px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt="Audova"><span>Ads report</span></div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eti">November 2026</p>
+    <h1>Sign-ups are getting <b>cheaper</b>, and we know which ad drives them.</h1>
+    <p>Meta Ads results for Audova from November 1 to 30, what we did, and the plan for December.</p>
+  </section>
+
+  <div class="kpis">
+    <div class="k top"><div class="l">Sign-ups</div><div class="v">6</div><div class="d">4 accounts + 2 free trials</div></div>
+    <div class="k"><div class="l">Invested</div><div class="v">$555</div><div class="d">USD 554.61 in the month</div></div>
+    <div class="k"><div class="l">New followers</div><div class="v">300+</div><div class="d">440 on Instagram now</div></div>
+    <div class="k"><div class="l">People reached</div><div class="v">6,161</div><div class="d">across all campaigns</div></div>
+  </div>
+
+  <h2>The ad that brings sign-ups</h2>
+  <p class="sub">Cost per sign-up of each ad in the Professionals audience, in November.</p>
+  <div class="vs">
+    <p class="titular"><b>Transform</b> gets sign-ups <b>4 times cheaper</b> than Anibal.</p>
+    <div class="fila"><span class="n">Transform</span><div class="barra t" style="width:24%">$44</div></div>
+    <div class="fila"><span></span><small>3 sign-ups and 2 free trials with USD 132</small></div>
+    <div class="fila"><span class="n">Anibal</span><div class="barra a" style="width:100%">$183</div></div>
+    <div class="fila"><span></span><small>1 sign-up with USD 183</small></div>
+    <p class="nota">Counting free trials too, Transform cost USD 26 per conversion. In the last week it brought 1 sign-up and 2 free trials.</p>
+  </div>
+
+  <h2>Campaigns</h2>
+  <p class="sub">What each campaign delivered in November.</p>
+  <div class="camp">
+    <h3>Registration</h3>
+    <p class="q">Ads that take doctors to create their account. Professionals audience, plus tests with students and site visitors.</p>
+    <div class="nums">
+      <div><b>4 + 2</b><span>sign-ups + free trials</span></div>
+      <div><b>$342</b><span>invested</span></div>
+      <div><b>52</b><span>visits to the site</span></div>
+    </div>
+  </div>
+  <div class="camp">
+    <h3>Instagram followers</h3>
+    <p class="q">Grows the @audova.live community of doctors and health professionals.</p>
+    <div class="nums">
+      <div><b>300+</b><span>new followers</span></div>
+      <div><b>$213</b><span>invested</span></div>
+      <div><b>$0.70</b><span>per follower</span></div>
+    </div>
+  </div>
+
+  <h2>What we did in November</h2>
+  <ul class="hecho">
+    <li><i>1</i><div><b>Optimized for completed sign-ups</b><span>The Registration campaign is set to find people who finish creating their account, measured by the Audova pixel.</span></div></li>
+    <li><i>2</i><div><b>Found the winning ad</b><span>Compared every ad by cost per sign-up. Transform is clearly ahead, so it should get the budget increase.</span></div></li>
+    <li><i>3</i><div><b>Tested retargeting</b><span>Showed ads to people who had visited the site. With a small budget it brought no sign-ups yet; it moves to the December testing campaign.</span></div></li>
+    <li><i>4</i><div><b>Opened the students audience</b><span>New ad set for students and universities, launched at the end of the month with a vertical video.</span></div></li>
+    <li><i>5</i><div><b>Free trials now counted</b><span>Since November 19 the pixel also records free-trial starts, so we see the full result of each ad.</span></div></li>
+    <li><i>6</i><div><b>Weekly status</b><span>Every week the numbers were updated in the Audova panel.</span></div></li>
+  </ul>
+
+  <h2>December budget plan</h2>
+  <p class="sub">Daily budget by week. Professionals grows 15% every Monday; the rest stays steady.</p>
+  <div class="plan">
+    <div class="barras">
+      <div class="col"><div class="tot">$27<small>per day</small></div><div class="seg s-t" style="height:12.6%">5</div><div class="seg s-e" style="height:7.6%">3</div><div class="seg s-f" style="height:25.2%">10</div><div class="seg s-p" style="height:22.7%">9</div></div>
+      <div class="col"><div class="tot">$28.35<small>per day</small></div><div class="seg s-t" style="height:12.6%">5</div><div class="seg s-e" style="height:7.6%">3</div><div class="seg s-f" style="height:25.2%">10</div><div class="seg s-p" style="height:26.1%">10.35</div></div>
+      <div class="col"><div class="tot">$29.90<small>per day</small></div><div class="seg s-t" style="height:12.6%">5</div><div class="seg s-e" style="height:7.6%">3</div><div class="seg s-f" style="height:25.2%">10</div><div class="seg s-p" style="height:30.0%">11.90</div></div>
+      <div class="col"><div class="tot">$31.69<small>per day</small></div><div class="seg s-t" style="height:12.6%">5</div><div class="seg s-e" style="height:7.6%">3</div><div class="seg s-f" style="height:25.2%">10</div><div class="seg s-p" style="height:34.5%">13.69</div></div>
+      <div class="col"><div class="tot">$33.74<small>per day</small></div><div class="seg s-t" style="height:12.6%">5</div><div class="seg s-e" style="height:7.6%">3</div><div class="seg s-f" style="height:25.2%">10</div><div class="seg s-p" style="height:39.7%">15.74</div></div>
+    </div>
+    <div class="ejes"><span>Dec 3</span><span>Dec 7</span><span>Dec 14</span><span>Dec 21</span><span>Dec 28<br>to Jan 1</span></div>
+    <div class="ley" style="margin-top:14px"><span><i style="background:var(--azul)"></i>Professionals</span><span><i style="background:var(--celeste)"></i>Followers</span><span><i style="background:#9AA3B5"></i>Students</span><span><i style="background:var(--naranja)"></i>Testing</span></div>
+    <table>
+      <tr><th>Campaign</th><th>December</th></tr>
+      <tr><td>Professionals (sign-ups)</td><td>USD 360</td></tr>
+      <tr><td>Instagram followers</td><td>USD 300</td></tr>
+      <tr><td>Testing and retargeting</td><td>USD 150</td></tr>
+      <tr><td>Students (sign-ups)</td><td>USD 90</td></tr>
+      <tr class="t"><td>Total</td><td>USD 900</td></tr>
+    </table>
+  </div>
+  <div class="prueba">
+    <b>New: a separate USD 150 testing campaign</b>
+    <p>USD 5 per day to try new ads with the same angle as Transform and to show ads again to people who visited the site. Any ad that gets sign-ups under USD 50 moves to the main Professionals campaign. To start it we need 2 or 3 new pieces, ideally reels of a doctor speaking to camera.</p>
+  </div>
+</main>
+<footer>Prepared by Semilla Redes · December 2026<img src="/assets/semilla-logo-horizontal.png" alt="Semilla Redes"></footer>
+</body>
+</html>
