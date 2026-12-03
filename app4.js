@@ -1002,6 +1002,10 @@
       #v4chat svg{animation:v4sal 3.2s ease-in-out infinite;transform-origin:50% 80%}
       .v4esp{display:inline-flex;gap:5px;align-items:center}.v4esp i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:v4pun 1.1s ease-in-out infinite}.v4esp i:nth-child(2){animation-delay:.18s}.v4esp i:nth-child(3){animation-delay:.36s}
       #v4ver{position:fixed;inset:0;z-index:90;background:#F4EFEA;display:flex;flex-direction:column}#v4ver .b{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1E2350}#v4ver .b button{border:0;background:#fff;color:#1E2350;font:600 15px/1 inherit;padding:11px 16px;border-radius:12px}#v4ver iframe{flex:1;width:100%;border:0;background:#fff}
+      #v4 .chatf button.adj{width:48px;background:#fff;color:#1E2350;border:1px solid #E3DCD2}
+      #v4 .adjs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}#v4 .adjs:empty{display:none}#v4 .adjs .aj{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EDE7DF;display:grid;place-items:center;color:#1E2350}
+      #v4 .adjs .aj img{width:100%;height:100%;object-fit:cover;display:block}#v4 .adjs .aj button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(30,35,80,.85);color:#fff;font:700 14px/1 inherit;padding:0}
+      #v4 .adjs .av{font-size:13px;color:#8A3B4A;flex-basis:100%}.msg .mf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.msg .mf img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
       .msg a.v4a{color:inherit;text-decoration:underline}.msg a.v4prev{display:inline-block;margin:8px 0 2px;padding:10px 16px;border-radius:12px;background:#1E2350;color:#fff;font-weight:600;text-decoration:none}
       @media (prefers-reduced-motion:reduce){#v4fab,#v4chat svg,.v4esp i{animation:none}}`; document.head.appendChild(st);
     document.body.appendChild(b);
@@ -1021,12 +1025,24 @@
   function v4ver(u){ const o=document.createElement('div'); o.id='v4ver'; o.innerHTML=`<div class="b"><button type="button">← Volver al chat</button></div><iframe src="${esc(u)}" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     o.querySelector('button').onclick=()=>o.remove(); document.body.appendChild(o); }
   function chat(){ if(!CHAT.length) chatCargar(); if(!CHAT.length) CHAT.push({rol:'ia',texto:`Hola ${SALUDO()}, soy SemillaIA. ¿En qué te ayudo?`});
-    hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><form class="chatf" id="v4cf"><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
+    hoja('SemillaIA',`<div class="msgs" id="v4ms"></div><div class="adjs" id="v4cft"></div><form class="chatf" id="v4cf"><input type="file" id="v4cfi" accept="image/*" multiple hidden><button type="button" class="adj" id="v4cfb" aria-label="Adjuntar imagen">${I('imagen')}</button><input id="v4ci" placeholder="Preguntame lo que quieras" autocomplete="off"><button aria-label="Enviar">${I('flecha')}</button></form>`,h=>{
       const ms=h.querySelector('#v4ms'); let esp=false;
-      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p(); LS('chatAb',String(Date.now()));
+      const p=()=>{ ms.innerHTML=CHAT.map(m=>`<div class="msg ${m.rol==='ia'?'ia':'yo'}">${(m.fotos||[]).length?`<span class="mf">${m.fotos.map(f=>`<img src="${W}/foto/${encodeURIComponent(slug)}/${encodeURIComponent(f)}" alt="">`).join('')}</span>`:''}${v4lk(esc(m.texto))}</div>`).join('')+(esp?'<div class="msg ia"><span class="v4esp"><i></i><i></i><i></i></span></div>':''); ms.scrollTop=ms.scrollHeight; }; p(); LS('chatAb',String(Date.now()));
       ms.onclick=e=>{ const a=e.target.closest('a'); if(a){ e.preventDefault(); v4ver(a.href); } };
       h.querySelector('.cerrar').addEventListener('click',()=>LS('chatAb','0')); h.addEventListener('click',e=>{ if(e.target===h) LS('chatAb','0'); });
-      h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if(!t||esp) return; i.value=''; CHAT.push({rol:'yo',texto:t}); chatGuardar(); LS('chatAb',String(Date.now())); esp=true; p();
+      // 02/12/2026 (pedido Agus): imágenes adjuntas en el chat (hasta 4 por mensaje; se achican antes de subir)
+      let ADJ=[], subiendo=0; const tira=h.querySelector('#v4cft'), fi=h.querySelector('#v4cfi');
+      const achicar=(f,max)=>new Promise((ok,mal)=>{ const im=new Image(); im.onload=()=>{ let w=im.naturalWidth,hh=im.naturalHeight; const k=Math.min(1,max/Math.max(w,hh)); w=Math.round(w*k); hh=Math.round(hh*k);
+        const cv=document.createElement('canvas'); cv.width=w; cv.height=hh; cv.getContext('2d').drawImage(im,0,0,w,hh); URL.revokeObjectURL(im.src); ok(cv.toDataURL('image/jpeg',.85)); }; im.onerror=mal; im.src=URL.createObjectURL(f); });
+      const pintarAdj=(aviso)=>{ tira.innerHTML=ADJ.map((a,n)=>`<span class="aj"><img src="${a.url}" alt=""><button type="button" data-q="${n}" aria-label="Quitar">×</button></span>`).join('')+(subiendo?'<span class="aj sub"><span class="v4esp"><i></i><i></i><i></i></span></span>':'')+(aviso?`<span class="av">${esc(aviso)}</span>`:'');
+        tira.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ ADJ.splice(+b.dataset.q,1); pintarAdj(); }); };
+      h.querySelector('#v4cfb').onclick=()=>fi.click();
+      fi.onchange=async()=>{ const fs=[].slice.call(fi.files||[]).filter(f=>/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)); fi.value=''; let aviso='';
+        for(const f of fs){ if(ADJ.length+subiendo>=4){ aviso='Hasta 4 imágenes por mensaje.'; break; } subiendo++; pintarAdj();
+          try{ const b64=await achicar(f,1600); const r=await fetch(W+'/foto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,nombre:f.name,b64})}).then(x=>x.json());
+            if(r&&r.ok) ADJ.push({foto:r.foto,url:r.url}); else aviso='No pude subir una imagen. Probá de nuevo.'; }catch(er){ aviso='No pude leer esa imagen. Probá con otra o con una captura.'; }
+          subiendo--; pintarAdj(aviso); } };
+      h.querySelector('#v4cf').onsubmit=async e=>{ e.preventDefault(); const i=h.querySelector('#v4ci'), t=i.value.trim(); if((!t&&!ADJ.length)||esp||subiendo) return; i.value=''; const fts=ADJ.map(a=>a.foto); ADJ=[]; pintarAdj(); CHAT.push(fts.length?{rol:'yo',texto:t||'(te mando esta imagen)',fotos:fts}:{rol:'yo',texto:t}); chatGuardar(); LS('chatAb',String(Date.now())); esp=true; p();
         let x=null; try{ x=await fetch(W+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,mensajes:CHAT.slice(1)})}).then(r=>r.json()); }catch(er){}
         esp=false; CHAT.push({rol:'ia',texto:(x&&x.respuesta)||'Ahora no pude responder. Probá de nuevo en un ratito.'}); chatGuardar(); p(); }; }); }
 
