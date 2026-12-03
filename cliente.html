@@ -758,7 +758,9 @@ const CAMPS=[
   {p:'ej', tit:'Reservas Ejecutivo', que:'Campaña para el público ejecutivo.'},
   {p:'cal', tit:'Reservas Calificadas', que:'La campaña principal: incluye general, famosos y los eventos puntuales.'},
   {p:'fam', tit:'Famosos', que:'Va adentro de Calificadas. Se muestra aparte para verlo solo.', dentro:true},
-  {p:'esp', tit:'Campaña especial', que:'Acción puntual por fecha.'}
+  {p:'esp', tit:'Campaña especial', que:'Acción puntual por fecha.'},
+  {p:'bud', tit:'Budín navideño', que:'Venta y retiro en el local.'},   // 03/12: igual que en el reporte
+  {p:'wok', tit:'Reservas por Woki', que:'Prueba: los anuncios llevan a reservar en la web de Woki.', clics:true}
 ];
 
 // costo por mensaje de General = lo que queda de Calificadas sin Famosos ni Fogón
@@ -1765,7 +1767,7 @@ function pintarMensajes(d){
     ${card('Costo por mensaje', mon(inv(m)/(tot(m)||1),2), [inv(m)/(tot(m)||1), a?inv(ma)/(tot(ma)||1):null],2,false,true)}
     ${card('Personas alcanzadas', fmt(Number(m.ej_alcance||0)+Number(m.cal_alcance||0)+Number(m.esp_alcance||0)), null)}
   </div>`;
-  if(u){ const x=u.metricas, P=[['Ejecutivo','ej'],['General','cal'],['Famosos','fam'],[x.esp_nombre||'Especial','esp']].map(([n,k])=>[n,Number(x[k+'_inv_diaria']||0)]).filter(z=>z[1]>0);
+  if(u){ const x=u.metricas, P=[['Ejecutivo','ej'],['General','cal'],['Famosos','fam'],[x.esp_nombre||'Especial','esp'],['Budín','bud'],['Woki','wok']].map(([n,k])=>[n,Number(x[k+'_inv_diaria']||0)]).filter(z=>z[1]>0);
     const dia=P.reduce((a,z)=>a+z[1],0), fN=x.fog_nombre||'Fogón';
     const FIN={[fN]:x.fog_fin,'Don Julio':x.dj_fin}, dd=n=>FIN[n]?Math.max(0,Math.min(7,Math.round((new Date(FIN[n]+'T12:00:00')-new Date(new Date().toDateString()+' 12:00'))/864e5)+1)):7, cortos=P.filter(z=>dd(z[0])<7);
     if(x.proy_diaria!=null) h+=`<div class="proy"><div class="l">Inversión proyectada para los próximos 7 días</div><div class="v">${mon(Number(x.proy_diaria)*7,0)}</div><div class="d">${mon(Number(x.proy_diaria),0)} por día × 7 días${x.proy_nota?' · '+x.proy_nota:''}</div></div>`;
@@ -1776,21 +1778,22 @@ function pintarMensajes(d){
 
   h+=`<h2>Cada campaña</h2><p class="sub">Cómo rindió cada una en este período.</p>`;
   CAMPS.forEach(c=>{
-    const men=m[c.p+'_mensajes'], costo=m[c.p+'_costo_mensaje'], alc=m[c.p+'_alcance'], invc=m[c.p+'_inversion'];
+    const MK=c.clics?'_clics':'_mensajes', CK=c.clics?'_costo_clic':'_costo_mensaje', LM=c.clics?'Clics':'Mensajes', LC=c.clics?'Costo x clic':'Costo x mensaje';
+    const men=m[c.p+MK], costo=m[c.p+CK], alc=m[c.p+'_alcance'], invc=m[c.p+'_inversion'];
     if(men==null && invc==null) return;
     if((c.p==='fog'||c.p==='dj') && (!u || u.metricas[c.p+'_mensajes']==null)) return;   // los eventos puntuales solo mientras estén en el último reporte   // el Fogón solo mientras esté en el último reporte
     const titulo = (c.p==='esp' && m.esp_nombre) ? m.esp_nombre : c.tit;
     h+=`<div class="camp ${c.dest?'destacada':''} ${c.dentro?'dentro':''}"><h3>${titulo}</h3><p class="que">${c.que}</p>
       <div class="nums">
-        <div class="n"><div class="l">Mensajes</div><div class="v">${fmt(men)}</div><div class="d">${delta(men, ma[c.p+'_mensajes'])||''}</div></div>
-        <div class="n"><div class="l">Costo x mensaje</div><div class="v">${fmt(costo,2)}</div><div class="d">USD</div></div>
+        <div class="n"><div class="l">${LM}</div><div class="v">${fmt(men)}</div><div class="d">${delta(men, ma[c.p+MK])||''}</div></div>
+        <div class="n"><div class="l">${LC}</div><div class="v">${fmt(costo,2)}</div><div class="d">USD</div></div>
         <div class="n"><div class="l">Alcance</div><div class="v">${fmt(alc)}</div><div class="d">personas</div></div>
         <div class="n"><div class="l">Invertido</div><div class="v">${fmt(invc,0)}</div><div class="d">USD · ${(c.p==='dj'||c.p==='fog')&&!(u&&Number(u.metricas[c.p+'_inv_diaria'])>0)?'pausada':fmt(m[c.p+'_inv_diaria'])+' por día'}</div></div>
       </div>
       <div class="zona"><span>PBA <b>${fmt(m[c.p+'_pba'])}</b></span><span>·</span><span>CABA <b>${fmt(m[c.p+'_caba'])}</b></span></div>
       ${(()=>{ // 05/11: costo por mensaje de esta campaña, período por período
-        const cm=R.map(r=>{ const x=r.metricas, v=x[c.p+'_costo_mensaje']; if(v!=null) return Number(v); const i=Number(x[c.p+'_inversion']), n=Number(x[c.p+'_mensajes']); return (i&&n)?Math.round(i/n*100)/100:null; });
-        return cm.some(v=>v!=null)?grafico('Costo por mensaje de '+titulo,'Cuánto costó cada consulta en cada período, en USD. Mientras más baja la línea, mejor.',cm,et,'#87863A',true):''; })()}
+        const cm=R.map(r=>{ const x=r.metricas, v=x[c.p+CK]; if(v!=null) return Number(v); const i=Number(x[c.p+'_inversion']), n=Number(x[c.p+MK]); return (i&&n)?Math.round(i/n*100)/100:null; });
+        return cm.some(v=>v!=null)?grafico(LC.replace(' x ',' por ')+' de '+titulo,(c.clics?'Cuánto costó cada clic':'Cuánto costó cada consulta')+' en cada período, en USD. Mientras más baja la línea, mejor.',cm,et,'#87863A',true):''; })()}
     </div>`;
   });
   { // 05/11: contenidos de la semana (anuncios que corrieron en los últimos 7 días) con captura y costo por mensaje
