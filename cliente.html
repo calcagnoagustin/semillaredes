@@ -758,8 +758,6 @@ const CAMPS=[
   {p:'ej', tit:'Reservas Ejecutivo', que:'Campaña para el público ejecutivo.'},
   {p:'cal', tit:'Reservas Calificadas', que:'La campaña principal: incluye general, famosos y los eventos puntuales.'},
   {p:'fam', tit:'Famosos', que:'Va adentro de Calificadas. Se muestra aparte para verlo solo.', dentro:true},
-  {p:'dj', tit:'Don Julio', que:'Evento puntual. Va adentro de Calificadas. Se muestra aparte para verlo solo.', dentro:true},
-  {p:'fog', tit:'Fogón', que:'Evento puntual. Va adentro de Calificadas. Se muestra aparte para verlo solo.', dentro:true},
   {p:'esp', tit:'Campaña especial', que:'Acción puntual por fecha.'}
 ];
 
@@ -768,8 +766,8 @@ const costoGeneral=x=>{ const i=Number(x.cal_inversion||0)-Number(x.fam_inversio
   return (x.cal_mensajes!=null&&x.fam_mensajes!=null&&n>0&&i>0)?Math.round(i/n*100)/100:null; };
 function multiCamp(R,et,costo){
   if(costo&&R.length>8){ R=R.slice(-8); et=et.slice(-8); }   // las ultimas 8 mediciones, para que se lean los numeros
-  // 22/10 (pedido de Agus): solo el Total, Famosos y Fogón
-  const base=[{k:'tot',lab:'Total',color:'#7A1F3A'},{k:'fam',lab:'Famosos',color:'#E2767C'},{k:'dj',lab:'Don Julio',color:'#C9A227'},{k:'fog',lab:'Fogón',color:'#1A2456'}];
+  // 03/12 (pedido de Agus): Total, Calificadas, Ejecutivo y Famosos (sin Don Julio ni Fogón)
+  const base=[{k:'tot',lab:'Total',color:'#7A1F3A'},{k:'cal',lab:'Calificadas',color:'#C9A227'},{k:'ej',lab:'Ejecutivo',color:'#1A2456'},{k:'fam',lab:'Famosos',color:'#E2767C'}];
   const totM=x=>(x.ej_mensajes==null&&x.cal_mensajes==null)?null:Number(x.ej_mensajes||0)+Number(x.cal_mensajes||0)+Number(x.esp_mensajes||0);
   const totI=x=>Number(x.ej_inversion||0)+Number(x.cal_inversion||0)+Number(x.esp_inversion||0);
   const val=(r,k)=>{ const x=r.metricas; if(k==='tot'){ const n=totM(x); if(!costo) return n; return n>0&&totI(x)>0?Math.round(totI(x)/n*100)/100:null; } if(!costo) return x[k+'_mensajes']??null; const v=x[k+'_costo_mensaje']; return (v==null||!(Number(v)>0))?null:Number(v); };
@@ -1767,7 +1765,7 @@ function pintarMensajes(d){
     ${card('Costo por mensaje', mon(inv(m)/(tot(m)||1),2), [inv(m)/(tot(m)||1), a?inv(ma)/(tot(ma)||1):null],2,false,true)}
     ${card('Personas alcanzadas', fmt(Number(m.ej_alcance||0)+Number(m.cal_alcance||0)+Number(m.esp_alcance||0)), null)}
   </div>`;
-  if(u){ const x=u.metricas, P=[['Ejecutivo','ej'],['General','cal'],['Famosos','fam'],['Don Julio','dj'],[x.fog_nombre||'Fogón','fog'],[x.esp_nombre||'Especial','esp']].map(([n,k])=>[n,Number(x[k+'_inv_diaria']||0)]).filter(z=>z[1]>0);
+  if(u){ const x=u.metricas, P=[['Ejecutivo','ej'],['General','cal'],['Famosos','fam'],[x.esp_nombre||'Especial','esp']].map(([n,k])=>[n,Number(x[k+'_inv_diaria']||0)]).filter(z=>z[1]>0);
     const dia=P.reduce((a,z)=>a+z[1],0), fN=x.fog_nombre||'Fogón';
     const FIN={[fN]:x.fog_fin,'Don Julio':x.dj_fin}, dd=n=>FIN[n]?Math.max(0,Math.min(7,Math.round((new Date(FIN[n]+'T12:00:00')-new Date(new Date().toDateString()+' 12:00'))/864e5)+1)):7, cortos=P.filter(z=>dd(z[0])<7);
     if(x.proy_diaria!=null) h+=`<div class="proy"><div class="l">Inversión proyectada para los próximos 7 días</div><div class="v">${mon(Number(x.proy_diaria)*7,0)}</div><div class="d">${mon(Number(x.proy_diaria),0)} por día × 7 días${x.proy_nota?' · '+x.proy_nota:''}</div></div>`;
@@ -1808,9 +1806,9 @@ function pintarMensajes(d){
   if(R.length>1){
     h+=`<h2>Historial</h2><p class="sub">Todos los reportes.</p>
       <details class="hist"><summary><span class="flecha">▶</span> Ver los ${R.length} reportes</summary><table>
-      <tr><th>Período</th><th>Ejecutivo</th><th>Calificadas</th><th>de esas, Famosos</th><th>de esas, Fogón</th><th>Total</th><th>Costo x mje.</th><th>Inversión</th></tr>
+      <tr><th>Período</th><th>Ejecutivo</th><th>Calificadas</th><th>de esas, Famosos</th><th>Total</th><th>Costo x mje.</th><th>Inversión</th></tr>
       ${R.slice().reverse().map(r=>{const x=r.metricas;return `<tr><td>${fecha(r.desde)} al ${fecha(r.hasta)}</td>
-        <td>${fmt(x.ej_mensajes)}</td><td>${fmt(x.cal_mensajes)}</td><td>${fmt(x.fam_mensajes)}</td><td>${fmt(x.fog_mensajes)}</td>
+        <td>${fmt(x.ej_mensajes)}</td><td>${fmt(x.cal_mensajes)}</td><td>${fmt(x.fam_mensajes)}</td>
         <td><b>${fmt(tot(x))}</b></td><td>${fmt(inv(x)/(tot(x)||1),2)}</td><td>${fmt(inv(x),2)}</td></tr>`}).join('')}
       </table></details>`;
   }
