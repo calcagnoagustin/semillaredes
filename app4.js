@@ -210,6 +210,28 @@
   #v4 .bars>div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
   #v4 .bars i{display:block;width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:var(--oliva2)} #v4 .bars>div:last-child i{background:var(--navy)}
   #v4 .bars span{font-size:11.5px;font-weight:700;color:#4B4958} #v4 .bars small{font-size:11px;color:var(--suave);white-space:nowrap}
+  #v4 .c5{background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:16px;margin-top:12px}
+  #v4 .c5 .h{display:flex;align-items:center;gap:10px} #v4 .c5 .h b{font-size:16px;flex:1;line-height:1.25} #v4 .c5 .h .tile{margin:0;flex:none}
+  #v4 .c5 .vivo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--oliva);background:var(--salvia);padding:4px 10px;border-radius:999px;white-space:nowrap}
+  #v4 .c5 .vivo i{width:7px;height:7px;border-radius:50%;background:#3FA34D;display:block}
+  #v4 .c5 .n{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:14px 0 4px}
+  #v4 .c5 .n .v{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-1.5px;color:var(--navy)}
+  #v4 .c5 .n .l{font-size:15px;color:#5C5A66}
+  #v4 .d5{font-size:12.5px;font-weight:700;color:var(--oliva);background:var(--salvia);padding:2px 8px;border-radius:999px;white-space:nowrap} #v4 .d5.mal{color:var(--vino);background:var(--rosa)}
+  #v4 .c5 .m{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:12px}
+  #v4 .c5 .m>div{background:var(--crema);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+  #v4 .c5 .m b{font-size:17px;white-space:nowrap;color:var(--navy);font-variant-numeric:tabular-nums} #v4 .c5 .m small{font-size:12.5px;line-height:1.3;color:#5C5A66} #v4 .c5 .m .d5{align-self:flex-start;margin-top:4px}
+  #v4 .c5 .sin{font-size:13px;color:#5C5A66;margin:10px 2px 0}
+  #v4 .lk5{background:none;border:0;padding:0;margin-top:12px;font:inherit;font-size:14px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+  #v4 .inv5{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--navy);color:#fff;font-size:14px} #v4 .inv5 b{font-size:18px}
+  #v4 .dsp5{margin-top:16px} #v4 .dsp5 summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--linea);border-radius:16px;background:var(--card);font-weight:700;cursor:pointer}
+  #v4 .dsp5 summary::-webkit-details-marker{display:none} #v4 .dsp5 summary span{flex:1} #v4 .dsp5[open] summary{border-radius:16px 16px 0 0} #v4 .dsp5 .box{border-radius:0 0 16px 16px;border-top:0;margin-top:0}
+  #v4 .e5{padding:16px;margin-top:12px} #v4 .e5 .h5 b{display:block;font-size:16px} #v4 .e5 .h5 small{font-size:13px;color:#5C5A66}
+  #v4 .bars5{display:flex;align-items:flex-end;gap:6px;height:170px;margin-top:14px}
+  #v4 .bars5>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+  #v4 .bars5 i{display:block;width:100%;max-width:34px;background:#D9D6C3;border-radius:6px 6px 2px 2px} #v4 .bars5 .ul i{background:var(--navy)}
+  #v4 .bars5 .v{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:4px} #v4 .bars5 .f{font-size:10.5px;color:#8A8697;margin-top:6px;white-space:nowrap}
+  #v4 .bars5 .c{font-size:10px;letter-spacing:-.2px;font-weight:700;color:var(--vino);margin-top:2px;white-space:nowrap}
   #v4 .sub2{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4B4E25;margin:18px 2px 10px}
   #v4 .bars.mini{height:64px;gap:4px;margin-top:16px} #v4 .bars.mini i{border-radius:4px 4px 2px 2px;max-width:none}
   #v4 .pie3{margin:10px 2px 0;font-size:13px;color:var(--suave)}
@@ -487,7 +509,7 @@
           :`<button class="sk" data-prox="${esc(t)}"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox">Próximamente</span></span></button>`; }).join('')}</div>`;
   }
 
-  function scMetricas(){
+  function scMetricasViejo(){   /* 07/12: reemplazada por la versión concreta de abajo */
     const M=metricas(), tj=TJ&&TJ.hay?TJ:null;
     const per=tj?rango(tj.desde,tj.hasta):rango(M.desde,M.hasta);
     let rep='', CARD='';
@@ -550,6 +572,88 @@
     }
     return `<h1>Métricas</h1><div class="seg"><button data-subm="reporte" class="${SUBM==='reporte'?'on':''}">Reporte</button><button data-subm="datos" class="${SUBM==='datos'?'on':''}">Métricas completas</button></div>${rep}`;
   }
+  // 07/12/2026 (Agus): Métricas nuevas, concretas y apuntadas a lo que está corriendo.
+  //  Reporte = cada campaña viva con sus 3 o 4 números clave (y la web aparte, si la hay); países y ciudades se despliegan.
+  //  Métricas completas = la evolución de cada campaña, semana a semana, y el detalle de la web aparte. Nada más.
+  function scMetricas(){
+    const M=metricas(), U=M.U, R=M.R, A=(R[R.length-2]||{}).metricas||{}, tj=TJ&&TJ.hay?TJ:null;
+    const per=tj?rango(tj.desde,tj.hasta):rango(M.desde,M.hasta);
+    const N=k=>U[k]==null||U[k]===''?null:Number(U[k]);
+    const dlt=(k,menos)=>{ const v=N(k), a=A[k]==null?null:Number(A[k]); if(v==null||a==null||!a) return ''; const p=Math.round((v-a)*100/Math.abs(a)); if(!p) return ''; const bien=(p>0)!==!!menos; return `<span class="d5 ${bien?'':'mal'}">${p>0?'+':''}${p}%</span>`; };
+    const $=(v,d)=>v==null?'—':(ESX()?XP():'$ ')+nf(v,d!=null?d:(ESX()?(v<100?2:0):0));
+    // ---- campañas vivas, a partir de lo que trae el último reporte
+    const C=[];
+    const seg=N('ig_inversion')>0||N('ig_costo_follower')!=null;
+    if(seg) C.push({t:'Seguidores en Instagram',ic:'camara',big:[N('ig_followers_nuevos'),'seguidores nuevos','ig_followers_nuevos'],
+      m:[[$(N('ig_costo_follower'),ESX()?2:0),'por seguidor','ig_costo_follower',1],[$(N('ig_inversion')),'invertido','ig_inversion',1],[N('ig_conv')!=null?nf(N('ig_conv'),1)+'%':'—','de las visitas al perfil siguió','ig_conv']]});
+    else if(N('ig_followers_nuevos')!=null) C.push({t:'Instagram',ic:'camara',sin:'No hay campaña de seguidores corriendo, así que no hay costo por seguidor.',big:[N('ig_followers_nuevos'),'seguidores nuevos','ig_followers_nuevos'],
+      m:[[N('ig_conv')!=null?nf(N('ig_conv'),1)+'%':'—','de las visitas al perfil siguió','ig_conv'],[N('ig_followers_total')!=null?nf(N('ig_followers_total')):'—','seguidores en total']]});
+    if(N('msj_mensajes')!=null) C.push({t:U.msj_nombre?'Mensajes · '+U.msj_nombre:'Mensajes',ic:'chat',big:[N('msj_mensajes'),'conversaciones','msj_mensajes'],
+      m:[[$(N('msj_costo_mensaje'),ESX()?2:0),'por conversación','msj_costo_mensaje',1],[$(N('msj_inversion')),'invertido','msj_inversion',1]]});
+    if(N('vta_ventas')!=null) C.push({t:'Ventas',ic:'bolsa',big:[N('vta_ventas'),'ventas','vta_ventas'],
+      m:[[$(N('vta_costo_venta')),'por venta','vta_costo_venta',1],[$(N('vta_inversion')),'invertido','vta_inversion',1]]});
+    if(N('tk_tickets')!=null) C.push({t:'Entradas'+(U.tk_nombre?' · '+U.tk_nombre:''),ic:'ticket',big:[N('tk_tickets'),'entradas vendidas','tk_tickets'],
+      m:[[$(N('tk_costo_ticket')),'por entrada','tk_costo_ticket',1],[$(N('tk_inversion')),'invertido','tk_inversion',1],[N('tk_roas')!=null?nf(N('tk_roas'),2)+'x':'—','retorno de lo invertido','tk_roas']]});
+    if(N('frm_visitas')!=null) C.push({t:'Tráfico a la web',ic:'web',big:[N('frm_visitas'),'visitas a la web','frm_visitas'],
+      m:[[$(N('frm_costo_visita'),ESX()?2:0),'por visita','frm_costo_visita',1],[$(N('frm_inversion')),'invertido','frm_inversion',1]]});
+    ((D&&D.campanas)||[]).filter(k=>{ const x=k.metricas||{}; return x.tipo==='destacada'&&x.estado==='activa'&&k.codigo!=='spam-seguidores'; }).forEach(k=>{ const x=k.metricas||{}, S=x.ventas==null&&x.sem?x.sem:x, RES=String(x.resultado||'resultados');
+      C.push(x.ventas!=null?{t:x.nombre||k.nombre||'Campaña',ic:'bolsa',big:[Number(x.ventas),'ventas'],m:[[$(x.costo_venta),'por venta'],[$(x.inversion),'invertido'],[x.roas!=null?nf(x.roas,2)+'x':'—','retorno']]}
+        :{t:x.nombre||k.nombre||'Campaña',ic:'megafono',big:[Number(S.visitas),RES],m:[[$(S.costo_visita,ESX()?2:0),'por '+RES.replace(/s(\s|$)/,'$1')],[$(S.inversion),'invertido']]}); });
+    { const O=[]; const sp=N('sp_oyentes_perfil')!=null?N('sp_oyentes_perfil'):N('sp_oyentes');
+      if(sp!=null) O.push([nf(sp),'oyentes mensuales en Spotify',U.sp_oyentes_perfil!=null?'sp_oyentes_perfil':'sp_oyentes']);
+      if(N('yt_subs_nuevos')!=null) O.push([nf(N('yt_subs_nuevos')),'suscriptores nuevos en YouTube','yt_subs_nuevos']);
+      if(N('yt_views')!=null) O.push([nf(N('yt_views')),'vistas en YouTube','yt_views']);
+      if(N('fb_nuevos')!=null) O.push([nf(N('fb_nuevos')),'seguidores nuevos en Facebook','fb_nuevos']);
+      if(O.length) C.push({t:'Otras redes',ic:'musica',otras:1,big:null,m:O}); }
+    const tarjeta=c=>`<div class="c5"><div class="h"><span class="tile">${I(c.ic)}</span><b>${esc(c.t)}</b>${c.sin||c.otras?'':'<span class="vivo"><i></i>Activa</span>'}</div>
+      ${c.big?`<div class="n"><span class="v">${c.big[0]==null?'—':nf(c.big[0])}</span><span class="l">${esc(c.big[1])}</span>${c.big[2]?dlt(c.big[2]):''}</div>`:''}
+      <div class="m">${c.m.map(x=>`<div><b>${x[0]}</b><small>${esc(x[1])}</small>${x[2]?dlt(x[2],x[3]):''}</div>`).join('')}</div>
+      ${c.sin?`<p class="sin">${esc(c.sin)}</p>`:''}</div>`;
+    const inv=['ig_inversion','msj_inversion','vta_inversion','tk_inversion','frm_inversion'].reduce((s,k)=>s+(N(k)||0),0);
+    // ---- web aparte (ej. Instructorado): lo esencial en el reporte
+    const webs=(USOD||[]).map(V=>{ const C2=V.conv||{}; return `<div class="c5"><div class="h"><span class="tile c">${I('web')}</span><b>${esc(V.titulo||V.web)}</b><span class="vivo"><i></i>Página</span></div>
+      <div class="n"><span class="v">${nf(V.semana)}</span><span class="l">visitas en 7 días</span>${V.semana_ant?`<span class="d5 ${V.semana>=V.semana_ant?'':'mal'}">${V.semana>=V.semana_ant?'+':''}${Math.round((V.semana-V.semana_ant)*100/V.semana_ant)}%</span>`:''}</div>
+      <div class="m"><div><b>${nf(C2.InitiateCheckout||0)}</b><small>inscripciones iniciadas</small></div><div><b>${nf(C2.Purchase||0)}</b><small>inscripciones confirmadas</small></div><div><b>${nf((V.clics||{}).wa||0)}</b><small>consultas por WhatsApp</small></div></div>
+      <button class="lk5" data-subm="datos">Ver detalle y mapa de calor ${I('chev')}</button></div>`; }).join('');
+    const hall=M.inf&&(M.inf.hallazgos||[])[0], ht=hall?(typeof hall==='object'?hall.t:hall):'', acc=tj&&tj.acciones&&tj.acciones[0];
+    const paises=R.slice().reverse().map(r=>r.metricas.ig_paises).find(x=>x&&x.length), ciudades=R.slice().reverse().map(r=>r.metricas.ig_ciudades||r.metricas.ig_ciudades_camp).find(x=>x&&x.length);
+    const lista=L=>{ const m=Math.max(...L.map(z=>Number(z.seguidores)||0))||1; return L.slice(0,10).map(z=>`<div class="row"><span class="tx"><b>${esc(PA[z.nombre]||z.nombre)}</b><span class="pb"><i style="width:${Math.max(3,Math.round((Number(z.seguidores)||0)*100/m))}%"></i></span></span><span class="costo"><b>${nf(z.seguidores)}</b></span></div>`).join(''); };
+    const donde=paises||ciudades?`<details class="dsp5"><summary>${I('gente')}<span>Dónde están tus seguidores</span>${I('chev')}</summary><div class="box">${paises?`<div class="sub2" style="margin:12px 14px 4px">Países</div>${lista(paises)}`:''}${ciudades?`<div class="sub2" style="margin:12px 14px 4px">Ciudades</div>${lista(ciudades)}`:''}</div></details>`:'';
+    let rep='';
+    if(SUBM==='reporte'){
+      rep=`<div class="tt" style="margin-top:4px"><h2>Lo que está corriendo</h2>${per?`<span class="pill">${I('cal')}${per}</span>`:''}</div>
+        ${C.length?C.map(tarjeta).join(''):`<div class="box"><div class="vacio">Tu primer reporte se arma con la próxima medición.</div></div>`}
+        ${inv>0?`<div class="inv5"><span>Invertido en el período</span><b>${$(inv)}</b></div>`:''}
+        ${convSteam()}
+        ${webs}
+        ${ht?`<div class="tt"><h2>Qué explica el cambio</h2></div><div class="box exp"><span class="tile" style="margin-top:0">${I('foco')}</span><p>${escB(ht)}</p></div>`:''}
+        ${acc?`<div class="hacer" style="margin-top:16px"><div class="kk">${I('lista')}Qué hacer ${tj.cadencia&&tj.cadencia>8?'ahora':'esta semana'}</div><h3>${esc(acc.titulo)}</h3><button class="bt n" data-agendar="${esc(acc.titulo)}">${I('cal')}Agendar esta prueba</button></div>`:''}
+        ${donde}
+        <div class="pieR"><button class="lk" id="v4an">Ver análisis completo ${I('flecha')}</button><a class="bt" href="${W}/tarjeta?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download="reporte.jpg" target="_blank" style="height:46px">${I('bajar')}Descargar</a></div>`;
+    } else {
+      // ---- evolución: una gráfica por campaña (la cantidad en barras y, abajo, lo que costó cada una)
+      const ult=R.slice(-8);
+      const evo=(t,k,kc,lab,labc)=>{ const S=ult.map(r=>r.metricas[k]==null?null:Number(r.metricas[k])); if(S.filter(x=>x!=null).length<2) return '';
+        const mx=Math.max(...S.filter(x=>x!=null),1);
+        return `<div class="box e5"><div class="h5"><b>${esc(t)}</b><small>${esc(lab)} por semana${kc?' · abajo, '+esc(labc)+' en '+(ESX()?XP().trim():'pesos'):''}</small></div>
+          <div class="bars5">${ult.map((r,i)=>{ const v=S[i], c=kc&&r.metricas[kc]!=null?Number(r.metricas[kc]):null;
+            return `<div class="${i===ult.length-1?'ul':''}"><span class="v">${v==null?'':nf(v)}</span><i style="height:${v==null?0:Math.max(6,Math.round(v*100/mx))}%"></i><span class="f">${fCorta(r.hasta)}</span>${kc?`<span class="c">${c==null?'—':nf(c,ESX()?2:0)}</span>`:''}</div>`; }).join('')}</div></div>`; };
+      const E=[seg?evo('Seguidores en Instagram','ig_followers_nuevos','ig_costo_follower','Seguidores nuevos','el costo por seguidor'):evo('Instagram','ig_followers_nuevos',null,'Seguidores nuevos'),
+        evo('Mensajes','msj_mensajes','msj_costo_mensaje','Conversaciones','el costo por conversación'),
+        evo('Ventas','vta_ventas','vta_costo_venta','Ventas','el costo por venta'),
+        evo('Entradas','tk_tickets','tk_costo_ticket','Entradas vendidas','el costo por entrada'),
+        evo('Tráfico a la web','frm_visitas','frm_costo_visita','Visitas','el costo por visita'),
+        evo('Total de seguidores','ig_followers_total',null,'Seguidores en Instagram al cierre')].join('');
+      const CJ=(CTA&&CTA.conjuntos)||[];
+      rep=`<div class="tt" style="margin-top:4px"><h2>Cómo vienen, semana a semana</h2>${per?`<span class="pill">${I('cal')}${per}</span>`:''}</div>
+        ${E||`<div class="box"><div class="vacio">Las gráficas aparecen cuando haya al menos dos reportes.</div></div>`}
+        ${bloqueDetalle()}
+        ${CJ.length?`<div class="tt"><h2>Públicos de los anuncios</h2></div>
+          <div class="box">${CJ.map(z=>`<div class="row"><span class="tile ${z.resultado==='ventas'?'':'c'}">${I(z.resultado==='ventas'?'bolsa':'gente')}</span><span class="tx"><b>${esc(z.nombre)}</b><small>${nf(z.resultados)} ${esc(z.resultado||'resultados')} · ${plata(z.diaria)} por día</small></span><span class="costo"><b>${z.costo!=null?plata(z.costo):'—'}</b><small>${esc(z.por||'')}</small></span></div>`).join('')}</div>`:''}`;
+    }
+    return `<h1>Métricas</h1><div class="seg"><button data-subm="reporte" class="${SUBM==='reporte'?'on':''}">Reporte</button><button data-subm="datos" class="${SUBM==='datos'?'on':''}">Métricas completas</button></div>${rep}`;
+  }
+
   // 17/11: estado de la cuenta publicitaria en Inicio (clave para Agus): activa, campañas, inversión diaria, saldo y cuándo se cobra
   function bloqueCuenta(){ if(!CTA||!CTA.hay) return '';
     const DS=['dom','lun','mar','mié','jue','vie','sáb'], fch=f=>{ const x=new Date(String(f).slice(0,10)+'T12:00:00'); return DS[x.getDay()]+' '+x.getDate()+' '+MES[x.getMonth()]; };
@@ -807,7 +911,7 @@
     const OR={anuncio:'Anuncios',ig:'Instagram',fb:'Facebook',meta:'Instagram / Facebook',busc:'Google y buscadores',wa:'WhatsApp',yt:'YouTube',x:'X',semilla:'Semilla',otro:'Otras páginas',directo:'Directo o link guardado'};
     const fila=(t,n,tot)=>`<div class="row"><span class="tx"><b>${esc(t)}</b><span class="pb"><i style="width:${Math.max(3,Math.round(n*100/Math.max(1,tot)))}%"></i></span></span><span class="costo"><b>${nf(n)}</b>${tot?`<small>${nf(n*100/tot,0)}%</small>`:''}</span></div>`;
     return USOD.map(V=>{ const dp=V.semana_ant?Math.round((V.semana-V.semana_ant)*100/V.semana_ant):null, mx=Math.max(1,...V.dias.map(x=>x.n)), C=V.conv||{}, K=V.calor;
-      const conv=[['InitiateCheckout','Inscripciones iniciadas'],['Purchase','Inscripciones confirmadas'],['Contact','Consultas por WhatsApp']].map(([k,t])=>`<div class="dt"><b>${nf(C[k]||0)}</b><small>${t}</small></div>`).join('');
+      const conv=[[C.InitiateCheckout,'Inscripciones iniciadas'],[C.Purchase,'Inscripciones confirmadas'],[(V.clics||{}).wa,'Consultas por WhatsApp']].map(([n,t])=>`<div class="dt"><b>${nf(n||0)}</b><small>${t}</small></div>`).join('');
       return `<div class="tt"><h2>${esc(V.titulo||V.web)}</h2><span class="pill">Aparte</span></div>
       <div class="box ig"><div class="k"><span class="tile c">${I('web')}</span>Visitas a la página${dp!=null?`<span class="estado" style="${dp<0?'background:var(--rosa);color:var(--vino)':''}">${I(dp<0?'baja':'sube')} ${dp>0?'+':''}${dp}% vs. semana anterior</span>`:''}</div>
         <div class="big">${nf(V.semana)}<small>en los últimos 7 días</small></div>
@@ -816,10 +920,10 @@
       ${(V.origen||[]).length?`<div class="sub2">De dónde llegan</div><div class="box">${V.origen.map(x=>fila(OR[x.o]||x.o,x.n,V.mes)).join('')}</div>`:''}
       <div class="sub2">Resultados · 30 días</div><div class="dgrid">${conv}</div>
       <p class="pie3" style="margin-top:8px">Desde el 07/12 cada resultado se manda también desde nuestro servidor a Meta, así se cuentan los de iPhone que el píxel solo no ve${V.conv_ios?` (${nf(V.conv_ios)} de iPhone este mes)`:''}.</p>
-      ${K?`<div class="sub2">Mapa de calor · celular</div><div class="box" style="padding:14px">
+      ${K?`<details class="dsp5"><summary>${I('web')}<span>Mapa de calor de la página</span>${I('chev')}</summary><div class="box" style="padding:14px"><p class="pie3" style="margin:0 0 8px"><b>Cómo se lee:</b> es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marrones marcan hasta dónde baja (por ejemplo, «Llega el 50%» = la mitad de las personas llegó hasta ahí).</p>
         <p class="pie3" style="margin:0 0 10px">${K.sesiones?`Con ${nf(K.sesiones)} visitas de celular de los últimos 30 días. Las manchas muestran dónde toca la gente (más rojo, más toques) y las líneas, hasta dónde baja: ${[75,50,25].filter(p=>K.llega&&K.llega[p]!=null).map(p=>`el ${p}% llega al ${nf(K.llega[p]*100,0)}% de la página`).join(', ')}.`:'Empezamos a medir el 07/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).'}</p>
         <div style="max-height:460px;overflow:auto;border-radius:12px;border:1px solid #ECE6DB"><img src="${esc(K.img)}" alt="Mapa de calor" style="width:100%;display:block"></div>
-        <div class="falt"><span>Actualizado ${esc(K.actualizado||'')}</span><a href="${esc(K.img)}" target="_blank" rel="noopener" style="white-space:nowrap;margin-left:10px">Abrir grande</a></div></div>`:''}`; }).join(''); }
+        <div class="falt"><span>Actualizado ${esc(K.actualizado||'')}</span><a href="${esc(K.img)}" target="_blank" rel="noopener" style="white-space:nowrap;margin-left:10px">Abrir grande</a></div></div></details>`:''}`; }).join(''); }
   const cap=s=>{ s=String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); };
 
   function scAnalisis(){
