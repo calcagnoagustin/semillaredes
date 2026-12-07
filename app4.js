@@ -319,7 +319,7 @@
   `;
 
   // ---------- estado ----------
-  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, STK=null;
+  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null;
   const CLASES=[['Modelo de negocio','maletin',[['HE8pjQ0pbV8','Presentación de la Formación'],['1IWynYu2gRI','Tu arte como negocio digital'],['sgggTfqdWjk','Pensá un producto como artista'],['t711FU0w5yk','Ordená tus objetivos y próximos pasos']]],
     ['Comunicación','burbuja',[['84f7zYFQp3E','Excel de negocio: ingresos y gastos'],['8iI_anZtXpQ','Comunicá tu identidad'],['oo9d7a-02xw','Mostrá tu producto para que conecte'],['SN7WmmLunLY','Contenidos sostenibles']]],
     ['Publicidad','megafono',[['ozn7ch2Ui3k','Campaña de lanzamiento: Spotify, Meta y YouTube'],['tv8hQXAMwKc','Configurá Ads Manager y Business Manager'],['Ec_YHoGOq34','Conseguí más seguidores'],['8ANApErBj2M','Campañas de productos'],['OsvHvTZlTk0','Métricas y proyectiva']]]];
@@ -535,6 +535,7 @@
       const paises=M.R.slice().reverse().map(r=>r.metricas.ig_paises).find(x=>x&&x.length), ciudades=M.R.slice().reverse().map(r=>r.metricas.ig_ciudades||r.metricas.ig_ciudades_camp).find(x=>x&&x.length);
       rep=`${CARD}${resumenMes()}${curvasIG()}${panelPeriodo()}${bloqueCampanas('graf')}
         ${bloqueWeb()}
+        ${bloqueDetalle()}
         <div class="tt"><h2>Todos los números</h2></div>
         ${grupos.map(([t,ic,c,f])=>{ const x=tiles(f); return x?`<div class="sub2">${t}</div><div class="dgrid">${x}</div>`:''; }).join('')}
         ${M.R.length>=2?`<p class="pie3" style="margin-top:10px">Las barras muestran cada métrica en los últimos ${Math.min(8,M.R.length)} reportes; la última, en azul, es la de este período.</p>`:''}
@@ -801,6 +802,24 @@
       ${(V.paises||[]).length?`<div class="sub2">Desde qué país</div><div class="box">${V.paises.map(x=>fila(PA[x.p]||x.p,x.n,V.mes)).join('')}</div>`:''}
       <div class="sub2">Consultas desde tus webs · 30 días</div>
       ${cons.length?`<div class="dgrid">${cons.map(([t,n])=>`<div class="dt"><b>${nf(n)}</b><small>Toques a ${CL[t]||t}</small></div>`).join('')}</div>`:`<div class="box"><div class="vacio">Todavía nadie tocó WhatsApp, mail o Instagram desde tus webs este mes.</div></div>`}`; }
+  // 07/12: webs que van aparte (ej. el Instructorado de Piku): visitas, de dónde llegan, conversiones (también por servidor) y mapa de calor
+  function bloqueDetalle(){ if(!USOD||!USOD.length) return '';
+    const OR={anuncio:'Anuncios',ig:'Instagram',fb:'Facebook',meta:'Instagram / Facebook',busc:'Google y buscadores',wa:'WhatsApp',yt:'YouTube',x:'X',semilla:'Semilla',otro:'Otras páginas',directo:'Directo o link guardado'};
+    const fila=(t,n,tot)=>`<div class="row"><span class="tx"><b>${esc(t)}</b><span class="pb"><i style="width:${Math.max(3,Math.round(n*100/Math.max(1,tot)))}%"></i></span></span><span class="costo"><b>${nf(n)}</b>${tot?`<small>${nf(n*100/tot,0)}%</small>`:''}</span></div>`;
+    return USOD.map(V=>{ const dp=V.semana_ant?Math.round((V.semana-V.semana_ant)*100/V.semana_ant):null, mx=Math.max(1,...V.dias.map(x=>x.n)), C=V.conv||{}, K=V.calor;
+      const conv=[['InitiateCheckout','Inscripciones iniciadas'],['Purchase','Inscripciones confirmadas'],['Contact','Consultas por WhatsApp']].map(([k,t])=>`<div class="dt"><b>${nf(C[k]||0)}</b><small>${t}</small></div>`).join('');
+      return `<div class="tt"><h2>${esc(V.titulo||V.web)}</h2><span class="pill">Aparte</span></div>
+      <div class="box ig"><div class="k"><span class="tile c">${I('web')}</span>Visitas a la página${dp!=null?`<span class="estado" style="${dp<0?'background:var(--rosa);color:var(--vino)':''}">${I(dp<0?'baja':'sube')} ${dp>0?'+':''}${dp}% vs. semana anterior</span>`:''}</div>
+        <div class="big">${nf(V.semana)}<small>en los últimos 7 días</small></div>
+        <div class="bars mini">${V.dias.map(x=>`<div><i style="height:${x.n?Math.max(8,Math.round(x.n*100/mx)):3}%;${x.n?'':'background:#ECE6DB'}"></i></div>`).join('')}</div>
+        <div class="falt"><span>Últimos 14 días · ${nf(V.mes)} visitas en 30 días</span>${V.url?`<a href="${esc(V.url)}" target="_blank" rel="noopener" style="white-space:nowrap;margin-left:10px">Ver página</a>`:''}</div></div>
+      ${(V.origen||[]).length?`<div class="sub2">De dónde llegan</div><div class="box">${V.origen.map(x=>fila(OR[x.o]||x.o,x.n,V.mes)).join('')}</div>`:''}
+      <div class="sub2">Resultados · 30 días</div><div class="dgrid">${conv}</div>
+      <p class="pie3" style="margin-top:8px">Desde el 07/12 cada resultado se manda también desde nuestro servidor a Meta, así se cuentan los de iPhone que el píxel solo no ve${V.conv_ios?` (${nf(V.conv_ios)} de iPhone este mes)`:''}.</p>
+      ${K?`<div class="sub2">Mapa de calor · celular</div><div class="box" style="padding:14px">
+        <p class="pie3" style="margin:0 0 10px">${K.sesiones?`Con ${nf(K.sesiones)} visitas de celular de los últimos 30 días. Las manchas muestran dónde toca la gente (más rojo, más toques) y las líneas, hasta dónde baja: ${[75,50,25].filter(p=>K.llega&&K.llega[p]!=null).map(p=>`el ${p}% llega al ${nf(K.llega[p]*100,0)}% de la página`).join(', ')}.`:'Empezamos a medir el 07/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).'}</p>
+        <div style="max-height:460px;overflow:auto;border-radius:12px;border:1px solid #ECE6DB"><img src="${esc(K.img)}" alt="Mapa de calor" style="width:100%;display:block"></div>
+        <div class="falt"><span>Actualizado ${esc(K.actualizado||'')}</span><a href="${esc(K.img)}" target="_blank" rel="noopener" style="white-space:nowrap;margin-left:10px">Abrir grande</a></div></div>`:''}`; }).join(''); }
   const cap=s=>{ s=String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); };
 
   function scAnalisis(){
@@ -1080,7 +1099,7 @@
       fetch(W+'/estado?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ WEBS=((j&&j.webs)||[]).filter(w=>!w.externa); }).catch(()=>{}),
       rpc('sub_notifs_get',{p_slug:slug,p_k:tok}).then(j=>{ NOT=(j&&j.notifs)||[]; }).catch(()=>{}),
       fetch(W+'/stock?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ STK=j; }).catch(()=>{}),
-      fetch(W+'/uso?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ USOW=j&&j.web; }).catch(()=>{}),
+      fetch(W+'/uso?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ USOW=j&&j.web; USOD=(j&&j.detalle)||[]; }).catch(()=>{}),
       cargarFechas()
     ]).then(pintar);
   }
