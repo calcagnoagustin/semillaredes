@@ -159,11 +159,11 @@ footer a{color:inherit}
 <meta name="twitter:image" content="https://semillaredes.com/mariamartacrespolanding/img/og.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "jobTitle": "Artista visual", "name": "María Marta Crespo", "url": "https://semillaredes.com/mariamartacrespolanding/", "description": "Hay una obra para tu espacio. Obras originales de arte abstracto en técnica mixta, pintadas a mano por María Marta Crespo. Contacto directo con la artista y envíos al país y al exterior.", "image": "https://semillaredes.com/mariamartacrespolanding/img/og.jpg", "sameAs": ["https://www.instagram.com/mariamartacrespo.art", "https://www.youtube.com/@mariamartacrespoarte"]}</script>
 <!-- /seo-semilla -->
-<!-- Meta Pixel María Marta Crespo (08/12/2026): PageView, ViewContent y Contact al tocar WhatsApp -->
+<!-- Meta Pixel María Marta Crespo (08/12/2026): PageView, ViewContent y Contact + InitiateCheckout al tocar WhatsApp (la consulta es el inicio de la compra) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1444521254336265');fbq('track','PageView');fbq('track','ViewContent',{content_name:document.title});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof fbq!=='function')return;if(/wa\.me\/|api\.whatsapp\.com|whatsapp:/i.test(a.getAttribute('href')||'')){fbq('track','Contact',{content_name:document.title});}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof fbq!=='function')return;if(/wa\.me\/|api\.whatsapp\.com|whatsapp:/i.test(a.getAttribute('href')||'')){fbq('track','Contact',{content_name:document.title});fbq('track','InitiateCheckout',{content_name:document.title});}},true);
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1444521254336265&ev=PageView&noscript=1"/></noscript>
 </head>
