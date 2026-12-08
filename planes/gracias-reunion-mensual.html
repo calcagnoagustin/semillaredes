@@ -18,7 +18,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JXRH3E28FF');</script>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','953367820005998');fbq('track','PageView');fbq('track','Subscribe',{content_name:'reunion_mensual',value:90000,currency:'ARS'});
+fbq('init','953367820005998');fbq('track','PageView');
 </script>
 <style>
 :root{--bg:#F8F0E2;--paper:#FBF6EC;--navy:#16215A;--red:#D8434F;--red-dark:#BF3440;--rose-soft:#F6D5D2;--rose-bg:#F8E3DE;--olive:#7B7C2E;--olive-soft:#E4E0BE;--olive-bg:#EFEAD7;--text:#2B2B33;--muted:#5A5862;--line:#E6DCCB}
@@ -99,17 +99,21 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <script>
 (function(){
   var FN='https://fdrxsjphlvvwwknnrjtx.supabase.co/functions/v1/plan-pago',PLAN='reunion_mensual',REU=1,TZ='America/Argentina/Buenos_Aires';
+  /* 08/12 (Agus): la venta de un plan se le avisa a Meta como COMPRA (antes solo "suscripción", y sin verificar el pago): una sola vez por reserva y recién con el pago confirmado */
+  function px(ev,o,id){try{if(typeof fbq==='function')fbq('track',ev,o,id?{eventID:id}:undefined)}catch(_){}}
+  function compra(ref,usd){var k='plan_compra_'+ref,ya=false;try{ya=localStorage.getItem(k)}catch(_){}if(ya)return;var o={content_name:PLAN,content_type:'product',value:usd?65:90000,currency:usd?'USD':'ARS'};px('Purchase',o,'plan-'+ref);px('Subscribe',o,'plansub-'+ref);try{localStorage.setItem(k,'1')}catch(_){}}
   var q=new URLSearchParams(location.search),ref=q.get('ref')||'';
   try{ref=ref||localStorage.getItem('plan_ref_'+PLAN)||''}catch(_){}
   var pre=q.get('preapproval_id')||'',$=function(i){return document.getElementById(i)};
   var TZU='';try{TZU=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
   function fmt(iso){var t=new Date(iso).toLocaleString('es-AR',{timeZone:q.get('pp')?(TZU||TZ):TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' hs';return t.charAt(0).toUpperCase()+t.slice(1)}
   function calendario(){if(!REU)return;$('agenda').classList.remove('oculto');var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s)}
-  if(!ref){if(REU){calendario();$('est').classList.add('oculto')}else{$('est-t').textContent='Tu plan quedó activo';$('est-p').textContent='Te escribimos por WhatsApp para arrancar con tu pauta.'}return}
+  if(!ref){px('Subscribe',{content_name:PLAN,value:90000,currency:'ARS'});if(REU){calendario();$('est').classList.add('oculto')}else{$('est-t').textContent='Tu plan quedó activo';$('est-p').textContent='Te escribimos por WhatsApp para arrancar con tu pauta.'}return}
   var n=0;
   function ver(){
     fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'estado',ref:ref,preapproval_id:pre})}).then(function(r){return r.json()}).then(function(j){
       if(j.activa){
+        compra(ref,!!q.get('pp'));
         try{localStorage.removeItem('plan_ref_'+PLAN)}catch(_){}
         if(j.turno&&j.turno_confirmado){$('est-t').textContent='Tu reunión quedó agendada';$('est-f').textContent=fmt(j.turno);$('est-f').classList.remove('oculto');$('est-p').textContent='Te llega la invitación con el link de Zoom a tu email.'}
         else if(j.problema_turno){$('est-t').textContent='Tu plan quedó activo';$('est-p').textContent='No pudimos reservar el horario que elegiste. Elegí otro acá abajo, por favor.';calendario()}

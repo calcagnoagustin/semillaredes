@@ -387,6 +387,7 @@
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
       ${hero}
       ${bloqueCuenta()}
+      ${bloqueVentasSemilla()}
       ${bloqueEntradas()}
       ${bloqueReservas()}
       ${bloqueWishlist()}
@@ -756,6 +757,30 @@
         ${P.length?`<div class="pub"><div class="sub2">Por país</div>${P.map(fila).join('')}</div>`:`<div class="pie4" style="margin-top:12px">Esa semana no hay detalle por país.</div>`}
         ${evo}
         <div class="pie4">Wishlists según Steam${m.stm_wishlist_bajas?` (${nf(m.stm_wishlist_bajas)} ${m.stm_wishlist_bajas===1?'baja':'bajas'} en la semana)`:''}. El costo total es toda la inversión de la semana dividida todas las wishlists; el de cada país, lo invertido en ese país dividido sus wishlists.${cp.length?' Campaña activa en '+cp.map(c=>PN[c]||c).join(', ')+'.':''}</div></div>`; }
+  /* 08/12 (Agus, Semilla): ventas reales de la página propia (auditorías y planes) cruzadas con lo que Meta le atribuye a la campaña de venta. Lo arma ventas_semilla.py en la VM. */
+  function bloqueVentasSemilla(){
+    const k=((D&&D.campanas)||[]).find(z=>(z.metricas||{}).tipo==='ventas_semilla'); if(!k) return '';
+    const M=k.metricas, MS=M.meses||[], V=(M.ventas||[]).slice().reverse(), CJ=M.conjuntos||[], O=M.otras_meta||[];
+    const fdm=x=>x?String(x).slice(8,10)+'/'+String(x).slice(5,7):'', us=v=>v==null?'—':'USD '+nf(v,v<100?2:0), pl=(v,mo)=>mo==='USD'?'USD '+nf(v,0):'$ '+nf(v,0);
+    const mes=m=>{ const nom=cap(MES[Number(m.mes.slice(5,7))-1]||m.mes), fac=[m.ars?'$ '+nf(m.ars,0):'',m.usd?'USD '+nf(m.usd,0):''].filter(Boolean).join(' + ')||'—';
+      return `<div class="pub" style="margin-top:0"><div class="sub2">${esc(nom)}</div><div class="dgrid c2">
+        <div class="dt hi"><b>${nf(m.ventas)}</b><small>${m.ventas===1?'Venta cobrada':'Ventas cobradas'}</small></div>
+        <div class="dt hi"><b>${fac}</b><small>Facturado</small></div>
+        <div class="dt"><b>${us(m.gasto)}</b><small>Invertido en la campaña</small></div>
+        <div class="dt"><b>${us(m.costo_venta)}</b><small>Costo por venta (todas)</small></div>
+        <div class="dt"><b>${nf(m.atribuidas)}</b><small>Ventas que Meta le atribuye a los anuncios</small></div>
+        <div class="dt"><b>${m.roas!=null?nf(m.roas,2)+'x':'—'}</b><small>Retorno: facturado ÷ invertido</small></div></div></div>`; };
+    const fila=v=>`<div class="row" style="align-items:flex-start"><span class="tx"><b>${esc(v.producto)}${v.nombre?' · '+esc(v.nombre):''}</b>
+        <small>${fdm(v.f)} · ${esc(v.medio)}</small>
+        <small>${v.atribuida?'Meta la atribuye a: '+esc(v.conjunto||'la campaña'):(v.tipo==='plan'?'Meta no la registró como compra (corregido el 08/12)':(v.con_clic?'Vino de un clic en un anuncio, pero Meta no la atribuyó':'Sin rastro de anuncio: orgánica o link directo'))}</small></span>
+        <span class="costo"><b>${pl(v.monto,v.moneda)}</b>${v.atribuida?'<small><span class="estado" style="padding:2px 8px;font-size:12px">Anuncios</span></small>':''}</span></div>`;
+    const cj=c=>`<div class="row"><span class="tx"><b>${esc(c.nombre)}</b><small>${c.activo?'Activo':'Pausado'} · ${us(c.gasto)} invertidos · ${nf(c.checkouts)} ${c.checkouts===1?'inicio de pago':'inicios de pago'}</small></span><span class="costo"><b>${nf(c.compras)}</b><small>${c.compras===1?'venta':'ventas'}</small></span></div>`;
+    return `<div class="tt"><h2>Ventas</h2></div><div class="box cmp4"><div class="c1"><span class="tile">${I('bolsa')}</span><span class="tx"><b>Ventas de Semilla</b><small>Auditorías y planes cobrados · campaña ${esc(M.campana||'')}</small></span><span class="estado ${M.estado==='activa'?'':'mal'}"><i class="led"></i>${M.estado==='activa'?'Activa':'Pausada'}</span></div>
+      ${MS.slice().reverse().map(mes).join('')}
+      <div class="pub"><div class="sub2">Venta por venta</div>${V.length?V.map(fila).join(''):'<div class="vacio">Todavía no hay ventas.</div>'}</div>
+      ${O.length?`<p class="gn" style="padding:0 16px">Meta cuenta además ${O.length===1?'una compra':nf(O.length)+' compras'} (${O.map(o=>fdm(o.f)).join(', ')}) que no ${O.length===1?'está':'están'} entre las ventas de la página propia: ${O.length===1?'sería':'serían'} de Tiendup.</p>`:''}
+      ${CJ.length?`<details><summary>Qué público vende ${I('chev')}</summary><div class="pub" style="margin-top:0">${CJ.map(cj).join('')}</div></details>`:''}
+      <div class="pie4">Ventas cobradas por Mercado Pago y PayPal en semillaredes.com, desde el ${fdm(M.desde)}. No incluye Tiendup.${M.fx?' Pesos pasados a dólares al oficial ($ '+nf(M.fx,0)+').':''}${M.actualizado_txt?' Actualizado el '+esc(M.actualizado_txt)+' hs.':''}</div></div>`; }
   function bloqueCruce(){
     const L=((D&&D.campanas)||[]).filter(k=>(k.metricas||{}).tipo==='cruce'&&(k.metricas.campanas||[]).length); if(!L.length) return '';
     const fdm=x=>x?String(x).slice(8,10)+'/'+String(x).slice(5,7):'';
