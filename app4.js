@@ -798,6 +798,13 @@
         if(cc&&!ventas){ const inv=tiles[2]; tiles.length=0;
           const vis=cc.u7?Number(cc.u7.visitas)||0:0, sg=cc.u7?Number(cc.u7.seguidores)||0:0;   // 08/12 (Agus): invertido, seguidores, costo por seguidor y tasa de conversión de cada campaña
           tiles.push(inv,[cc.u7&&cc.u7.costo!=null?pl(cc.u7.costo):'—','Costo por seguidor (7 días)',1],[nf(sg),'Seguidores nuevos (7 días)'],[vis>0?(sg/vis*100).toFixed(1).replace('.',',')+'%':'—','Tasa de conversión (seguidores ÷ visitas al perfil)']); } }
+      let CUR='';   // 08/12 (Agus): curvas semanales de seguidores, costo por seguidor y tasa de conversión, debajo de cada campaña
+      { const CXb=(((D&&D.campanas)||[]).find(z=>(z.metricas||{}).tipo==='cruce')||{}).metricas, ccb=CXb&&(CXb.campanas||[]).find(c=>c.nombre===k.nombre);
+        if(ccb&&!ventas&&(CXb.dias||[]).length){ const W={};
+          CXb.dias.forEach(z=>{ const d=new Date(z.f+'T12:00:00'); d.setDate(d.getDate()+(7-d.getDay())%7); const kk=d.toISOString().slice(0,10), w=W[kk]||(W[kk]=[kk,0,0,0]); const q=z[ccb.clave]||{}; w[1]+=Number(q.seg_est)||0; w[2]+=Number(q.usd)||0; w[3]+=Number(q.visitas)||0; });
+          const P=Object.values(W).sort((a,b)=>a[0]<b[0]?-1:1);
+          if(P.length>1){ const sg=P.map(w=>Math.round(w[1])), co=P.map(w=>w[1]>=0.5?Number((w[2]/w[1]).toFixed(2)):null), ta=P.map(w=>w[3]>0?Number((w[1]/w[3]*100).toFixed(1)):null);
+            CUR=`<p class="gt">Seguidores nuevos por semana</p>${graf(P,sg,'#2F7A4F',x=>nf(x))}<p class="gt">Costo por seguidor por semana</p>${graf(P,co,'#7A1F3A',x=>pl(x,2))}<p class="gt">Tasa de conversión por semana</p>${graf(P,ta,'#1E2350',x=>nf(x,1)+'%')}<p class="gn">Cada punto es una semana; abajo, el domingo en que cierra (la última puede estar en curso). Seguidores estimados por visitas al perfil.</p>`; } } }
       // gráfica: ventas = acumulado diario; resto = por día (≤31 días) o por semana
       let G='';
       if(ventas&&(M.serie||[]).length>1){ const S=M.serie; G=`<p class="gt">Ventas acumuladas</p>${graf(S,S.map(z=>z[1]),'#2F7A4F',x=>nf(x))}<p class="gt">Costo por venta acumulado</p>${graf(S,S.map(z=>z[1]?z[2]/z[1]:null),'#7A1F3A',x=>nf(x,2))}<p class="gn">Al cierre de cada día, desde el inicio de la campaña.</p>`; }
@@ -810,6 +817,7 @@
       if(modo==='graf') return G?`<div class="box cmp4"><div class="c1"><span class="tile">${I(ventas?'bolsa':'megafono')}</span><span class="tx"><b>${esc(k.nombre)}</b><small>Desde el ${fdm(M.desde)}${M.desde&&M.desde.slice(0,4)!==String(new Date().getFullYear())?'/'+M.desde.slice(2,4):''}</small></span></div><div style="padding:0 16px 14px">${G}</div></div>`:'';
       return `<div class="box cmp4"><div class="c1"><span class="tile">${I(ventas?'bolsa':'megafono')}</span><span class="tx"><b>${esc(k.nombre)}</b><small>${M.etiqueta?esc(M.etiqueta)+' · ':''}${SM?`Última semana · del ${fdm(SM.desde)} al ${fdm(SM.hasta)}`:`Desde el ${fdm(M.desde)}${M.desde&&M.desde.slice(0,4)!==String(new Date().getFullYear())?'/'+M.desde.slice(2,4):''}`}</small></span><span class="estado"><i class="led"></i>Activa</span></div>
         <div class="dgrid c2">${tiles.map(([v,l,hi])=>`<div class="dt ${hi?'hi':''}"><b>${v}</b><small>${esc(l)}</small></div>`).join('')}</div>
+        ${CUR}
         ${CJ.length?`<div class="pub"><div class="sub2">${CJ.length===1?'Público activo':'Públicos activos ('+CJ.length+')'}</div>${CJ.map(c=>`<div class="row"><span class="tx"><b>${esc(c.nombre)}</b><small>${nf(c.res7||0)} ${esc(RES)} con ${pl(c.inv7!=null?c.inv7:0)}${c.diaria!=null?' · '+pl(c.diaria)+' por día':''}</small></span><span class="costo"><b>${c.costo7!=null?pl(c.costo7):'—'}</b><small>por ${esc(RES1)}</small></span></div>`).join('')}</div>`:''}
         ${G?`<button class="lk" data-ir="metricas" style="margin:4px 16px 0">Ver la evolución en Métricas ${I('chev')}</button>`:''}
         <div class="pie4">${SM?'Últimos 7 días según Meta':'Acumulado de toda la campaña según Meta'}${M.actualizado_txt?' · actualizado el '+esc(M.actualizado_txt)+' hs':''}</div></div>`; };
