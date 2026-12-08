@@ -387,6 +387,7 @@
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
       ${hero}
       ${bloqueCuenta()}
+      ${bloquePendientesSemilla()}
       ${bloqueVentasSemilla()}
       ${bloqueEntradas()}
       ${bloqueReservas()}
@@ -781,6 +782,28 @@
       ${O.length?`<p class="gn" style="padding:0 16px">Meta cuenta además ${O.length===1?'una compra':nf(O.length)+' compras'} (${O.map(o=>fdm(o.f)).join(', ')}) que no ${O.length===1?'está':'están'} entre las ventas de la página propia: ${O.length===1?'sería':'serían'} de Tiendup.</p>`:''}
       ${CJ.length?`<details><summary>Qué público vende ${I('chev')}</summary><div class="pub" style="margin-top:0">${CJ.map(cj).join('')}</div></details>`:''}
       <div class="pie4">Ventas cobradas por Mercado Pago y PayPal en semillaredes.com, desde el ${fdm(M.desde)}. No incluye Tiendup.${M.fx?' Pesos pasados a dólares al oficial ($ '+nf(M.fx,0)+').':''}${M.actualizado_txt?' Actualizado el '+esc(M.actualizado_txt)+' hs.':''}</div></div>`; }
+  /* 08/12 (Agus, Semilla): gente para escribirle por WhatsApp: reservó la Auditoría y no pagó, o dejó el WhatsApp y no eligió horario. Datos en vivo (rpc semilla_pendientes). */
+  let PEN=null;
+  function bloquePendientesSemilla(){
+    if(slug!=='semilla-redes') return '';
+    if(PEN===null){ PEN={cargando:1}; rpc('semilla_pendientes',{p_slug:slug,p_k:tok}).then(d=>{ PEN=d&&d.ok?d:{pendientes:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ PEN={pendientes:[]}; }); return ''; }
+    const L=PEN.pendientes||[]; if(!L.length) return '';
+    const fdm=x=>{ const d=new Date(x); return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
+    const nom=x=>String(x.nombre||'').trim().split(/\s+/)[0].replace(/^(.)(.*)$/,(m,a,b)=>a.toUpperCase()+b.toLowerCase());
+    const msg=x=>x.tipo==='reserva'?`Hola ${nom(x)}, soy Agus de Semilla Redes. Vi que reservaste un horario para la Auditoría y no llegó a completarse el pago. ¿Te ayudo con algo o te guardo otro horario?`
+      :`Hola ${nom(x)}, soy Agus de Semilla Redes. Vi que estuviste por reservar una Auditoría y no llegaste a elegir horario. ¿Te ayudo con algo?`;
+    const fila=x=>{ const ya=!!x.contactado_en;
+      return `<div class="row" style="align-items:flex-start${ya?';opacity:.55':''}"><span class="tx"><b>${esc(x.nombre||'')}</b>
+        <small>${x.tipo==='reserva'?'Reservó horario y no pagó':'Dejó el WhatsApp y no eligió horario'} · ${fdm(x.creado_en)}${x.de_anuncio?' · vino de un anuncio':''}${x.exterior?' · exterior':''}</small>
+        <small>${ya?'Le escribiste el '+fdm(x.contactado_en):'+'+esc(x.telefono)}</small></span>
+        <span class="costo">${ya?`<button class="lk" data-penno="${x.tipo}|${x.id}" style="font-size:12px">Desmarcar</button>`:`<a class="bt" data-pen="${x.tipo}|${x.id}" href="https://wa.me/${encodeURIComponent(x.telefono)}?text=${encodeURIComponent(msg(x))}" target="_blank" rel="noopener" style="white-space:nowrap;height:40px;padding:0 14px;font-size:14px">Escribirle</a>`}</span></div>`; };
+    const falta=L.filter(x=>!x.contactado_en).length;
+    return `<div class="tt"><h2>Para escribirles</h2></div><div class="box cmp4"><div class="c1"><span class="tile">${I('gente')}</span><span class="tx"><b>${falta?nf(falta)+(falta===1?' persona sin contactar':' personas sin contactar'):'Todos contactados'}</b><small>Interesados en la Auditoría que no terminaron</small></span></div>
+      <div class="pub" style="margin-top:0">${L.map(fila).join('')}</div>
+      <div class="pie4">Al tocar «Escribirle» se abre tu WhatsApp con el mensaje listo y queda marcado como escrito. Últimos 45 días.</div></div>`; }
+  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-pen],[data-penno]'); if(!a) return;
+    const no=a.hasAttribute('data-penno'), [t,id]=(a.dataset.pen||a.dataset.penno).split('|'); if(no) e.preventDefault();
+    rpc('semilla_pendiente_marcar',{p_slug:slug,p_k:tok,p_tipo:t,p_id:id,p_escrito:!no}).then(()=>rpc('semilla_pendientes',{p_slug:slug,p_k:tok})).then(d=>{ if(d&&d.ok){ PEN=d; if(TAB==='inicio') pintar(); } }).catch(()=>{}); });
   function bloqueCruce(){
     const L=((D&&D.campanas)||[]).filter(k=>(k.metricas||{}).tipo==='cruce'&&(k.metricas.campanas||[]).length); if(!L.length) return '';
     const fdm=x=>x?String(x).slice(8,10)+'/'+String(x).slice(5,7):'';
