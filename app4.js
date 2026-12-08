@@ -515,11 +515,15 @@
     const hace=d=>Date.now()/1000-d*86400, deIG=r=>r.w==='instagram'||r.w==='anuncio', W=R.filter(r=>r.t==='wa');   // 08/12: WhatsApp desde la página vs. desde Instagram (link de la bio/historias)
     const pag7=W.filter(r=>!deIG(r)&&r.ts>=hace(7)).length, pag30=W.filter(r=>!deIG(r)).length, ig7=W.filter(r=>deIG(r)&&r.ts>=hace(7)).length, ig30=W.filter(r=>deIG(r)).length, hayIG=!!((D.cliente||{}).wa_ig)||ig30>0;
     const DS=['dom','lun','mar','mié','jue','vie','sáb'], fh=ts=>{ const d=new Date(ts*1000); return DS[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' hs'; };
-    return `<div class="c5"><div class="h"><span class="tile c">${I('chat')}</span><b>Mensajes por WhatsApp</b></div>
-      <div class="n"><span class="v">${nf(pag7+ig7)}</span><span class="l">consultas por WhatsApp en 7 días</span></div>
-      <div class="m"><div><b>${nf(pag7)}</b><small>desde la página · 7 días</small></div><div><b>${nf(ig7)}</b><small>desde Instagram · 7 días</small></div><div><b>${nf(pag30)} / ${nf(ig30)}</b><small>página / Instagram · 30 días</small></div></div>
+    // 08/12 (Agus): toda web reporta lo básico, visitas y mensajes; si tiene varias páginas, cuáles se visitaron más
+    const otros7=R.filter(r=>r.t!=='wa'&&r.ts>=hace(7)).length, dv=V.semana_ant?Math.round((V.semana-V.semana_ant)*100/V.semana_ant):null;
+    const top=(V.webs||[]).length>1?(V.webs||[]).slice(0,4):[], mxw=Math.max(1,...top.map(z=>z.n));
+    return `<div class="c5"><div class="h"><span class="tile c">${I('web')}</span><b>Tu web</b><span class="vivo"><i></i>Online</span></div>
+      <div class="n"><span class="v">${nf(V.semana||0)}</span><span class="l">visitas en 7 días</span>${dv?`<span class="d5 ${dv>0?'':'mal'}">${dv>0?'+':''}${dv}%</span>`:''}</div>
+      <div class="m"><div><b>${nf(pag7+ig7)}</b><small>mensajes por WhatsApp · 7 días${hayIG?` (${nf(pag7)} de la página, ${nf(ig7)} de Instagram)`:''}</small></div>${otros7?`<div><b>${nf(otros7)}</b><small>otros contactos (mail, Instagram, etc.)</small></div>`:''}<div><b>${nf(V.mes||0)} / ${nf(pag30+ig30)}</b><small>visitas / mensajes · 30 días</small></div></div>
+      ${top.length?`<div class="sub2" style="margin:12px 2px 4px">Páginas más visitadas · 30 días</div>${top.map(z=>`<div class="row"><span class="tx"><b>${esc(z.titulo)}</b><span class="pb"><i style="width:${Math.max(3,Math.round(z.n*100/mxw))}%"></i></span></span><span class="costo"><b>${nf(z.n)}</b></span></div>`).join('')}`:''}
       ${R.length?`<details class="dsp5" style="margin-top:12px"><summary>${I('lista')}<span>Ver cada consulta (${R.length})</span>${I('chev')}</summary><div class="box">${R.map(r=>`<div class="row"><span class="tile ${r.t==='wa'?'':'c'}">${I(r.t==='wa'?'chat':'camara')}</span><span class="tx"><b>${esc(CN[r.t]||r.t)} · ${deIG(r)?(r.w==='anuncio'?'desde un anuncio':'desde Instagram'):'desde la página'}</b><small>${fh(r.ts)}${!deIG(r)&&WEBS.length>1&&r.web?' · '+esc(r.web):''}</small></span></div>`).join('')}</div></details>`:`<p class="sin">Todavía nadie tocó WhatsApp desde la página este mes.</p>`}
-      <p class="sin">Cuenta cada vez que alguien toca WhatsApp en la página o en el link de WhatsApp de Instagram (bio, historias). El mensaje te llega a tu WhatsApp: los de Instagram dicen «te escribo desde Instagram».</p></div>`; }
+      <p class="sin">Mensajes = cada vez que alguien toca WhatsApp en la web${hayIG?' o en el link de WhatsApp de Instagram':''}. El mensaje te llega a tu WhatsApp.</p></div>`; }
   function scMetricasViejo(){   /* 07/12: reemplazada por la versión concreta de abajo */
     const M=metricas(), tj=TJ&&TJ.hay?TJ:null;
     const per=tj?rango(tj.desde,tj.hasta):rango(M.desde,M.hasta);
@@ -607,7 +611,23 @@
       m:[[$(N('tk_costo_ticket')),'por entrada','tk_costo_ticket',1],[$(N('tk_inversion')),'invertido','tk_inversion',1],[N('tk_roas')!=null?nf(N('tk_roas'),2)+'x':'—','retorno de lo invertido','tk_roas']]});
     if(N('frm_visitas')!=null) C.push({t:'Tráfico a la web',ic:'web',big:[N('frm_visitas'),'visitas a la web','frm_visitas'],
       m:[[$(N('frm_costo_visita'),ESX()?2:0),'por visita','frm_costo_visita',1],[$(N('frm_inversion')),'invertido','frm_inversion',1]]});
-    ((D&&D.campanas)||[]).filter(k=>{ const x=k.metricas||{}; return x.tipo==='destacada'&&x.estado==='activa'&&k.codigo!=='spam-seguidores'; }).forEach(k=>{ const x=k.metricas||{}, S=x.ventas==null&&x.sem?x.sem:x, RES=String(x.resultado||'resultados');
+    // 08/12 (Agus): cada campaña que corrió en el período tiene que estar, con sus números (las que no tienen tarjeta propia van acá)
+    const CAMPS=Array.isArray(U.camps)?U.camps:null, nn=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+    const DEST=((D&&D.campanas)||[]).filter(k=>{ const x=k.metricas||{}; return x.tipo==='destacada'&&x.estado==='activa'&&k.codigo!=='spam-seguidores'; });
+    const dNom=new Set(DEST.map(k=>nn((k.metricas||{}).nombre||k.nombre)));
+    const MON=c=>c&&c.moneda?(c.moneda==='USD'?'USD ':c.moneda==='EUR'?'€ ':'$ '):((ESX()?XP():'$ '));
+    const $c=(c,v,d)=>v==null?'—':MON(c)+nf(v,d!=null?d:(MON(c)!=='$ '?(v<100?2:0):0));
+    const ICR={ventas:'bolsa',conversaciones:'chat',registros:'lista',contactos:'chat','visitas a la web':'web',clics:'web','visitas al perfil':'camara',interacciones:'megafono',reproducciones:'musica'};
+    const sing=r=>({ventas:'venta',conversaciones:'conversación',registros:'registro',contactos:'contacto','visitas a la web':'visita',clics:'clic','visitas al perfil':'visita al perfil',interacciones:'interacción',reproducciones:'reproducción','personas alcanzadas':'persona alcanzada'}[r]||r);
+    if(CAMPS){
+      // la tarjeta de seguidores dice de qué campaña sale
+      const sg=CAMPS.filter(c=>c.clave==='ig'); if(sg.length===1&&C[0]&&C[0].ic==='camara'&&!C[0].sin) C[0].sub=sg[0].nombre+(sg[0].estado==='activa'?'':' · pausada');
+      CAMPS.filter(c=>!c.clave&&!dNom.has(nn(c.nombre))).forEach(c=>C.push({t:c.nombre,ic:ICR[c.resultado]||'megafono',estado:c.estado,sub:c.cuenta||'',
+        big:[c.resultados,c.resultado],
+        m:[[$c(c,c.costo,MON(c)!=='$ '?2:0),'por '+sing(c.resultado)],[$c(c,c.inversion),'invertido'],
+           c.roas!=null?[nf(c.roas,2)+'x','retorno de lo invertido']:[nf(c.alcance),'personas alcanzadas']]}));
+    }
+    DEST.forEach(k=>{ const x=k.metricas||{}, S=x.ventas==null&&x.sem?x.sem:x, RES=String(x.resultado||'resultados');
       C.push(x.ventas!=null?{t:x.nombre||k.nombre||'Campaña',ic:'bolsa',big:[Number(x.ventas),'ventas'],m:[[$(x.costo_venta),'por venta'],[$(x.inversion),'invertido'],[x.roas!=null?nf(x.roas,2)+'x':'—','retorno']]}
         :{t:x.nombre||k.nombre||'Campaña',ic:'megafono',big:[Number(S.visitas),RES],m:[[$(S.costo_visita,ESX()?2:0),'por '+RES.replace(/s(\s|$)/,'$1')],[$(S.inversion),'invertido']]}); });
     { const O=[]; const sp=N('sp_oyentes_perfil')!=null?N('sp_oyentes_perfil'):N('sp_oyentes');
@@ -616,11 +636,12 @@
       if(N('yt_views')!=null) O.push([nf(N('yt_views')),'vistas en YouTube','yt_views']);
       if(N('fb_nuevos')!=null) O.push([nf(N('fb_nuevos')),'seguidores nuevos en Facebook','fb_nuevos']);
       if(O.length) C.push({t:'Otras redes',ic:'musica',otras:1,big:null,m:O}); }
-    const tarjeta=c=>`<div class="c5"><div class="h"><span class="tile">${I(c.ic)}</span><b>${esc(c.t)}</b>${c.sin||c.otras?'':'<span class="vivo"><i></i>Activa</span>'}</div>
+    const tarjeta=c=>`<div class="c5"><div class="h"><span class="tile">${I(c.ic)}</span><b>${esc(c.t)}${c.sub?`<small style="display:block;font-weight:400;opacity:.65;font-size:12px;margin-top:2px">${esc(c.sub)}</small>`:''}</b>${c.sin||c.otras?'':(c.estado==='pausada'?'<span class="vivo" style="opacity:.6">Pausada</span>':'<span class="vivo"><i></i>Activa</span>')}</div>
       ${c.big?`<div class="n"><span class="v">${c.big[0]==null?'—':nf(c.big[0])}</span><span class="l">${esc(c.big[1])}</span>${c.big[2]?dlt(c.big[2]):''}</div>`:''}
       <div class="m">${c.m.map(x=>`<div><b>${x[0]}</b><small>${esc(x[1])}</small>${x[2]?dlt(x[2],x[3]):''}</div>`).join('')}</div>
       ${c.sin?`<p class="sin">${esc(c.sin)}</p>`:''}</div>`;
-    const inv=['ig_inversion','msj_inversion','vta_inversion','tk_inversion','frm_inversion'].reduce((s,k)=>s+(N(k)||0),0);
+    const inv=CAMPS&&CAMPS.length?CAMPS.filter(c=>!c.moneda||MON(c)===((ESX()?XP():'$ '))).reduce((s,c)=>s+(Number(c.inversion)||0),0)
+      :['ig_inversion','msj_inversion','vta_inversion','tk_inversion','frm_inversion'].reduce((s,k)=>s+(N(k)||0),0);
     // ---- web aparte (ej. Instructorado): lo esencial en el reporte
     const webs=(USOD||[]).map(V=>{ const C2=V.conv||{}; return `<div class="c5"><div class="h"><span class="tile c">${I('web')}</span><b>${esc(V.titulo||V.web)}</b><span class="vivo"><i></i>Página</span></div>
       <div class="n"><span class="v">${nf(V.semana)}</span><span class="l">visitas en 7 días</span>${V.semana_ant?`<span class="d5 ${V.semana>=V.semana_ant?'':'mal'}">${V.semana>=V.semana_ant?'+':''}${Math.round((V.semana-V.semana_ant)*100/V.semana_ant)}%</span>`:''}</div>
@@ -655,7 +676,13 @@
         evo('Ventas','vta_ventas','vta_costo_venta','Ventas','el costo por venta'),
         evo('Entradas','tk_tickets','tk_costo_ticket','Entradas vendidas','el costo por entrada'),
         evo('Tráfico a la web','frm_visitas','frm_costo_visita','Visitas','el costo por visita'),
-        evo('Total de seguidores','ig_followers_total',null,'Seguidores en Instagram al cierre')].join('');
+        evo('Total de seguidores','ig_followers_total',null,'Seguidores en Instagram al cierre')].join('')
+        + (CAMPS||[]).filter(c=>!c.clave&&!dNom.has(nn(c.nombre))).map(c=>{ const S=ult.map(r=>{ const z=(r.metricas.camps||[]).find(y=>nn(y.nombre)===nn(c.nombre)); return z?z:null; });
+          if(S.filter(Boolean).length<2) return '';
+          const mx=Math.max(...S.map(z=>z?Number(z.resultados)||0:0),1);
+          return `<div class="box e5"><div class="h5"><b>${esc(c.nombre)}</b><small>${esc(cap(c.resultado))} por semana · abajo, el costo por ${esc(sing(c.resultado))}</small></div>
+            <div class="bars5">${ult.map((r,i)=>{ const z=S[i], v=z?Number(z.resultados):null;
+              return `<div class="${i===ult.length-1?'ul':''}"><span class="v">${v==null?'':nf(v)}</span><i style="height:${v==null?0:Math.max(6,Math.round(v*100/mx))}%"></i><span class="f">${fCorta(r.hasta)}</span><span class="c">${z&&z.costo!=null?nf(z.costo,MON(z)!=='$ '?2:0):'—'}</span></div>`; }).join('')}</div></div>`; }).join('');
       const CJ=(CTA&&CTA.conjuntos)||[];
       rep=`<div class="tt" style="margin-top:4px"><h2>Cómo vienen, semana a semana</h2>${per?`<span class="pill">${I('cal')}${per}</span>`:''}</div>
         ${E||`<div class="box"><div class="vacio">Las gráficas aparecen cuando haya al menos dos reportes.</div></div>`}
