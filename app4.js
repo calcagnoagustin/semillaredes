@@ -631,15 +631,17 @@
     DEST.forEach(k=>{ const x=k.metricas||{}, S=x.ventas==null&&x.sem?x.sem:x, RES=String(x.resultado||'resultados');
       C.push(x.ventas!=null?{t:x.nombre||k.nombre||'Campaña',ic:'bolsa',big:[Number(x.ventas),'ventas'],m:[[$(x.costo_venta),'por venta'],[$(x.inversion),'invertido'],[x.roas!=null?nf(x.roas,2)+'x':'—','retorno']]}
         :{t:x.nombre||k.nombre||'Campaña',ic:'megafono',big:[Number(S.visitas),RES],m:[[$(S.costo_visita,ESX()?2:0),'por '+RES.replace(/s(\s|$)/,'$1')],[$(S.inversion),'invertido']]}); });
-    { const O=[]; const sp=N('sp_oyentes_perfil')!=null?N('sp_oyentes_perfil'):N('sp_oyentes');
-      if(sp!=null) O.push([nf(sp),'oyentes mensuales en Spotify',U.sp_oyentes_perfil!=null?'sp_oyentes_perfil':'sp_oyentes']);
-      if(N('yt_subs_nuevos')!=null) O.push([nf(N('yt_subs_nuevos')),'suscriptores nuevos en YouTube','yt_subs_nuevos']);
-      if(N('yt_views')!=null) O.push([nf(N('yt_views')),'vistas en YouTube','yt_views']);
-      if(N('fb_nuevos')!=null) O.push([nf(N('fb_nuevos')),'seguidores nuevos en Facebook','fb_nuevos']);
-      if(O.length) C.push({t:'Otras redes',ic:'musica',otras:1,big:null,m:O}); }
+    // 08/12 (Agus): nada de "Otras redes": una tarjeta por plataforma (Spotify, YouTube, Facebook), solo las que tiene cada artista
+    { const spk=N('sp_oyentes_perfil')!=null?'sp_oyentes_perfil':'sp_oyentes', sp=N(spk);
+      if(sp!=null){ const m=[]; if(N('sp_followers')!=null) m.push([nf(N('sp_followers')),'seguidores en Spotify','sp_followers']); if(N('sp_streams')!=null) m.push([nf(N('sp_streams')),'reproducciones','sp_streams']);
+        C.push({t:'Spotify',ic:'musica',otras:1,big:[sp,'oyentes mensuales',spk],m}); }
+      const ytv=N('yt_views'), yts=N('yt_subs_nuevos');
+      if(ytv!=null||yts!=null){ const m=[]; if(ytv!=null&&yts!=null) m.push([nf(yts),'suscriptores nuevos','yt_subs_nuevos']); if(N('yt_subs')!=null) m.push([nf(N('yt_subs')),'suscriptores en total','yt_subs']);
+        C.push({t:'YouTube',ic:'play',otras:1,big:ytv!=null?[ytv,'vistas','yt_views']:[yts,'suscriptores nuevos','yt_subs_nuevos'],m}); }
+      if(N('fb_nuevos')!=null) C.push({t:'Facebook',ic:'gente',otras:1,big:[N('fb_nuevos'),'seguidores nuevos','fb_nuevos'],m:[]}); }
     const tarjeta=c=>`<div class="c5"><div class="h"><span class="tile">${I(c.ic)}</span><b>${esc(c.t)}${c.sub?`<small style="display:block;font-weight:400;opacity:.65;font-size:12px;margin-top:2px">${esc(c.sub)}</small>`:''}</b>${c.sin||c.otras?'':(c.estado==='pausada'?'<span class="vivo" style="opacity:.6">Pausada</span>':'<span class="vivo"><i></i>Activa</span>')}</div>
       ${c.big?`<div class="n"><span class="v">${c.big[0]==null?'—':nf(c.big[0])}</span><span class="l">${esc(c.big[1])}</span>${c.big[2]?dlt(c.big[2]):''}</div>`:''}
-      <div class="m">${c.m.map(x=>`<div><b>${x[0]}</b><small>${esc(x[1])}</small>${x[2]?dlt(x[2],x[3]):''}</div>`).join('')}</div>
+      ${c.m.length?`<div class="m">${c.m.map(x=>`<div><b>${x[0]}</b><small>${esc(x[1])}</small>${x[2]?dlt(x[2],x[3]):''}</div>`).join('')}</div>`:''}
       ${c.sin?`<p class="sin">${esc(c.sin)}</p>`:''}</div>`;
     const inv=CAMPS&&CAMPS.length?CAMPS.filter(c=>!c.moneda||MON(c)===((ESX()?XP():'$ '))).reduce((s,c)=>s+(Number(c.inversion)||0),0)
       :['ig_inversion','msj_inversion','vta_inversion','tk_inversion','frm_inversion'].reduce((s,k)=>s+(N(k)||0),0);
