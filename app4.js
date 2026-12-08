@@ -511,13 +511,15 @@
 
   // 08/12 (Agus): mensajes recibidos desde la página = toques a WhatsApp (e Instagram) en la web, con cada registro (día y hora)
   function msjWeb(){ const V=USOW; if(!V||!WEBS.length) return '';
-    const c7=V.clics7||{}, c30=V.clics||{}, R=V.registros||[], CN={wa:'WhatsApp',ig:'Instagram',mail:'Mail',tel:'Llamada',spotify:'Spotify',youtube:'YouTube',steam:'Steam',otro:'Otro'};
+    const R=V.registros||[], CN={wa:'WhatsApp',ig:'Instagram',mail:'Mail',tel:'Llamada',spotify:'Spotify',youtube:'YouTube',steam:'Steam',otro:'Otro'};
+    const hace=d=>Date.now()/1000-d*86400, deIG=r=>r.w==='instagram'||r.w==='anuncio', W=R.filter(r=>r.t==='wa');   // 08/12: WhatsApp desde la página vs. desde Instagram (link de la bio/historias)
+    const pag7=W.filter(r=>!deIG(r)&&r.ts>=hace(7)).length, pag30=W.filter(r=>!deIG(r)).length, ig7=W.filter(r=>deIG(r)&&r.ts>=hace(7)).length, ig30=W.filter(r=>deIG(r)).length, hayIG=!!((D.cliente||{}).wa_ig)||ig30>0;
     const DS=['dom','lun','mar','mié','jue','vie','sáb'], fh=ts=>{ const d=new Date(ts*1000); return DS[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' hs'; };
     return `<div class="c5"><div class="h"><span class="tile c">${I('chat')}</span><b>Mensajes recibidos desde la página</b></div>
-      <div class="n"><span class="v">${nf(c7.wa||0)}</span><span class="l">consultas por WhatsApp en 7 días</span></div>
-      <div class="m"><div><b>${nf(c30.wa||0)}</b><small>por WhatsApp en 30 días</small></div>${(c30.ig||0)?`<div><b>${nf(c30.ig)}</b><small>por Instagram en 30 días</small></div>`:''}<div><b>${nf(V.semana||0)}</b><small>visitas a la página en 7 días</small></div></div>
-      ${R.length?`<details class="dsp5" style="margin-top:12px"><summary>${I('lista')}<span>Ver cada consulta (${R.length})</span>${I('chev')}</summary><div class="box">${R.map(r=>`<div class="row"><span class="tile ${r.t==='wa'?'':'c'}">${I(r.t==='wa'?'chat':'camara')}</span><span class="tx"><b>${esc(CN[r.t]||r.t)}</b><small>${fh(r.ts)}${WEBS.length>1&&r.web?' · '+esc(r.web):''}</small></span></div>`).join('')}</div></details>`:`<p class="sin">Todavía nadie tocó WhatsApp desde la página este mes.</p>`}
-      <p class="sin">Cuenta cada vez que alguien toca el botón de WhatsApp de la página. El mensaje lo recibís en tu WhatsApp; acá ves cuándo pasó.</p></div>`; }
+      <div class="n"><span class="v">${nf(pag7+ig7)}</span><span class="l">consultas por WhatsApp en 7 días</span></div>
+      <div class="m"><div><b>${nf(pag7)}</b><small>desde la página · 7 días</small></div><div><b>${nf(ig7)}</b><small>desde Instagram · 7 días</small></div><div><b>${nf(pag30)} / ${nf(ig30)}</b><small>página / Instagram · 30 días</small></div></div>
+      ${R.length?`<details class="dsp5" style="margin-top:12px"><summary>${I('lista')}<span>Ver cada consulta (${R.length})</span>${I('chev')}</summary><div class="box">${R.map(r=>`<div class="row"><span class="tile ${r.t==='wa'?'':'c'}">${I(r.t==='wa'?'chat':'camara')}</span><span class="tx"><b>${esc(CN[r.t]||r.t)} · ${deIG(r)?(r.w==='anuncio'?'desde un anuncio':'desde Instagram'):'desde la página'}</b><small>${fh(r.ts)}${!deIG(r)&&WEBS.length>1&&r.web?' · '+esc(r.web):''}</small></span></div>`).join('')}</div></details>`:`<p class="sin">Todavía nadie tocó WhatsApp desde la página este mes.</p>`}
+      <p class="sin">Cuenta cada vez que alguien toca WhatsApp en la página o en el link de WhatsApp de Instagram (bio, historias). El mensaje te llega a tu WhatsApp: los de Instagram dicen «te escribo desde Instagram».</p></div>`; }
   function scMetricasViejo(){   /* 07/12: reemplazada por la versión concreta de abajo */
     const M=metricas(), tj=TJ&&TJ.hay?TJ:null;
     const per=tj?rango(tj.desde,tj.hasta):rango(M.desde,M.hasta);
