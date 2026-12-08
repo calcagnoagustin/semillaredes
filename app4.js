@@ -848,7 +848,11 @@
         ${G?`<button class="lk" data-ir="metricas" style="margin:4px 16px 0">Ver la evolución en Métricas ${I('chev')}</button>`:''}
         <div class="pie4">${SM?'Últimos 7 días según Meta':'Acumulado de toda la campaña según Meta'}${M.actualizado_txt?' · actualizado el '+esc(M.actualizado_txt)+' hs':''}</div></div>`; };
     if(modo==='graf'){ const X=L.map(una).filter(Boolean); return X.length?`<div class="tt"><h2>${X.length>1?'Evolución de tus campañas':'Evolución de tu campaña'}</h2></div>${X.join('<div style="height:12px"></div>')}`:''; }
-    return `<div class="tt"><h2>${L.length>1?'Tus campañas':'Tu campaña'}</h2></div>${L.map(una).join('<div style="height:12px"></div>')}`; }
+    // 08/12 (Agus): con varias campañas de seguidores, arriba va el TOTAL (si no, se lee la primera campaña como si fuera todo)
+    let TOT=''; { const U7=L.map(k=>((k.metricas||{}).seg||{}).u7).filter(Boolean);
+      if(U7.length>1){ const sg=U7.reduce((a,u)=>a+(Number(u.seguidores)||0),0), g=U7.reduce((a,u)=>a+(Number(u.gasto)||0),0), us=(((L[0]||{}).metricas||{}).moneda||SIM())==='USD';
+        TOT=`<div class="box" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span><b style="font-size:26px">${nf(sg)}</b> <small>seguidores nuevos en total · última semana</small></span><span style="text-align:right"><b>${sg?(us?'USD '+nf(g/sg,2):'$ '+nf(g/sg,0)):'—'}</b><br><small>por seguidor · ${U7.length} campañas</small></span></div><div style="height:12px"></div>`; } }
+    return `<div class="tt"><h2>${L.length>1?'Tus campañas':'Tu campaña'}</h2></div>${TOT}${L.map(una).join('<div style="height:12px"></div>')}`; }
   /* 17/11: ticketera (Berco). La VM lee las entradas por función cada martes; María marca los invitados en una página aparte. */
   function tkUlt(){ return Object.values((D.cliente||{}).ventas||{}).filter(x=>x&&x.tipo==='ticketera'&&Array.isArray(x.funciones)).sort((a,b)=>String(a.captura||a.actualizado)<String(b.captura||b.actualizado)?-1:1).pop()||null; }
   function scShows(){ return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Shows y entradas</h1>${tkBloque()||'<div class="box"><div class="vacio">Todavía no hay entradas para mostrar.</div></div>'}`; }
