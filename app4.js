@@ -615,6 +615,7 @@
     const CAMPS=Array.isArray(U.camps)?U.camps:null, nn=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
     const DEST=((D&&D.campanas)||[]).filter(k=>{ const x=k.metricas||{}; return x.tipo==='destacada'&&x.estado==='activa'&&k.codigo!=='spam-seguidores'; });
     const dNom=new Set(DEST.map(k=>nn((k.metricas||{}).nombre||k.nombre)));
+    if(CAMPS){ const cub=new Set(CAMPS.filter(c=>c.clave).map(c=>nn(c.nombre))); for(let i=DEST.length-1;i>=0;i--) if(cub.has(nn((DEST[i].metricas||{}).nombre||DEST[i].nombre))) DEST.splice(i,1); }   // 08/12: la de seguidores/mensajes ya tiene su tarjeta
     const MON=c=>c&&c.moneda?(c.moneda==='USD'?'USD ':c.moneda==='EUR'?'€ ':'$ '):((ESX()?XP():'$ '));
     const $c=(c,v,d)=>v==null?'—':MON(c)+nf(v,d!=null?d:(MON(c)!=='$ '?(v<100?2:0):0));
     const ICR={ventas:'bolsa',conversaciones:'chat',registros:'lista',contactos:'chat','visitas a la web':'web',clics:'web','visitas al perfil':'camara',interacciones:'megafono',reproducciones:'musica'};
