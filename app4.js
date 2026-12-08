@@ -795,8 +795,9 @@
         :ventas?[[nf(M.ventas),M.ventas===1?'Venta':'Ventas',1],[pl(M.costo_venta),'Costo por venta'],[pl(M.ingreso),'Facturado'],[M.roas!=null?nf(M.roas,2)+'x':'—','Retorno (ROAS)'],[pl(M.inversion,us?0:0),'Invertido'],[pl(M.diaria),'Inversión por día']]
         :[[nf(M.visitas),cap(RES),1],[pl(M.costo_visita),'Costo por '+RES1],[pl(M.inversion,us?0:0),'Invertido'],[nf(M.alcance),'Personas alcanzadas'],[pl(M.diaria),'Inversión por día'],[M.frecuencia?nf(M.frecuencia,1):'—','Veces que lo vio cada persona']];
       { const CX=(((D&&D.campanas)||[]).find(z=>(z.metricas||{}).tipo==='cruce')||{}).metricas, cc=CX&&(CX.campanas||[]).find(c=>c.nombre===k.nombre);   // 18/11 (Hernán): costo por seguidor de la campaña
-        if(cc&&!ventas){ const v=tiles[0], cv=tiles[1], inv=tiles[2], dia=tiles[4]; tiles.length=0;
-          tiles.push(v,[cc.u7&&cc.u7.costo!=null?pl(cc.u7.costo):'—','Costo por seguidor (7 días)',1],[nf(cc.u7?cc.u7.seguidores:0),'Seguidores nuevos (7 días)'],cv,inv,dia); } }
+        if(cc&&!ventas){ const inv=tiles[2]; tiles.length=0;
+          const vis=cc.u7?Number(cc.u7.visitas)||0:0, sg=cc.u7?Number(cc.u7.seguidores)||0:0;   // 08/12 (Agus): invertido, seguidores, costo por seguidor y tasa de conversión de cada campaña
+          tiles.push(inv,[cc.u7&&cc.u7.costo!=null?pl(cc.u7.costo):'—','Costo por seguidor (7 días)',1],[nf(sg),'Seguidores nuevos (7 días)'],[vis>0?(sg/vis*100).toFixed(1).replace('.',',')+'%':'—','Tasa de conversión (seguidores ÷ visitas al perfil)']); } }
       // gráfica: ventas = acumulado diario; resto = por día (≤31 días) o por semana
       let G='';
       if(ventas&&(M.serie||[]).length>1){ const S=M.serie; G=`<p class="gt">Ventas acumuladas</p>${graf(S,S.map(z=>z[1]),'#2F7A4F',x=>nf(x))}<p class="gt">Costo por venta acumulado</p>${graf(S,S.map(z=>z[1]?z[2]/z[1]:null),'#7A1F3A',x=>nf(x,2))}<p class="gn">Al cierre de cada día, desde el inicio de la campaña.</p>`; }
