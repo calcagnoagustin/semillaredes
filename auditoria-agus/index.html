@@ -399,10 +399,23 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
     <div id="pg-1">
       <h2 id="pg-t" data-e="57">Elegí día y horario</h2>
+      <!-- 08/12/2026 (Agus): primero nombre y WhatsApp, después las fechas, para poder escribirle a quien no termina la reserva -->
+      <form id="pg-0" novalidate>
+        <p class="p">Primero decime a dónde te escribo y te muestro los horarios libres.</p>
+        <label for="pg-ln">Nombre y apellido</label>
+        <input id="pg-ln" name="nombre" autocomplete="name" required maxlength="80"/>
+        <label for="pg-lw">WhatsApp</label>
+        <input id="pg-lw" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="Ej: 11 2345 6789 · desde otro país, con +código"/>
+        <button class="btn btn-red" type="submit" style="margin-top:14px">Ver días y horarios <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="err" id="pg-err0" aria-live="polite"></div>
+        <p class="p" style="margin-top:10px;font-size:12px">Te escribo solo por tu auditoría.</p>
+      </form>
+      <div id="pg-cal" class="oculto">
       <p class="p" data-e="58"><span id="pg-tzt">Horarios de Argentina.</span> Sesión de 1 hora por Zoom.</p>
       <div class="dias" id="pg-dias"><div class="cargando-cal">Cargando horarios…</div></div>
       <div class="horas" id="pg-horas"></div>
       <p class="p sin oculto" id="pg-sin" data-e="59">No hay horarios libres en estos días. Escribime por <a href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20una%20auditor%C3%ADa%20y%20no%20encuentro%20horario" target="_blank" rel="noopener" style="text-decoration:underline" data-e="60">WhatsApp</a> y lo coordinamos.</p>
+      </div>
     </div>
 
     <form id="pg-2" class="oculto" novalidate>
@@ -502,6 +515,24 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     verDia(orden[0]);
   }
   traer();
+
+  // 08/12/2026: nombre y WhatsApp antes de las fechas (queda guardado para poder escribirle si no termina)
+  var f0=document.getElementById('pg-0'),cal=document.getElementById('pg-cal'),lead=null,SBK='sb_publishable_kT7McM9Dt7xP44IlFotsLA_8-b8q_17';
+  try{lead=JSON.parse(localStorage.getItem('aud_lead')||'null')}catch(_){}
+  function verCal(){f0.classList.add('oculto');cal.classList.remove('oculto');if(lead){if(!f2.nombre.value)f2.nombre.value=lead.n||'';if(!f2.telefono.value)f2.telefono.value=lead.w||''}}
+  if(lead&&lead.n&&lead.w)verCal();
+  f0.addEventListener('submit',function(e){
+    e.preventDefault();var er=document.getElementById('pg-err0');er.textContent='';
+    var n=f0.nombre.value.trim(),tw=f0.telefono.value.trim();
+    if(!n){er.textContent='Falta tu nombre.';return}
+    if(tw.replace(/\D/g,'').length<(ext?8:10)){er.textContent=ext?'Revisá tu WhatsApp (con + y código de país).':'Revisá tu WhatsApp (con código de área, sin 0 ni 15).';return}
+    lead={n:n,w:tw};try{localStorage.setItem('aud_lead',JSON.stringify(lead))}catch(_){}
+    var fbc=ck('_fbc');if(!fbc&&utm.fbclid)fbc='fb.1.'+Date.now()+'.'+utm.fbclid;
+    try{fetch('https://fdrxsjphlvvwwknnrjtx.supabase.co/rest/v1/rpc/auditoria_lead_guardar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SBK,'Authorization':'Bearer '+SBK},
+      body:JSON.stringify({p_nombre:n,p_telefono:tw,p_exterior:!!ext,p_pais:TZU,p_fbp:ck('_fbp'),p_fbc:fbc,p_utm:utm,p_origen:location.href})}).catch(function(){})}catch(_){}
+    if(typeof fbq==='function'){fbq('track','Lead',{content_name:'Auditoría con Agus'});fbq('trackCustom','DejoWhatsApp')}
+    verCal();
+  });
 
   function abrir(e){if(e)e.preventDefault();m.classList.add('on');paso(reserva?3:(elegido?2:1));if(typeof fbq==='function')fbq('trackCustom','AbrirPago')}
   function cerrar(){m.classList.remove('on');
