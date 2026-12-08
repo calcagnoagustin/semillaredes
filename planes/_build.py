@@ -11,31 +11,35 @@ PLANES = [
   dict(codigo="pro", nombre="Autogestión", precio="30.000", usd="22", mp="038c9cc0c3fb470db327538a5be236c4",
        para="Tu web y la app completa, a tu ritmo.", color="rose", reuniones=0, tag="App + tu web",
        items=[("si", "<b>La app completa de Semilla</b>: reporte semanal, métricas y tareas"),
-              ("si", "<b>Tu web</b>, que editás desde el celular"),
+              ("si", "<b>Hasta 4 landings activas</b> en tu dominio: tu web y páginas para cada lanzamiento o gira"),
               ("no", "Sin publicidad ni reuniones")]),
   dict(codigo="publicidad_viva", nombre="Publicidad Viva", precio="60.000", usd="45", mp="085082641e884adb85630ddd660471fd",
        para="Para que tu pauta nunca quede quieta.", color="olive", reuniones=0,
        items=[("si", "<b>1 cambio en tu pauta por mes</b>, hecho por el equipo de Semilla"),
               ("si", "Seguimiento de tus campañas en la app"),
-              ("no", "Sin reuniones ni campañas nuevas")]),
+              ("no", "Sin reuniones ni campañas nuevas"),
+              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
   dict(codigo="reunion_mensual", nombre="Reunión Mensual", precio="90.000", usd="65", mp="4a8278db20594bb6835b022f54113027",
        para="Una charla por mes para decidir y lanzar.", color="rose", reuniones=1,
        items=[("si", "<b>1 reunión 1:1 por mes</b> con Agus por Zoom"),
               ("si", "<b>2 cambios en tu pauta por mes</b>, hechos por el equipo de Semilla"),
               ("si", "<b>Lanzamos campañas nuevas</b>"),
-              ("si", "Seguimiento de tus campañas en la app")]),
+              ("si", "Seguimiento de tus campañas en la app"),
+              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
   dict(codigo="mentoria", nombre="Mentoría", precio="200.000", usd="130", mp="868d73391ef84f9b9a25ec06857e663e",
        para="Hacemos crecer lo que ya tenés, mes a mes.", color="olive", reuniones=4, destacado=True,
        items=[("si", "<b>4 reuniones 1:1 por mes</b> con Agus en la etapa inicial (90 a 180 días), después 2"),
               ("si", "<b>1 cambio en tu pauta por semana</b> y campañas nuevas"),
               ("si", "<b>Web personalizada</b>, playlists y seguimiento de tu proyecto"),
-              ("si", "Atención constante del equipo de Semilla")]),
+              ("si", "Atención constante del equipo de Semilla"),
+              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
   dict(codigo="setup_inicial", nombre="Setup", precio="350.000", usd="230", mp="66d66ef24caf441a84ae403cd8b77fec",
        para="Construimos tu infraestructura digital.", color="rose", reuniones=4,
        items=[("si", "<b>Armamos toda tu infraestructura</b>: píxel de Meta, pasarela de pagos, gestión de clientes y agenda"),
               ("si", "<b>4 reuniones 1:1 por mes</b> con Agus por Zoom"),
               ("si", "<b>Contenido para tus redes</b>, hecho por el equipo"),
-              ("si", "<b>1 cambio en tu pauta por semana</b> y campañas nuevas")]),
+              ("si", "<b>1 cambio en tu pauta por semana</b> y campañas nuevas"),
+              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
 ]
 
 LOGO = '<svg viewBox="0 0 44 44" fill="none"><g stroke="#D8434F" stroke-width="1.6"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7B8A32"/><g fill="#D8434F"><circle cx="4" cy="22" r="2.6"/><circle cx="40" cy="22" r="2.6"/><circle cx="22" cy="4" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="8" cy="8" r="2.6"/><circle cx="36" cy="36" r="2.6"/><circle cx="36" cy="8" r="2.6"/><circle cx="8" cy="36" r="2.6"/></g></svg>'
@@ -196,7 +200,7 @@ APP = '''
     <p class="eyebrow">Incluida en todos los planes</p>
     <h2>La app completa de Semilla</h2>
     <div class="app-g">
-      <div class="app-b"><span class="app-n">1</span><div><h3>Tu web</h3><p>Creá tu landing en minutos, conectada a todas tus redes y lanzamientos. Te damos el hosting y tu dominio propio, y la editás desde el celular.</p></div></div>
+      <div class="app-b"><span class="app-n">1</span><div><h3>Tu web y tus landings</h3><p>Creá tu web en minutos y una página para cada lanzamiento o gira, todo en tu dominio propio. Te damos el hosting y las editás desde el celular.</p></div></div>
       <div class="app-b"><span class="app-n">2</span><div><h3>Reporte semanal y métricas</h3><p>Todas las semanas, tu reporte en la app y por WhatsApp, con qué hacer esa semana. Instagram, Spotify, YouTube, campañas y ventas en un solo lugar.</p></div></div>
       <div class="app-b"><span class="app-n">3</span><div><h3>Tareas y recordatorios</h3><p>Tareas y recordatorios personalizados para que tu proyecto no pierda impulso. Metas, agenda y SemillaIA para consultarle lo que necesites.</p></div></div>
       <div class="app-b"><span class="app-n">4</span><div><h3 class="h-pronto">Herramientas para crear <span class="pronto">Muy pronto</span></h3>
@@ -395,6 +399,7 @@ body = f"""
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Qué es el hosting de la página?</summary><p>Es el lugar donde vive tu web para que esté online. En todos los planes está incluido: no pagás nada aparte y nosotros nos ocupamos de que funcione.</p></details>
     <details><summary>¿Qué dominio me dan?</summary><p>Un dominio propio para tu proyecto, por ejemplo tunombre.com o tunombre.art. Lo registramos nosotros, lo conectamos a tu web y lo renovamos mientras tengas el plan.</p></details>
+    <details><summary>¿Qué es una landing activa?</summary><p>Es una página tuya que está online en tu dominio: tu web principal o una página para un lanzamiento o una gira (por ejemplo tunombre.com/nuevo-disco). En Autogestión podés tener hasta 4 al mismo tiempo; cuando una ya no te sirve, la borrás desde la app y armás otra. Desde Publicidad Viva son ilimitadas.</p></details>
     <details><summary>¿Qué cuenta como un cambio en la pauta?</summary><p>Sumar contenido nuevo a tus anuncios, cambiar la segmentación o corregir una campaña que no está rindiendo. 1 por mes en Publicidad Viva, 2 en Reunión Mensual y 1 por semana en Mentoría y Setup. Los cambios que no usás no se acumulan para el mes siguiente.</p></details>
     <details><summary>¿Puedo lanzar una campaña nueva?</summary><p>Las campañas nuevas están incluidas desde Reunión Mensual. Si tenés Publicidad Viva, podés reservar una auditoría individual con Agus (60.000) o pasarte a Reunión Mensual, que ya la incluye.</p></details>
     <details><summary>¿Mentoría o Setup?</summary><p>Si ya tenés todo armado, Mentoría: te acompañamos para hacer crecer lo que ya existe. Si hay que armarlo, Setup: construimos tu infraestructura (píxel, pagos, gestión de clientes, agenda, web y contenido) y después seguís con Mentoría.</p></details>
