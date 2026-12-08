@@ -794,17 +794,18 @@
       const tiles=SM?[[nf(SM.visitas),cap(RES),1],[SM.costo_visita!=null?pl(SM.costo_visita):'—','Costo por '+RES1],[pl(SM.inversion,us?2:0),'Invertido'],[nf(SM.alcance),'Personas alcanzadas'],[pl(M.diaria),'Inversión por día'],[SM.frecuencia?nf(SM.frecuencia,1):'—','Veces que lo vio cada persona']]
         :ventas?[[nf(M.ventas),M.ventas===1?'Venta':'Ventas',1],[pl(M.costo_venta),'Costo por venta'],[pl(M.ingreso),'Facturado'],[M.roas!=null?nf(M.roas,2)+'x':'—','Retorno (ROAS)'],[pl(M.inversion,us?0:0),'Invertido'],[pl(M.diaria),'Inversión por día']]
         :[[nf(M.visitas),cap(RES),1],[pl(M.costo_visita),'Costo por '+RES1],[pl(M.inversion,us?0:0),'Invertido'],[nf(M.alcance),'Personas alcanzadas'],[pl(M.diaria),'Inversión por día'],[M.frecuencia?nf(M.frecuencia,1):'—','Veces que lo vio cada persona']];
-      { const CX=(((D&&D.campanas)||[]).find(z=>(z.metricas||{}).tipo==='cruce')||{}).metricas, cc=CX&&(CX.campanas||[]).find(c=>c.nombre===k.nombre);   // 18/11 (Hernán): costo por seguidor de la campaña
-        if(cc&&!ventas){ const inv=tiles[2]; tiles.length=0;
+      { const CX=(((D&&D.campanas)||[]).find(z=>(z.metricas||{}).tipo==='cruce')||{}).metricas, cc=M.seg||(CX&&(CX.campanas||[]).find(c=>c.nombre===k.nombre));   // 18/11 (Hernán): costo por seguidor de la campaña · 08/12: M.seg = seguimientos reales de Meta por campaña
+        if(cc&&!ventas){ const inv=M.seg&&cc.u7?[pl(cc.u7.gasto,us?2:0),'Invertido']:tiles[2]; tiles.length=0;
           const vis=cc.u7?Number(cc.u7.visitas)||0:0, sg=cc.u7?Number(cc.u7.seguidores)||0:0;   // 08/12 (Agus): invertido, seguidores, costo por seguidor y tasa de conversión de cada campaña
-          tiles.push(inv,[cc.u7&&cc.u7.costo!=null?pl(cc.u7.costo):'—','Costo por seguidor (7 días)',1],[nf(sg),'Seguidores nuevos (7 días)'],[vis>0?(sg/vis*100).toFixed(1).replace('.',',')+'%':'—','Tasa de conversión (seguidores ÷ visitas al perfil)']); } }
+          tiles.push(inv,[nf(sg),'Seguidores nuevos',1],[cc.u7&&cc.u7.costo!=null?pl(cc.u7.costo):'—','Costo por seguidor',1],[vis>0?nf(sg/vis*100,1)+'%':'—','Tasa de conversión (seguidores ÷ visitas al perfil)']); } }
       let CUR='';   // 08/12 (Agus): curvas semanales de seguidores, costo por seguidor y tasa de conversión, debajo de cada campaña
       { const CXb=(((D&&D.campanas)||[]).find(z=>(z.metricas||{}).tipo==='cruce')||{}).metricas, ccb=CXb&&(CXb.campanas||[]).find(c=>c.nombre===k.nombre);
-        if(ccb&&!ventas&&(CXb.dias||[]).length){ const W={};
-          CXb.dias.forEach(z=>{ const d=new Date(z.f+'T12:00:00'); d.setDate(d.getDate()+(7-d.getDay())%7); const kk=d.toISOString().slice(0,10), w=W[kk]||(W[kk]=[kk,0,0,0]); const q=z[ccb.clave]||{}; w[1]+=Number(q.seg_est)||0; w[2]+=Number(q.usd)||0; w[3]+=Number(q.visitas)||0; });
-          const P=Object.values(W).sort((a,b)=>a[0]<b[0]?-1:1);
+        const DS=M.seg?(M.seg.dias||[]).map(z=>({f:z[0],g:z[1],s:z[2],v:z[3]})):(ccb?(CXb.dias||[]).map(z=>{ const q=z[ccb.clave]||{}; return {f:z.f,g:Number(q.usd)||0,s:Number(q.seg_est)||0,v:Number(q.visitas)||0}; }):[]);
+        if(!ventas&&DS.length){ const W={};
+          DS.forEach(z=>{ const d=new Date(z.f+'T12:00:00'); d.setDate(d.getDate()+(7-d.getDay())%7); const kk=d.toISOString().slice(0,10), w=W[kk]||(W[kk]=[kk,0,0,0]); w[1]+=z.s; w[2]+=z.g; w[3]+=z.v; });
+          const P=Object.values(W).sort((a,b)=>a[0]<b[0]?-1:1).slice(-12);
           if(P.length>1){ const sg=P.map(w=>Math.round(w[1])), co=P.map(w=>w[1]>=0.5?Number((w[2]/w[1]).toFixed(2)):null), ta=P.map(w=>w[3]>0?Number((w[1]/w[3]*100).toFixed(1)):null);
-            CUR=`<p class="gt">Seguidores nuevos por semana</p>${graf(P,sg,'#2F7A4F',x=>nf(x))}<p class="gt">Costo por seguidor por semana</p>${graf(P,co,'#7A1F3A',x=>pl(x,2))}<p class="gt">Tasa de conversión por semana</p>${graf(P,ta,'#1E2350',x=>nf(x,1)+'%')}<p class="gn">Cada punto es una semana; abajo, el domingo en que cierra (la última puede estar en curso). Seguidores estimados por visitas al perfil.</p>`; } } }
+            CUR=`<div style="padding:0 16px 6px"><p class="gt">Seguidores nuevos por semana</p>${graf(P,sg,'#2F7A4F',x=>nf(x))}<p class="gt">Costo por seguidor por semana</p>${graf(P,co,'#7A1F3A',x=>nf(x,us?2:0))}<p class="gt">Tasa de conversión por semana</p>${graf(P,ta,'#1E2350',x=>nf(x,1)+'%')}<p class="gn">Cada punto es una semana; abajo, el domingo en que cierra (la última puede estar en curso). ${M.seg?'Seguimientos de Instagram de cada campaña según Meta.':'Seguidores estimados por visitas al perfil.'}</p></div>`; } } }
       // gráfica: ventas = acumulado diario; resto = por día (≤31 días) o por semana
       let G='';
       if(ventas&&(M.serie||[]).length>1){ const S=M.serie; G=`<p class="gt">Ventas acumuladas</p>${graf(S,S.map(z=>z[1]),'#2F7A4F',x=>nf(x))}<p class="gt">Costo por venta acumulado</p>${graf(S,S.map(z=>z[1]?z[2]/z[1]:null),'#7A1F3A',x=>nf(x,2))}<p class="gn">Al cierre de cada día, desde el inicio de la campaña.</p>`; }
