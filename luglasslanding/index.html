@@ -209,6 +209,28 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.getElemen
 document.querySelectorAll('.rec').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.src;im.alt=b.getAttribute('aria-label');d.showModal();});});
 d.addEventListener('click',function(){d.close();});});
 </script>
+
+<style id="videos-css">
+.videos{text-align:center;padding-bottom:40px}
+.vids{display:grid;gap:34px;max-width:960px;margin:44px auto 0}
+.vid{margin:0}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;cursor:pointer;overflow:hidden;background:#000}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.yt:hover img{transform:scale(1.04)}
+.yt .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(230,227,234,.92);color:var(--noche)}
+.yt .pl svg{width:26px;height:26px;margin-left:3px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.vid figcaption{display:flex;flex-direction:column;gap:2px;margin-top:12px;text-align:left}
+.vid figcaption b{font-weight:400;font-size:17px;color:var(--plata)}
+.vid figcaption span{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ambar);font-weight:500}
+.vmas{margin-top:44px}
+.vmas .btn svg{width:18px;height:18px}
+@media(min-width:720px){.vids{grid-template-columns:1fr 1fr}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.dataset.t;b.replaceWith(f);});});});
+</script>
 </head>
 <body>
 
@@ -259,6 +281,13 @@ d.addEventListener('click',function(){d.close();});});
       </div>
     </div>
     <div class="spoti"><iframe title="Lu Glass en Spotify" src="https://open.spotify.com/embed/artist/7pwqvT1MD9zOUbJEtEy1IA?utm_source=generator&theme=0" height="420" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+  </div>
+</section>
+<section class="videos" id="videos" data-b="10">
+  <div class="wrap">
+    <h2 class="script">Videos</h2>
+    <div class="vids"><figure class="vid "><button class="yt" data-id="_5T2rYJGr1U" data-t="En la ribera de la noche plutónica" aria-label="Ver En la ribera de la noche plutónica"><img src="https://i.ytimg.com/vi/_5T2rYJGr1U/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>En la ribera de la noche plutónica</b><span>Disco completo</span></figcaption></figure><figure class="vid "><button class="yt" data-id="gXZEK14eXUs" data-t="El fin del verano" aria-label="Ver El fin del verano"><img src="https://i.ytimg.com/vi/gXZEK14eXUs/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>El fin del verano</b><span>Puddle Label</span></figcaption></figure><figure class="vid "><button class="yt" data-id="n_Q4wgUZbYA" data-t="Mina Loy" aria-label="Ver Mina Loy"><img src="https://i.ytimg.com/vi/n_Q4wgUZbYA/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Mina Loy</b><span>Puddle Label</span></figcaption></figure><figure class="vid "><button class="yt" data-id="eZpd5KgmlYg" data-t="Locus Amoenus" aria-label="Ver Locus Amoenus"><img src="https://i.ytimg.com/vi/eZpd5KgmlYg/hqdefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Locus Amoenus</b><span>En vivo en ION</span></figcaption></figure></div>
+    <div class="vmas"><a class="btn sec" href="https://www.youtube.com/@LucilaGlass" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>Canal de YouTube</a></div>
   </div>
 </section>
 <section class="popurri" id="recortes" data-b="9">
