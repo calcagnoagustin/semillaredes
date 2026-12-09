@@ -186,7 +186,7 @@ fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'C
 .st.ih small{color:#8a5a2b}.st.ih em{color:#4a444f}
 .st.ih:hover{transform:rotate(0) translateY(-3px)}
 .st.nts img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:6px;filter:saturate(.9)}
-.st.ps{transform:rotate(1deg);border-color:rgba(199,182,227,.45)}
+.st.pg{font:inherit;text-align:left;cursor:zoom-in;transform:rotate(1deg);background:#efece6;color:var(--noche);border:0}.st.pg small{color:#8a5a2b}.st.pg:hover{transform:rotate(0) translateY(-3px)}.st.pg b{font-size:clamp(30px,4vw,42px)}.st.pg img{width:100%;height:auto;margin-bottom:6px}
 .st.ps b{font-size:clamp(30px,4vw,42px);color:var(--lila)}
 .collage{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px -24px 0;padding:22px 24px 26px;scrollbar-width:none}.collage::-webkit-scrollbar{display:none}.desliza{margin:44px 0 0;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);text-align:right}
 .rec{position:relative;display:block;flex:0 0 76%;scroll-snap-align:center;margin:0;padding:8px 8px 10px;background:#efece6;border:0;border-radius:2px;cursor:zoom-in;break-inside:avoid;transform:rotate(var(--r));box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s}
@@ -202,11 +202,11 @@ fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'C
 .lb::backdrop{background:rgba(10,8,9,.92)}
 .lb img{max-width:94vw;max-height:90vh;width:auto;height:auto;display:block}
 .lb .x{position:fixed;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--plata);color:var(--noche);font-size:26px;line-height:44px;cursor:pointer}
-@media(min-width:860px){.dest{grid-template-columns:1.1fr .9fr 1fr;align-items:start}.collage{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px;overflow:visible;margin:56px 0 0;padding:0}.desliza{display:none}.citas{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+@media(min-width:860px){.dest{grid-template-columns:1.1fr .9fr 1fr;align-items:start}.collage{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin-left:auto!important;margin-right:auto!important;gap:34px 26px;overflow:visible;margin:56px 0 0;padding:0}.desliza{display:none}.citas{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:40px}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){var d=document.getElementById('lb');if(!d||!d.showModal)return;var im=d.querySelector('img');
-document.querySelectorAll('.rec').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.src;im.alt=b.getAttribute('aria-label');d.showModal();});});
+document.querySelectorAll('.rec,.rec-abre').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.src;im.alt=b.getAttribute('aria-label');d.showModal();});});
 d.addEventListener('click',function(){d.close();});});
 </script>
 
@@ -301,16 +301,15 @@ f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0'
       <a class="st nts" href="https://www.instagram.com/p/DaEVNSjDel8/" target="_blank" rel="noopener">
         <img src="img/nts.webp" alt="Tapa del mixtape Coming of age para NTS Radio" loading="lazy"><small>NTS Radio · Londres</small><span>Mixtape «Coming of age»: la música de sus cassettes de adolescencia</span>
       </a>
-      <a class="st ps" href="https://www.instagram.com/p/CkY37vOuw_6/" target="_blank" rel="noopener">
-        <small>Teatro Vorterix · 11/11</small><b>Primavera Sound</b><span>Primera edición en Buenos Aires, junto a Los Planetas</span>
-      </a>
+      <button class="st pg rec-abre" data-src="img/prensa2.webp" aria-label="Ver la nota de Página 12">
+        <img src="img/prensa2.webp" alt="Nota Desde el borde en Página/12" loading="lazy"><small>Suplemento Radar</small><b>Página 12</b><span>Nota de Federico Anzardi</span>
+      </button>
     </div>
-    <p class="desliza">Deslizá →</p><div class="collage"><button class="rec" style="--r:-2.2deg" data-src="img/prensa2.webp" aria-label="Ver recorte: Desde el borde"><img src="img/prensa2.webp" alt="Recorte de prensa: Desde el borde" loading="lazy"><span>Desde el borde</span></button><button class="rec" style="--r:1.6deg" data-src="img/prensa3.webp" aria-label="Ver recorte: Entrevista"><img src="img/prensa3.webp" alt="Recorte de prensa: Entrevista" loading="lazy"><span>Entrevista</span></button><button class="rec" style="--r:-1.1deg" data-src="img/prensa4.webp" aria-label="Ver recorte: Inevitables"><img src="img/prensa4.webp" alt="Recorte de prensa: Inevitables" loading="lazy"><span>Inevitables</span></button><button class="rec" style="--r:2.4deg" data-src="img/prensa6.webp" aria-label="Ver recorte: Indie Hoy"><img src="img/prensa6.webp" alt="Recorte de prensa: Indie Hoy" loading="lazy"><span>Indie Hoy</span></button><button class="rec" style="--r:-1.8deg" data-src="img/prensa5.webp" aria-label="Ver recorte: Primavera Sound"><img src="img/prensa5.webp" alt="Recorte de prensa: Primavera Sound" loading="lazy"><span>Primavera Sound</span></button><button class="rec" style="--r:1.2deg" data-src="img/prensa7.webp" aria-label="Ver recorte: Radio Dept. · Niceto"><img src="img/prensa7.webp" alt="Recorte de prensa: Radio Dept. · Niceto" loading="lazy"><span>Radio Dept. · Niceto</span></button><button class="rec" style="--r:-2.6deg" data-src="img/prensa8.webp" aria-label="Ver recorte: Top 5 artistas"><img src="img/prensa8.webp" alt="Recorte de prensa: Top 5 artistas" loading="lazy"><span>Top 5 artistas</span></button><button class="rec" style="--r:1.9deg" data-src="img/prensa10.webp" aria-label="Ver recorte: Maniac Mantu"><img src="img/prensa10.webp" alt="Recorte de prensa: Maniac Mantu" loading="lazy"><span>Maniac Mantu</span></button></div>
+    <p class="desliza">Deslizá →</p><div class="collage"><button class="rec" style="--r:1.6deg" data-src="img/prensa3.webp" aria-label="Ver recorte: Entrevista"><img src="img/prensa3.webp" alt="Recorte de prensa: Entrevista" loading="lazy"><span>Entrevista</span></button><button class="rec" style="--r:-1.1deg" data-src="img/prensa4.webp" aria-label="Ver recorte: Inevitables"><img src="img/prensa4.webp" alt="Recorte de prensa: Inevitables" loading="lazy"><span>Inevitables</span></button><button class="rec" style="--r:2.4deg" data-src="img/prensa6.webp" aria-label="Ver recorte: Indie Hoy"><img src="img/prensa6.webp" alt="Recorte de prensa: Indie Hoy" loading="lazy"><span>Indie Hoy</span></button><button class="rec" style="--r:-1.8deg" data-src="img/prensa5.webp" aria-label="Ver recorte: Primavera Sound"><img src="img/prensa5.webp" alt="Recorte de prensa: Primavera Sound" loading="lazy"><span>Primavera Sound</span></button><button class="rec" style="--r:1.2deg" data-src="img/prensa7.webp" aria-label="Ver recorte: Radio Dept. · Niceto"><img src="img/prensa7.webp" alt="Recorte de prensa: Radio Dept. · Niceto" loading="lazy"><span>Radio Dept. · Niceto</span></button><button class="rec" style="--r:-2.6deg" data-src="img/prensa8.webp" aria-label="Ver recorte: Top 5 artistas"><img src="img/prensa8.webp" alt="Recorte de prensa: Top 5 artistas" loading="lazy"><span>Top 5 artistas</span></button></div>
     <ul class="citas">
       <li>«Entre el dream-synth-pop brillante y el indie melancólico.»<cite><a href="https://www.unidiversidad.com.ar/en-la-ribera-de-la-noche-plutonica-el-nuevo-disco-de-lu-glass" target="_blank" rel="noopener">Unidiversidad</a></cite></li>
       <li>«Tan enigmática como absorbente.»<cite>Indie Hoy, sobre «Mina Loy»</cite></li>
       <li>Entre los 10 mejores discos argentinos del primer semestre<cite><a href="https://indiehoy.com/listas/10-mejores-discos-argentinos-2026-hasta-ahora/" target="_blank" rel="noopener">Indie Hoy</a></cite></li>
-      <li>Nota en Radar por Federico Anzardi<cite><a href="https://www.instagram.com/reel/DMqzrZDRGhY/" target="_blank" rel="noopener">Página/12</a></cite></li>
     </ul>
   </div>
   <dialog class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><img alt=""></dialog>
