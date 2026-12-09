@@ -341,7 +341,7 @@
   `;
 
   // ---------- estado ----------
-  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null;
+  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null;
   const CLASES=[['Modelo de negocio','maletin',[['HE8pjQ0pbV8','Presentación de la Formación'],['1IWynYu2gRI','Tu arte como negocio digital'],['sgggTfqdWjk','Pensá un producto como artista'],['t711FU0w5yk','Ordená tus objetivos y próximos pasos']]],
     ['Comunicación','burbuja',[['84f7zYFQp3E','Excel de negocio: ingresos y gastos'],['8iI_anZtXpQ','Comunicá tu identidad'],['oo9d7a-02xw','Mostrá tu producto para que conecte'],['SN7WmmLunLY','Contenidos sostenibles']]],
     ['Publicidad','megafono',[['ozn7ch2Ui3k','Campaña de lanzamiento: Spotify, Meta y YouTube'],['tv8hQXAMwKc','Configurá Ads Manager y Business Manager'],['Ec_YHoGOq34','Conseguí más seguidores'],['8ANApErBj2M','Campañas de productos'],['OsvHvTZlTk0','Métricas y proyectiva']]]];
@@ -387,6 +387,7 @@
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
       ${hero}
       ${bloqueCuenta()}
+      ${bloqueContactos()}
       ${bloquePendientesSemilla()}
       ${bloqueVentasSemilla()}
       ${bloqueEntradas()}
@@ -458,6 +459,12 @@
       if(!r||!r.ok){ q('#v4rer').textContent='No se pudo guardar. Probá de nuevo.'; return; }
       q('#v4rp').value=''; q('#v4rn').value=''; q('#v4rt').value=''; q('#v4rer').textContent='Reserva agregada ✓'; await recargar(); };
     const ob=new MutationObserver(()=>{ if(!document.body.contains(h)){ ob.disconnect(); if(TAB==='inicio') pintar(); } }); ob.observe(h.parentNode,{childList:true}); }
+  // 09/12 (Agus): los contactos que deja la gente en el formulario de la web (mail/WhatsApp), con link para verlos en Excel
+  function bloqueContactos(){ if(!CONT||!CONT.hay) return '';
+    const u=CONT.ultimo?String(CONT.ultimo):'', fu=u?u.slice(8,10)+'/'+u.slice(5,7)+' · '+u.slice(11,16)+' hs':'—';
+    return `<div class="tt"><h2>Contactos de tu web</h2>${CONT.hoy?`<span class="pill">+${nf(CONT.hoy)} hoy</span>`:''}</div>
+      <div class="dgrid"><div class="dt"><b>${nf(CONT.n||0)}</b><small>${CONT.n===1?'persona dejó su contacto':'personas dejaron su contacto'}</small></div><div class="dt"><b>${fu}</b><small>El último</small></div></div>
+      <a class="bt" href="${W}/contactos.xlsx?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download style="width:100%;margin-top:10px;height:48px;justify-content:center">${I('bajar')}Ver los contactos en Excel</a>`; }
   function bloqueEntradas(){   // 24/11 (Agus): costo por entrada "posta" = invertido / entradas vendidas en la ticketera (sin invitados)
     const LR=(D.reportes||[]).filter(r=>r.metricas&&r.metricas.tk_tickets!=null).sort((x,y)=>x.hasta<y.hasta?-1:1).pop(); if(!LR) return '';
     const m=LR.metricas, us=ESX(), din=v=>v==null?'—':(us?XP():'$ ')+nf(Number(v),us||Number(v)<100?2:0), f=x=>{ const d=new Date(String(x).slice(0,10)+'T12:00:00'); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
@@ -1307,6 +1314,7 @@
       fetch(W+'/estado?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ WEBS=((j&&j.webs)||[]).filter(w=>!w.externa); }).catch(()=>{}),
       rpc('sub_notifs_get',{p_slug:slug,p_k:tok}).then(j=>{ NOT=(j&&j.notifs)||[]; }).catch(()=>{}),
       fetch(W+'/stock?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ STK=j; }).catch(()=>{}),
+      fetch(W+'/contactos?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONT=j; }).catch(()=>{}),
       fetch(W+'/uso?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ USOW=j&&j.web; USOD=(j&&j.detalle)||[]; }).catch(()=>{}),
       cargarFechas()
     ]).then(pintar);
