@@ -460,7 +460,30 @@
       q('#v4rp').value=''; q('#v4rn').value=''; q('#v4rt').value=''; q('#v4rer').textContent='Reserva agregada ✓'; await recargar(); };
     const ob=new MutationObserver(()=>{ if(!document.body.contains(h)){ ob.disconnect(); if(TAB==='inicio') pintar(); } }); ob.observe(h.parentNode,{childList:true}); }
   // 09/12 (Agus): los contactos que deja la gente en el formulario de la web (mail/WhatsApp), con link para verlos en Excel
-  function bloqueContactos(){ if(!CONT||!CONT.hay) return '';
+  /* 09/12 (Agus): contactos que deja la gente en el formulario de la web (web_contactos), como «Para escribirles»: lista con Escribirle / Desmarcar */
+  let CW=null;
+  function bloqueContactos(){
+    if(CW===null){ CW={cargando:1}; rpc('sub_contactos_get',{p_slug:slug,p_k:tok}).then(d=>{ CW=d&&d.ok?d:{contactos:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ CW={contactos:[]}; }); return ''; }
+    const L=CW.contactos||[];
+    if(!L.length) return bloqueContactosViejo();
+    const fdm=x=>{ const d=new Date(x); return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
+    const nom=x=>String(x.nombre||'').trim().split(/\s+/)[0].replace(/^(.)(.*)$/,(m,a,b)=>a.toUpperCase()+b.toLowerCase());
+    const yo=String(((D&&D.cliente)||{}).nombre||'').trim();
+    const tel=x=>{ let t=String(x.whatsapp||'').replace(/\D/g,''); if(!t) return ''; if(t.length<=10) t='549'+t.replace(/^0/,''); return t; };
+    const msg=x=>`Hola ${nom(x)}${yo?', soy '+yo:''}. Vi que dejaste tus datos en mi web para enterarte de los conciertos. ¡Gracias! Te aviso apenas haya una fecha${x.ciudad?' en '+String(x.ciudad).trim():''}.`;
+    const fila=x=>{ const ya=!!x.contactado_en, t=tel(x), href=t?`https://wa.me/${t}?text=${encodeURIComponent(msg(x))}`:(x.email?`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Gracias por dejar tus datos')}&body=${encodeURIComponent(msg(x))}`:'');
+      return `<div class="row" style="align-items:flex-start${ya?';opacity:.55':''}"><span class="tx"><b>${esc(x.nombre||'')}</b>
+        <small>Dejó sus datos en tu web · ${fdm(x.fecha)}${x.ciudad?' · '+esc(x.ciudad):''}</small>
+        <small>${ya?'Le escribiste el '+fdm(x.contactado_en):esc(x.whatsapp?'+'+String(x.whatsapp).replace(/^\+/,''):(x.email||''))}</small></span>
+        <span class="costo">${ya?`<button class="lk" data-cwno="${x.id}" style="font-size:12px">Desmarcar</button>`:(href?`<a class="bt" data-cw="${x.id}" href="${href}" target="_blank" rel="noopener" style="white-space:nowrap;height:40px;padding:0 14px;font-size:14px">Escribirle</a>`:'')}</span></div>`; };
+    const falta=L.filter(x=>!x.contactado_en).length;
+    return `<div class="tt"><h2>Para escribirles</h2>${CONT&&CONT.hoy?`<span class="pill">+${nf(CONT.hoy)} hoy</span>`:''}</div><div class="box cmp4"><div class="c1"><span class="tile">${I('gente')}</span><span class="tx"><b>${falta?nf(falta)+(falta===1?' persona sin contactar':' personas sin contactar'):'Todos contactados'}</b><small>Dejaron sus datos en tu web para enterarse de tus fechas</small></span></div>
+      <div class="pub" style="margin-top:0">${L.map(fila).join('')}</div>
+      <div class="pie4">Al tocar «Escribirle» se abre tu WhatsApp con el mensaje listo y queda marcado como escrito. <a href="${W}/contactos.xlsx?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download style="color:inherit;text-decoration:underline">Bajar la lista en Excel</a>.</div></div>`; }
+  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-cw],[data-cwno]'); if(!a) return;
+    const no=a.hasAttribute('data-cwno'), id=a.dataset.cw||a.dataset.cwno; if(no) e.preventDefault();
+    rpc('sub_contacto_marcar',{p_slug:slug,p_k:tok,p_id:id,p_escrito:!no}).then(()=>rpc('sub_contactos_get',{p_slug:slug,p_k:tok})).then(d=>{ if(d&&d.ok){ CW=d; if(TAB==='inicio') pintar(); } }).catch(()=>{}); });
+  function bloqueContactosViejo(){ if(!CONT||!CONT.hay) return '';
     const u=CONT.ultimo?String(CONT.ultimo):'', fu=u?u.slice(8,10)+'/'+u.slice(5,7)+' · '+u.slice(11,16)+' hs':'—';
     return `<div class="tt"><h2>Contactos de tu web</h2>${CONT.hoy?`<span class="pill">+${nf(CONT.hoy)} hoy</span>`:''}</div>
       <div class="dgrid"><div class="dt"><b>${nf(CONT.n||0)}</b><small>${CONT.n===1?'persona dejó su contacto':'personas dejaron su contacto'}</small></div><div class="dt"><b>${fu}</b><small>El último</small></div></div>
