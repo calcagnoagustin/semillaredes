@@ -211,8 +211,8 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
 <style id="invitacion-css">
 /* 09/12/2026 · invitación a la muestra de Punta del Este */
 .inv{background:#fff;border:1px solid var(--line);padding:18px 18px 16px;margin:22px 0 18px}
-.inv-t{margin:0 0 12px;font-size:17px;font-weight:500;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
-.gratis{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--blue);color:#fff;padding:4px 9px}
+.inv-t{margin:0 0 4px;font-size:19px;font-weight:600;color:var(--ink)}
+.inv-s{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--grey)}
 .inv-f{display:flex;flex-direction:column;gap:10px}
 .inv-f input{font:inherit;font-size:16px;padding:15px 14px;border:1px solid var(--line);background:var(--bone);color:var(--ink);width:100%;box-sizing:border-box}
 .inv-f input:focus{outline:none;border-color:var(--ink)}
@@ -221,7 +221,7 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
 .inv-m{margin:10px 0 0;font-size:14px;color:var(--grey)}.inv-m:empty{display:none}
 .inv-m.ok{color:var(--ink);font-weight:500}
 .inv.listo .inv-f{display:none}
-@media (min-width:860px){.inv{padding:22px 22px 18px;max-width:520px}.inv-f{flex-direction:row}.inv-f button{white-space:nowrap}}
+@media (min-width:860px){.inv{padding:22px 22px 20px;max-width:520px}}
 </style>
 <!-- Meta Pixel · Miri Marchese · Web (09/12/2026) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2363144051193892');fbq('track','PageView');</script>
@@ -251,8 +251,9 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
         <div class="fecha"><span class="serif num" data-e="108">05 — 08</span><span class="mes" data-e="109">Enero 2027</span></div>
         <p class="lugar" data-e="110">Hotel Locanda Punta del Este · Cipriani</p>
         <div class="inv" id="invitacion">
-          <p class="inv-t">Recibí tu invitación a la muestra <span class="gratis">Es gratis</span></p>
-          <form class="inv-f" id="invForm" novalidate><input type="email" name="mail" placeholder="Tu correo electrónico" autocomplete="email" required aria-label="Tu correo electrónico"><button type="submit">Quiero mi invitación</button></form>
+          <p class="inv-t">No necesitás invitación</p>
+          <p class="inv-s">Dejá tu correo y te mandamos un recordatorio de la muestra y las novedades de Miri Marchese.</p>
+          <form class="inv-f" id="invForm" novalidate><input type="email" name="mail" placeholder="Tu correo electrónico" autocomplete="email" required aria-label="Tu correo electrónico"><button type="submit">Recibir recordatorio y novedades</button></form>
           <p class="inv-m" id="invMsg" aria-live="polite"></p>
         </div>
         <a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra%20de%20la%20muestra%20en%20Punta%20del%20Este." target="_blank" rel="noopener" class="mbtn" data-e="111">Consultar por una obra <span>↗</span></a>
@@ -406,8 +407,8 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
 f.addEventListener('submit',function(e){e.preventDefault();var v=f.mail.value.trim(),b=f.querySelector('button');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='inv-m';m.textContent='Revisá tu correo.';return}
 b.disabled=true;m.className='inv-m';m.textContent='Un momento…';
-fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'miri-marchese',mail:v,motivo:'invitacion-punta-del-este'})})
-.then(function(r){return r.json()}).then(function(j){b.disabled=false;if(j&&j.ok){f.closest('.inv').classList.add('listo');m.className='inv-m ok';m.textContent='¡Listo! Te vamos a mandar la invitación a '+v+'.';try{fbq('track','Lead')}catch(_){}}else{m.textContent=(j&&j.error)||'No pudimos guardarlo. Probá de nuevo.'}})
+fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'miri-marchese',mail:v,motivo:'recordatorio-punta-del-este'})})
+.then(function(r){return r.json()}).then(function(j){b.disabled=false;if(j&&j.ok){f.closest('.inv').classList.add('listo');m.className='inv-m ok';m.textContent='¡Listo! Te vamos a escribir a '+v+' antes de la muestra.';try{fbq('track','Lead')}catch(_){}}else{m.textContent=(j&&j.error)||'No pudimos guardarlo. Probá de nuevo.'}})
 .catch(function(){b.disabled=false;m.textContent='No pudimos guardarlo. Probá de nuevo.'});});})();</script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 </body>
