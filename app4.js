@@ -247,6 +247,11 @@
   #v4 .cta4 .como{margin:12px 16px 10px;font-size:14px;line-height:21px;color:var(--mute)}
   #v4 .cmp4 .c1{display:flex;align-items:center;gap:14px;padding:16px 16px 12px} #v4 .cmp4 .c1 .tx{flex:1;min-width:0} #v4 .cmp4 .c1 b{display:block;font-size:16.5px;line-height:22px} #v4 .cmp4 .c1 small{display:block;font-size:14px;color:var(--mute);line-height:20px;margin-top:2px}
   #v4 .cmp4 .c2{padding:0 16px} #v4 .cmp4 .dt{background:#F6F1EA} #v4 .cmp4 .dt.hi{background:var(--navy);border-color:var(--navy)} #v4 .cmp4 .dt.hi b{color:#fff} #v4 .cmp4 .dt.hi small{color:#C9CCE6} #v4 .cmp4 .dt small{margin-bottom:0}
+  #v4 .ctrow{flex-wrap:wrap} #v4 .ctt{all:unset;flex:1;min-width:0;cursor:pointer;display:block} #v4 .ctt b{display:block} #v4 .ctt small{display:block}
+  #v4 .ctdet{flex:0 0 100%;margin-top:10px;background:#F6F1EA;border-radius:14px;padding:12px 14px} #v4 .ctd{display:flex;gap:10px;padding:5px 0;font-size:14px;border-bottom:1px solid rgba(0,0,0,.05)} #v4 .ctd:last-of-type{border-bottom:0}
+  #v4 .ctd span{flex:0 0 92px;color:#8A8478} #v4 .ctd b{flex:1;min-width:0;font-weight:500;word-break:break-word}
+  #v4 .ctacc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px} #v4 .ctacc .bt{height:38px;padding:0 14px;font-size:14px}
+  #v4 .ctform label{display:block;font-size:12px;color:#8A8478;margin-top:8px} #v4 .ctform input,#v4 .ctform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--linea);border-radius:10px;background:#fff}
   #v4 .cmp4 .pub{margin:14px 16px 0;border-top:1px solid var(--linea)} #v4 .cmp4 .pub .row{padding:13px 0;gap:12px;align-items:flex-start} #v4 .cmp4 .pub .tx b{font-size:15px;line-height:21px} #v4 .cmp4 .pub .tx small{display:block;font-size:13.5px;line-height:19px;color:var(--mute);margin-top:2px}
   #v4 .cmp4 .pub .costo{text-align:right;flex:none} #v4 .cmp4 .pub .costo b{display:block;font-size:16px;line-height:21px} #v4 .cmp4 .pub .costo small{display:block;font-size:12.5px;line-height:18px;color:var(--mute)}
   #v4 .cmp4 .sub2{margin:16px 0 0}
@@ -461,6 +466,27 @@
     const ob=new MutationObserver(()=>{ if(!document.body.contains(h)){ ob.disconnect(); if(TAB==='inicio') pintar(); } }); ob.observe(h.parentNode,{childList:true}); }
   // 09/12 (Agus): los contactos que deja la gente en el formulario de la web (mail/WhatsApp), con link para verlos en Excel
   /* 09/12 (Agus): contactos que deja la gente en el formulario de la web (web_contactos), como «Para escribirles»: lista con Escribirle / Desmarcar */
+  /* 09/12 (Agus): contactos con más info, marcar si hablamos, editar y borrar (Semilla y clientes) */
+  const CT_AB=new Set(); let CT_ED=null; const CT_OPS={};
+  function ctFila(x,o){ const ab=CT_AB.has(o.k), ed=CT_ED===o.k;
+    const btnW=(st)=>o.href?`<a class="bt" data-ctw="${o.k}" href="${o.href}" target="_blank" rel="noopener"${st?' style="'+st+'"':''}>Escribirle</a>`:'';
+    const acc=`<div class="ctacc">${!o.ya?btnW():''}<button class="lk" data-ctm="${o.k}" data-v="${o.ya?0:1}">${o.ya?'Marcar que no hablamos':'Ya hablamos'}</button><button class="lk" data-cte="${o.k}">Editar</button><button class="lk" data-ctb="${o.k}" style="color:#9B2C2C">Borrar</button></div>`;
+    const det=!ab?'':`<div class="ctdet">${ed?`<div class="ctform">${o.campos.map(([n,l,v])=>`<label>${l}${n==='nota'?`<textarea name="${n}" rows="3">${esc(v||'')}</textarea>`:`<input name="${n}" value="${esc(v||'')}">`}</label>`).join('')}<div class="ctacc"><button class="bt" data-cts="${o.k}">Guardar</button><button class="lk" data-ctc="${o.k}">Cancelar</button></div></div>`
+      :`${o.det.filter(d=>d[1]).map(([l,v])=>`<div class="ctd"><span>${l}</span><b>${v}</b></div>`).join('')}${o.nota?`<div class="ctd"><span>Nota</span><b>${esc(o.nota)}</b></div>`:''}${acc}`}</div>`;
+    return `<div class="row ctrow" style="align-items:flex-start${o.ya&&!ab?';opacity:.55':''}"><button class="ctt" data-cto="${o.k}"><b>${esc(x.nombre||'Sin nombre')} <span style="font-weight:400;opacity:.5;font-size:12px">${ab?'▲':'▼'}</span></b><small>${o.l2}</small><small>${o.l3}</small></button>
+      <span class="costo">${o.ya?`<button class="lk" data-ctm="${o.k}" data-v="0" style="font-size:12px">Desmarcar</button>`:btnW('white-space:nowrap;height:40px;padding:0 14px;font-size:14px')}</span>${det}</div>`; }
+  const ctFH=x=>{ const d=new Date(x); return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()+' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' hs'; };
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-cto],[data-ctw],[data-ctm],[data-cte],[data-ctc],[data-cts],[data-ctb]'); if(!t) return;
+    const ds=t.dataset, k=ds.cto||ds.ctw||ds.ctm||ds.cte||ds.ctc||ds.cts||ds.ctb, op=CT_OPS[k]; if(!op) return;
+    if(ds.cto!=null){ e.preventDefault(); CT_AB.has(k)?CT_AB.delete(k):CT_AB.add(k); if(CT_ED===k) CT_ED=null; pintar(); return; }
+    if(ds.ctw!=null){ op.marcar(true); return; }
+    e.preventDefault();
+    if(ds.ctm!=null){ op.marcar(ds.v==='1'); return; }
+    if(ds.cte!=null){ CT_ED=k; CT_AB.add(k); pintar(); return; }
+    if(ds.ctc!=null){ CT_ED=null; pintar(); return; }
+    if(ds.cts!=null){ const f=t.closest('.ctform'), v={}; f.querySelectorAll('input,textarea').forEach(i=>v[i.name]=i.value); t.disabled=true; CT_ED=null; op.guardar(v); return; }
+    if(ds.ctb!=null){ if(confirm('¿Borrar este contacto de la lista?')){ CT_AB.delete(k); op.borrar(); } return; }
+  });
   let CW=null;
   function bloqueContactos(){
     if(CW===null){ CW={cargando:1}; rpc('sub_contactos_get',{p_slug:slug,p_k:tok}).then(d=>{ CW=d&&d.ok?d:{contactos:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ CW={contactos:[]}; }); return ''; }
@@ -471,18 +497,21 @@
     const yo=String(((D&&D.cliente)||{}).nombre||'').trim();
     const tel=x=>{ let t=String(x.whatsapp||'').replace(/\D/g,''); if(!t) return ''; if(t.length<=10) t='549'+t.replace(/^0/,''); else if(/^54[^9]/.test(t)&&t.length===12) t='549'+t.slice(2); return t; };
     const msg=x=>`Hola ${nom(x)}${yo?', soy '+yo:''}. Vi que dejaste tus datos en mi web para enterarte de los conciertos. ¡Gracias! Te aviso apenas haya una fecha${x.ciudad?' en '+String(x.ciudad).trim():''}.`;
-    const fila=x=>{ const ya=!!x.contactado_en, t=tel(x), href=t?`https://wa.me/${t}?text=${encodeURIComponent(msg(x))}`:(x.email?`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Gracias por dejar tus datos')}&body=${encodeURIComponent(msg(x))}`:'');
-      return `<div class="row" style="align-items:flex-start${ya?';opacity:.55':''}"><span class="tx"><b>${esc(x.nombre||'')}</b>
-        <small>Dejó sus datos en tu web · ${fdm(x.fecha)}${x.ciudad?' · '+esc(x.ciudad):''}</small>
-        <small>${ya?'Le escribiste el '+fdm(x.contactado_en):esc(x.whatsapp?'+'+String(x.whatsapp).replace(/^\+/,''):(x.email||''))}</small></span>
-        <span class="costo">${ya?`<button class="lk" data-cwno="${x.id}" style="font-size:12px">Desmarcar</button>`:(href?`<a class="bt" data-cw="${x.id}" href="${href}" target="_blank" rel="noopener" style="white-space:nowrap;height:40px;padding:0 14px;font-size:14px">Escribirle</a>`:'')}</span></div>`; };
+    const recCW=()=>rpc('sub_contactos_get',{p_slug:slug,p_k:tok}).then(d=>{ if(d&&d.ok){ CW=d; if(TAB==='inicio') pintar(); } }).catch(()=>{});
+    const MOTC={'avisos-conciertos':'Avisos de conciertos','avisos-fechas':'Avisos de fechas','recordatorio-punta-del-este':'Recordatorio muestra Punta del Este','invitacion-punta-del-este':'Invitación muestra Punta del Este'};
+    const fila=x=>{ const ya=!!x.contactado_en, t=tel(x), k='cw|'+x.id, href=t?`https://wa.me/${t}?text=${encodeURIComponent(msg(x))}`:(x.email?`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Gracias por dejar tus datos')}&body=${encodeURIComponent(msg(x))}`:'');
+      CT_OPS[k]={ marcar:v=>rpc('sub_contacto_marcar',{p_slug:slug,p_k:tok,p_id:x.id,p_escrito:v}).then(recCW),
+        guardar:v=>rpc('sub_contacto_editar',{p_slug:slug,p_k:tok,p_id:x.id,p_nombre:v.nombre,p_ciudad:v.ciudad,p_whatsapp:v.whatsapp,p_email:v.email,p_nota:v.nota}).then(recCW),
+        borrar:()=>rpc('sub_contacto_borrar',{p_slug:slug,p_k:tok,p_id:x.id}).then(recCW) };
+      return ctFila(x,{k,ya,href,
+        l2:`Dejó sus datos en tu web · ${fdm(x.fecha)}${x.ciudad?' · '+esc(x.ciudad):''}`,
+        l3:ya?'Le escribiste el '+fdm(x.contactado_en):esc(x.whatsapp?'+'+String(x.whatsapp).replace(/^\+/,''):(x.email||'')),
+        det:[['WhatsApp',x.whatsapp?esc('+'+String(x.whatsapp).replace(/^\+/,'')):''],['Correo',esc(x.email||'')],['Ciudad',esc(x.ciudad||'')],['País',esc(x.pais||'')],['Para qué',esc(MOTC[x.motivo]||x.motivo||'')],['Fecha',ctFH(x.fecha)],['Página',esc(String(x.pagina||'').replace(/^www\./,''))],['Hablamos',ya?'Sí, el '+fdm(x.contactado_en):'Todavía no']],
+        nota:x.nota, campos:[['nombre','Nombre',x.nombre],['whatsapp','WhatsApp',x.whatsapp],['email','Correo',x.email],['ciudad','Ciudad',x.ciudad],['nota','Nota',x.nota]]}); };
     const falta=L.filter(x=>!x.contactado_en).length;
     return `<div class="tt"><h2>Para escribirles</h2>${CONT&&CONT.hoy?`<span class="pill">+${nf(CONT.hoy)} hoy</span>`:''}</div><div class="box cmp4"><div class="c1"><span class="tile">${I('gente')}</span><span class="tx"><b>${falta?nf(falta)+(falta===1?' persona sin contactar':' personas sin contactar'):'Todos contactados'}</b><small>Dejaron sus datos en tu web para enterarse de tus fechas</small></span></div>
       <div class="pub" style="margin-top:0">${L.map(fila).join('')}</div>
-      <div class="pie4">Al tocar «Escribirle» se abre tu WhatsApp con el mensaje listo y queda marcado como escrito. <a href="${W}/contactos.xlsx?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download style="color:inherit;text-decoration:underline">Bajar la lista en Excel</a>.</div></div>`; }
-  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-cw],[data-cwno]'); if(!a) return;
-    const no=a.hasAttribute('data-cwno'), id=a.dataset.cw||a.dataset.cwno; if(no) e.preventDefault();
-    rpc('sub_contacto_marcar',{p_slug:slug,p_k:tok,p_id:id,p_escrito:!no}).then(()=>rpc('sub_contactos_get',{p_slug:slug,p_k:tok})).then(d=>{ if(d&&d.ok){ CW=d; if(TAB==='inicio') pintar(); } }).catch(()=>{}); });
+      <div class="pie4">Tocá un nombre para ver todos sus datos, editarlo o borrarlo. «Escribirle» abre tu WhatsApp con el mensaje listo y lo marca como hablado. <a href="${W}/contactos.xlsx?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download style="color:inherit;text-decoration:underline">Bajar la lista en Excel</a>.</div></div>`; }
   function bloqueContactosViejo(){ if(!CONT||!CONT.hay) return '';
     const u=CONT.ultimo?String(CONT.ultimo):'', fu=u?u.slice(8,10)+'/'+u.slice(5,7)+' · '+u.slice(11,16)+' hs':'—';
     return `<div class="tt"><h2>Contactos de tu web</h2>${CONT.hoy?`<span class="pill">+${nf(CONT.hoy)} hoy</span>`:''}</div>
@@ -822,18 +851,20 @@
     const nom=x=>String(x.nombre||'').trim().split(/\s+/)[0].replace(/^(.)(.*)$/,(m,a,b)=>a.toUpperCase()+b.toLowerCase());
     const msg=x=>x.tipo==='reserva'?`Hola ${nom(x)}, soy Agus de Semilla Redes. Vi que reservaste un horario para la Auditoría y no llegó a completarse el pago. ¿Te ayudo con algo o te guardo otro horario?`
       :`Hola ${nom(x)}, soy Agus de Semilla Redes. Vi que estuviste por reservar una Auditoría y no llegaste a elegir horario. ¿Te ayudo con algo?`;
-    const fila=x=>{ const ya=!!x.contactado_en;
-      return `<div class="row" style="align-items:flex-start${ya?';opacity:.55':''}"><span class="tx"><b>${esc(x.nombre||'')}</b>
-        <small>${x.tipo==='reserva'?'Reservó horario y no pagó':'Dejó el WhatsApp y no eligió horario'} · ${fdm(x.creado_en)}${x.de_anuncio?' · vino de un anuncio':''}${x.exterior?' · exterior':''}</small>
-        <small>${ya?'Le escribiste el '+fdm(x.contactado_en):'+'+esc(x.telefono)}</small></span>
-        <span class="costo">${ya?`<button class="lk" data-penno="${x.tipo}|${x.id}" style="font-size:12px">Desmarcar</button>`:`<a class="bt" data-pen="${x.tipo}|${x.id}" href="https://wa.me/${encodeURIComponent(x.telefono)}?text=${encodeURIComponent(msg(x))}" target="_blank" rel="noopener" style="white-space:nowrap;height:40px;padding:0 14px;font-size:14px">Escribirle</a>`}</span></div>`; };
+    const recPEN=()=>rpc('semilla_pendientes',{p_slug:slug,p_k:tok}).then(d=>{ if(d&&d.ok){ PEN=d; if(TAB==='inicio') pintar(); } }).catch(()=>{});
+    const fila=x=>{ const ya=!!x.contactado_en, k='pen|'+x.tipo+'|'+x.id, href=`https://wa.me/${encodeURIComponent(x.telefono)}?text=${encodeURIComponent(msg(x))}`;
+      CT_OPS[k]={ marcar:v=>rpc('semilla_pendiente_marcar',{p_slug:slug,p_k:tok,p_tipo:x.tipo,p_id:x.id,p_escrito:v}).then(recPEN),
+        guardar:v=>rpc('semilla_pendiente_editar',{p_slug:slug,p_k:tok,p_tipo:x.tipo,p_id:x.id,p_nombre:v.nombre,p_telefono:v.telefono,p_nota:v.nota}).then(recPEN),
+        borrar:()=>rpc('semilla_pendiente_borrar',{p_slug:slug,p_k:tok,p_tipo:x.tipo,p_id:x.id}).then(recPEN) };
+      return ctFila(x,{k,ya,href,
+        l2:`${x.tipo==='reserva'?'Reservó horario y no pagó':'Dejó el WhatsApp y no eligió horario'} · ${fdm(x.creado_en)}${x.de_anuncio?' · vino de un anuncio':''}${x.exterior?' · exterior':''}`,
+        l3:ya?'Le escribiste el '+fdm(x.contactado_en):'+'+esc(x.telefono),
+        det:[['WhatsApp','+'+esc(x.telefono)],['Correo',esc(x.email||'')],['País',esc(x.pais||'')],['Turno',x.turno?ctFH(x.turno):''],['Estado',esc(x.estado||'')],['Monto',x.monto?esc((x.moneda||'')+' '+nf(x.monto)):''],['Origen',x.de_anuncio?'Anuncio':'Orgánico'],['Fecha',ctFH(x.creado_en)],['Hablamos',ya?'Sí, el '+fdm(x.contactado_en):'Todavía no']],
+        nota:x.nota, campos:[['nombre','Nombre',x.nombre],['telefono','WhatsApp',x.telefono],['nota','Nota',x.nota]]}); };
     const falta=L.filter(x=>!x.contactado_en).length;
     return `<div class="tt"><h2>Para escribirles</h2></div><div class="box cmp4"><div class="c1"><span class="tile">${I('gente')}</span><span class="tx"><b>${falta?nf(falta)+(falta===1?' persona sin contactar':' personas sin contactar'):'Todos contactados'}</b><small>Interesados en la Auditoría que no terminaron</small></span></div>
       <div class="pub" style="margin-top:0">${L.map(fila).join('')}</div>
-      <div class="pie4">Al tocar «Escribirle» se abre tu WhatsApp con el mensaje listo y queda marcado como escrito. Últimos 45 días.</div></div>`; }
-  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-pen],[data-penno]'); if(!a) return;
-    const no=a.hasAttribute('data-penno'), [t,id]=(a.dataset.pen||a.dataset.penno).split('|'); if(no) e.preventDefault();
-    rpc('semilla_pendiente_marcar',{p_slug:slug,p_k:tok,p_tipo:t,p_id:id,p_escrito:!no}).then(()=>rpc('semilla_pendientes',{p_slug:slug,p_k:tok})).then(d=>{ if(d&&d.ok){ PEN=d; if(TAB==='inicio') pintar(); } }).catch(()=>{}); });
+      <div class="pie4">Tocá un nombre para ver todos sus datos, editarlo o borrarlo. «Escribirle» abre tu WhatsApp con el mensaje listo y lo marca como hablado. Últimos 45 días.</div></div>`; }
   function bloqueCruce(){
     const L=((D&&D.campanas)||[]).filter(k=>(k.metricas||{}).tipo==='cruce'&&(k.metricas.campanas||[]).length); if(!L.length) return '';
     const fdm=x=>x?String(x).slice(8,10)+'/'+String(x).slice(5,7):'';
