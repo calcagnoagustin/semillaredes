@@ -25,10 +25,13 @@ fbq('track','ViewContent',{content_name:'En la ribera de la noche plutónica',co
 :root{--noche:#0A0809;--noche2:#141013;--plata:#E6E3EA;--plata2:#B9B4C0;--gris:#857F8A;--ambar:#E5B485;--lila:#C7B6E3;--linea:rgba(230,227,234,.14)}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--noche);color:var(--plata);font-family:'Montserrat',system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{background:var(--noche) url('../img/fondo-plutonica.webp') center top/cover no-repeat fixed;color:var(--plata);font-family:'Montserrat',system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:520px;margin:0 auto;padding:34px 22px 60px;text-align:center}
+body:before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,8,9,.55) 0%,rgba(10,8,9,.72) 45%,rgba(10,8,9,.9) 100%);z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:34px 22px 60px;text-align:center}
+@supports (-webkit-touch-callout:none){body{background-attachment:scroll}}
+.sub,.nota,.pie{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .logo{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1;color:var(--plata);text-decoration:none;display:inline-block;margin-bottom:26px}
 .tapa{border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(199,182,227,.18);border:1px solid var(--linea)}
 .eti{font-size:12px;letter-spacing:.42em;text-transform:uppercase;font-weight:500;color:var(--ambar);margin:30px 0 10px}
