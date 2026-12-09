@@ -208,6 +208,21 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
 <meta name="twitter:image" content="https://mirimarchese.art/img/og.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "jobTitle": "Artista plástica", "name": "Miri Marchese", "url": "https://mirimarchese.art/", "description": "Pintora figurativa argentina. Tres líneas de obra: Pop, Comics y Figurativo. Obra original, a pedido y para espacios. Buenos Aires · Miami.", "image": "https://mirimarchese.art/img/og.jpg", "sameAs": ["https://instagram.com/mirimarcheseart"]}</script>
 <!-- /seo-semilla -->
+<style id="invitacion-css">
+/* 09/12/2026 · invitación a la muestra de Punta del Este */
+.inv{background:#fff;border:1px solid var(--line);padding:18px 18px 16px;margin:22px 0 18px}
+.inv-t{margin:0 0 12px;font-size:17px;font-weight:500;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.gratis{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--blue);color:#fff;padding:4px 9px}
+.inv-f{display:flex;flex-direction:column;gap:10px}
+.inv-f input{font:inherit;font-size:16px;padding:15px 14px;border:1px solid var(--line);background:var(--bone);color:var(--ink);width:100%;box-sizing:border-box}
+.inv-f input:focus{outline:none;border-color:var(--ink)}
+.inv-f button{font:inherit;font-size:16px;font-weight:500;padding:15px 20px;background:var(--ink);color:#fff;border:0;cursor:pointer}
+.inv-f button[disabled]{opacity:.6;cursor:wait}
+.inv-m{margin:10px 0 0;font-size:14px;color:var(--grey)}.inv-m:empty{display:none}
+.inv-m.ok{color:var(--ink);font-weight:500}
+.inv.listo .inv-f{display:none}
+@media (min-width:860px){.inv{padding:22px 22px 18px;max-width:520px}.inv-f{flex-direction:row}.inv-f button{white-space:nowrap}}
+</style>
 </head>
 <body>
 
@@ -222,8 +237,6 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
   </div>
 </header>
 
-<section class="hero" data-b="2"><img fetchpriority="high" class="foto" src="img/mirada.webp" alt="Retrato de mujer, óleo de Miri Marchese" data-e="6"><div class="txt"><div class="eb" data-e="7">Pintora figurativa · Buenos Aires · Miami</div><h1 class="serif" data-e="60">Pop,<br><span class="it blue">cómic</span><br>y figurativo.</h1><p class="sub" data-e="8">Tres líneas de obra, una misma mano hiperrealista</p><div class="ctas"><a href="#obra" class="btn" data-e="9">Explorar la obra <span class="ar">→</span></a><a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra." target="_blank" rel="noopener" class="ul" data-e="10">Consultar por una obra</a></div></div></section>
-
 <section class="mue" id="muestra" data-b="12">
   <div class="wrap">
     <div class="mtop">
@@ -234,6 +247,11 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
         <p class="ed" data-e="107">2.ª edición</p>
         <div class="fecha"><span class="serif num" data-e="108">05 — 08</span><span class="mes" data-e="109">Enero 2027</span></div>
         <p class="lugar" data-e="110">Hotel Locanda Punta del Este · Cipriani</p>
+        <div class="inv" id="invitacion">
+          <p class="inv-t">Recibí tu invitación a la muestra <span class="gratis">Es gratis</span></p>
+          <form class="inv-f" id="invForm" novalidate><input type="email" name="mail" placeholder="Tu correo electrónico" autocomplete="email" required aria-label="Tu correo electrónico"><button type="submit">Quiero mi invitación</button></form>
+          <p class="inv-m" id="invMsg" aria-live="polite"></p>
+        </div>
         <a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra%20de%20la%20muestra%20en%20Punta%20del%20Este." target="_blank" rel="noopener" class="mbtn" data-e="111">Consultar por una obra <span>↗</span></a>
       </div>
       <figure class="mfoto"><img loading="lazy" decoding="async" src="img/muestra-miri-stand.webp" alt="Miri Marchese en su stand de Spectrum Miami" data-e="124"><figcaption data-e="125">Miri Marchese en Spectrum Miami</figcaption></figure>
@@ -244,6 +262,10 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
     </div>
   </div>
 </section>
+
+<section class="hero" data-b="2"><img fetchpriority="high" class="foto" src="img/mirada.webp" alt="Retrato de mujer, óleo de Miri Marchese" data-e="6"><div class="txt"><div class="eb" data-e="7">Pintora figurativa · Buenos Aires · Miami</div><h1 class="serif" data-e="60">Pop,<br><span class="it blue">cómic</span><br>y figurativo.</h1><p class="sub" data-e="8">Tres líneas de obra, una misma mano hiperrealista</p><div class="ctas"><a href="#obra" class="btn" data-e="9">Explorar la obra <span class="ar">→</span></a><a href="https://wa.me/5491168250081?text=Hola%20Miri%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20obra." target="_blank" rel="noopener" class="ul" data-e="10">Consultar por una obra</a></div></div></section>
+
+
 
 <section class="lineas" data-b="3">
   <div class="wrap">
@@ -377,6 +399,13 @@ footer{background:var(--ink);color:#8d8a84;font-size:13px;padding:0 0 30px}
   v.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)mostrar(k+(d<0?1:-1));x0=null});
 })();
 </script>
+<script>(function(){var f=document.getElementById('invForm');if(!f)return;var m=document.getElementById('invMsg');
+f.addEventListener('submit',function(e){e.preventDefault();var v=f.mail.value.trim(),b=f.querySelector('button');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='inv-m';m.textContent='Revisá tu correo.';return}
+b.disabled=true;m.className='inv-m';m.textContent='Un momento…';
+fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'miri-marchese',mail:v,motivo:'invitacion-punta-del-este'})})
+.then(function(r){return r.json()}).then(function(j){b.disabled=false;if(j&&j.ok){f.closest('.inv').classList.add('listo');m.className='inv-m ok';m.textContent='¡Listo! Te vamos a mandar la invitación a '+v+'.';try{fbq('track','Lead')}catch(_){}}else{m.textContent=(j&&j.error)||'No pudimos guardarlo. Probá de nuevo.'}})
+.catch(function(){b.disabled=false;m.textContent='No pudimos guardarlo. Probá de nuevo.'});});})();</script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 </body>
 </html>
