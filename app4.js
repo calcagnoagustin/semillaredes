@@ -469,7 +469,7 @@
     const fdm=x=>{ const d=new Date(x); return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
     const nom=x=>String(x.nombre||'').trim().split(/\s+/)[0].replace(/^(.)(.*)$/,(m,a,b)=>a.toUpperCase()+b.toLowerCase());
     const yo=String(((D&&D.cliente)||{}).nombre||'').trim();
-    const tel=x=>{ let t=String(x.whatsapp||'').replace(/\D/g,''); if(!t) return ''; if(t.length<=10) t='549'+t.replace(/^0/,''); return t; };
+    const tel=x=>{ let t=String(x.whatsapp||'').replace(/\D/g,''); if(!t) return ''; if(t.length<=10) t='549'+t.replace(/^0/,''); else if(/^54[^9]/.test(t)&&t.length===12) t='549'+t.slice(2); return t; };
     const msg=x=>`Hola ${nom(x)}${yo?', soy '+yo:''}. Vi que dejaste tus datos en mi web para enterarte de los conciertos. ¡Gracias! Te aviso apenas haya una fecha${x.ciudad?' en '+String(x.ciudad).trim():''}.`;
     const fila=x=>{ const ya=!!x.contactado_en, t=tel(x), href=t?`https://wa.me/${t}?text=${encodeURIComponent(msg(x))}`:(x.email?`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Gracias por dejar tus datos')}&body=${encodeURIComponent(msg(x))}`:'');
       return `<div class="row" style="align-items:flex-start${ya?';opacity:.55':''}"><span class="tx"><b>${esc(x.nombre||'')}</b>
