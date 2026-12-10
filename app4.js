@@ -359,15 +359,20 @@
   #v4 .cnv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
   #v4 .cnv .vf{display:block;width:100%;font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
 
-  #v4 img.im5{display:block;width:60px;height:60px;object-fit:contain}
-  #v4 .p5hk img.im5{width:64px;height:64px;margin:-4px 0 0 -6px}
-  #v4 .p5pk img.im5{width:46px;height:46px}
-  #v4 .p5tr .em img.im5.tk5{width:44px;height:44px;padding:0;border:0;background:none;max-width:none}
+  #v4 svg.i6 .o{fill:#7E8034;stroke:none}#v4 svg.i6 .o2{fill:#5F6228;stroke:none}#v4 svg.i6 .r{fill:#C46A64;stroke:none}#v4 svg.i6 .r2{fill:#A2504D;stroke:none}
+  #v4 svg.i6 .c{fill:#FBF6EC;stroke:#D6C7AD;stroke-width:1.5}#v4 svg.i6 .c2{fill:#E3D6C1;stroke:none}
+  #v4 svg.i6 .lo{fill:none;stroke:#7E8034;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+  #v4 svg.i6 .lr{fill:none;stroke:#C46A64;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  #v4 svg.i6 .lc{fill:none;stroke:#FBF6EC;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+  #v4 .im5{display:block;width:52px!important;height:52px!important;flex:none}
+  #v4 .p5hk .im5{width:54px!important;height:54px!important}
+  #v4 .p5pk .im5{width:40px!important;height:40px!important}
+  #v4 .p5tr .em .im5.tk5{width:36px!important;height:36px!important}
   #v4 .p5tr .em{flex:0 0 44px!important}
   #v4 h2.p5h2i{display:flex;align-items:center;gap:8px}
-  #v4 img.im5.h{width:40px;height:40px;margin-left:-4px}
-  #v4 img.im5.c{width:34px;height:34px}
-  #v4 img.im5.w{width:66px;height:66px}
+  #v4 .im5.h{width:34px!important;height:34px!important}
+  #v4 .im5.c{width:28px!important;height:28px!important}
+  #v4 .im5.w{width:56px!important;height:56px!important}
   #v4 .i5w{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--t);flex:none}
   #v4 svg.i5{width:30px!important;height:30px!important;display:block}
   #v4 svg.i5 .f{fill:#fff;fill-opacity:.85;stroke:none}
@@ -673,7 +678,22 @@
   };
   const T5={coral:'#F6D9CE',lila:'#E6DCF6',oliva:'#E5E8C8',azul:'#D9E3F6',rosa:'#F5DCE3',arena:'#F3E3CC',gris:'#E3E7EE',salvia:'#E7E9DA'};
   const IMG5={metas:1,tareas:1,agenda:1,web:1,convocatorias:1,playlists:1,ventas:1,materiales:1,lanzamientos:1,shows:1,clips:1,flyers:1};
-  const im5=(n,cls)=>`<img class="im5 ${cls||''}" src="/img/ic5/${n}.webp?v=1" alt="" loading="lazy">`;
+  // Íconos Semilla (10/12): versión vectorial de la familia artesanal que mandó Agus. Paleta de la app: oliva, rosa, crema.
+  const I6={
+  metas:'<path class="o" d="M32 6l4.6 3.4 5.6-.9 2.4 5.2 5.2 2.4-.9 5.6L52.3 26l-3.4 4.6.9 5.6-5.2 2.4-2.4 5.2-5.6-.9L32 46.3l-4.6-3.4-5.6.9-2.4-5.2-5.2-2.4.9-5.6L11.7 26l3.4-4.6-.9-5.6 5.2-2.4 2.4-5.2 5.6.9z"/><path class="r" d="M21 41l-6 14 7-2 4 6 5-13zM43 41l6 14-7-2-4 6-5-13z"/><path class="o2" d="M32 40.3l-4.6-3.4-5.6.9-2.4-5.2-5.2-2.4.4-2.7 4.8 2.2 2.4 5.2 5.6-.9L32 37.4l4.6-3.4 5.6.9 2.4-5.2 4.8-2.2.4 2.7-5.2 2.4-2.4 5.2-5.6-.9z" opacity=".55"/><path class="lc" d="M23.5 26.5l6 6 11-12"/>',
+  tareas:'<rect class="c2" x="13" y="12" width="40" height="46" rx="7"/><rect class="c" x="11" y="10" width="40" height="46" rx="7"/><path class="o" d="M23 7h16a3 3 0 0 1 3 3v5H20v-5a3 3 0 0 1 3-3z"/><circle class="c" cx="31" cy="8.5" r="2.2"/><path class="lo" d="M17.5 25l3 3 5-5.5M17.5 35l3 3 5-5.5"/><path class="lr" d="M17.5 45l3 3 5-5.5"/><path class="lo" d="M31 26.5h13M31 36.5h13M31 46.5h13"/>',
+  agenda:'<rect class="c2" x="10" y="14" width="46" height="44" rx="7"/><rect class="c" x="8" y="12" width="46" height="44" rx="7"/><path class="r" d="M15 12h32a7 7 0 0 1 7 7v4H8v-4a7 7 0 0 1 7-7z"/><rect class="c" x="18" y="6" width="5" height="12" rx="2.5"/><rect class="c" x="39" y="6" width="5" height="12" rx="2.5"/><g class="c2"><rect x="14" y="28" width="6" height="6" rx="1.6"/><rect x="23" y="28" width="6" height="6" rx="1.6"/><rect x="32" y="28" width="6" height="6" rx="1.6"/><rect x="41" y="28" width="6" height="6" rx="1.6"/><rect x="14" y="37" width="6" height="6" rx="1.6"/><rect x="23" y="37" width="6" height="6" rx="1.6"/><rect x="41" y="37" width="6" height="6" rx="1.6"/><rect x="14" y="46" width="6" height="6" rx="1.6"/><rect x="23" y="46" width="6" height="6" rx="1.6"/><rect x="32" y="46" width="6" height="6" rx="1.6"/><rect x="41" y="46" width="6" height="6" rx="1.6"/></g><rect class="o" x="32" y="37" width="6" height="6" rx="1.6"/>',
+  web:'<rect class="o" x="6" y="9" width="52" height="46" rx="7"/><rect class="c" x="11" y="20" width="42" height="30" rx="3"/><circle class="c" cx="13" cy="14.5" r="2"/><circle class="c" cx="19.5" cy="14.5" r="2"/><circle class="c" cx="26" cy="14.5" r="2"/><circle class="lr" cx="32" cy="35" r="10"/><path class="lr" d="M22 35h20M32 25c3.4 2.8 5 6.1 5 10s-1.6 7.2-5 10c-3.4-2.8-5-6.1-5-10s1.6-7.2 5-10zM24 30h16M24 40h16"/>',
+  convocatorias:'<path class="r" d="M18 25l26-14v40L18 39z"/><ellipse class="r2" cx="44" cy="31" rx="7" ry="20"/><ellipse class="c" cx="45" cy="31" rx="4" ry="12"/><rect class="o" x="11" y="24" width="10" height="16" rx="3"/><path class="o" d="M17 39h8l3 14a3 3 0 0 1-3 3.5h-2.5a3 3 0 0 1-3-2.5z"/>',
+  playlists:'<circle class="r" cx="28" cy="28" r="20"/><path class="o" d="M26 14l26-6v30h-6V17l-14 3.3V44h-6z"/><ellipse class="o" cx="20" cy="45" rx="9" ry="7.5"/><ellipse class="o" cx="45" cy="40" rx="9" ry="7.5"/>',
+  ventas:'<g><rect class="o" x="6" y="30" width="24" height="26" rx="6"/><rect class="c" x="6" y="37" width="24" height="3"/><rect class="c" x="6" y="46" width="24" height="3"/><ellipse class="o2" cx="18" cy="30" rx="12" ry="5"/></g><g><rect class="o" x="30" y="16" width="24" height="32" rx="6"/><rect class="c" x="30" y="23" width="24" height="3"/><rect class="c" x="30" y="32" width="24" height="3"/><rect class="c" x="30" y="41" width="24" height="3"/><ellipse class="o2" cx="42" cy="16" rx="12" ry="5"/></g><ellipse class="r2" cx="37" cy="51" rx="10.5" ry="9"/><ellipse class="r" cx="36" cy="50" rx="10" ry="8.5"/>',
+  materiales:'<rect class="r" x="20" y="8" width="30" height="22" rx="3" transform="rotate(-6 35 19)"/><rect class="c" x="16" y="13" width="30" height="22" rx="3"/><path class="o" d="M6 22a4 4 0 0 1 4-4h12l4 5h28a4 4 0 0 1 4 4v24a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/><path class="o2" d="M6 28h52v3H6z" opacity=".5"/>',
+  lanzamientos:'<path class="r" d="M24 38l-10 2 4 10 8-6zM40 38l10 2-4 10-8-6z"/><path class="c" d="M32 6c9 6 12 17 8 34H24C20 23 23 12 32 6z"/><path class="r" d="M32 6c5 3.4 8 8.4 9.3 14.2H22.7C24 14.4 27 9.4 32 6z"/><circle class="o" cx="32" cy="27" r="5"/><circle class="c" cx="32" cy="27" r="2.4"/><path class="r" d="M27 44c0 4 2 7 5 11 3-4 5-7 5-11z"/>',
+  shows:'<path class="r" d="M6 16h12v32H6v-9a5 5 0 0 0 0-10v-4a5 5 0 0 0 0-9zM46 16h12v9a5 5 0 0 0 0 10v4a5 5 0 0 0 0 9H46z"/><rect class="c" x="18" y="16" width="28" height="32"/><path class="o" d="M32 22l2.8 6 6.5.7-4.9 4.4 1.4 6.4L32 36.2l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/>',
+  clips:'<rect class="o" x="7" y="26" width="50" height="30" rx="5"/><rect class="c" x="13" y="32" width="38" height="18" rx="3"/><path class="r" d="M28 35v12l10-6z"/><path class="o" d="M7 22l46-11 2 8-46 11z"/><path class="c" d="M16 19.9l6-1.4 4 7.5-6 1.4zM28 17l6-1.4 4 7.5-6 1.4zM40 14.2l6-1.4 4 7.5-6 1.4z"/>',
+  flyers:'<rect class="c2" x="25" y="10" width="30" height="38" rx="3" transform="rotate(8 40 29)"/><rect class="lo" x="27" y="12" width="26" height="34" rx="2" transform="rotate(8 40 29)"/><rect class="c" x="8" y="14" width="36" height="42" rx="3"/><rect class="lo" x="12" y="18" width="28" height="34" rx="2"/><circle class="r" cx="31" cy="27" r="4.5"/><path class="o" d="M13.5 50.5V44c5-6 9-6 13-2 3-3 7-3 12 2v6.5z"/>'
+  };
+  const im5=(n,cls)=>`<svg class="im5 i6 ${cls||''}" viewBox="0 0 64 64" aria-hidden="true">${I6[n]||''}</svg>`;
   const ic5=(n,t)=>`<span class="i5w" style="--t:${T5[t]||t||T5.salvia}"><svg class="i5" viewBox="0 0 32 32" aria-hidden="true">${I5[n]||I5.tarea}</svg></span>`;
   // 10/12 (Agus): Tu proyecto nuevo (duotono suave): metas con número grande, tareas con ícono, agenda, Tu web con vista previa y herramientas activas arriba
   function emMeta(m){ m=m||''; if(/^ig_/.test(m)) return ic5('camara','rosa'); if(/^sp_/.test(m)) return ic5('auris','oliva'); if(/^yt_/.test(m)) return ic5('play','coral');
