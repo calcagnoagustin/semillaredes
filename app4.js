@@ -359,6 +359,15 @@
   #v4 .cnv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
   #v4 .cnv .vf{display:block;width:100%;font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
 
+  #v4 img.im5{display:block;width:60px;height:60px;object-fit:contain}
+  #v4 .p5hk img.im5{width:64px;height:64px;margin:-4px 0 0 -6px}
+  #v4 .p5pk img.im5{width:46px;height:46px}
+  #v4 .p5tr .em img.im5{width:44px;height:44px}
+  #v4 .p5tr .em{flex:0 0 44px!important}
+  #v4 h2.p5h2i{display:flex;align-items:center;gap:8px}
+  #v4 img.im5.h{width:40px;height:40px;margin-left:-4px}
+  #v4 img.im5.c{width:34px;height:34px}
+  #v4 img.im5.w{width:66px;height:66px}
   #v4 .i5w{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--t);flex:none}
   #v4 svg.i5{width:30px!important;height:30px!important;display:block}
   #v4 svg.i5 .f{fill:#fff;fill-opacity:.85;stroke:none}
@@ -663,6 +672,8 @@
     calendario:'<rect class="f" x="5" y="7" width="22" height="20" rx="3"/><rect class="s" x="5" y="7" width="22" height="20" rx="3"/><path class="s" d="M5 13h22M11 4.5v5M21 4.5v5"/>'
   };
   const T5={coral:'#F6D9CE',lila:'#E6DCF6',oliva:'#E5E8C8',azul:'#D9E3F6',rosa:'#F5DCE3',arena:'#F3E3CC',gris:'#E3E7EE',salvia:'#E7E9DA'};
+  const IMG5={metas:1,tareas:1,agenda:1,web:1,convocatorias:1,playlists:1,ventas:1,materiales:1,lanzamientos:1,shows:1,clips:1,flyers:1};
+  const im5=(n,cls)=>`<img class="im5 ${cls||''}" src="/img/ic5/${n}.webp?v=1" alt="" loading="lazy">`;
   const ic5=(n,t)=>`<span class="i5w" style="--t:${T5[t]||t||T5.salvia}"><svg class="i5" viewBox="0 0 32 32" aria-hidden="true">${I5[n]||I5.tarea}</svg></span>`;
   // 10/12 (Agus): Tu proyecto nuevo (duotono suave): metas con número grande, tareas con ícono, agenda, Tu web con vista previa y herramientas activas arriba
   function emMeta(m){ m=m||''; if(/^ig_/.test(m)) return ic5('camara','rosa'); if(/^sp_/.test(m)) return ic5('auris','oliva'); if(/^yt_/.test(m)) return ic5('play','coral');
@@ -682,7 +693,7 @@
     if(/foto|sesi[oó]n|obra|muestra|serie/.test(s)) return ['obra','salvia','Obra'];
     return ['tarea','salvia','Tarea']; }
   function filaTarea5(t){ const ok=t.estado==='hecha', [ic,tn,cat]=catTarea(t);
-    return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${ic5(ic,tn)}</span>
+    return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${({cohete:'lanzamientos',megafono:'convocatorias',claqueta:'clips',ticket:'shows',nota:'playlists',bolsa:'ventas',globo:'web',tarea:'tareas',obra:'flyers'})[ic]?im5(({cohete:'lanzamientos',megafono:'convocatorias',claqueta:'clips',ticket:'shows',nota:'playlists',bolsa:'ventas',globo:'web',tarea:'tareas',obra:'flyers'})[ic],'t'):ic5(ic,tn)}</span>
       <button class="tx" data-tarea="${t.id}"><b style="${ok?'text-decoration:line-through;color:var(--suave)':''}">${esc(t.titulo)}</b><small>${t.alarma&&!ok&&(!t.alarma_enviada||t.alarma_repite)?fAlarma(t):esc(cat)}</small></button><button class="go" data-tarea="${t.id}" aria-label="Editar">${I('chev')}</button></div>`; }
 
   function scProyecto5(){
@@ -696,7 +707,7 @@
     const ML=metas(0,1), act=ML.filter(x=>!x.ok), cum=ML.filter(x=>x.ok);
     const nom=(D.cliente||{}).nombre||'';
     // metas
-    const bMetas=(tit,L,boton)=>`<div class="p5c"><div class="p5t"><h2>${tit}</h2>${boton?`<button class="p5pill" data-hnueva="1">${I('mas')}Nueva meta</button>`:''}</div>${L.length?`<div class="p5m">${L.map(tileMeta).join('')}</div>`:''}</div>`;
+    const bMetas=(tit,L,boton)=>`<div class="p5c"><div class="p5t"><h2 class="p5h2i">${tit==='Metas cumplidas'?im5('metas','h'):''}${tit}</h2>${boton?`<button class="p5pill" data-hnueva="1">${I('mas')}Nueva meta</button>`:''}</div>${L.length?`<div class="p5m">${L.map(tileMeta).join('')}</div>`:''}</div>`;
     let metasH='';
     if(act.length) metasH+=bMetas('Tus metas',act,true);
     if(cum.length) metasH+=bMetas('Metas cumplidas',cum,!act.length);
@@ -705,31 +716,31 @@
     // 10/12 (Agus): una sola imagen general arriba y después el listado de webs como antes (no crece con muchas páginas)
     const W0=WEBS[0], visW=w=>USOW?(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0):null, edW=w=>`${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}`;
     const totW=(USOW?WEBS.reduce((t,w)=>t+(visW(w)||0),0):null);
-    const webs=W0?`<div class="p5w"><div class="p5wb"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="6" y="8" width="108" height="58" rx="9" fill="#fff" stroke="#1E2350" stroke-width="2"/><path d="M6 22h108" stroke="#1E2350" stroke-width="2"/><circle cx="17" cy="15" r="2.2" fill="#1E2350"/><circle cx="25" cy="15" r="2.2" fill="#1E2350"/><circle cx="33" cy="15" r="2.2" fill="#1E2350"/><rect x="18" y="31" width="44" height="7" rx="3.5" fill="#1E2350"/><rect x="18" y="43" width="32" height="5" rx="2.5" fill="#C9C3B6"/><rect x="18" y="53" width="22" height="6" rx="3" fill="#7A1F3A"/><rect x="72" y="30" width="30" height="28" rx="5" fill="#E7E9DA"/></svg>
+    const webs=W0?`<div class="p5w"><div class="p5wb">${im5('web','w')}<svg style="display:none" viewBox="0 0 120 72" aria-hidden="true"><rect x="6" y="8" width="108" height="58" rx="9" fill="#fff" stroke="#1E2350" stroke-width="2"/><path d="M6 22h108" stroke="#1E2350" stroke-width="2"/><circle cx="17" cy="15" r="2.2" fill="#1E2350"/><circle cx="25" cy="15" r="2.2" fill="#1E2350"/><circle cx="33" cy="15" r="2.2" fill="#1E2350"/><rect x="18" y="31" width="44" height="7" rx="3.5" fill="#1E2350"/><rect x="18" y="43" width="32" height="5" rx="2.5" fill="#C9C3B6"/><rect x="18" y="53" width="22" height="6" rx="3" fill="#7A1F3A"/><rect x="72" y="30" width="30" height="28" rx="5" fill="#E7E9DA"/></svg>
       <div><b>${WEBS.length} ${WEBS.length>1?'páginas online':'página online'}</b>${totW!=null?`<small>${nf(totW)} visitas en 30 días</small>`:''}</div></div>
       ${(LS('verwebs')==='1'?WEBS:WEBS.slice(0,4)).map(w=>`<a class="row" href="${edW(w)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${visW(w)!=null?` · ${nf(visW(w))} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join('')}${WEBS.length>4?`<button class="lk" id="v4vw" style="margin:10px 6px 4px">${LS('verwebs')==='1'?'Ver menos':'Ver todas ('+WEBS.length+')'} ${I('chev')}</button>`:''}</div>`:'';
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
-      {t:'Convocatorias',e:ic5('megafono','coral'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
-      {t:'Playlists',e:ic5('nota','lila'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists"'},
-      {t:'Cargar ventas',e:ic5('bolsa','oliva'),s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
-      {t:'Materiales',e:ic5('carpeta','azul'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
-      {t:'Shows y entradas',e:ic5('ticket','rosa'),s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
-      {t:'Lanzamientos',e:ic5('cohete','arena'),vivo:false,at:'data-prox="Lanzamientos"'},
-      {t:'Clips y reels',e:ic5('claqueta','gris'),vivo:false,at:'data-prox="Clips y reels"'},
-      {t:'Flyers',e:ic5('imagen','salvia'),vivo:false,at:'data-prox="Flyers"'}
+      {t:'Convocatorias',e:im5('convocatorias'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
+      {t:'Playlists',e:im5('playlists'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists"'},
+      {t:'Cargar ventas',e:im5('ventas'),s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
+      {t:'Materiales',e:im5('materiales'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
+      {t:'Shows y entradas',e:im5('shows'),s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
+      {t:'Lanzamientos',e:im5('lanzamientos'),vivo:false,at:'data-prox="Lanzamientos"'},
+      {t:'Clips y reels',e:im5('clips'),vivo:false,at:'data-prox="Clips y reels"'},
+      {t:'Flyers',e:im5('flyers'),vivo:false,at:'data-prox="Flyers"'}
     ].filter(x=>!(x.solo&&!x.vivo));
     const viv=TOOLS.filter(x=>x.vivo), prox=TOOLS.filter(x=>!x.vivo);
     return `<div class="p5h"><h1>Tu proyecto</h1>${nom?`<div class="qn">${esc(nom)}</div>`:''}</div>
       ${metasH}
-      <div class="tt"><h2>Tareas</h2>${pend.length?`<span class="p5cnt">${pend.length} pendiente${pend.length>1?'s':''}</span>`:''}</div>
+      <div class="tt"><h2 class="p5h2i">${im5('tareas','h')}Tareas</h2>${pend.length?`<span class="p5cnt">${pend.length} pendiente${pend.length>1?'s':''}</span>`:''}</div>
       <div class="p5tar">${pend.length?(verT?pend:pend.slice(0,3)).map(filaTarea5).join(''):`<div class="vacio">No tenés tareas pendientes.</div>`}</div>
       ${pend.length>3?`<button class="lk" id="v4vt" style="margin-top:10px">${verT?'Ver menos':'Ver todas ('+pend.length+')'} ${I('chev')}</button>`:''}
       <button class="p5nt" id="v4nt">${I('mas')}Nueva tarea</button>
       ${hech.length?`<button class="lk" id="v4vh" style="margin-top:12px">${LS('verhechas')==='1'?'Ocultar':'Ver'} hechas (${hech.length}) ${I('chev')}</button>${LS('verhechas')==='1'?`<div class="p5tar">${hech.map(filaTarea5).join('')}</div>`:''}`:''}
       <div class="tt"><h2>Agenda</h2><button class="p5pill" id="v4fecha">${I('mas')}Agregar</button></div>
-      <div class="p5ag"><div class="mh"><b><span style="color:var(--vino);display:flex">${I('cal')}</span>${MESL}</b><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div>
+      <div class="p5ag"><div class="mh"><b>${im5('agenda','c')}${MESL}</b><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div>
         <div class="pie">${delDia.length?delDia.map(filaAgenda).join(''):`<span style="display:inline-flex;align-items:center;gap:8px"><span style="display:flex;width:18px;height:18px">${I('cal')}</span>Sin eventos para este día.</span>`}</div></div>
       ${WEBS.length?`<div class="tt"><h2>${WEBS.length>1?'Tus webs':'Tu web'}</h2></div>${webs}`:''}
       <div class="tt"><h2>Herramientas</h2>${viv.length?`<span class="p5pill" style="cursor:default">${I('check')}${viv.length} activa${viv.length>1?'s':''}</span>`:''}</div>
