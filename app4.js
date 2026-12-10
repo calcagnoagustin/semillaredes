@@ -375,7 +375,7 @@
   #v4 .p5m>button:nth-child(n+3){margin-top:16px}
   #v4 .p5m .ic{display:flex;align-items:center;justify-content:space-between;height:40px}
   #v4 .p5m .ic .e{font-size:30px;line-height:1}
-  #v4 .p5m .ic svg.ig{width:36px;height:36px}
+  #v4 .p5m .ic svg.p5igi{width:36px;height:36px;padding:0}
   #v4 .p5m .ok{width:30px;height:30px;border-radius:50%;background:var(--oliva2);color:#fff;display:flex;align-items:center;justify-content:center}
   #v4 .p5m .ok svg{width:17px;height:17px}
   #v4 .p5m .pcn{font:700 15px/1 "DM Sans";color:var(--oliva)}
@@ -630,7 +630,7 @@
 
   // 10/12 (Agus): Tu proyecto nuevo (duotono suave): metas con número grande, tareas con ícono, agenda, Tu web con vista previa y herramientas activas arriba
   const SOL='<svg class="sol" viewBox="0 0 100 100" fill="none" stroke="#B5B45E" stroke-width="7" stroke-linecap="round">'+[...Array(12)].map((_,i)=>{ const a=i*Math.PI/6, r1=i%2?22:18, r2=i%2?40:46; return `<line x1="${(50+r1*Math.cos(a)).toFixed(1)}" y1="${(50+r1*Math.sin(a)).toFixed(1)}" x2="${(50+r2*Math.cos(a)).toFixed(1)}" y2="${(50+r2*Math.sin(a)).toFixed(1)}"/>`; }).join('')+'</svg>';
-  const IG='<svg class="ig" viewBox="0 0 24 24"><defs><linearGradient id="p5ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A825"/><stop offset=".45" stop-color="#E1306C"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" style="fill:url(#p5ig);stroke:none"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="12" cy="12" r="2.9" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="16.6" cy="7.4" r="1.1" style="fill:#fff;stroke:none"/></svg>';
+  const IG='<svg class="p5igi" viewBox="0 0 24 24"><defs><linearGradient id="p5ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A825"/><stop offset=".45" stop-color="#E1306C"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" style="fill:url(#p5ig);stroke:none"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="12" cy="12" r="2.9" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="16.6" cy="7.4" r="1.1" style="fill:#fff;stroke:none"/></svg>';
   function emMeta(m){ m=m||''; if(/^ig_/.test(m)) return IG; if(/^sp_/.test(m)) return '<span class="e">🎧</span>'; if(/^yt_/.test(m)) return '<span class="e">▶️</span>';
     if(/roas/.test(m)) return '<span class="e">📈</span>'; if(/vta_|ventas|conversiones/.test(m)) return '<span class="e">📖</span>'; if(/tk_/.test(m)) return '<span class="e">🎟️</span>'; if(/msj/.test(m)) return '<span class="e">💬</span>'; return '<span class="e">🎯</span>'; }
   function lblMeta(x){ const t=String(x.t||''); const sn=t.replace(/^[\d.,\s]+/,'').trim(); return sn?sn.charAt(0).toUpperCase()+sn.slice(1):t; }
