@@ -416,7 +416,8 @@
   #v4 .p5ag .pie .row{text-align:left}
   #v4 .p5w{background:var(--card);border:1px solid var(--linea);border-radius:22px;padding:10px;margin-top:12px}
   #v4 .p5w .pv{position:relative;height:178px;border-radius:14px;overflow:hidden;background:#EDE6DA}
-  #v4 .p5w .pv{display:block}
+  #v4 .p5w .pv{display:block;margin-bottom:4px}
+  #v4 .p5w .row{padding-left:4px;padding-right:4px}
   #v4 .p5w .pv img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
   #v4 .p5w .lnk{display:flex;align-items:center;gap:12px;padding:12px 6px 10px;text-decoration:none;color:inherit;border-bottom:1px solid var(--linea)}
   #v4 .p5w .lnk .g{flex:0 0 44px;height:44px;border-radius:14px;background:var(--celeste);display:flex;align-items:center;justify-content:center}
@@ -698,10 +699,10 @@
     if(cum.length) metasH+=bMetas('Metas cumplidas',cum,!act.length);
     if(!ML.length) metasH=`<div class="p5c"><div class="p5t"><h2>Tus metas</h2><button class="p5pill" data-hnueva="1">${I('mas')}Nueva meta</button></div><p class="p5vac">Todavía no tenés metas. Sumá una: por ejemplo, a cuántos seguidores querés llegar.</p></div>`;
     // web
-    const webs=WEBS.map(w=>{ const u=w.url, ed=`${esc(u)}${u.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}`, vis=USOW?(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0):null;
-      return `<div class="p5w"><a class="pv" href="${esc(u)}" target="_blank" rel="noopener"><img src="${W}/portada?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}&id=${encodeURIComponent(w.id||u)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></a>
-        <a class="lnk" href="${esc(u)}" target="_blank" rel="noopener"><span class="g">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||'Tu web')}</b><small>${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))}</small></span>${I('ext')}</a>
-        <div class="vis">${vis!=null?`<span class="n">${nf(vis)}</span><small>visitas en 30 días</small>`:'<small></small>'}<a href="${ed}" target="_blank" rel="noopener">${I('lapiz')}Editar web</a></div></div>`; }).join('');
+    // 10/12 (Agus): una sola imagen general arriba y después el listado de webs como antes (no crece con muchas páginas)
+    const W0=WEBS[0], visW=w=>USOW?(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0):null, edW=w=>`${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}`;
+    const webs=W0?`<div class="p5w"><a class="pv" href="${esc(W0.url)}" target="_blank" rel="noopener"><img src="${W}/portada?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}&id=${encodeURIComponent(W0.id||W0.url)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></a>
+      ${WEBS.map(w=>`<a class="row" href="${edW(w)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${visW(w)!=null?` · ${nf(visW(w))} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join('')}</div>`:'';
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
