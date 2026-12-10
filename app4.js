@@ -343,10 +343,25 @@
   #v4 .msg.ia{background:var(--card);border:1px solid var(--linea);align-self:flex-start} #v4 .msg.yo{background:var(--navy);color:#fff;align-self:flex-end}
   #v4 .chatf{display:flex;gap:8px} #v4 .chatf input{margin:0;flex:1} #v4 .chatf button{width:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center}
   #v4 .nota{font-size:13px;color:var(--suave);margin-top:14px;text-align:right}
+  #v4 .cv{background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:18px 16px 16px;margin-top:14px}
+  #v4 .cv .nr{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  #v4 .cv h3{font-size:18px;line-height:1.28;margin:12px 0 0}
+  #v4 .cv .og{font-size:13.5px;color:var(--mute);margin-top:3px}
+  #v4 .cv .dt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  #v4 .cv .dt div{background:var(--salvia);border-radius:13px;padding:11px 12px}
+  #v4 .cv .dt div:first-child{grid-column:1 / -1;background:var(--navy);color:#fff}
+  #v4 .cv .dt span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.7}
+  #v4 .cv .dt b{display:block;font-size:15px;line-height:1.3;margin-top:5px}
+  #v4 .cv .dt small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+  #v4 .cv .pq{font-size:15px;line-height:1.45;margin-top:14px}
+  #v4 .cv .pr{font-size:14px;line-height:1.45;color:var(--mute);margin-top:10px}
+  #v4 .cv .pr span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--oliva);margin-bottom:4px}
+  #v4 .cv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
+  #v4 .cv .vf{font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
   `;
 
   // ---------- estado ----------
-  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null;
+  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null, CONV=null;
   const CLASES=[['Modelo de negocio','maletin',[['HE8pjQ0pbV8','Presentación de la Formación'],['1IWynYu2gRI','Tu arte como negocio digital'],['sgggTfqdWjk','Pensá un producto como artista'],['t711FU0w5yk','Ordená tus objetivos y próximos pasos']]],
     ['Comunicación','burbuja',[['84f7zYFQp3E','Excel de negocio: ingresos y gastos'],['8iI_anZtXpQ','Comunicá tu identidad'],['oo9d7a-02xw','Mostrá tu producto para que conecte'],['SN7WmmLunLY','Contenidos sostenibles']]],
     ['Publicidad','megafono',[['ozn7ch2Ui3k','Campaña de lanzamiento: Spotify, Meta y YouTube'],['tv8hQXAMwKc','Configurá Ads Manager y Business Manager'],['Ec_YHoGOq34','Conseguí más seguidores'],['8ANApErBj2M','Campañas de productos'],['OsvHvTZlTk0','Métricas y proyectiva']]]];
@@ -548,7 +563,7 @@
     const delDia=A.filter(x=>x.f>=sel).slice(0,3);
     const pend=(D.tareas||[]).filter(t=>t.estado!=='hecha'), hech=(D.tareas||[]).filter(t=>t.estado==='hecha'), verT=LS('vertodas')==='1';
     const SK=[['Lanzamientos','cohete','Landing y campaña de cada lanzamiento'],['Playlists','musica','Curadores para tu música'],['Shows y entradas','ticket','Tus fechas con venta de entradas'],
-      ['Clips de tu videoclip','clip','4 recortes listos para redes'],['Reels','camara','Ideas y guiones de reels']];
+      ['Clips de tu videoclip','clip','4 recortes listos para redes'],['Reels','camara','Ideas y guiones de reels'],['Convocatorias','estrella','Premios, becas y open calls para vos']];
     return `<h1>Tu proyecto</h1>
       <div class="tt" style="margin-top:6px"><h2>Agenda</h2><button class="bt" id="v4fecha" style="height:46px;background:var(--salvia);border-color:transparent">${I('mas')}Agregar</button></div>
       <div class="box"><div class="mesh"><span>${MESL}</span><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div></div>
@@ -566,6 +581,7 @@
         <div class="box"><button class="row" data-prox="Flyers"><span class="tile r">${I('imagen')}</span><span class="tx"><b>Flyers</b></span><span class="go">${I('chev')}</span></button></div></div>
       <div class="tt"><h2>Herramientas</h2></div>
       <div class="skills">${SK.map(([t,ic,s])=>{ const vt=t==='Shows y entradas'?tkUlt():null;
+        if(t==='Convocatorias'&&CONV&&(CONV.top||[]).length) return `<button class="sk" data-ir="conv"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${CONV.top.length} para vos esta semana</span></span></button>`;
         return vt?`<button class="sk" data-ir="shows"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'}</span></span></button>`
           :`<button class="sk" data-prox="${esc(t)}"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox">Próximamente</span></span></button>`; }).join('')}</div>`;
   }
@@ -939,6 +955,18 @@
     return `<div class="tt"><h2>${L.length>1?'Tus campañas':'Tu campaña'}</h2></div>${TOT}${L.map(una).join('<div style="height:12px"></div>')}`; }
   /* 17/11: ticketera (Berco). La VM lee las entradas por función cada martes; María marca los invitados en una página aparte. */
   function tkUlt(){ return Object.values((D.cliente||{}).ventas||{}).filter(x=>x&&x.tipo==='ticketera'&&Array.isArray(x.funciones)).sort((a,b)=>String(a.captura||a.actualizado)<String(b.captura||b.actualizado)?-1:1).pop()||null; }
+  // 10/12 (Agus): skill Convocatorias — 3 por semana con la fecha de cierre verificada en la página oficial
+  function scConv(){ const C=CONV||{top:[],resto:[]};
+    const fd=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear(); }, fl=s=>Math.round((new Date(s+'T12:00:00')-new Date())/864e5);
+    const card=(c,i)=>`<div class="cv"><div class="nr">${i+1}</div><h3>${esc(c.titulo)}</h3><div class="og">${esc(c.organiza||'')}</div>
+      <div class="dt"><div><span>Cierra</span><b>${fd(c.cierre)}</b><small>faltan ${fl(c.cierre)} días</small></div><div><span>Premio</span><b>${esc(c.premio||'—')}</b></div><div><span>Inscripción</span><b>${esc(c.costo||'no dice')}</b></div></div>
+      ${c.por_que?`<p class="pq">${esc(c.por_que)}</p>`:''}${c.preparar?`<p class="pr"><span>Qué presentar</span>${esc(c.preparar)}</p>`:''}
+      <a class="ba" href="${esc(c.url)}" target="_blank" rel="noopener">Ver las bases ${I('ext')}</a><p class="vf">Fecha de cierre verificada en su página</p></div>`;
+    const mas=(C.resto||[]).slice(0,30);
+    return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Convocatorias</h1>
+      <p class="sin" style="margin:6px 2px 0">Tres oportunidades abiertas que van con tu obra. Cada semana te buscamos nuevas en todo el mundo.</p>
+      ${(C.top||[]).length?C.top.map(card).join(''):'<div class="box" style="margin-top:14px"><div class="vacio">Esta semana no encontramos convocatorias para vos.</div></div>'}
+      ${mas.length?`<details class="dsp5" style="margin-top:16px"><summary>${I('lista')}<span>Más opciones (${mas.length})</span>${I('chev')}</summary><div class="box">${mas.map(c=>`<a class="row" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="tx"><b>${esc(c.titulo)}</b><small>Cierra ${fd(c.cierre)} · ${esc(c.costo||'no dice')}</small></span><span class="go">${I('ext')}</span></a>`).join('')}</div></details>`:''}`; }
   function scShows(){ return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Shows y entradas</h1>${tkBloque()||'<div class="box"><div class="vacio">Todavía no hay entradas para mostrar.</div></div>'}`; }
   function tkBloque(){ const VT=tkUlt();
     if(!VT) return ''; const DS=['dom','lun','mar','mié','jue','vie','sáb'], dd=f=>{ const x=new Date(f+'T12:00:00'); return DS[x.getDay()]+' '+String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0'); };
@@ -1168,7 +1196,7 @@
   // ---------- armado ----------
   function pintar(){
     let r=$('#v4'); if(!r){ r=document.createElement('div'); r.id='v4'; document.body.appendChild(r); }
-    const sc=TAB.startsWith('clase:')?scClase(TAB.slice(6)):TAB==='analisis'?scAnalisis():TAB==='cuenta'?scCuenta():TAB==='proyecto'?scProyecto():TAB==='metricas'?scMetricas():TAB==='formacion'?scFormacion():TAB==='shows'?scShows():TAB==='stock'?scStock():scInicio();
+    const sc=TAB.startsWith('clase:')?scClase(TAB.slice(6)):TAB==='analisis'?scAnalisis():TAB==='cuenta'?scCuenta():TAB==='proyecto'?scProyecto():TAB==='metricas'?scMetricas():TAB==='formacion'?scFormacion():TAB==='shows'?scShows():TAB==='conv'?scConv():TAB==='stock'?scStock():scInicio();
     const nb=TAB.startsWith('clase:')?'formacion':TAB==='analisis'?'metricas':TAB;
     const N=[['inicio','casa','Inicio'],['proyecto','carpeta','Proyecto'],['metricas','barras','Métricas'],['formacion','gorro','Formación']];
     const spl=document.getElementById('v4splash'); if(spl) spl.remove();
@@ -1369,6 +1397,7 @@
       rpc('sub_notifs_get',{p_slug:slug,p_k:tok}).then(j=>{ NOT=(j&&j.notifs)||[]; }).catch(()=>{}),
       fetch(W+'/stock?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ STK=j; }).catch(()=>{}),
       fetch(W+'/contactos?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONT=j; }).catch(()=>{}),
+      fetch(W+'/convocatorias?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONV=j&&j.hay?j:null; }).catch(()=>{}),   // 10/12: skill Convocatorias (en prueba)
       fetch(W+'/uso?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ USOW=j&&j.web; USOD=(j&&j.detalle)||[]; }).catch(()=>{}),
       cargarFechas()
     ]).then(pintar);
