@@ -179,6 +179,15 @@ h1{font-size:clamp(44px,8vw,96px)}h2{font-size:clamp(30px,4.6vw,54px)}h3{font-si
 .carta .pp{margin-top:22px;font-size:13px;opacity:.7}
 @media(min-width:860px){.carta{padding:44px 48px}.carta .cols{grid-template-columns:1fr 1fr}}
 </style>
+<!-- Meta Pixel · Bodegón Pará · Web (10/12/2026) -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1159082166486052');fbq('track','PageView');
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(!a)return;var h=a.href||'';
+ if(h.indexOf('wa.me')>-1){var fest=h.indexOf('festejo')>-1;fbq('track','Contact',{content_name:fest?'Festejo por WhatsApp':'Reserva por WhatsApp'});fbq('trackCustom',fest?'ConsultaFestejo':'ReservaWhatsApp');}
+ else if(h.indexOf('maps.app')>-1||h.indexOf('google.com/maps')>-1){fbq('trackCustom','ComoLlegar');}
+ else if(h.indexOf('instagram.com')>-1){fbq('trackCustom','IrInstagram');}
+},true);</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1159082166486052&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
