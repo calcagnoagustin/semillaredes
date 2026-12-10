@@ -707,7 +707,7 @@
     const totW=(USOW?WEBS.reduce((t,w)=>t+(visW(w)||0),0):null);
     const webs=W0?`<div class="p5w"><div class="p5wb"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="6" y="8" width="108" height="58" rx="9" fill="#fff" stroke="#1E2350" stroke-width="2"/><path d="M6 22h108" stroke="#1E2350" stroke-width="2"/><circle cx="17" cy="15" r="2.2" fill="#1E2350"/><circle cx="25" cy="15" r="2.2" fill="#1E2350"/><circle cx="33" cy="15" r="2.2" fill="#1E2350"/><rect x="18" y="31" width="44" height="7" rx="3.5" fill="#1E2350"/><rect x="18" y="43" width="32" height="5" rx="2.5" fill="#C9C3B6"/><rect x="18" y="53" width="22" height="6" rx="3" fill="#7A1F3A"/><rect x="72" y="30" width="30" height="28" rx="5" fill="#E7E9DA"/></svg>
       <div><b>${WEBS.length} ${WEBS.length>1?'páginas online':'página online'}</b>${totW!=null?`<small>${nf(totW)} visitas en 30 días</small>`:''}</div></div>
-      ${WEBS.map(w=>`<a class="row" href="${edW(w)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${visW(w)!=null?` · ${nf(visW(w))} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join('')}</div>`:'';
+      ${(LS('verwebs')==='1'?WEBS:WEBS.slice(0,4)).map(w=>`<a class="row" href="${edW(w)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${visW(w)!=null?` · ${nf(visW(w))} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join('')}${WEBS.length>4?`<button class="lk" id="v4vw" style="margin:10px 6px 4px">${LS('verwebs')==='1'?'Ver menos':'Ver todas ('+WEBS.length+')'} ${I('chev')}</button>`:''}</div>`:'';
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
@@ -1419,7 +1419,7 @@
     r.querySelectorAll('[data-hnueva]').forEach(b=>b.onclick=nuevaMeta); r.querySelectorAll('[data-hito]').forEach(b=>b.onclick=()=>verMeta(b.dataset.hito));
     const on=(id,f)=>{ const e=r.querySelector('#'+id); if(e) e.onclick=f; };
     on('v4an',()=>ir('analisis')); on('v4tarea',()=>nuevaTarea('')); on('v4chat',chat); on('v4fecha',nuevaFecha); on('v4bell',avisos); on('v4cx',conexiones); on('v4mat',materiales); on('v4vtas',ventas); on('v4resv',reservas); on('v4stkg',guardarStock);
-    on('v4nt',()=>nuevaTarea('')); on('v4vh',()=>{ LS('verhechas',LS('verhechas')==='1'?'0':'1'); pintar(); });
+    on('v4nt',()=>nuevaTarea('')); on('v4vw',()=>{ LS('verwebs',LS('verwebs')==='1'?'0':'1'); pintar(); }); on('v4vh',()=>{ LS('verhechas',LS('verhechas')==='1'?'0':'1'); pintar(); });
     on('v4vt',()=>{ LS('vertodas',LS('vertodas')==='1'?'0':'1'); pintar(); });
     on('v4play',()=>{ const v=r.querySelector('#v4vid'); const id=TAB.slice(6); v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; });
     on('v4hecha',()=>{ const id=r.querySelector('#v4hecha').dataset.id, H=hechas(); const i=H.indexOf(id); if(i<0) H.push(id); else H.splice(i,1); LS('hechas',JSON.stringify(H)); pintar(); });
