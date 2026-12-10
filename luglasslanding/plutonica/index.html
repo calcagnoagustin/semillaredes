@@ -48,25 +48,28 @@ h1{font-weight:400;font-size:28px;line-height:1.25;margin:0 0 8px;letter-spacing
 .pie{margin-top:44px;font-size:13px;color:var(--gris)}
 .pie a{color:var(--plata2);text-decoration:none;border-bottom:1px solid var(--linea)}
 </style>
+<style id="sia-css">
+.sia-plataformas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:18px 0 0}.sia-plataformas .btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 auto;margin:0;padding:0;border-radius:50%}.sia-plataformas .btn svg{width:26px;height:26px;fill:currentColor;display:block}
+</style>
 </head>
 <body>
-<main class="wrap">
-  <a class="logo" href="https://luglassdreams.com/" data-ev="IrWeb">Lu Glass</a>
-  <div class="tapa"><img src="../img/ribera.jpg" width="1200" height="1200" alt="Tapa de En la ribera de la noche plutónica, de Lu Glass"></div>
-  <p class="eti">Nuevo disco</p>
-  <h1>En la ribera de la noche plutónica</h1>
-  <p class="sub">Ya está en todas las plataformas.</p>
+<main class="wrap" data-b="1">
+  <a class="logo" href="https://luglassdreams.com/" data-ev="IrWeb" data-e="1">Lu Glass</a>
+  <div class="tapa"><img src="../img/ribera.jpg" width="1200" height="1200" alt="Tapa de En la ribera de la noche plutónica, de Lu Glass" data-e="2"></div>
+  <p class="eti" data-e="3">Nuevo disco</p>
+  <h1 data-e="4">En la ribera de la noche plutónica</h1>
+  <p class="sub" data-e="5">Ya está en todas las plataformas.</p>
 
-  <a class="btn pri" id="spotify" href="https://open.spotify.com/album/30NqAcNFAdzRXJHbiNSdcJ" target="_blank" rel="noopener" data-ev="ClicSpotify">
+  <a class="btn pri" id="spotify" href="https://open.spotify.com/album/30NqAcNFAdzRXJHbiNSdcJ" target="_blank" rel="noopener" data-ev="ClicSpotify" data-e="6">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path d="M17.2 16.4a.7.7 0 0 1-1 .2c-2.7-1.6-6-2-10-1.1a.7.7 0 1 1-.3-1.4c4.3-1 8-.6 11 1.3.3.2.4.7.3 1zm1.4-3.1a.9.9 0 0 1-1.2.3c-3-1.9-7.7-2.4-11.3-1.3a.9.9 0 0 1-.5-1.7c4.1-1.2 9.3-.6 12.7 1.5.4.2.5.8.3 1.2zm.1-3.2C15.1 8 9.1 7.8 5.6 8.8a1 1 0 1 1-.6-2c4-1.2 10.6-1 14.8 1.5a1 1 0 0 1-1.1 1.8z" fill="#0A0809"/></svg>
     Escuchar en Spotify
   </a>
-  <a class="btn sec" href="https://open.spotify.com/artist/7pwqvT1MD9zOUbJEtEy1IA" target="_blank" rel="noopener" data-ev="SeguirSpotify">Seguir a Lu Glass en Spotify</a>
+  <a class="btn sec" href="https://open.spotify.com/artist/7pwqvT1MD9zOUbJEtEy1IA" target="_blank" rel="noopener" data-ev="SeguirSpotify" data-e="7">Seguir a Lu Glass en Spotify</a>
 
   <div class="player"><div id="embed"></div></div>
-  <p class="nota">O escuchalo acá mismo.</p>
+  <p class="nota" data-e="8">O escuchalo acá mismo.</p>
 
-  <p class="pie"><a href="https://luglassdreams.com/" data-ev="IrWeb">luglassdreams.com</a> · <a href="https://www.instagram.com/luglassdreams/" target="_blank" rel="noopener" data-ev="IrInstagram">Instagram</a></p>
+  <p class="pie" data-e="9"><a href="https://luglassdreams.com/" data-ev="IrWeb" data-e="10">luglassdreams.com</a> · <a href="https://www.instagram.com/luglassdreams/" target="_blank" rel="noopener" data-ev="IrInstagram" data-e="11">Instagram</a></p>
 </main>
 <script>
 (function(){
@@ -97,6 +100,9 @@ h1{font-weight:400;font-size:28px;line-height:1.25;margin:0 0 8px;letter-spacing
   var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.appendChild(s);
 })();
 </script>
+<script id="sia-js">/*sia-ini*/(function(){try{
+(function(){var ref=document.querySelector('.nota')||document.querySelector('.player');if(!ref||document.querySelector('.sia-plataformas')){return;}var cont=document.createElement('div');cont.className='sia-plataformas';var dz=document.querySelector('#sia-deezer');if(!dz){dz=document.createElement('a');dz.className='btn sec';dz.id='sia-deezer';dz.href='https://link.deezer.com/s/35csLCUDeNg2t1uT8guwu';dz.target='_blank';dz.rel='noopener';dz.setAttribute('data-ev','ClicDeezer');dz.textContent='Escuchar en Deezer';}cont.appendChild(dz);var bc=document.createElement('a');bc.className='btn sec';bc.id='sia-bandcamp';bc.href='https://puddle.bandcamp.com/album/en-la-ribera-de-la-noche-plut-nica';bc.target='_blank';bc.rel='noopener';bc.setAttribute('data-ev','ClicBandcamp');bc.textContent='Escuchar en Bandcamp';cont.appendChild(bc);ref.insertAdjacentElement('afterend',cont);})();(function(){var cont=document.querySelector('.sia-plataformas');if(!cont||document.querySelector('#sia-youtube')){return;}var yt=document.createElement('a');yt.className='btn sec';yt.id='sia-youtube';yt.href='https://youtu.be/_5T2rYJGr1U?si=YQiab6RHrCETYHQb';yt.target='_blank';yt.rel='noopener';yt.setAttribute('data-ev','ClicYoutube');yt.textContent='Álbum completo en YouTube';cont.appendChild(yt);})();(function(){var cont=document.querySelector('.sia-plataformas');if(!cont){return;}var ns='<svg viewBox=\'0 0 24 24\' aria-hidden=\'true\' focusable=\'false\'>';var iconos={'sia-deezer':{t:'Escuchar en Deezer',s:ns+'<rect x=\'20\' y=\'18\' width=\'4\' height=\'3.5\'/><rect x=\'20\' y=\'13.5\' width=\'4\' height=\'3.5\'/><rect x=\'20\' y=\'9\' width=\'4\' height=\'3.5\'/><rect x=\'20\' y=\'4.5\' width=\'4\' height=\'3.5\'/><rect x=\'15\' y=\'18\' width=\'4\' height=\'3.5\'/><rect x=\'15\' y=\'13.5\' width=\'4\' height=\'3.5\'/><rect x=\'15\' y=\'9\' width=\'4\' height=\'3.5\'/><rect x=\'10\' y=\'18\' width=\'4\' height=\'3.5\'/><rect x=\'10\' y=\'13.5\' width=\'4\' height=\'3.5\'/><rect x=\'5\' y=\'18\' width=\'4\' height=\'3.5\'/><rect x=\'5\' y=\'13.5\' width=\'4\' height=\'3.5\'/><rect x=\'0\' y=\'18\' width=\'4\' height=\'3.5\'/></svg>'},'sia-bandcamp':{t:'Escuchar en Bandcamp',s:ns+'<path d=\'M0 18 8.5 6H24l-8.5 12z\'/></svg>'},'sia-youtube':{t:'Álbum completo en YouTube',s:ns+'<path fill-rule=\'evenodd\' d=\'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.3V8.7L15.5 12z\'/></svg>'}};['sia-deezer','sia-bandcamp','sia-youtube'].forEach(function(id){var el=document.querySelector('#'+id);if(!el){return;}cont.appendChild(el);el.innerHTML=iconos[id].s;el.setAttribute('aria-label',iconos[id].t);el.setAttribute('title',iconos[id].t);});})();(function(){var cont=document.querySelector('.sia-plataformas');if(!cont||document.querySelector('#sia-apple')){return;}var a=document.createElement('a');a.className='btn sec';a.id='sia-apple';a.href='https://music.apple.com/us/album/en-la-ribera-de-la-noche-plut%C3%B3nica/1893481508?l=es-MX';a.target='_blank';a.rel='noopener';a.setAttribute('data-ev','ClicAppleMusic');a.setAttribute('aria-label','Escuchar en Apple Music');a.setAttribute('title','Escuchar en Apple Music');a.innerHTML='<svg viewBox=\'0 0 24 24\' aria-hidden=\'true\' focusable=\'false\'><path d=\'M19 3v12.5a3.5 3.5 0 1 1-2-3.16V6.3L10 7.7v10.8a3.5 3.5 0 1 1-2-3.16V5.5z\'/></svg>';cont.appendChild(a);})();(function(){var cont=document.querySelector('.sia-plataformas');if(!cont||document.querySelector('#sia-tidal')){return;}var a=document.createElement('a');a.className='btn sec';a.id='sia-tidal';a.href='https://tidal.com/album/515965748/u';a.target='_blank';a.rel='noopener';a.setAttribute('data-ev','ClicTidal');a.setAttribute('aria-label','Escuchar en Tidal');a.setAttribute('title','Escuchar en Tidal');a.innerHTML='<svg viewBox=\'0 0 24 24\' aria-hidden=\'true\' focusable=\'false\'><path d=\'M4.5 4.5 8 8l-3.5 3.5L1 8zM12 4.5 15.5 8 12 11.5 8.5 8zM19.5 4.5 23 8l-3.5 3.5L16 8zM12 12l3.5 3.5L12 19l-3.5-3.5z\'/></svg>';cont.appendChild(a);})();
+}catch(e){console.warn("SemillaIA",e)}})();/*sia-fin*/</script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 </body>
 </html>
