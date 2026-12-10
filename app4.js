@@ -362,7 +362,7 @@
   #v4 img.im5{display:block;width:60px;height:60px;object-fit:contain}
   #v4 .p5hk img.im5{width:64px;height:64px;margin:-4px 0 0 -6px}
   #v4 .p5pk img.im5{width:46px;height:46px}
-  #v4 .p5tr .em img.im5{width:44px;height:44px}
+  #v4 .p5tr .em img.im5.tk5{width:44px;height:44px;padding:0;border:0;background:none;max-width:none}
   #v4 .p5tr .em{flex:0 0 44px!important}
   #v4 h2.p5h2i{display:flex;align-items:center;gap:8px}
   #v4 img.im5.h{width:40px;height:40px;margin-left:-4px}
@@ -693,7 +693,7 @@
     if(/foto|sesi[oó]n|obra|muestra|serie/.test(s)) return ['obra','salvia','Obra'];
     return ['tarea','salvia','Tarea']; }
   function filaTarea5(t){ const ok=t.estado==='hecha', [ic,tn,cat]=catTarea(t);
-    return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${({cohete:'lanzamientos',megafono:'convocatorias',claqueta:'clips',ticket:'shows',nota:'playlists',bolsa:'ventas',globo:'web',tarea:'tareas',obra:'flyers'})[ic]?im5(({cohete:'lanzamientos',megafono:'convocatorias',claqueta:'clips',ticket:'shows',nota:'playlists',bolsa:'ventas',globo:'web',tarea:'tareas',obra:'flyers'})[ic],'t'):ic5(ic,tn)}</span>
+    return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${({cohete:'lanzamientos',megafono:'convocatorias',claqueta:'clips',ticket:'shows',nota:'playlists',bolsa:'ventas',globo:'web',tarea:'tareas',obra:'flyers'})[ic]?im5(({cohete:'lanzamientos',megafono:'convocatorias',claqueta:'clips',ticket:'shows',nota:'playlists',bolsa:'ventas',globo:'web',tarea:'tareas',obra:'flyers'})[ic],'tk5'):ic5(ic,tn)}</span>
       <button class="tx" data-tarea="${t.id}"><b style="${ok?'text-decoration:line-through;color:var(--suave)':''}">${esc(t.titulo)}</b><small>${t.alarma&&!ok&&(!t.alarma_enviada||t.alarma_repite)?fAlarma(t):esc(cat)}</small></button><button class="go" data-tarea="${t.id}" aria-label="Editar">${I('chev')}</button></div>`; }
 
   function scProyecto5(){
