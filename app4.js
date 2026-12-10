@@ -343,21 +343,21 @@
   #v4 .msg.ia{background:var(--card);border:1px solid var(--linea);align-self:flex-start} #v4 .msg.yo{background:var(--navy);color:#fff;align-self:flex-end}
   #v4 .chatf{display:flex;gap:8px} #v4 .chatf input{margin:0;flex:1} #v4 .chatf button{width:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center}
   #v4 .nota{font-size:13px;color:var(--suave);margin-top:14px;text-align:right}
-  #v4 .cv{min-width:0;overflow:hidden;background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:18px 16px 16px;margin-top:14px}
-  #v4 .cv .nr{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
-  #v4 .cv h3{font-size:18px;line-height:1.28;margin:12px 0 0}
-  #v4 .cv .og{font-size:13.5px;color:var(--mute);margin-top:3px}
-  #v4 .cv .cvd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-  #v4 .cv .cvd div{background:var(--salvia);border-radius:13px;padding:11px 12px}
-  #v4 .cv .cvd div:first-child{grid-column:1 / -1;background:var(--navy);color:#fff}
-  #v4 .cv .cvd span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.7}
-  #v4 .cv .cvd b{display:block;font-size:15px;line-height:1.3;margin-top:5px}
-  #v4 .cv .cvd small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
-  #v4 .cv .pq{font-size:15px;line-height:1.45;margin-top:14px}
-  #v4 .cv .pr{font-size:14px;line-height:1.45;color:var(--mute);margin-top:10px}
-  #v4 .cv .pr span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--oliva);margin-bottom:4px}
-  #v4 .cv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
-  #v4 .cv .vf{font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
+  #v4 .cnv{min-width:0;overflow:hidden;background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:18px 16px 16px;margin-top:14px}
+  #v4 .cnv .nr{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  #v4 .cnv h3{font-size:18px;line-height:1.28;margin:12px 0 0}
+  #v4 .cnv .og{font-size:13.5px;color:var(--mute);margin-top:3px}
+  #v4 .cnv .cvd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  #v4 .cnv .cvd div{background:var(--salvia);border-radius:13px;padding:11px 12px}
+  #v4 .cnv .cvd div:first-child{grid-column:1 / -1;background:var(--navy);color:#fff}
+  #v4 .cnv .cvd span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.7}
+  #v4 .cnv .cvd b{display:block;font-size:15px;line-height:1.3;margin-top:5px}
+  #v4 .cnv .cvd small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+  #v4 .cnv .pq{font-size:15px;line-height:1.45;margin-top:14px}
+  #v4 .cnv .pr{font-size:14px;line-height:1.45;color:var(--mute);margin-top:10px}
+  #v4 .cnv .pr span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--oliva);margin-bottom:4px}
+  #v4 .cnv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
+  #v4 .cnv .vf{display:block;width:100%;font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
   `;
 
   // ---------- estado ----------
@@ -958,7 +958,7 @@
   // 10/12 (Agus): skill Convocatorias — 3 por semana con la fecha de cierre verificada en la página oficial
   function scConv(){ const C=CONV||{top:[],resto:[]};
     const fd=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear(); }, fl=s=>Math.round((new Date(s+'T12:00:00')-new Date())/864e5);
-    const card=(c,i)=>`<div class="cv"><div class="nr">${i+1}</div><h3>${esc(c.titulo)}</h3><div class="og">${esc(c.organiza||'')}</div>
+    const card=(c,i)=>`<div class="cnv"><div class="nr">${i+1}</div><h3>${esc(c.titulo)}</h3><div class="og">${esc(c.organiza||'')}</div>
       <div class="cvd"><div><span>Cierra</span><b>${fd(c.cierre)}</b><small>faltan ${fl(c.cierre)} días</small></div><div><span>Premio</span><b>${esc(c.premio||'—')}</b></div><div><span>Inscripción</span><b>${esc(c.costo||'no dice')}</b></div></div>
       ${c.por_que?`<p class="pq">${esc(c.por_que)}</p>`:''}${c.preparar?`<p class="pr"><span>Qué presentar</span>${esc(c.preparar)}</p>`:''}
       <a class="ba" href="${esc(c.url)}" target="_blank" rel="noopener">Ver las bases ${I('ext')}</a><p class="vf">Fecha de cierre verificada en su página</p></div>`;
