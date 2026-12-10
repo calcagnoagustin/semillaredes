@@ -359,6 +359,14 @@
   #v4 .cnv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
   #v4 .cnv .vf{display:block;width:100%;font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
 
+  #v4 .i5w{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--t);flex:none}
+  #v4 svg.i5{width:28px;height:28px;display:block}
+  #v4 svg.i5 .f{fill:#fff;fill-opacity:.55;stroke:none}
+  #v4 svg.i5 .s{fill:none;stroke:#1E2350;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #v4 .p5tr .em .i5w{width:38px;height:38px;border-radius:12px}
+  #v4 .p5tr .em svg.i5{width:23px;height:23px}
+  #v4 .p5pk .i5w{width:38px;height:38px;border-radius:12px;filter:saturate(.6)}
+  #v4 .p5pk svg.i5{width:23px;height:23px}
   #v4 .p5h{position:relative;padding:4px 0 6px}
   #v4 .p5h h1{margin:0}
   #v4 .p5h .qn{font-size:18px;font-weight:700;margin-top:2px}
@@ -391,7 +399,7 @@
   #v4 .p5tr .lin{flex:0 0 4px;align-self:stretch;margin:4px 0;border-radius:0 4px 4px 0;background:var(--oliva2)}
   #v4 .p5tr .circ{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid #BDB6A9;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
   #v4 .p5tr .circ.ok{background:var(--oliva2);border-color:var(--oliva2);color:#fff}
-  #v4 .p5tr .em{flex:0 0 30px;font-size:26px;line-height:1;text-align:center}
+  #v4 .p5tr .em{flex:0 0 38px;display:flex}
   #v4 .p5tr .tx{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;color:inherit}
   #v4 .p5tr .tx b{display:block;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #v4 .p5tr .tx small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
@@ -628,27 +636,49 @@
     return `<div class="row tarea"><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><button class="tx" data-tarea="${t.id}" style="background:none;border:0;padding:0;text-align:left"><b style="${ok?'text-decoration:line-through;color:var(--suave)':''}">${esc(t.titulo)}</b>${t.alarma&&!ok&&(!t.alarma_enviada||t.alarma_repite)?`<small>${I('campana')}${fAlarma(t)}</small>`:''}</button><button class="go" data-tarea="${t.id}" aria-label="Editar" style="background:none;border:0;padding:4px">${I('chev')}</button></div>`; }
   const corta=(s,n)=>{ s=String(s||''); return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s; };
 
+  // 10/12 (Agus): íconos propios de Semilla para el diseño nuevo (duotono: relleno suave + trazo navy)
+  const I5={
+    megafono:'<path class="f" d="M6 13h5l10-6v18l-10-6H6z"/><path class="s" d="M6 13h5l10-6v18l-10-6H6z"/><path class="s" d="M11 19l2 6h3l-1.5-6"/><path class="s" d="M24.5 12.5c1.4 1.4 1.4 5.6 0 7"/>',
+    nota:'<circle class="f" cx="10" cy="23" r="4"/><circle class="f" cx="22" cy="20" r="4"/><path class="s" d="M14 23V8.5l12-3V20"/><circle class="s" cx="10" cy="23" r="4"/><circle class="s" cx="22" cy="20" r="4"/><path class="s" d="M14 13l12-3"/>',
+    bolsa:'<path class="f" d="M7 11h18l-1.4 15H8.4z"/><path class="s" d="M7 11h18l-1.4 15H8.4z"/><path class="s" d="M12 11V9.5a4 4 0 0 1 8 0V11"/><path class="s" d="M13 17.5c0 1.7 1.3 2.5 3 2.5s3-.8 3-2.5"/>',
+    carpeta:'<path class="f" d="M5 10.5h8l2 2.2h12V25H5z"/><path class="s" d="M5 25V8h8l2 2.5h12V25z"/><path class="s" d="M5 14h22"/>',
+    ticket:'<path class="f" d="M5 10h22v4a2 2 0 0 0 0 4v4H5v-4a2 2 0 0 0 0-4z"/><path class="s" d="M5 10h22v4a2 2 0 0 0 0 4v4H5v-4a2 2 0 0 0 0-4z"/><path class="s" d="M20 11v1.5M20 15.2v1.6M20 19.5V21"/>',
+    cohete:'<path class="f" d="M16 4c5 3 6.5 9 4.2 15h-8.4C9.5 13 11 7 16 4z"/><path class="s" d="M16 4c5 3 6.5 9 4.2 15h-8.4C9.5 13 11 7 16 4z"/><circle class="s" cx="16" cy="11.5" r="2.2"/><path class="s" d="M11.8 16.5 8.5 21l3.8-.8M20.2 16.5l3.3 4.5-3.8-.8M14 23l2 4 2-4"/>',
+    claqueta:'<rect class="f" x="5" y="13" width="22" height="13" rx="2"/><rect class="s" x="5" y="13" width="22" height="13" rx="2"/><path class="s" d="M5.5 13 25 8l1.2 4.3"/><path class="s" d="M10 11.8l2.6 1.2M15.2 10.4l2.6 1.4M20.4 9.1l2.6 1.4"/><path class="s" d="M14 17v5l4.3-2.5z"/>',
+    imagen:'<rect class="f" x="5" y="7" width="22" height="18" rx="3"/><rect class="s" x="5" y="7" width="22" height="18" rx="3"/><path class="s" d="M5.5 22l7-7 6 6 3-3 5 5"/><circle class="s" cx="21" cy="12.5" r="2"/>',
+    camara:'<rect class="f" x="5" y="5" width="22" height="22" rx="7"/><rect class="s" x="5" y="5" width="22" height="22" rx="7"/><circle class="s" cx="16" cy="16" r="5"/><circle class="s" cx="22" cy="10" r=".6"/>',
+    libro:'<path class="f" d="M4.5 8.5c4-1 8 0 11.5 2.3v15c-3.5-2.3-7.5-3.3-11.5-2.3zM27.5 8.5c-4-1-8 0-11.5 2.3v15c3.5-2.3 7.5-3.3 11.5-2.3z"/><path class="s" d="M4.5 8.5c4-1 8 0 11.5 2.3v15c-3.5-2.3-7.5-3.3-11.5-2.3zM27.5 8.5c-4-1-8 0-11.5 2.3v15c3.5-2.3 7.5-3.3 11.5-2.3z"/>',
+    grafico:'<path class="f" d="M8 26v-7h4v7zM14 26V14h4v12zM20 26V9h4v17z"/><path class="s" d="M5 5v21h22"/><path class="s" d="M8 26v-7h4v7M14 26V14h4v12M20 26V9h4v17"/>',
+    auris:'<rect class="f" x="5" y="17" width="6" height="9" rx="2.5"/><rect class="f" x="21" y="17" width="6" height="9" rx="2.5"/><path class="s" d="M5 20v-3a11 11 0 0 1 22 0v3"/><rect class="s" x="5" y="17" width="6" height="9" rx="2.5"/><rect class="s" x="21" y="17" width="6" height="9" rx="2.5"/>',
+    chat:'<path class="f" d="M5 7h22v14H14l-6 5v-5H5z"/><path class="s" d="M5 7h22v14H14l-6 5v-5H5z"/><path class="s" d="M10 12.5h12M10 16h8"/>',
+    globo:'<circle class="f" cx="16" cy="16" r="11"/><circle class="s" cx="16" cy="16" r="11"/><path class="s" d="M5 16h22M16 5c3.3 3 4.8 6.6 4.8 11S19.3 24 16 27c-3.3-3-4.8-6.6-4.8-11S12.7 8 16 5z"/>',
+    tarea:'<rect class="f" x="7" y="6" width="18" height="21" rx="3"/><rect class="s" x="7" y="6" width="18" height="21" rx="3"/><path class="s" d="M12 6V4.5h8V6M11.5 14.5l2.5 2.5 5-5M11.5 22h9"/>',
+    obra:'<path class="f" d="M7 7h18v15H7z"/><path class="s" d="M7 7h18v15H7zM10 27l3-5M22 27l-3-5M16 22v5"/><path class="s" d="M10 18l4-4 3 3 2-2 3 3"/>',
+    play:'<rect class="f" x="4" y="7" width="24" height="18" rx="5"/><rect class="s" x="4" y="7" width="24" height="18" rx="5"/><path class="s" d="M14 12v8l6.5-4z"/>',
+    meta:'<circle class="f" cx="16" cy="16" r="11"/><circle class="s" cx="16" cy="16" r="11"/><circle class="s" cx="16" cy="16" r="6.5"/><circle class="s" cx="16" cy="16" r="2"/>',
+    calendario:'<rect class="f" x="5" y="7" width="22" height="20" rx="3"/><rect class="s" x="5" y="7" width="22" height="20" rx="3"/><path class="s" d="M5 13h22M11 4.5v5M21 4.5v5"/>'
+  };
+  const T5={coral:'#F6D9CE',lila:'#E6DCF6',oliva:'#E5E8C8',azul:'#D9E3F6',rosa:'#F5DCE3',arena:'#F3E3CC',gris:'#E3E7EE',salvia:'#E7E9DA'};
+  const ic5=(n,t)=>`<span class="i5w" style="--t:${T5[t]||t||T5.salvia}"><svg class="i5" viewBox="0 0 32 32" aria-hidden="true">${I5[n]||I5.tarea}</svg></span>`;
   // 10/12 (Agus): Tu proyecto nuevo (duotono suave): metas con número grande, tareas con ícono, agenda, Tu web con vista previa y herramientas activas arriba
-  const SOL='<svg class="sol" viewBox="0 0 100 100" fill="none" stroke="#B5B45E" stroke-width="7" stroke-linecap="round">'+[...Array(12)].map((_,i)=>{ const a=i*Math.PI/6, r1=i%2?22:18, r2=i%2?40:46; return `<line x1="${(50+r1*Math.cos(a)).toFixed(1)}" y1="${(50+r1*Math.sin(a)).toFixed(1)}" x2="${(50+r2*Math.cos(a)).toFixed(1)}" y2="${(50+r2*Math.sin(a)).toFixed(1)}"/>`; }).join('')+'</svg>';
-  const IG='<svg class="p5igi" viewBox="0 0 24 24"><defs><linearGradient id="p5ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A825"/><stop offset=".45" stop-color="#E1306C"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" style="fill:url(#p5ig);stroke:none"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="12" cy="12" r="2.9" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="16.6" cy="7.4" r="1.1" style="fill:#fff;stroke:none"/></svg>';
-  function emMeta(m){ m=m||''; if(/^ig_/.test(m)) return IG; if(/^sp_/.test(m)) return '<span class="e">🎧</span>'; if(/^yt_/.test(m)) return '<span class="e">▶️</span>';
-    if(/roas/.test(m)) return '<span class="e">📈</span>'; if(/vta_|ventas|conversiones/.test(m)) return '<span class="e">📖</span>'; if(/tk_/.test(m)) return '<span class="e">🎟️</span>'; if(/msj/.test(m)) return '<span class="e">💬</span>'; return '<span class="e">🎯</span>'; }
+  function emMeta(m){ m=m||''; if(/^ig_/.test(m)) return ic5('camara','rosa'); if(/^sp_/.test(m)) return ic5('auris','oliva'); if(/^yt_/.test(m)) return ic5('play','coral');
+    if(/roas/.test(m)) return ic5('grafico','azul'); if(/vta_|ventas|conversiones/.test(m)) return ic5((D.cliente||{}).nombre&&/andahazi|libro/i.test((D.cliente||{}).nombre)?'libro':'bolsa','arena'); if(/tk_/.test(m)) return ic5('ticket','rosa'); if(/msj/.test(m)) return ic5('chat','azul'); return ic5('meta','salvia'); }
   function lblMeta(x){ const t=String(x.t||''); const sn=t.replace(/^[\d.,\s]+/,'').trim(); return sn?sn.charAt(0).toUpperCase()+sn.slice(1):t; }
   function tileMeta(x){ const pct=Math.max(3,Math.min(100,x.pc||0));
     return `<button data-hito="${esc(x.id)}"><div class="ic">${emMeta(x.met)}${x.ok?`<span class="ok">${I('check')}</span>`:`<span class="pcn">${x.v==null?'—':x.pc+'%'}</span>`}</div>
       <div class="n">${x.v==null?'—':nf(x.v)}</div><div class="l">${esc(lblMeta(x))}</div><div class="mt">Meta: ${nf(x.o)}</div><div class="bar"><i style="width:${pct}%"></i></div></button>`; }
   function catTarea(t){ const s=String((t.titulo||'')+' '+(t.detalle||t.descripcion||'')).toLowerCase();
-    if(/anim|video|clip|reel|film|graba/.test(s)) return ['🎬','Contenido audiovisual'];
-    if(/comunic|post|prensa|newsletter|mail|redes|publica|pensar|idea/.test(s)&&!/box/.test(s)) return ['📣','Comunicación'];
-    if(/lanzam|single|disco|estreno|box/.test(s)) return ['🚀','Lanzamiento'];
-    if(/show|fecha|gira|entrada|ticket/.test(s)) return ['🎟️','Shows'];
-    if(/playlist|curador|spotify/.test(s)) return ['🎧','Playlists'];
-    if(/pago|venta|precio|factur|cobr/.test(s)) return ['💰','Ventas'];
-    if(/web|landing|dominio/.test(s)) return ['🌐','Web'];
-    if(/foto|sesi[oó]n|obra|muestra|serie/.test(s)) return ['🖼️','Obra'];
-    return ['📝','Tarea']; }
-  function filaTarea5(t){ const ok=t.estado==='hecha', [em,cat]=catTarea(t);
-    return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${em}</span>
+    if(/anim|video|clip|reel|film|graba/.test(s)) return ['claqueta','gris','Contenido audiovisual'];
+    if(/comunic|post|prensa|newsletter|mail|redes|publica|pensar|idea/.test(s)&&!/box/.test(s)) return ['megafono','coral','Comunicación'];
+    if(/lanzam|single|disco|estreno|box/.test(s)) return ['cohete','arena','Lanzamiento'];
+    if(/show|fecha|gira|entrada|ticket/.test(s)) return ['ticket','rosa','Shows'];
+    if(/playlist|curador|spotify/.test(s)) return ['nota','lila','Playlists'];
+    if(/pago|venta|precio|factur|cobr/.test(s)) return ['bolsa','oliva','Ventas'];
+    if(/web|landing|dominio/.test(s)) return ['globo','azul','Web'];
+    if(/foto|sesi[oó]n|obra|muestra|serie/.test(s)) return ['obra','salvia','Obra'];
+    return ['tarea','salvia','Tarea']; }
+  function filaTarea5(t){ const ok=t.estado==='hecha', [ic,tn,cat]=catTarea(t);
+    return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${ic5(ic,tn)}</span>
       <button class="tx" data-tarea="${t.id}"><b style="${ok?'text-decoration:line-through;color:var(--suave)':''}">${esc(t.titulo)}</b><small>${t.alarma&&!ok&&(!t.alarma_enviada||t.alarma_repite)?fAlarma(t):esc(cat)}</small></button><button class="go" data-tarea="${t.id}" aria-label="Editar">${I('chev')}</button></div>`; }
 
   function scProyecto5(){
@@ -675,17 +705,17 @@
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
-      {t:'Convocatorias',e:'📣',s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
-      {t:'Playlists',e:'🎵',s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists"'},
-      {t:'Cargar ventas',e:'💵',s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
-      {t:'Materiales',e:'📁',s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
-      {t:'Shows y entradas',e:'🎟️',s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
-      {t:'Lanzamientos',e:'🚀',vivo:false,at:'data-prox="Lanzamientos"'},
-      {t:'Clips y reels',e:'🎬',vivo:false,at:'data-prox="Clips y reels"'},
-      {t:'Flyers',e:'🖼️',vivo:false,at:'data-prox="Flyers"'}
+      {t:'Convocatorias',e:ic5('megafono','coral'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
+      {t:'Playlists',e:ic5('nota','lila'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists"'},
+      {t:'Cargar ventas',e:ic5('bolsa','oliva'),s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
+      {t:'Materiales',e:ic5('carpeta','azul'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
+      {t:'Shows y entradas',e:ic5('ticket','rosa'),s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
+      {t:'Lanzamientos',e:ic5('cohete','arena'),vivo:false,at:'data-prox="Lanzamientos"'},
+      {t:'Clips y reels',e:ic5('claqueta','gris'),vivo:false,at:'data-prox="Clips y reels"'},
+      {t:'Flyers',e:ic5('imagen','salvia'),vivo:false,at:'data-prox="Flyers"'}
     ].filter(x=>!(x.solo&&!x.vivo));
     const viv=TOOLS.filter(x=>x.vivo), prox=TOOLS.filter(x=>!x.vivo);
-    return `<div class="p5h">${SOL}<h1>Tu proyecto</h1>${nom?`<div class="qn">${esc(nom)}</div>`:''}</div>
+    return `<div class="p5h"><h1>Tu proyecto</h1>${nom?`<div class="qn">${esc(nom)}</div>`:''}</div>
       ${metasH}
       <div class="tt"><h2>Tareas</h2>${pend.length?`<span class="p5cnt">${pend.length} pendiente${pend.length>1?'s':''}</span>`:''}</div>
       <div class="p5tar">${pend.length?(verT?pend:pend.slice(0,3)).map(filaTarea5).join(''):`<div class="vacio">No tenés tareas pendientes.</div>`}</div>
