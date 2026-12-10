@@ -416,7 +416,10 @@
   #v4 .p5ag .pie .row{text-align:left}
   #v4 .p5w{background:var(--card);border:1px solid var(--linea);border-radius:22px;padding:10px;margin-top:12px}
   #v4 .p5w .pv{position:relative;height:178px;border-radius:14px;overflow:hidden;background:#EDE6DA}
-  #v4 .p5w .pv{display:block;margin-bottom:4px}
+  #v4 .p5wb{display:flex;align-items:center;gap:16px;background:var(--salvia);border-radius:14px;padding:14px 16px;margin-bottom:4px}
+  #v4 .p5wb svg{width:104px;height:62px;flex:none}
+  #v4 .p5wb b{display:block;font-size:17px}
+  #v4 .p5wb small{display:block;font-size:14px;color:var(--mute);margin-top:3px}
   #v4 .p5w .row{padding-left:4px;padding-right:4px}
   #v4 .p5w .pv img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
   #v4 .p5w .lnk{display:flex;align-items:center;gap:12px;padding:12px 6px 10px;text-decoration:none;color:inherit;border-bottom:1px solid var(--linea)}
@@ -701,7 +704,9 @@
     // web
     // 10/12 (Agus): una sola imagen general arriba y después el listado de webs como antes (no crece con muchas páginas)
     const W0=WEBS[0], visW=w=>USOW?(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0):null, edW=w=>`${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}`;
-    const webs=W0?`<div class="p5w"><a class="pv" href="${esc(W0.url)}" target="_blank" rel="noopener"><img src="${W}/portada?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}&id=${encodeURIComponent(W0.id||W0.url)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></a>
+    const totW=(USOW?WEBS.reduce((t,w)=>t+(visW(w)||0),0):null);
+    const webs=W0?`<div class="p5w"><div class="p5wb"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="6" y="8" width="108" height="58" rx="9" fill="#fff" stroke="#1E2350" stroke-width="2"/><path d="M6 22h108" stroke="#1E2350" stroke-width="2"/><circle cx="17" cy="15" r="2.2" fill="#1E2350"/><circle cx="25" cy="15" r="2.2" fill="#1E2350"/><circle cx="33" cy="15" r="2.2" fill="#1E2350"/><rect x="18" y="31" width="44" height="7" rx="3.5" fill="#1E2350"/><rect x="18" y="43" width="32" height="5" rx="2.5" fill="#C9C3B6"/><rect x="18" y="53" width="22" height="6" rx="3" fill="#7A1F3A"/><rect x="72" y="30" width="30" height="28" rx="5" fill="#E7E9DA"/></svg>
+      <div><b>${WEBS.length} ${WEBS.length>1?'páginas online':'página online'}</b>${totW!=null?`<small>${nf(totW)} visitas en 30 días</small>`:''}</div></div>
       ${WEBS.map(w=>`<a class="row" href="${edW(w)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${visW(w)!=null?` · ${nf(visW(w))} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join('')}</div>`:'';
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
