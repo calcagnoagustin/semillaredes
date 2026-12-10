@@ -365,9 +365,9 @@
   #v4 svg.i6 .lr{fill:none;stroke:#C46A64;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
   #v4 svg.i6 .lc{fill:none;stroke:#FBF6EC;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
   #v4 .im5{display:block;width:52px!important;height:52px!important;flex:none}
-  #v4 .p5hk .im5{width:54px!important;height:54px!important}
-  #v4 .p5pk .im5{width:40px!important;height:40px!important}
-  #v4 .p5tr .em .im5.tk5{width:36px!important;height:36px!important}
+  #v4 .p5hk .im5{width:62px!important;height:62px!important;margin-left:-4px}
+  #v4 .p5pk .im5{width:46px!important;height:46px!important}
+  #v4 .p5tr .em .im5.tk5{width:40px!important;height:40px!important}
   #v4 .p5tr .em{flex:0 0 44px!important}
   #v4 h2.p5h2i{display:flex;align-items:center;gap:8px}
   #v4 .im5.h{width:34px!important;height:34px!important}
