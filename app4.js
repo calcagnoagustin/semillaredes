@@ -461,7 +461,7 @@
   `;
 
   // ---------- estado ----------
-  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null, CONV=null;
+  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null, CONV=null, WINFO={}, LANDT=null;
   const CLASES=[['Modelo de negocio','maletin',[['HE8pjQ0pbV8','Presentación de la Formación'],['1IWynYu2gRI','Tu arte como negocio digital'],['sgggTfqdWjk','Pensá un producto como artista'],['t711FU0w5yk','Ordená tus objetivos y próximos pasos']]],
     ['Comunicación','burbuja',[['84f7zYFQp3E','Excel de negocio: ingresos y gastos'],['8iI_anZtXpQ','Comunicá tu identidad'],['oo9d7a-02xw','Mostrá tu producto para que conecte'],['SN7WmmLunLY','Contenidos sostenibles']]],
     ['Publicidad','megafono',[['ozn7ch2Ui3k','Campaña de lanzamiento: Spotify, Meta y YouTube'],['tv8hQXAMwKc','Configurá Ads Manager y Business Manager'],['Ec_YHoGOq34','Conseguí más seguidores'],['8ANApErBj2M','Campañas de productos'],['OsvHvTZlTk0','Métricas y proyectiva']]]];
@@ -763,11 +763,19 @@
       <div class="p5ag"><div class="mh"><b>${im5('agenda','c')}${MESL}</b><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div>
         <div class="pie">${delDia.length?delDia.map(filaAgenda).join(''):`<span style="display:inline-flex;align-items:center;gap:8px"><span style="display:flex;width:18px;height:18px">${I('cal')}</span>Sin eventos para este día.</span>`}</div></div>
       ${WEBS.length?`<div class="tt"><h2>${WEBS.length>1?'Tus webs':'Tu web'}</h2></div>${webs}`:''}
+      ${landCard()}
       <div class="tt"><h2>Herramientas</h2>${viv.length?`<span class="p5pill" style="cursor:default">${I('check')}${viv.length} activa${viv.length>1?'s':''}</span>`:''}</div>
       ${viv.length?`<div class="p5hg">${viv.map(x=>`<button class="p5hk" ${x.at} style="--cc:${x.c}"><span class="e">${x.e}</span><b>${x.t}</b><small>${esc(x.s)}</small><span class="bt5">${x.b}</span></button>`).join('')}</div>`:''}
       ${prox.length?`<div class="p5px">Próximamente</div><div class="p5pg">${prox.map(x=>`<button class="p5pk" ${x.at}><span class="e">${x.e}</span><b>${x.t}</b></button>`).join('')}</div>`:''}`;
   }
 
+  // 10/12 (Agus): «Creá tu landing» en la app 4, solo para los habilitados (crear_on lo decide la VM: landing.HABILITADOS)
+  function landCard(){ if(!WINFO.crear_on) return ''; const L=WINFO.landing||{}, arm=L.estado==='armando';
+    return `<div class="box" style="margin-top:12px;padding:16px"><p style="margin:0 0 12px;font-size:14.5px;line-height:1.45">${WEBS.length?'¿Querés una landing nueva? ':''}SemillaIA arma tu landing con todo lo que ya conectaste: tu Instagram, tu Spotify, tu YouTube, tus links y tus fechas. Después la editás cuando quieras.</p>${arm?`<p style="margin:0;font-weight:700">Armando tu landing…</p><p style="margin:4px 0 0;font-size:13.5px;opacity:.7">${esc(L.paso||'Estamos trabajando')}. Tarda alrededor de un minuto.</p>`:`<button class="bt n" id="v4land" style="width:100%">Creá tu landing</button>${L.estado==='error'?`<p style="margin:10px 0 0;font-size:13.5px;color:var(--vino)">${esc(L.error||'')}</p>`:''}`}</div>`; }
+  function landSeguir(){ if(LANDT) return; LANDT=setInterval(()=>{ fetch(W+'/estado?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():null).then(j=>{ if(!j) return;
+      const antes=JSON.stringify(WINFO.landing||{}); WINFO=j; WEBS=(j.webs||[]).filter(w=>!w.externa);
+      if(!(j.landing&&j.landing.estado==='armando')){ clearInterval(LANDT); LANDT=null; if(TAB==='proyecto') pintar(); }
+      else if(antes!==JSON.stringify(j.landing)&&TAB==='proyecto') pintar(); }).catch(()=>{}); },3000); }
   function scProyectoV4(){   // versión anterior (10/12): la usan todos salvo los de prueba del diseño nuevo
     const base=DIA_SEL?new Date(DIA_SEL+'T12:00:00'):new Date(); const lun=new Date(base); lun.setDate(base.getDate()-((base.getDay()+6)%7));
     const A=agenda(), sel=DIA_SEL||hoyISO();
@@ -783,6 +791,7 @@
       ${metas(1)}
       <div class="tt"><h2>Tus webs</h2></div>
       <div class="box">${WEBS.length?WEBS.map(w=>`<a class="row" href="${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${USOW?` · ${nf(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0)} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join(''):`<div class="vacio">Todavía no tenés webs con Semilla.</div>`}</div>
+      ${landCard()}
       <div class="tt"><h2>Tareas</h2>${pend.length>3?`<button class="lk" id="v4vt">${verT?'Ver menos':'Ver todas'} ${I('chev')}</button>`:''}</div>
       <div class="box">${pend.length?(verT?pend:pend.slice(0,3)).map(filaTarea).join(''):`<div class="vacio">No tenés tareas pendientes.</div>`}
         <button class="row" id="v4nt" style="color:var(--vino)"><span class="circ" style="border-style:dashed;border-color:var(--vino);color:var(--vino)">${I('mas')}</span><span class="tx"><b style="color:var(--vino)">Nueva tarea</b></span></button></div>
@@ -1435,6 +1444,10 @@
   function eventos(r){
     r.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
     r.querySelectorAll('[data-prox]').forEach(b=>b.onclick=()=>prox(b.dataset.prox));
+    { const lb=r.querySelector('#v4land'); if(lb) lb.onclick=async()=>{ lb.disabled=true; lb.textContent='Arrancando…'; window.SRE&&window.SRE('landing_crear',{}); let j=null;
+        try{ j=await fetch(W+'/crear-landing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok})}).then(x=>x.json()); }catch(e){}
+        WINFO.landing=(j&&j.ok)?(j.landing&&j.landing.estado?j.landing:{estado:'armando'}):{estado:'error',error:(j&&j.error)||'No pudimos arrancar. Probá de nuevo.'}; pintar(); };
+      if((WINFO.landing||{}).estado==='armando') landSeguir(); }
     r.querySelectorAll('[data-red]').forEach(b=>b.onclick=()=>{ LS('red',b.dataset.red); pintar(); });
     r.querySelectorAll('[data-subm]').forEach(b=>b.onclick=()=>{ SUBM=b.dataset.subm; LS('subm',SUBM); pintar(); window.scrollTo(0,0); });
     r.querySelectorAll('[data-subf]').forEach(b=>b.onclick=()=>{ SUBF=b.dataset.subf; LS('subf2',SUBF); TAB='formacion'; LS('tab','formacion'); pintar(); window.scrollTo(0,0); });
@@ -1612,7 +1625,7 @@
       fetch('/drops/ultimos.json?v='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).then(j=>{ DROPS=(j&&j.drops)||[]; }).catch(()=>{}),
       fetch(W+'/tarjeta.json?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ TJ=j; }).catch(()=>{}),
       fetch(W+'/cuenta?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CTA=j; }).catch(()=>{}),
-      fetch(W+'/estado?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ WEBS=((j&&j.webs)||[]).filter(w=>!w.externa); }).catch(()=>{}),
+      fetch(W+'/estado?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ WINFO=j||{}; WEBS=((j&&j.webs)||[]).filter(w=>!w.externa); }).catch(()=>{}),
       rpc('sub_notifs_get',{p_slug:slug,p_k:tok}).then(j=>{ NOT=(j&&j.notifs)||[]; }).catch(()=>{}),
       fetch(W+'/stock?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ STK=j; }).catch(()=>{}),
       fetch(W+'/contactos?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONT=j; }).catch(()=>{}),
