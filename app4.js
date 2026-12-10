@@ -365,8 +365,8 @@
   #v4 .p5h svg.sol{position:absolute;right:-6px;top:-8px;width:104px;height:104px}
   #v4 .p5c{background:var(--card);border:1px solid var(--linea);border-radius:22px;padding:18px 16px;margin-top:16px;box-shadow:0 1px 0 #EDE6DA}
   #v4 .p5t{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  #v4 .p5t h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.1;margin:0}
-  #v4 .p5pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:var(--salvia);border:0;font:700 14px/1 "DM Sans";color:var(--navy)}
+  #v4 .p5t h2{font-family:"Playfair Display",Georgia,serif;font-size:23px;line-height:1.1;margin:0;white-space:nowrap}
+  #v4 .p5pill{white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:var(--salvia);border:0;font:700 14px/1 "DM Sans";color:var(--navy)}
   #v4 .p5pill svg{width:16px;height:16px}
   #v4 .p5cnt{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;background:var(--rosa);color:var(--vino);font:700 13.5px/1 "DM Sans"}
   #v4 .p5m{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
@@ -630,7 +630,7 @@
 
   // 10/12 (Agus): Tu proyecto nuevo (duotono suave): metas con número grande, tareas con ícono, agenda, Tu web con vista previa y herramientas activas arriba
   const SOL='<svg class="sol" viewBox="0 0 100 100" fill="none" stroke="#B5B45E" stroke-width="7" stroke-linecap="round">'+[...Array(12)].map((_,i)=>{ const a=i*Math.PI/6, r1=i%2?22:18, r2=i%2?40:46; return `<line x1="${(50+r1*Math.cos(a)).toFixed(1)}" y1="${(50+r1*Math.sin(a)).toFixed(1)}" x2="${(50+r2*Math.cos(a)).toFixed(1)}" y2="${(50+r2*Math.sin(a)).toFixed(1)}"/>`; }).join('')+'</svg>';
-  const IG='<svg class="ig" viewBox="0 0 24 24"><defs><linearGradient id="p5ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A825"/><stop offset=".45" stop-color="#E1306C"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#p5ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>';
+  const IG='<svg class="ig" viewBox="0 0 24 24"><defs><linearGradient id="p5ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A825"/><stop offset=".45" stop-color="#E1306C"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" style="fill:url(#p5ig);stroke:none"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="12" cy="12" r="2.9" style="fill:none;stroke:#fff;stroke-width:1.8"/><circle cx="16.6" cy="7.4" r="1.1" style="fill:#fff;stroke:none"/></svg>';
   function emMeta(m){ m=m||''; if(/^ig_/.test(m)) return IG; if(/^sp_/.test(m)) return '<span class="e">🎧</span>'; if(/^yt_/.test(m)) return '<span class="e">▶️</span>';
     if(/roas/.test(m)) return '<span class="e">📈</span>'; if(/vta_|ventas|conversiones/.test(m)) return '<span class="e">📖</span>'; if(/tk_/.test(m)) return '<span class="e">🎟️</span>'; if(/msj/.test(m)) return '<span class="e">💬</span>'; return '<span class="e">🎯</span>'; }
   function lblMeta(x){ const t=String(x.t||''); const sn=t.replace(/^[\d.,\s]+/,'').trim(); return sn?sn.charAt(0).toUpperCase()+sn.slice(1):t; }
@@ -638,9 +638,9 @@
     return `<button data-hito="${esc(x.id)}"><div class="ic">${emMeta(x.met)}${x.ok?`<span class="ok">${I('check')}</span>`:`<span class="pcn">${x.v==null?'—':x.pc+'%'}</span>`}</div>
       <div class="n">${x.v==null?'—':nf(x.v)}</div><div class="l">${esc(lblMeta(x))}</div><div class="mt">Meta: ${nf(x.o)}</div><div class="bar"><i style="width:${pct}%"></i></div></button>`; }
   function catTarea(t){ const s=String((t.titulo||'')+' '+(t.detalle||t.descripcion||'')).toLowerCase();
-    if(/lanzam|single|disco|estreno|box/.test(s)) return ['🚀','Lanzamiento'];
     if(/anim|video|clip|reel|film|graba/.test(s)) return ['🎬','Contenido audiovisual'];
-    if(/comunic|post|prensa|newsletter|mail|redes|publica/.test(s)) return ['📣','Comunicación'];
+    if(/comunic|post|prensa|newsletter|mail|redes|publica|pensar|idea/.test(s)&&!/box/.test(s)) return ['📣','Comunicación'];
+    if(/lanzam|single|disco|estreno|box/.test(s)) return ['🚀','Lanzamiento'];
     if(/show|fecha|gira|entrada|ticket/.test(s)) return ['🎟️','Shows'];
     if(/playlist|curador|spotify/.test(s)) return ['🎧','Playlists'];
     if(/pago|venta|precio|factur|cobr/.test(s)) return ['💰','Ventas'];
@@ -693,8 +693,8 @@
       <button class="p5nt" id="v4nt">${I('mas')}Nueva tarea</button>
       ${hech.length?`<button class="lk" id="v4vh" style="margin-top:12px">${LS('verhechas')==='1'?'Ocultar':'Ver'} hechas (${hech.length}) ${I('chev')}</button>${LS('verhechas')==='1'?`<div class="p5tar">${hech.map(filaTarea5).join('')}</div>`:''}`:''}
       <div class="tt"><h2>Agenda</h2><button class="p5pill" id="v4fecha">${I('mas')}Agregar</button></div>
-      <div class="p5ag"><div class="mh"><b><span>📅</span>${MESL}</b><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div>
-        <div class="pie">${delDia.length?delDia.map(filaAgenda).join(''):'🗓️ Sin eventos para este día.'}</div></div>
+      <div class="p5ag"><div class="mh"><b><span style="color:var(--vino);display:flex">${I('cal')}</span>${MESL}</b><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div>
+        <div class="pie">${delDia.length?delDia.map(filaAgenda).join(''):`<span style="display:inline-flex;align-items:center;gap:8px"><span style="display:flex;width:18px;height:18px">${I('cal')}</span>Sin eventos para este día.</span>`}</div></div>
       ${WEBS.length?`<div class="tt"><h2>${WEBS.length>1?'Tus webs':'Tu web'}</h2></div>${webs}`:''}
       <div class="tt"><h2>Herramientas</h2>${viv.length?`<span class="p5pill" style="cursor:default">${I('check')}${viv.length} activa${viv.length>1?'s':''}</span>`:''}</div>
       ${viv.length?`<div class="p5hg">${viv.map(x=>`<button class="p5hk" ${x.at} style="--cc:${x.c}"><span class="e">${x.e}</span><b>${x.t}</b><small>${esc(x.s)}</small><span class="bt5">${x.b}</span></button>`).join('')}</div>`:''}
