@@ -344,17 +344,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     $('pg-plan').textContent=plan.nombre+' · '+(ext?'USD '+plan.usd:'$'+(+plan.ars).toLocaleString('es-AR'))+' por mes';
     $('pg-tel-l').textContent=ext?'WhatsApp (con + y código de país)':'WhatsApp (con código de área)';
     M.classList.toggle('sinhorario',!plan.reu);
+    $('ps2').textContent=(plan.reu?'2':'1')+' · Tus datos';$('ps3').textContent=(plan.reu?'3':'2')+' · Pago';
     $('pg-volver').classList.toggle('oculto',!plan.reu);
     inicio=null;sel=[];$('pg-err1').textContent='';$('pg-t').textContent=plan.reu>1?'Elegí tus '+plan.reu+' reuniones':'Elegí día y horario';$('pg-multi').classList.toggle('oculto',!(plan.reu>1));$('pg-err2').textContent='';
     M.classList.add('on');document.body.style.overflow='hidden';
-    if(plan.reu){paso(1);cargar()}else{paso(2);$('pg-turno').textContent=ext?'Pagás con PayPal y la suscripción se renueva sola cada mes.':'';$('pg-2').querySelector('.regla').classList.add('oculto')}
+    if(plan.reu){paso(1);cargar()}else{paso(2);$('pg-turno').textContent=ext?'Pagás con PayPal y la suscripción se renueva sola cada mes.':'Dejanos tus datos y seguís al pago con Mercado Pago.';$('pg-2').querySelector('.regla').classList.add('oculto')}
     try{fbq('track','InitiateCheckout',{content_name:plan.codigo,value:ext?+plan.usd:+plan.ars,currency:ext?'USD':'ARS'})}catch(_){}
   }
   function cerrar(){M.classList.remove('on');document.body.style.overflow='';clearInterval(reloj)}
   M.addEventListener('click',function(e){if(e.target===M||e.target.hasAttribute('data-cerrar'))cerrar()});
   document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(e){
-    if(+a.dataset.reu||ext){e.preventDefault();abrir(a)}
-    else{try{fbq('track','InitiateCheckout',{content_name:a.dataset.plan,value:+a.dataset.monto,currency:'ARS'})}catch(_){}}
+    e.preventDefault();abrir(a)   // 10/12 (Agus): todos los planes piden nombre, email y WhatsApp antes de pagar, como la auditoría
   })});
   function post(b){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
   function cargar(){
