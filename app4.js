@@ -562,25 +562,24 @@
     const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][base.getMonth()];
     const delDia=A.filter(x=>x.f>=sel).slice(0,3);
     const pend=(D.tareas||[]).filter(t=>t.estado!=='hecha'), hech=(D.tareas||[]).filter(t=>t.estado==='hecha'), verT=LS('vertodas')==='1';
-    const SK=[['Lanzamientos','cohete','Landing y campaña de cada lanzamiento'],['Playlists','musica','Curadores para tu música'],['Shows y entradas','ticket','Tus fechas con venta de entradas'],
-      ['Clips de tu videoclip','clip','4 recortes listos para redes'],['Reels','camara','Ideas y guiones de reels'],['Convocatorias','estrella','Premios, becas y open calls para vos']];
+    const hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
+    const SK=[['Convocatorias','estrella','Premios, becas y open calls para vos'],['Playlists','musica','Curadores para tu música'],...(hayVtas?[['Cargar ventas','bolsa','Lo que vendiste en el período']]:[]),['Materiales','folder','Tus archivos de Semilla'],
+      ['Lanzamientos','cohete','Landing y campaña de cada lanzamiento'],['Shows y entradas','ticket','Tus fechas con venta de entradas'],['Clips y reels','clip','Recortes de tu videoclip e ideas de reels'],['Flyers','imagen','Flyers para tus redes']];   // 10/12 (Agus): Convocatorias y Playlists arriba; Clips y Reels en una sola; Recursos pasan a Herramientas
     return `<h1>Tu proyecto</h1>
-      <div class="tt" style="margin-top:6px"><h2>Agenda</h2><button class="bt" id="v4fecha" style="height:46px;background:var(--salvia);border-color:transparent">${I('mas')}Agregar</button></div>
-      <div class="box"><div class="mesh"><span>${MESL}</span><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div></div>
-      <div class="box" style="margin-top:12px">${delDia.length?delDia.map(filaAgenda).join(''):`<div class="vacio">Nada agendado desde este día.</div>`}</div>
+      ${metas(1)}
+      <div class="tt"><h2>Tus webs</h2></div>
+      <div class="box">${WEBS.length?WEBS.map(w=>`<a class="row" href="${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${USOW?` · ${nf(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0)} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join(''):`<div class="vacio">Todavía no tenés webs con Semilla.</div>`}</div>
       <div class="tt"><h2>Tareas</h2>${pend.length>3?`<button class="lk" id="v4vt">${verT?'Ver menos':'Ver todas'} ${I('chev')}</button>`:''}</div>
       <div class="box">${pend.length?(verT?pend:pend.slice(0,3)).map(filaTarea).join(''):`<div class="vacio">No tenés tareas pendientes.</div>`}
         <button class="row" id="v4nt" style="color:var(--vino)"><span class="circ" style="border-style:dashed;border-color:var(--vino);color:var(--vino)">${I('mas')}</span><span class="tx"><b style="color:var(--vino)">Nueva tarea</b></span></button></div>
       ${hech.length?`<button class="lk" id="v4vh" style="margin-top:12px">${LS('verhechas')==='1'?'Ocultar':'Ver'} hechas (${hech.length}) ${I('chev')}</button>${LS('verhechas')==='1'?`<div class="box" style="margin-top:10px">${hech.map(filaTarea).join('')}</div>`:''}`:''}
-      ${metas()}
-      <div class="tt"><h2>Tus webs</h2></div>
-      <div class="box">${WEBS.length?WEBS.map(w=>`<a class="row" href="${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${USOW?` · ${nf(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0)} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join(''):`<div class="vacio">Todavía no tenés webs con Semilla.</div>`}</div>
-      <div class="tt"><h2>Recursos</h2></div>
-      ${(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length)?`<div class="box" style="margin-bottom:12px"><button class="row" id="v4vtas"><span class="tile">${I('bolsa')}</span><span class="tx"><b>Cargar ventas</b><small>Lo que vendiste en el período</small></span><span class="go">${I('chev')}</span></button></div>`:''}
-      <div class="rec2"><div class="box"><button class="row" id="v4mat"><span class="tile">${I('folder')}</span><span class="tx"><b>Materiales</b></span><span class="go">${I('chev')}</span></button></div>
-        <div class="box"><button class="row" data-prox="Flyers"><span class="tile r">${I('imagen')}</span><span class="tx"><b>Flyers</b></span><span class="go">${I('chev')}</span></button></div></div>
+      <div class="tt"><h2>Agenda</h2><button class="bt" id="v4fecha" style="height:46px;background:var(--salvia);border-color:transparent">${I('mas')}Agregar</button></div>
+      <div class="box"><div class="mesh"><span>${MESL}</span><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div></div>
+      <div class="box" style="margin-top:12px">${delDia.length?delDia.map(filaAgenda).join(''):`<div class="vacio">Nada agendado desde este día.</div>`}</div>
       <div class="tt"><h2>Herramientas</h2></div>
       <div class="skills">${SK.map(([t,ic,s])=>{ const vt=t==='Shows y entradas'?tkUlt():null;
+        if(t==='Cargar ventas') return `<button class="sk" id="v4vtas"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Cargar</span></span></button>`;
+        if(t==='Materiales') return `<button class="sk" id="v4mat"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Ver</span></span></button>`;
         if(t==='Convocatorias'&&CONV&&(CONV.top||[]).length) return `<button class="sk" data-ir="conv"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${CONV.top.length} nuevas</span></span></button>`;
         return vt?`<button class="sk" data-ir="shows"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'}</span></span></button>`
           :`<button class="sk" data-prox="${esc(t)}"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox">Próximamente</span></span></button>`; }).join('')}</div>`;
@@ -985,7 +984,7 @@
     sp_oyentes_perfil:['Oyentes mensuales en Spotify','oyentes mensuales en Spotify'],sp_followers:['Seguidores en Spotify','seguidores en Spotify'],sp_streams:['Reproducciones en Spotify por período','reproducciones en Spotify'],
     yt_subs:['Suscriptores en YouTube','suscriptores en YouTube'],yt_views:['Vistas en YouTube por período','vistas en YouTube en un período'],
     msj_mensajes:['Consultas por período','consultas'],msj_conversiones:['Ventas por período','ventas en un período'],vta_ventas:['Ventas por período','ventas en un período'],tk_tickets:['Entradas vendidas','entradas vendidas']};
-  function metas(){ const M=metricas(), H=D.hitos||[];
+  function metas(primero){ const M=metricas(), H=D.hitos||[];
     const NOM={sp_monthly:'oyentes mensuales en Spotify',sp_oyentes:'oyentes mensuales en Spotify'};
     const VT=Object.values((D.cliente||{}).ventas||{}).filter(x=>x&&x.tipo==='ticketera').sort((a,b)=>String(a.captura||a.actualizado)<String(b.captura||b.actualizado)?-1:1).pop();
     const L=H.map(h=>{ let v=M.ult(h.metrica); if(/^sp_(monthly|oyentes|listeners|oyentes_perfil)$/.test(h.metrica)&&M.ult('sp_oyentes_perfil')!=null) v=M.ult('sp_oyentes_perfil');   /* 18/11: oyentes mensuales = los del perfil */
@@ -994,9 +993,11 @@
         if(/_roas$/.test(h.metrica)){ const c=CV.filter(x=>x.roas!=null).pop(); if(c) v=Number(c.roas); }
         else if(/^(vta_ventas|msj_conversiones)$/.test(h.metrica)){ const c=CV.filter(x=>Number(x.ventas)>0).pop(); if(c) v=Number(c.ventas); } } const o=Number(h.objetivo), pc=v==null?0:Math.min(100,Math.round(v*100/o));
       const t=h.titulo&&!/^[a-z]+_[a-z_]+$/.test(h.titulo)?h.titulo:`${nf(o)} ${(HMET[h.metrica]||[])[1]||NOM[h.metrica]||h.metrica}`;
-      return `<button class="row" data-hito="${esc(h.id||'')}" style="cursor:pointer"><span class="tx"><b>${esc(t)}</b><span class="pb"><i style="width:${Math.max(3,pc)}%"></i></span><small>${v==null?'Sin datos todavía':`${nf(v)} de ${nf(o)}${pc>=100?' · lograda':''}`}</small></span><span class="costo"><b>${v==null?'—':pc+'%'}</b></span></button>`; });
-    return `<div class="tt"><h2>Tus metas</h2><button class="bt" data-hnueva="1" style="height:46px;background:var(--salvia);border-color:transparent">${I('mas')}Agregar</button></div>
-      <div class="box">${L.length?L.join(''):'<div class="vacio">Todavía no tenés metas. Sumá una: por ejemplo, a cuántos seguidores querés llegar.</div>'}</div>`; }
+      return {ok:v!=null&&pc>=100, h:`<button class="row" data-hito="${esc(h.id||'')}" style="cursor:pointer"><span class="tx"><b>${esc(t)}</b><span class="pb"><i style="width:${Math.max(3,pc)}%"></i></span><small>${v==null?'Sin datos todavía':`${nf(v)} de ${nf(o)}`}</small></span><span class="costo"><b>${v==null?'—':pc+'%'}</b></span></button>`}; });
+    const act=L.filter(x=>!x.ok), cum=L.filter(x=>x.ok);   // 10/12 (Agus): las cumplidas van aparte, en «Metas cumplidas»
+    return `<div class="tt"${primero?' style="margin-top:6px"':''}><h2>Tus metas</h2><button class="bt" data-hnueva="1" style="height:46px;background:var(--salvia);border-color:transparent">${I('mas')}Agregar</button></div>
+      <div class="box">${act.length?act.map(x=>x.h).join(''):`<div class="vacio">${cum.length?'Cumpliste todas tus metas. Sumá una nueva.':'Todavía no tenés metas. Sumá una: por ejemplo, a cuántos seguidores querés llegar.'}</div>`}</div>
+      ${cum.length?`<div class="tt"><h2>Metas cumplidas</h2></div><div class="box">${cum.map(x=>x.h).join('')}</div>`:''}`; }
   function nuevaMeta(){ const M=metricas(); const DISP=Object.keys(HMET).filter(k=>M.R.some(r=>r.metricas[k]!=null)&&!(k==='vta_ventas'&&M.R.some(r=>r.metricas.msj_conversiones!=null)));
     if(!DISP.length){ hoja('Nueva meta',`<p style="font-size:16px;line-height:24px;color:#4B4958">Las metas se arman con tus números medidos. Apenas tengas tu primer reporte vas a poder sumar una.</p>`); return; }
     hoja('Nueva meta',`<label style="display:block;font-size:14px;font-weight:700;color:#4B4958;margin:0 0 6px">¿Qué querés medir?</label><select id="v4hm">${DISP.map(k=>`<option value="${k}">${HMET[k][0]}</option>`).join('')}</select>
