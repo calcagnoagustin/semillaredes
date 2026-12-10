@@ -651,7 +651,7 @@
     return `<div class="p5tr"><span class="lin"></span><button class="circ ${ok?'ok':''}" data-hecha="${t.id}" data-est="${ok?'pendiente':'hecha'}" aria-label="${ok?'Marcar como pendiente':'Marcar como hecha'}">${ok?I('check'):''}</button><span class="em">${em}</span>
       <button class="tx" data-tarea="${t.id}"><b style="${ok?'text-decoration:line-through;color:var(--suave)':''}">${esc(t.titulo)}</b><small>${t.alarma&&!ok&&(!t.alarma_enviada||t.alarma_repite)?fAlarma(t):esc(cat)}</small></button><button class="go" data-tarea="${t.id}" aria-label="Editar">${I('chev')}</button></div>`; }
 
-  function scProyecto(){
+  function scProyecto5(){
     const base=DIA_SEL?new Date(DIA_SEL+'T12:00:00'):new Date(); const lun=new Date(base); lun.setDate(base.getDate()-((base.getDay()+6)%7));
     const A=agenda(), sel=DIA_SEL||hoyISO();
     const dias=[...Array(7)].map((_,i)=>{ const d=new Date(lun); d.setDate(lun.getDate()+i); const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -700,6 +700,40 @@
       ${viv.length?`<div class="p5hg">${viv.map(x=>`<button class="p5hk" ${x.at} style="--cc:${x.c}"><span class="e">${x.e}</span><b>${x.t}</b><small>${esc(x.s)}</small><span class="bt5">${x.b}</span></button>`).join('')}</div>`:''}
       ${prox.length?`<div class="p5px">Próximamente</div><div class="p5pg">${prox.map(x=>`<button class="p5pk" ${x.at}><span class="e">${x.e}</span><b>${x.t}</b></button>`).join('')}</div>`:''}`;
   }
+
+  function scProyectoV4(){   // versión anterior (10/12): la usan todos salvo los de prueba del diseño nuevo
+    const base=DIA_SEL?new Date(DIA_SEL+'T12:00:00'):new Date(); const lun=new Date(base); lun.setDate(base.getDate()-((base.getDay()+6)%7));
+    const A=agenda(), sel=DIA_SEL||hoyISO();
+    const dias=[...Array(7)].map((_,i)=>{ const d=new Date(lun); d.setDate(lun.getDate()+i); const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      return `<button data-dia="${iso}" class="${iso===sel?'on':''} ${A.some(x=>x.f===iso)?'pt':''}"><span>${DIA[d.getDay()]}</span><b>${d.getDate()}</b></button>`; }).join('');
+    const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][base.getMonth()];
+    const delDia=A.filter(x=>x.f>=sel).slice(0,3);
+    const pend=(D.tareas||[]).filter(t=>t.estado!=='hecha'), hech=(D.tareas||[]).filter(t=>t.estado==='hecha'), verT=LS('vertodas')==='1';
+    const hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
+    const SK=[['Convocatorias','estrella','Premios, becas y open calls para vos'],['Playlists','musica','Curadores para tu música'],...(hayVtas?[['Cargar ventas','bolsa','Lo que vendiste en el período']]:[]),['Materiales','folder','Tus archivos de Semilla'],
+      ['Lanzamientos','cohete','Landing y campaña de cada lanzamiento'],['Shows y entradas','ticket','Tus fechas con venta de entradas'],['Clips y reels','clip','Recortes de tu videoclip e ideas de reels'],['Flyers','imagen','Flyers para tus redes']];   // 10/12 (Agus): Convocatorias y Playlists arriba; Clips y Reels en una sola; Recursos pasan a Herramientas
+    return `<h1>Tu proyecto</h1>
+      ${metas(1)}
+      <div class="tt"><h2>Tus webs</h2></div>
+      <div class="box">${WEBS.length?WEBS.map(w=>`<a class="row" href="${esc(w.url)}${w.url.includes('?')?'&':'?'}editar=${encodeURIComponent(w.slug||slug)}&k=${encodeURIComponent(tok)}" target="_blank" rel="noopener"><span class="tile c">${I('web')}</span><span class="tx"><b>${esc(w.titulo||w.nombre||w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</b><small>${esc(w.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}${USOW?` · ${nf(((USOW.webs||[]).find(x=>x.id===w.id)||{}).n||0)} visitas en 30 días`:''}</small></span><span class="lk">Editá ${I('ext')}</span></a>`).join(''):`<div class="vacio">Todavía no tenés webs con Semilla.</div>`}</div>
+      <div class="tt"><h2>Tareas</h2>${pend.length>3?`<button class="lk" id="v4vt">${verT?'Ver menos':'Ver todas'} ${I('chev')}</button>`:''}</div>
+      <div class="box">${pend.length?(verT?pend:pend.slice(0,3)).map(filaTarea).join(''):`<div class="vacio">No tenés tareas pendientes.</div>`}
+        <button class="row" id="v4nt" style="color:var(--vino)"><span class="circ" style="border-style:dashed;border-color:var(--vino);color:var(--vino)">${I('mas')}</span><span class="tx"><b style="color:var(--vino)">Nueva tarea</b></span></button></div>
+      ${hech.length?`<button class="lk" id="v4vh" style="margin-top:12px">${LS('verhechas')==='1'?'Ocultar':'Ver'} hechas (${hech.length}) ${I('chev')}</button>${LS('verhechas')==='1'?`<div class="box" style="margin-top:10px">${hech.map(filaTarea).join('')}</div>`:''}`:''}
+      <div class="tt"><h2>Agenda</h2><button class="bt" id="v4fecha" style="height:46px;background:var(--salvia);border-color:transparent">${I('mas')}Agregar</button></div>
+      <div class="box"><div class="mesh"><span>${MESL}</span><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div><div class="semana">${dias}</div></div>
+      <div class="box" style="margin-top:12px">${delDia.length?delDia.map(filaAgenda).join(''):`<div class="vacio">Nada agendado desde este día.</div>`}</div>
+      <div class="tt"><h2>Herramientas</h2></div>
+      <div class="skills">${SK.map(([t,ic,s])=>{ const vt=t==='Shows y entradas'?tkUlt():null;
+        if(t==='Cargar ventas') return `<button class="sk" id="v4vtas"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Cargar</span></span></button>`;
+        if(t==='Materiales') return `<button class="sk" id="v4mat"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Ver</span></span></button>`;
+        if(t==='Convocatorias'&&CONV&&(CONV.top||[]).length) return `<button class="sk" data-ir="conv"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${CONV.top.length} nuevas</span></span></button>`;
+        return vt?`<button class="sk" data-ir="shows"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'}</span></span></button>`
+          :`<button class="sk" data-prox="${esc(t)}"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox">Próximamente</span></span></button>`; }).join('')}</div>`;
+  }
+
+  const P5=['piku-yoga','semilla','semillaredes','semilla-redes'];   // 10/12 (Agus): diseño nuevo de Tu proyecto solo en estos, el resto vuelve a la versión anterior
+  function scProyecto(){ return P5.includes(slug)?scProyecto5():scProyectoV4(); }
 
   // 08/12 (Agus): mensajes recibidos desde la página = toques a WhatsApp (e Instagram) en la web, con cada registro (día y hora)
   function msjWeb(){ const V=USOW; if(!V||!WEBS.length) return '';
