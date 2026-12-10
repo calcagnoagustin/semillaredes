@@ -282,11 +282,22 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="pasitos"><span id="ps1" class="on">1 · Horario</span><span id="ps2">2 · Tus datos</span><span id="ps3">3 · Pago</span></div>
     <div id="pg-1">
       <h2 id="pg-t">Elegí día y horario</h2>
+      <!-- 10/12/2026 (Agus): como la auditoría, primero nombre y WhatsApp y después el resto -->
+      <form id="pg-0" novalidate>
+        <p class="p" id="pg-0t">Primero decime a dónde te escribo y te muestro los horarios libres.</p>
+        <label for="pg-ln">Nombre y apellido</label><input id="pg-ln" name="nombre" autocomplete="name" required maxlength="80"/>
+        <label for="pg-lw">WhatsApp</label><input id="pg-lw" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="Ej: 11 2345 6789 · desde otro país, con +código"/>
+        <button class="btn btn-red" type="submit" id="pg-0b" style="margin-top:14px">Ver días y horarios</button>
+        <p class="err" id="pg-err0"></p>
+        <p class="p" style="margin-top:10px;font-size:12px">Te escribo solo por tu plan.</p>
+      </form>
+      <div id="pg-cal" class="oculto">
       <p class="p"><span id="pg-tzt">Horarios de Argentina.</span> Reunión de 1 hora por Zoom con Agus.</p>
       <div class="dias" id="pg-dias"><div class="cargando">Cargando horarios…</div></div>
       <div id="pg-horas-w" class="oculto"><p class="elegido" id="pg-dia-t"></p><div class="horas" id="pg-horas"></div></div>
       <div id="pg-multi" class="oculto"><p class="cuenta" id="pg-cuenta"></p><div class="sel" id="pg-sel"></div><button type="button" class="btn btn-red" id="pg-listo" disabled>Continuar</button></div>
       <p class="err" id="pg-err1"></p>
+      </div>
     </div>
     <form id="pg-2" class="oculto" novalidate>
       <button type="button" class="volver" id="pg-volver">← Cambiar horario</button>
@@ -348,9 +359,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     $('pg-volver').classList.toggle('oculto',!plan.reu);
     inicio=null;sel=[];$('pg-err1').textContent='';$('pg-t').textContent=plan.reu>1?'Elegí tus '+plan.reu+' reuniones':'Elegí día y horario';$('pg-multi').classList.toggle('oculto',!(plan.reu>1));$('pg-err2').textContent='';
     M.classList.add('on');document.body.style.overflow='hidden';
-    if(plan.reu){paso(1);cargar()}else{paso(2);$('pg-turno').textContent=ext?'Pagás con PayPal y la suscripción se renueva sola cada mes.':'Dejanos tus datos y seguís al pago con Mercado Pago.';$('pg-2').querySelector('.regla').classList.add('oculto')}
+    lead0();
+    if(plan.reu&&lead){paso(1);verCal();cargar()}else if(plan.reu){paso(1);verDatos()}else if(!lead){paso(1);verDatos();$('ps1').className='';$('ps2').className='on'}else{paso(2);$('pg-turno').textContent=ext?'Pagás con PayPal y la suscripción se renueva sola cada mes.':'Dejanos tus datos y seguís al pago con Mercado Pago.';$('pg-2').querySelector('.regla').classList.add('oculto')}
     try{fbq('track','InitiateCheckout',{content_name:plan.codigo,value:ext?+plan.usd:+plan.ars,currency:ext?'USD':'ARS'})}catch(_){}
   }
+  var lead=null,SBK='sb_publishable_kT7McM9Dt7xP44IlFotsLA_8-b8q_17';
+  function lead0(){try{lead=JSON.parse(localStorage.getItem('plan_lead')||'null')}catch(_){lead=null}if(lead&&!(lead.n&&lead.w))lead=null;if(lead){if(!$('pg-nombre').value)$('pg-nombre').value=lead.n;if(!$('pg-tel').value)$('pg-tel').value=lead.w}}
+  function verDatos(){$('pg-0').classList.remove('oculto');$('pg-cal').classList.add('oculto');$('pg-t').textContent='Tus datos';$('pg-0t').textContent=plan.reu?'Primero decime a dónde te escribo y te muestro los horarios libres.':'Primero decime a dónde te escribo y seguís al pago.';$('pg-0b').textContent=plan.reu?'Ver días y horarios':'Continuar'}
+  function verCal(){$('pg-0').classList.add('oculto');$('pg-cal').classList.remove('oculto');$('pg-t').textContent=plan.reu>1?'Elegí tus '+plan.reu+' reuniones':'Elegí día y horario'}
+  $('pg-0').addEventListener('submit',function(e){
+    e.preventDefault();var er=$('pg-err0');er.textContent='';
+    var n=$('pg-ln').value.trim(),tw=$('pg-lw').value.trim();
+    if(!n){er.textContent='Falta tu nombre.';return}
+    if(tw.replace(/\D/g,'').length<(ext?8:10)){er.textContent=ext?'Revisá tu WhatsApp (con + y código de país).':'Revisá tu WhatsApp (con código de área, sin 0 ni 15).';return}
+    lead={n:n,w:tw};try{localStorage.setItem('plan_lead',JSON.stringify(lead))}catch(_){}
+    $('pg-nombre').value=n;$('pg-tel').value=tw;
+    if(!PRUEBA)try{fetch('https://fdrxsjphlvvwwknnrjtx.supabase.co/rest/v1/rpc/auditoria_lead_guardar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SBK,'Authorization':'Bearer '+SBK},
+      body:JSON.stringify({p_nombre:n,p_telefono:telIntl(tw),p_exterior:!!ext,p_pais:TZU,p_fbp:cookie('_fbp'),p_fbc:cookie('_fbc'),p_origen:location.origin+location.pathname+'#plan='+plan.codigo})}).catch(function(){})}catch(_){}
+    try{fbq('track','Lead',{content_name:'Plan '+plan.nombre});fbq('trackCustom','DejoWhatsApp')}catch(_){}
+    if(plan.reu){verCal();cargar()}else{paso(2);$('pg-turno').textContent=ext?'Pagás con PayPal y la suscripción se renueva sola cada mes.':'Te falta el email y seguís al pago con Mercado Pago.';$('pg-2').querySelector('.regla').classList.add('oculto')}
+  });
   function cerrar(){M.classList.remove('on');document.body.style.overflow='';clearInterval(reloj)}
   M.addEventListener('click',function(e){if(e.target===M||e.target.hasAttribute('data-cerrar'))cerrar()});
   document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(e){
