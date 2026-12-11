@@ -32,6 +32,11 @@ p{font-size:16px;line-height:1.45;color:var(--muted);margin-bottom:10px}
 .pasos b{color:var(--navy)}
 .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;margin:8px auto 16px;animation:g 1s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
+.llego{margin-top:18px;padding-top:16px;border-top:1px solid #E6DCCB;text-align:center}
+.llego b{display:block;color:var(--navy);font-size:16px;margin-bottom:10px}
+.llego-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.llego button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.llego button:hover{background:var(--navy);color:#fff}
 .oculto{display:none}
 .cuando{font-size:18px;color:var(--navy);font-weight:700}
 .regla{background:#FFF4D6;border:2px solid #E9B949;color:#4A3A0A;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4;margin:12px 0;text-align:left}
@@ -60,6 +65,7 @@ p{font-size:16px;line-height:1.45;color:var(--muted);margin-bottom:10px}
     2. Nos vemos una hora y te llevás tu plan.<br><br>
     El comprobante de pago te lo manda Mercado Pago por mail. Si necesitás cambiar el horario, usá el link de la invitación o escribime por <a href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20ya%20pagu%C3%A9%20la%20auditor%C3%ADa" target="_blank" rel="noopener">WhatsApp</a>.
   </div>
+  <div class="llego oculto" id="llego"><b id="llego-t">¿Cómo llegaste a Semilla?</b><div class="llego-b"><button type="button" data-o="anuncio">Anuncio en Instagram</button><button type="button" data-o="recomendacion">Me lo recomendaron</button><button type="button" data-o="seguia">Ya los seguía</button><button type="button" data-o="youtube">YouTube</button><button type="button" data-o="otro">Otro</button></div></div>
 </div>
 
 <div class="card oculto" id="falta">
@@ -102,6 +108,8 @@ p{font-size:16px;line-height:1.45;color:var(--muted);margin-bottom:10px}
   function fecha(iso){try{return new Date(iso).toLocaleString('es-AR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:zona()})+' hs '+(EXT?'(tu hora local)':'(hora de Argentina)')}catch(_){return ''}}
   function hora(iso){try{return new Date(iso).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',timeZone:zona()})+' hs'}catch(_){return ''}}
   if(!/^[0-9a-f-]{36}$/i.test(ref)){ver('no');return}
+  /* 11/12 (Agus): después del pago preguntamos de dónde llegó, un toque; se guarda una sola vez */
+  function llego(tipo,ref){var b=document.getElementById('llego');if(!b||b.getAttribute('data-on')||!/^[0-9a-f-]{36}$/i.test(ref||''))return;var k='llego_'+ref,ya=false;try{ya=localStorage.getItem(k)}catch(_){}if(ya)return;b.setAttribute('data-on','1');b.classList.remove('oculto');b.addEventListener('click',function(e){var o=e.target&&e.target.getAttribute&&e.target.getAttribute('data-o');if(!o)return;try{localStorage.setItem(k,o)}catch(_){}document.getElementById('llego-t').textContent='¡Gracias!';b.querySelector('.llego-b').classList.add('oculto');var K='sb_publishable_kT7McM9Dt7xP44IlFotsLA_8-b8q_17';fetch('https://fdrxsjphlvvwwknnrjtx.supabase.co/rest/v1/rpc/registrar_como_llego',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K},body:JSON.stringify({p_tipo:tipo,p_ref:ref,p_origen:o})}).catch(function(){})})}
   var intentos=0;
   function chequear(){
     intentos++;
@@ -113,7 +121,7 @@ p{font-size:16px;line-height:1.45;color:var(--muted);margin-bottom:10px}
         if(d.turno)document.getElementById('cuando').textContent='Te espero el '+fecha(d.turno)+'.';
         if(!d.turno_confirmado){document.getElementById('ok-txt').textContent=d.problema_turno?'El pago entró bien, pero tuvimos un problema para agendar ese horario. Te escribo para confirmarlo, o elegí otro horario acá:':'Estamos terminando de confirmar tu horario: en unos minutos te llega la invitación con el Zoom.';if(!d.problema_turno&&intentos<8)setTimeout(chequear,4000)}
         if(d.calendly){var c=document.getElementById('cal');c.href=d.calendly;c.classList.remove('oculto')}
-        ver('ok');
+        ver('ok');llego('auditoria',ref);
         var k='aud_compra_'+ref,ya=false;try{ya=localStorage.getItem(k)}catch(_){}
         if(!ya&&typeof fbq==='function'){fbq('track','Purchase',{value:Number(d.monto)||60000,currency:d.moneda||'ARS',content_name:'Auditoría con Agus',content_type:'product'},{eventID:'aud-'+ref});try{localStorage.setItem(k,'1')}catch(_){}}
         return;

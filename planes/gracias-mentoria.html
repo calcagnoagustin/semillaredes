@@ -65,6 +65,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .estado .fecha{font-weight:800;font-size:18px;line-height:1.5;margin:6px 0;white-space:pre-line}
 .estado .chico{font-size:13px;color:var(--muted);margin-top:8px}
 .estado .btn{margin-top:14px}
+.llego{margin-top:18px;padding-top:16px;border-top:1px solid #E6DCCB;text-align:center}
+.llego b{display:block;color:var(--navy);font-size:16px;margin-bottom:10px}
+.llego-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.llego button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.llego button:hover{background:var(--navy);color:#fff}
 .oculto{display:none!important}
 
 </style>
@@ -86,6 +91,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <p class="fecha oculto" id="est-f"></p>
     <p id="est-p">Esto tarda unos segundos.</p>
     <a class="btn btn-red oculto" id="est-b" href="#">Volver a pagar</a>
+    <div class="llego oculto" id="llego"><b id="llego-t">¿Cómo llegaste a Semilla?</b><div class="llego-b"><button type="button" data-o="anuncio">Anuncio en Instagram</button><button type="button" data-o="recomendacion">Me lo recomendaron</button><button type="button" data-o="seguia">Ya los seguía</button><button type="button" data-o="youtube">YouTube</button><button type="button" data-o="otro">Otro</button></div></div>
   </section>
   <section class="agenda oculto" id="agenda">
     <h2>Agendá tu reunión</h2>
@@ -109,10 +115,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   function fmt(iso){var t=new Date(iso).toLocaleString('es-AR',{timeZone:q.get('pp')?(TZU||TZ):TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' hs';return t.charAt(0).toUpperCase()+t.slice(1)}
   function calendario(){if(!REU)return;$('agenda').classList.remove('oculto');var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s)}
   if(!ref){px('Subscribe',{content_name:PLAN,value:200000,currency:'ARS'});if(REU){calendario();$('est').classList.add('oculto')}else{$('est-t').textContent='Tu plan quedó activo';$('est-p').textContent='Te escribimos por WhatsApp para arrancar con tu pauta.'}return}
+  /* 11/12 (Agus): después del pago preguntamos de dónde llegó, un toque; se guarda una sola vez */
+  function llego(tipo,ref){var b=document.getElementById('llego');if(!b||b.getAttribute('data-on')||!/^[0-9a-f-]{36}$/i.test(ref||''))return;var k='llego_'+ref,ya=false;try{ya=localStorage.getItem(k)}catch(_){}if(ya)return;b.setAttribute('data-on','1');b.classList.remove('oculto');b.addEventListener('click',function(e){var o=e.target&&e.target.getAttribute&&e.target.getAttribute('data-o');if(!o)return;try{localStorage.setItem(k,o)}catch(_){}document.getElementById('llego-t').textContent='¡Gracias!';b.querySelector('.llego-b').classList.add('oculto');var K='sb_publishable_kT7McM9Dt7xP44IlFotsLA_8-b8q_17';fetch('https://fdrxsjphlvvwwknnrjtx.supabase.co/rest/v1/rpc/registrar_como_llego',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K},body:JSON.stringify({p_tipo:tipo,p_ref:ref,p_origen:o})}).catch(function(){})})}
   var n=0;
   function ver(){
     fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'estado',ref:ref,preapproval_id:pre})}).then(function(r){return r.json()}).then(function(j){
       if(j.activa){
+        llego('plan',ref);
         compra(ref,!!q.get('pp'));
         try{localStorage.removeItem('plan_ref_'+PLAN)}catch(_){}
         var ts=j.turnos||[];if(j.turno&&j.turno_confirmado){$('est-t').textContent=ts.length>1?'Tus '+ts.length+' reuniones quedaron agendadas':'Tu reunión quedó agendada';$('est-f').textContent=ts.length>1?ts.map(function(t){return fmt(t.inicio)}).join('\n'):fmt(j.turno);$('est-f').classList.remove('oculto');$('est-p').textContent='Te llega la invitación con el link de Zoom a tu email.'}
