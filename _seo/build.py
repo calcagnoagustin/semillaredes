@@ -166,6 +166,9 @@ section p b{color:var(--navy)}
 .precio{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-decoration:none}
 .precio b{color:var(--navy);font-size:17px}.precio span{color:var(--muted);font-size:14.5px;display:block}
 .precio i{font-style:normal;font-weight:800;color:var(--wine);white-space:nowrap}
+.precio div{min-width:0}
+@media(max-width:560px){.precio{flex-direction:column;gap:6px}}
+body{overflow-x:hidden}
 .clientes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .clientes span{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
 details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:10px}
