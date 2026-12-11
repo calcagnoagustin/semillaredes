@@ -742,8 +742,8 @@
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
-      {t:'Convocatorias',e:im5('convocatorias'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
-      {t:'Playlists',e:im5('playlists'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists"'},
+      {t:'Convocatorias personalizadas',e:im5('convocatorias'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
+      {t:'Playlists para tu proyecto',e:im5('playlists'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists para tu proyecto"'},
       {t:'Cargar ventas',e:im5('ventas'),s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
       {t:'Materiales',e:im5('materiales'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
       {t:'Shows y entradas',e:im5('shows'),s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
@@ -785,7 +785,7 @@
     const delDia=A.filter(x=>x.f>=sel).slice(0,3);
     const pend=(D.tareas||[]).filter(t=>t.estado!=='hecha'), hech=(D.tareas||[]).filter(t=>t.estado==='hecha'), verT=LS('vertodas')==='1';
     const hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
-    const SK=[['Convocatorias','estrella','Premios, becas y open calls para vos'],['Playlists','musica','Curadores para tu música'],...(hayVtas?[['Cargar ventas','bolsa','Lo que vendiste en el período']]:[]),['Materiales','folder','Tus archivos de Semilla'],
+    const SK=[['Convocatorias personalizadas','estrella','Premios, becas y open calls para vos'],['Playlists para tu proyecto','musica','Curadores para tu música'],...(hayVtas?[['Cargar ventas','bolsa','Lo que vendiste en el período']]:[]),['Materiales','folder','Tus archivos de Semilla'],
       ['Lanzamientos','cohete','Landing y campaña de cada lanzamiento'],['Shows y entradas','ticket','Tus fechas con venta de entradas'],['Clips y reels','clip','Recortes de tu videoclip e ideas de reels'],['Flyers','imagen','Flyers para tus redes']];   // 10/12 (Agus): Convocatorias y Playlists arriba; Clips y Reels en una sola; Recursos pasan a Herramientas
     return `<h1>Tu proyecto</h1>
       ${metas(1)}
@@ -803,7 +803,7 @@
       <div class="skills">${SK.map(([t,ic,s])=>{ const vt=t==='Shows y entradas'?tkUlt():null;
         if(t==='Cargar ventas') return `<button class="sk" id="v4vtas"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Cargar</span></span></button>`;
         if(t==='Materiales') return `<button class="sk" id="v4mat"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Ver</span></span></button>`;
-        if(t==='Convocatorias'&&CONV&&(CONV.top||[]).length) return `<button class="sk" data-ir="conv"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${CONV.top.length} nuevas</span></span></button>`;
+        if(t==='Convocatorias personalizadas'&&CONV&&(CONV.top||[]).length) return `<button class="sk" data-ir="conv"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${CONV.top.length} nuevas</span></span></button>`;
         return vt?`<button class="sk" data-ir="shows"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'}</span></span></button>`
           :`<button class="sk" data-prox="${esc(t)}"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox">Próximamente</span></span></button>`; }).join('')}</div>`;
   }
@@ -1188,7 +1188,7 @@
       ${c.por_que?`<p class="pq">${esc(c.por_que)}</p>`:''}${c.preparar?`<p class="pr"><span>Qué presentar</span>${esc(c.preparar)}</p>`:''}
       <a class="ba" href="${esc(c.url)}" target="_blank" rel="noopener">Ver las bases ${I('ext')}</a><p class="vf">Fecha de cierre verificada en su página</p></div>`;
     const mas=(C.resto||[]).slice(0,30);
-    return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Convocatorias</h1>
+    return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Convocatorias personalizadas</h1>
       <p class="sin" style="margin:6px 2px 0">Tres oportunidades abiertas que van con tu obra. Cada semana te buscamos nuevas en todo el mundo.</p>
       ${(C.top||[]).length?C.top.map(card).join(''):'<div class="box" style="margin-top:14px"><div class="vacio">Esta semana no encontramos convocatorias para vos.</div></div>'}
       ${mas.length?`<details class="dsp5" style="margin-top:16px"><summary>${I('lista')}<span>Más opciones (${mas.length})</span>${I('chev')}</summary><div class="box">${mas.map(c=>`<a class="row" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="tx"><b>${esc(c.titulo)}</b><small>Cierra ${fd(c.cierre)} · ${esc(c.costo||'no dice')}</small></span><span class="go">${I('ext')}</span></a>`).join('')}</div></details>`:''}`; }
