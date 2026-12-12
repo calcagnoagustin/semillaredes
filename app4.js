@@ -895,7 +895,7 @@
         ${hech.length?`<button class="lk22" id="v4vh">${LS('verhechas')==='1'?'Ocultar':'Ver'} hechas (${hech.length})</button>`:''}</div>`;
     // agenda
     h+=sec22('Agenda','Agendá fechas y recordatorios.','agenda')
-      +`<div class="k22 ag22"><div class="mh"><b>${MESA}</b><span><button data-sem="-7" aria-label="Semana anterior">${I('atras')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div>
+      +`<div class="k22 ag22"><div class="mh"><b>${MESA}</b><span><button data-sem="-7" aria-label="Semana anterior" style="transform:scaleX(-1)">${I('chev')}</button><button data-sem="7" aria-label="Semana siguiente">${I('chev')}</button></span></div>
         <div class="wk22">${dias}</div>
         <div class="ev22">${delDia.length?delDia.map(x=>{ const d=new Date(x.f+'T12:00:00'); return `<div class="f22">${ic22(x.s==='Tarea'?'tareas':'agenda','i40')}<span class="t22"><b>${esc(corta(x.t,48))}</b><small>${DIA[d.getDay()]} ${d.getDate()} de ${MESL22[d.getMonth()]} · ${esc(x.s)}${x.f===hoyISO()?' · Hoy':''}</small></span></div>`; }).join(''):`<p class="nada22">Sin eventos desde este día.</p>`}</div>
         <button class="n22" id="v4fecha">Agregar evento</button></div>`;
@@ -951,14 +951,18 @@
   #v4.v22 .sc{padding:18px 16px 8px}
   #v4.v22 .c22{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
   #v4.v22 .c22t{flex:1;min-width:0}
-  #v4.v22 .c22 h1{margin:0;font:italic 800 34px/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.5px;color:var(--n22)}
-  #v4.v22 .c22 h1 span{background:url(/img/v22/ic-02-pincelada-titulo.webp) no-repeat 0 70%/100% 58%;padding:0 8px 0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  #v4.v22 .c22 h1{margin:0;font:italic 800 31px/1.14 "Playfair Display",Georgia,serif;letter-spacing:-.5px;color:var(--n22)}
+  #v4.v22 .c22 h1 span{background:url(/img/v22/ic-02-pincelada-titulo.webp) no-repeat 0 92%/100% 48%;padding:0 8px 2px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   #v4.v22 .c22 p{margin:6px 0 0;font-size:15px;line-height:20px;color:var(--g22)}
   #v4.v22 .c22i{width:84px;height:56px;object-fit:contain;flex:none}
   #v4.v22 .s22{margin:28px 0 12px}
   #v4.v22 .s22h,#v4.v22 .tt{display:flex;align-items:center;gap:10px;min-height:40px}
   #v4.v22 .s22h h2,#v4.v22 .tt h2,#v4.v22 h2{font:600 26px/32px "Barlow Condensed",system-ui,sans-serif;letter-spacing:0;color:var(--n22);margin:0;display:flex;align-items:center;gap:10px}
-  #v4.v22 .s22h h2::before,#v4.v22 .tt h2::before{content:"";width:18px;height:4px;border-radius:2px;background:var(--o22);flex:none}
+  #v4.v22 .s22h h2,#v4.v22 .tt h2{align-items:flex-start}
+  #v4.v22 .s22h h2::before,#v4.v22 .tt h2::before{content:"";width:18px;height:4px;margin-top:14px;border-radius:2px;background:var(--o22);flex:none}
+  #v4.v22 h1:not(.c22 h1){font:italic 800 31px/1.14 "Playfair Display",Georgia,serif;color:var(--n22)}
+  #v4.v22 .dia b,#v4.v22 .hero .big,#v4.v22 .drop h3,#v4.v22 .rep .big,#v4.v22 .hacer h3,#v4.v22 .ig .big,#v4.v22 .c5 .n .v,#v4.v22 .dest b,#v4.v22 .mesp b,#v4.v22 .pbig .n,#v4.v22 .pm b,#v4.v22 .forHero h3,#v4.v22 .seguir h3,#v4.v22 .apl .v,#v4.v22 .dcard h3{font-family:"Barlow Condensed",system-ui,sans-serif!important;letter-spacing:0!important;color:var(--n22)}
+  #v4.v22 .tt .pill{font-size:12.5px;padding:5px 8px}
   #v4.v22 .s22i{width:48px;height:40px;object-fit:contain;margin-left:auto;flex:none}
   #v4.v22 .tt{margin:28px 0 12px}
   #v4.v22 .s22s{margin:4px 0 0;font-size:15px;line-height:20px;color:var(--g22)}
@@ -1630,7 +1634,7 @@
         <button class="row" data-prox="Datos de acceso"><span class="tile c">${I('persona')}</span><span class="tx"><b>Datos de acceso</b><small>Editá tus datos</small></span><span class="go">${I('chev')}</span></button>
         <button class="row" data-prox="Notificaciones"><span class="tile">${I('campana')}</span><span class="tx"><b>Notificaciones</b><small>Elegí qué avisos recibir</small></span><span class="go">${I('chev')}</span></button></div>
       <a class="salir" href="https://semillaredes.com/">Salir de la app ${I('salir')}</a>
-      <p class="nota" style="text-align:left;margin-top:22px">SemillaIA · versión ${VER}</p>`;
+      <p class="nota" style="text-align:left;margin-top:22px">SemillaIA · versión ${V22?'2.2':VER}</p>`;
   }
   const VER='4.0';
   const PERS={'semilla-redes':['Agus','AC','Agus Calcagno'],'berco-estudio':['María','MV','María Valiente'],'abel-maldonado':['Abel','AM','Abel Maldonado'],'alan-sutton':['Manu','ME','Manu Etchegaray'],
@@ -1648,7 +1652,7 @@
     let r=$('#v4'); if(!r){ r=document.createElement('div'); r.id='v4'; document.body.appendChild(r); }
     const sc=TAB.startsWith('clase:')?scClase(TAB.slice(6)):TAB==='analisis'?scAnalisis():TAB==='cuenta'?scCuenta():TAB==='proyecto'?scProyecto():TAB==='metricas'?scMetricas():TAB==='formacion'?scFormacion():TAB==='shows'?scShows():TAB==='conv'?scConv():TAB==='stock'?scStock():scInicio();
     const nb=TAB.startsWith('clase:')?'formacion':TAB==='analisis'?'metricas':TAB;
-    const N=[['inicio','casa','Inicio'],['proyecto','carpeta','Proyecto'],['metricas','barras','Métricas'],['formacion','gorro','Formación']];
+    const N=[['inicio','casa','Inicio'],['proyecto','carpeta','Proyecto'],['metricas','barras','Métricas'],['formacion',V22?'libro':'gorro','Formación']];
     const spl=document.getElementById('v4splash'); if(spl) spl.remove();
     const app=document.getElementById('app'), wr=document.querySelector('.wrap'); if(app&&wr&&!wr.contains(app)) wr.appendChild(app);   // 18/11: el panel completo vuelve a su lugar antes de reescribir
     const HJ=[].slice.call(r.children).filter(x=>x.classList&&x.classList.contains('hoja'));   // 02/12/2026: las hojas abiertas (el chat, un formulario) sobreviven al repintado; antes se cerraban solas cuando llegaban datos
