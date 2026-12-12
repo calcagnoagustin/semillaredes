@@ -1838,10 +1838,9 @@
     const HJ=[].slice.call(r.children).filter(x=>x.classList&&x.classList.contains('hoja'));   // 02/12/2026: las hojas abiertas (el chat, un formulario) sobreviven al repintado; antes se cerraban solas cuando llegaban datos
     r.innerHTML=hd()+`<div class="sc on">${sc}</div>`+`<nav class="v4n" id="v3nav">${N.map(([k,ic,t])=>`<button data-ir="${k==='metricas'?'ia':k}" class="${nb===k?'on':''}"><span class="ic">${I(ic)}</span>${t}</button>`).join('')}</nav>`;
     HJ.forEach(x=>r.appendChild(x));
-    if(V22){ const dd=String(new URLSearchParams(location.search).get('d')||'1').replace(/[^1-5]/g,'')||'1';
+    if(V22){ const dd='1';   // 12/12 (Agus): Eupátridas queda con la opción 1 (Galería)
       r.className='v22 d'+dd; document.body.classList.add('b22'); ['1','2','3','4','5'].forEach(n=>document.body.classList.toggle('bd'+n,n===dd)); decorar22(r);
-      r.insertAdjacentHTML('beforeend',`<div class="sw22"><span>Diseño</span>${['1','2','3','4','5'].map(n=>`<button data-d22="${n}" class="${n===dd?'on':''}" aria-label="Diseño ${n}">${n}</button>`).join('')}</div>`);
-      r.querySelectorAll('[data-d22]').forEach(b=>b.onclick=()=>{ const u=new URL(location.href); u.searchParams.set('d',b.dataset.d22); history.replaceState(null,'',u); pintar(); }); }
+}
     eventos(r);
     { const cf=r.querySelector('#c22f'); if(cf) cf.onsubmit=e=>{ e.preventDefault(); const t=cf.querySelector('#c22i').value.trim(); chat(); if(t) setTimeout(()=>{ const i=document.getElementById('v4ci'), f=document.getElementById('v4cf'); if(i&&f){ i.value=t; f.requestSubmit(); } },80); }; }
     const td=r.querySelector('#v4todo'); if(app&&td){ td.appendChild(app); app.classList.remove('oculto'); if(LS('todo')==='1') td.open=true; td.ontoggle=()=>LS('todo',td.open?'1':'0'); }   // 18/11 (Agus): las gráficas de antes (panel completo, como en la app 3)
