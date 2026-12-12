@@ -964,7 +964,7 @@
   #v4.v22 .dia b,#v4.v22 .hero .big,#v4.v22 .drop h3,#v4.v22 .rep .big,#v4.v22 .hacer h3,#v4.v22 .ig .big,#v4.v22 .c5 .n .v,#v4.v22 .dest b,#v4.v22 .mesp b,#v4.v22 .pbig .n,#v4.v22 .pm b,#v4.v22 .forHero h3,#v4.v22 .seguir h3,#v4.v22 .apl .v,#v4.v22 .dcard h3{font-family:"Barlow Condensed",system-ui,sans-serif!important;letter-spacing:0!important;color:var(--n22)}
   #v4.v22 .tt .pill{font-size:12.5px;padding:5px 8px}
   #v4.v22 .s22i{width:48px;height:40px;object-fit:contain;margin-left:auto;flex:none}
-  #v4.v22 .tt{margin:28px 0 12px}
+  #v4.v22 .tt{margin:28px 0 12px;flex-wrap:wrap;row-gap:6px} #v4.v22 .tt h2{white-space:nowrap}
   #v4.v22 .s22s{margin:4px 0 0;font-size:15px;line-height:20px;color:var(--g22)}
   #v4.v22 .k22{display:block;width:100%;background:var(--k22);border:1px solid var(--l22);border-radius:14px;padding:4px 16px;text-align:left;color:inherit}
   #v4.v22 .k22+.k22{margin-top:12px}
