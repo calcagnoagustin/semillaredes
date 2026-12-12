@@ -1007,10 +1007,10 @@
         :`Se cobra sola${met?' a la '+esc(met):''} cuando el saldo llega ${P.umbral!=null?'a '+pl(P.umbral):'al límite que fija Meta'}${P.fecha_ciclo?` o el ${fch(P.fecha_ciclo)}, lo que pase primero`:''}.`;
       return `<div class="box cta4"><div class="c1"><span class="tile ${c.activa?'':'r'}">${I('megafono')}</span><span class="tx"><b>${esc(titulo)}</b><small>${nf(c.campanas||0)} ${c.campanas===1?'campaña corriendo':'campañas corriendo'}</small></span><span class="estado ${c.activa?'':'mal'}"><i class="led"></i>${esc(est)}</span></div>
         ${N.length?`<div class="cn">${N.map(z=>`<span>${esc(z)}</span>`).join('')}</div>`:''}
-        <div class="dgrid c2">${P.inversion_diaria!=null?`<div class="dt"><b>${pl(P.inversion_diaria)}</b><small>Inversión por día</small></div>`:''}
-          ${px&&!P.prepago?`<div class="dt hi"><b>${fch(px.fecha)}</b><small>Próximo cobro · ${pl(px.monto)}${px.aprox?' aprox.':''}</small></div>`:P.saldo!=null&&!P5.includes(slug)?`<div class="dt"><b>${pl(P.saldo)}</b><small>Saldo a pagar</small></div>`:''}</div>
-        ${P5.includes(slug)&&!P.prepago?`<div class="dgrid c2"><div class="dt hi"><b>${pl(P.saldo)}</b><small>Debés hoy</small></div><div class="dt"><b>${P.inversion_diaria!=null?pl(P.inversion_diaria*7):'—'}</b><small>Próximos 7 días (aprox.)</small></div></div>`:''}
-        ${P.saldo!=null||P.umbral!=null?`<p class="como">${P.saldo!=null&&px?`Hoy el saldo es de ${pl(P.saldo)}. `:''}${como}</p>`:''}
+        ${P5.includes(slug)&&!P.prepago?'':`<div class="dgrid c2">${P.inversion_diaria!=null?`<div class="dt"><b>${pl(P.inversion_diaria)}</b><small>Inversión por día</small></div>`:''}
+          ${px&&!P.prepago?`<div class="dt hi"><b>${fch(px.fecha)}</b><small>Próximo cobro · ${pl(px.monto)}${px.aprox?' aprox.':''}</small></div>`:P.saldo!=null&&!P5.includes(slug)?`<div class="dt"><b>${pl(P.saldo)}</b><small>Saldo a pagar</small></div>`:''}</div>`}
+        ${P5.includes(slug)&&!P.prepago?`<div class="dgrid c2"><div class="dt hi"><b>${pl(P.saldo)}</b><small>Debés hoy</small></div><div class="dt"><b>${P.inversion_diaria!=null?pl(P.inversion_diaria*7):'—'}</b><small>Próxima semana, aprox.</small></div></div>`:''}
+        ${P.saldo!=null||P.umbral!=null?`<p class="como">${P5.includes(slug)&&P.inversion_diaria!=null?`Invertís ${pl(P.inversion_diaria)} por día. `:''}${P.saldo!=null&&px?`Hoy el saldo es de ${pl(P.saldo)}. `:''}${como}</p>`:''}
         ${c.act?`<a class="lk" style="margin:2px 16px 16px" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${encodeURIComponent(c.act)}" target="_blank" rel="noopener">Abrir en Meta ${I('ext')}</a>`:''}</div>`; };
     const L=(CTA.cuentas||[]).length>1?CTA.cuentas:[CTA];
     return `<div class="tt"><h2>${L.length>1?'Tus cuentas publicitarias':'Cuenta publicitaria'}</h2></div>${L.map((c,i)=>una(c,L.length>1?(c.nombre||'Cuenta '+(i+1)):'Anuncios en Meta')).join('<div style="height:12px"></div>')}`; }
