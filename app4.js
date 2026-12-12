@@ -1088,7 +1088,7 @@
 
   /* ===== 12/12: 5 variantes de diseño 2.2 (?d=1..5). En todas: sin la pincelada detrás de los títulos ===== */
   #v4.v22[class*=" d"] .c22 h1 span,#v4.v22[class*=" d"] .c23 h1 span{background:none;padding:0}
-  #v4.v22 .sw22{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:4px;background:#1C3557;border-radius:999px;padding:5px 6px 5px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  #v4.v22 .sw22{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:4px;background:#1C3557;border-radius:999px;padding:5px 6px 5px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   #v4.v22 .sw22 span{color:#F7F1E6;font:600 14px/1 "DM Sans",system-ui,sans-serif;margin-right:4px}
   #v4.v22 .sw22 button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#F7F1E6;font:700 15px/1 "DM Sans",system-ui,sans-serif;padding:0}
   #v4.v22 .sw22 button.on{background:#F7F1E6;color:#1C3557}
@@ -1136,7 +1136,7 @@
   /* ---------- 3 · NOCHE: fondo azul profundo, íconos sobre medallones crema ---------- */
   #v4.v22.d3{--c22:#14223A;--k22:#1C2D4A;--l22:#2B3E5F;--n22:#F3ECDD;--o22:#C9CD6A;--o22d:#D9DC8A;--g22:#AFA899;--card:#1C2D4A;--crema:#14223A;--linea:#2B3E5F;--tinta:#F3ECDD;--navy:#F3ECDD;background:#14223A;color:#F3ECDD}
   body.b22.bd3{background:#14223A!important}
-  #v4.v22.d3 .hd{background:#14223A;border-color:#2B3E5F} #v4.v22.d3 .hd .wm,#v4.v22.d3 .hd .wm b,#v4.v22.d3 .rd{color:#F3ECDD}
+  #v4.v22.d3 .hd{background:#14223A;border-color:#2B3E5F} #v4.v22.d3 .hd .wm,#v4.v22.d3 .hd .wm b,#v4.v22.d3 .rd{color:#F3ECDD} #v4.v22.d3 .rd.av{background:#C9CD6A;color:#14223A}
   #v4.v22.d3 .c22 h1,#v4.v22.d3 .c23 h1{font:700 42px/1.05 "Barlow Condensed",system-ui,sans-serif;font-style:normal;color:#F3ECDD}
   #v4.v22.d3 .c22 p,#v4.v22.d3 .c23 p{color:#C9CD6A;font:500 15px/20px "DM Sans",system-ui,sans-serif}
   #v4.v22.d3 .c22i,#v4.v22.d3 .c23i{width:104px;height:104px;background:#F3ECDD;border-radius:50%;padding:12px}
