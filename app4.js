@@ -809,7 +809,7 @@
   }
 
   // ===================== SemillaIA 2.2 (12/12, Agus): rediseño con collage de grabados. Primero en Eupátridas =====================
-  const V22=['eupatridas','eupatridas-1'].includes(slug);
+  let V22=false;   // se define en V3 (slug existe recién ahí)
   const ICS='01-tu-proyecto 02-pincelada-titulo 03-inicio 04-metricas 05-formacion 06-tu-cuenta 07-agenda 08-tus-webs 09-herramientas 10-metas-cumplidas 11-tareas 12-chat-semilla 13-reunion-con-agus 14-seguidores-instagram 15-retorno-anuncios 16-consultas 17-ventas-meta 18-visitas-web 19-alcance 20-campanas 21-cuenta-publicitaria 22-publicos 23-donde-estan-tus-seguidores 24-contactos-web 25-entradas-vendidas 26-reservas 27-oyentes-spotify 28-vistas-youtube 29-wishlists-steam 30-resumen-periodo 31-meta-generica 32-convocatorias-personalizadas 33-playlists-para-tu-proyecto 34-ventas 35-archivos-semilla 36-shows-y-entradas 37-lanzamientos 38-clips-y-reels 39-flyers 40-stock 41-tarea-material 42-tarea-pieza-artistica 43-tarea-video 44-tarea-foto 45-tarea-texto-copy 46-tarea-reunion 47-tarea-pago 48-tarea-web 49-tarea-lanzamiento 50-tarea-show 51-tarea-publicidad 52-tarea-redes 53-tarea-generica 54-web-inicio 55-web-curso 56-web-evento 57-web-tienda 58-web-disco 59-web-galeria-obra 60-web-contacto 61-web-posgrado 62-web-generica 63-clase 64-clase-completada 65-archivo 66-material-descargable 67-presentarme 68-desestimar 69-dossier 70-memoria-del-proyecto 71-requisitos-ok 72-sin-metas 73-sin-tareas 74-sin-eventos 75-sin-webs 76-sin-conexion 77-proximamente 78-meta-alcanzada 79-cargando 80-yoga-esencial 81-posgrado 82-curso-pedagogia'.split(' ');
   const ic22=(n,cls)=>{ const f=ICS.find(x=>x.slice(3)===n)||'53-tarea-generica'; return `<img class="i22 ${cls||''}" src="/img/v22/ic-${f}.webp" alt="" decoding="async">`; };
   const MESL22=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], DIAL22=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
@@ -1861,7 +1861,7 @@
   }
 
   window.V3=function(d){
-    D=d;
+    D=d; V22=['eupatridas','eupatridas-1'].includes(slug);
     if(!document.getElementById('v4css')){ const st=document.createElement('style'); st.id='v4css'; st.textContent=CSS; document.head.appendChild(st);
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f);
       if(V22){ const s2=document.createElement('style'); s2.id='v22css'; s2.textContent=CSS22; document.head.appendChild(s2); const f2=document.createElement('link'); f2.rel='stylesheet'; f2.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,800&display=swap'; document.head.appendChild(f2); } }
