@@ -1009,6 +1009,7 @@
         ${N.length?`<div class="cn">${N.map(z=>`<span>${esc(z)}</span>`).join('')}</div>`:''}
         <div class="dgrid c2">${P.inversion_diaria!=null?`<div class="dt"><b>${pl(P.inversion_diaria)}</b><small>Inversión por día</small></div>`:''}
           ${px&&!P.prepago?`<div class="dt hi"><b>${fch(px.fecha)}</b><small>Próximo cobro · ${pl(px.monto)}${px.aprox?' aprox.':''}</small></div>`:P.saldo!=null?`<div class="dt"><b>${pl(P.saldo)}</b><small>Saldo a pagar</small></div>`:''}</div>
+        ${P5.includes(slug)&&!P.prepago?`<div class="dgrid c2"><div class="dt hi"><b>${pl(P.saldo)}</b><small>Debés hoy</small></div><div class="dt"><b>${P.inversion_diaria!=null?pl(P.inversion_diaria*7):'—'}</b><small>Próximos 7 días (aprox.)</small></div></div>`:''}
         ${P.saldo!=null||P.umbral!=null?`<p class="como">${P.saldo!=null&&px?`Hoy el saldo es de ${pl(P.saldo)}. `:''}${como}</p>`:''}
         ${c.act?`<a class="lk" style="margin:2px 16px 16px" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${encodeURIComponent(c.act)}" target="_blank" rel="noopener">Abrir en Meta ${I('ext')}</a>`:''}</div>`; };
     const L=(CTA.cuentas||[]).length>1?CTA.cuentas:[CTA];
