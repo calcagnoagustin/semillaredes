@@ -1215,7 +1215,8 @@
   `;
 
   // ===================== Semilla Recap 2026 (14/12, Agus): resumen del año estilo Spotify Wrapped. Por ahora solo en vista previa (&recap=1) =====================
-  const RECAP_VER=()=>/[?&]recap=1/.test(location.search);
+  const RECAP_ON=['semilla-redes'];   // 14/12 (Agus): habilitado en Semilla; el resto solo con &recap=1
+  const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||RECAP_ON.includes(slug);
   function recapDatos(){ const Y='2026', m=r=>r.metricas||{}, num=v=>{ const n=Number(v); return v!=null&&v!==''&&isFinite(n)?n:null; };
     const T=(D.reportes||[]).filter(r=>String(r.desde||'').startsWith(Y)).sort((a,b)=>String(a.desde)<String(b.desde)?-1:1);
     const U=[]; let fin=''; T.forEach(r=>{ const d=String(r.desde).slice(0,10), h=String(r.hasta||r.desde).slice(0,10); if(d>=fin){ U.push(r); fin=h; } });   // sin períodos superpuestos (no se suma dos veces)
