@@ -515,6 +515,7 @@
       ${bloqueWishlist()}
       ${bloqueCruce()?`<div class="tt"><h2>Seguimiento de campañas</h2></div>${bloqueCruce()}`:''}
       ${bloqueCampanas()}
+      ${(()=>{ const V=ventasSem(); return V?`<div class="box" style="margin-top:12px"><button class="row" data-ir="metricas"><span class="tile">${I('bolsa')}</span><span class="tx"><b>Ventas de la semana: ${nf(V.vv)}</b><small>${V.f(V.costo,2)} por venta · ROAS ${nf(V.roas,2)}x · ${V.f(V.ing,0)} facturado</small></span><span class="go">${I('chev')}</span></button></div>`:''; })()}
       ${(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length)?`<div class="box" style="margin-top:12px"><button class="row" id="v4vtas"><span class="tile">${I('bolsa')}</span><span class="tx"><b>Cargar ventas</b><small>Lo que vendiste en el período</small></span><span class="go">${I('chev')}</span></button></div>`:''}
       ${(STK&&(STK.items||[]).length)?`<div class="box" style="margin-top:12px"><button class="row" data-ir="stock"><span class="tile">${I('bolsa')}</span><span class="tx"><b>Stock</b><small>${stkResumen()}</small></span><span class="go">${I('chev')}</span></button></div>`:''}
       <div class="tt"><h2>Próximas fechas</h2><button class="lk" data-ir="proyecto">Ver agenda ${I('chev')}</button></div>
@@ -1297,6 +1298,12 @@
   // 07/12/2026 (Agus): Métricas nuevas, concretas y apuntadas a lo que está corriendo.
   //  Reporte = cada campaña viva con sus 3 o 4 números clave (y la web aparte, si la hay); países y ciudades se despliegan.
   //  Métricas completas = la evolución de cada campaña, semana a semana, y el detalle de la web aparte. Nada más.
+  // 14/12/2026 (Agus): ventas generales de la semana (todas las campañas): ventas cargadas, costo por venta y ROAS sobre toda la inversión.
+  function ventasSem(){ try{ const U=(metricas()||{}).U||{}, n=k=>U[k]==null||U[k]===''?null:Number(U[k]), CP=Array.isArray(U.camps)?U.camps:[];
+      const vv=n('msj_conversiones'), ing=n('msj_ingreso'); if(vv==null||!(vv>0)||ing==null) return null;
+      const mo=(CP.find(c=>c.moneda)||{}).moneda||'', inv=CP.filter(c=>(c.moneda||'')===mo).reduce((t,c)=>t+(Number(c.inversion)||0),0); if(!(inv>0)) return null;
+      const pre=mo==='USD'?'USD ':mo==='EUR'?'€ ':'$ ', f=(v,d)=>pre+nf(v,d);
+      return {vv,ing,inv,costo:inv/vv,roas:ing/inv,f}; }catch(e){ return null; } }
   function scMetricas(){
     const M=metricas(), U=M.U, R=M.R, A=(R[R.length-2]||{}).metricas||{}, tj=TJ&&TJ.hay?TJ:null;
     const per=tj?rango(tj.desde,tj.hasta):rango(M.desde,M.hasta);
@@ -1352,6 +1359,10 @@
       ${c.sin?`<p class="sin">${esc(c.sin)}</p>`:''}</div>`;
     const inv=CAMPS&&CAMPS.length?CAMPS.filter(c=>!c.moneda||MON(c)===((ESX()?XP():'$ '))).reduce((s,c)=>s+(Number(c.inversion)||0),0)
       :['ig_inversion','msj_inversion','vta_inversion','tk_inversion','frm_inversion'].reduce((s,k)=>s+(N(k)||0),0);
+    // 14/12/2026 (Agus): ventas generales de la semana = lo que el cliente cargó por campaña (msj_conversiones / msj_ingreso),
+    //   con el costo por venta y el ROAS sobre TODA la inversión del período (todas las campañas), no solo la de mensajes.
+    { const V=ventasSem(); if(V) C.unshift({t:'Ventas de la semana',ic:'bolsa',sub:'Todas las campañas juntas',big:[V.vv,V.vv===1?'venta':'ventas','msj_conversiones'],
+        m:[[V.f(V.costo,2),'costo por venta'],[V.f(V.inv,2),'invertido en total'],[V.f(V.ing,2),'facturado'],[nf(V.roas,2)+'x','retorno (ROAS)']]}); }
     // ---- web aparte (ej. Instructorado): lo esencial en el reporte
     const webs=(USOD||[]).map(V=>{ const C2=V.conv||{}; return `<div class="c5"><div class="h"><span class="tile c">${I('web')}</span><b>${esc(V.titulo||V.web)}</b><span class="vivo"><i></i>Página</span></div>
       <div class="n"><span class="v">${nf(V.semana)}</span><span class="l">visitas en 7 días</span>${V.semana_ant?`<span class="d5 ${V.semana>=V.semana_ant?'':'mal'}">${V.semana>=V.semana_ant?'+':''}${Math.round((V.semana-V.semana_ant)*100/V.semana_ant)}%</span>`:''}</div>
