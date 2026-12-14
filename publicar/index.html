@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semilla Publicar · Semilla Redes</title>
+<meta name="description" content="Herramienta interna de Semilla Redes para publicar sus propios videos en TikTok, YouTube e Instagram.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F2EDE4;--white:#FBF8F2;--navy:#1A2456;--wine:#8B1E3F;--rose:#E2767C;--olive:#87863A;--text:#2A2A2A;--muted:#5E5A52;--line:#D9D0C2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font:400 16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--wine)}
+.marca{font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);text-decoration:none}
+h1{font:700 32px/1.12 'Playfair Display',Georgia,serif;color:var(--navy);margin:14px 0 8px}
+h2{font:600 20px/1.25 'Playfair Display',Georgia,serif;color:var(--navy);margin:0 0 10px}
+.bajada{color:var(--muted);margin:0 0 22px}
+.caja{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:12px;background:var(--navy);color:var(--white);font:600 16px Inter,sans-serif;cursor:pointer}
+.btn:disabled{background:#B9B4C4;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--wine);border:1px solid var(--line);min-height:44px;font-weight:500}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.cuenta{display:flex;align-items:center;gap:12px}
+.cuenta img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--line)}
+.cuenta b{display:block;color:var(--navy)}
+.cuenta span{color:var(--muted);font-size:14px}
+label.campo{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px}
+select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:400 16px Inter,sans-serif;color:var(--text)}
+textarea{min-height:92px;resize:vertical}
+video{width:100%;max-height:420px;border-radius:12px;background:#000;margin-top:12px;display:none}
+.op{display:flex;align-items:flex-start;gap:10px;padding:9px 0}
+.op input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--navy);flex:none}
+.op.off{color:#9A948A}
+.nota{font-size:14px;color:var(--muted);margin:6px 0 0}
+.aviso{font-size:14px;color:var(--muted);margin:14px 0}
+.error{background:#FBE9EA;border:1px solid #E9B9BC;color:#7A1F2B;border-radius:10px;padding:10px 12px;margin:12px 0;display:none}
+.ok{background:#EEF0DC;border:1px solid #C9C79A;color:#4B4A1D;border-radius:10px;padding:12px;margin:12px 0}
+.sub{margin-left:32px}
+footer{margin-top:28px;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a class="marca" href="/">Semilla Redes</a>
+<h1>Semilla Publicar</h1>
+<p class="bajada">Herramienta interna de Semilla Redes para publicar sus propios videos en sus cuentas de TikTok, YouTube e Instagram.</p>
+
+<div id="error" class="error" role="alert"></div>
+
+<section id="paso-conectar" class="caja">
+  <h2>Conectar TikTok</h2>
+  <p>Conectá la cuenta de TikTok de Semilla Redes para publicar un video. Se usa tu nombre de usuario y tu foto para mostrar en qué cuenta se publica.</p>
+  <button id="btn-conectar" class="btn" type="button">Conectar con TikTok</button>
+</section>
+
+<section id="paso-publicar" hidden>
+  <div class="caja">
+    <h2>Cuenta conectada</h2>
+    <div class="cuenta"><img id="c-avatar" alt=""><div><b id="c-nombre"></b><span id="c-usuario"></span></div></div>
+    <p class="nota">El video se publica en esta cuenta de TikTok.</p>
+    <button id="btn-desconectar" class="btn sec" type="button" style="margin-top:12px">Desconectar</button>
+  </div>
+
+  <form id="form" class="caja">
+    <h2>Publicar un video</h2>
+    <label class="campo" for="archivo">Video</label>
+    <input id="archivo" type="file" accept="video/mp4,video/quicktime,video/webm">
+    <video id="vista" controls playsinline></video>
+    <p id="dur" class="nota"></p>
+
+    <label class="campo" for="titulo">Título</label>
+    <textarea id="titulo" maxlength="2200" placeholder="Escribí el título, con hashtags y menciones si querés"></textarea>
+
+    <label class="campo" for="privacidad">Quién puede ver este video</label>
+    <select id="privacidad"><option value="">Elegí una opción</option></select>
+
+    <label class="campo">Permitir a los usuarios</label>
+    <label class="op" id="op-com"><input type="checkbox" id="comentarios"><span>Comentar</span></label>
+    <label class="op" id="op-duo"><input type="checkbox" id="duo"><span>Hacer Dúo</span></label>
+    <label class="op" id="op-peg"><input type="checkbox" id="pegar"><span>Pegar</span></label>
+
+    <label class="campo">Contenido comercial</label>
+    <label class="op"><input type="checkbox" id="comercial"><span>Este video promociona una marca, un producto o un servicio</span></label>
+    <div id="comercial-ops" class="sub" hidden>
+      <label class="op"><input type="checkbox" id="marca-propia"><span><b>Tu marca.</b> Promocionás tu propio negocio. El video se etiqueta como "Contenido promocional".</span></label>
+      <label class="op" id="op-marca"><input type="checkbox" id="contenido-marca"><span><b>Contenido de marca.</b> Promocionás a un tercero. El video se etiqueta como "Colaboración pagada".</span></label>
+      <p id="nota-comercial" class="nota"></p>
+    </div>
+
+    <p id="consentimiento" class="aviso"></p>
+    <button id="btn-publicar" class="btn" type="submit" disabled>Publicar en TikTok</button>
+    <div id="estado" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<footer><a href="/legales/terminos.html">Términos de uso</a> · <a href="/legales/privacidad.html">Política de privacidad</a></footer>
+</main>
+<script>
+(function(){
+  var API='https://vm.semillaredes.com/publicar';
+  var $=function(id){return document.getElementById(id)};
+  var sid=null, creador=null, duracion=0;
+  function guardarSid(v){ try{ if(v) sessionStorage.setItem('sp_sid',v); else sessionStorage.removeItem('sp_sid'); }catch(e){} sid=v; }
+  function leerSid(){ try{ return sessionStorage.getItem('sp_sid'); }catch(e){ return null; } }
+  function error(t){ var e=$('error'); e.textContent=t||''; e.style.display=t?'block':'none'; if(t) e.scrollIntoView({block:'center'}); }
+  function pedir(ruta, op){ return fetch(API+ruta, op||{}).then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.error||'No se pudo completar.'); return d; }); }); }
+  var NOMBRES={PUBLIC_TO_EVERYONE:'Todos',MUTUAL_FOLLOW_FRIENDS:'Amigos (seguidores a los que seguís)',FOLLOWER_OF_CREATOR:'Seguidores',SELF_ONLY:'Solo yo'};
+
+  function mostrar(c){
+    creador=c;
+    $('paso-conectar').hidden=true; $('paso-publicar').hidden=false;
+    $('c-avatar').src=c.avatar||''; $('c-nombre').textContent=c.nombre||c.usuario||''; $('c-usuario').textContent='@'+(c.usuario||'');
+    var s=$('privacidad'); s.length=1;
+    (c.privacidad||[]).forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=NOMBRES[p]||p; s.appendChild(o); });
+    [['comentarios','op-com',c.sin_comentarios],['duo','op-duo',c.sin_duo],['pegar','op-peg',c.sin_pegar]].forEach(function(x){
+      $(x[0]).checked=false; $(x[0]).disabled=!!x[2]; $(x[1]).classList.toggle('off',!!x[2]);
+      if(x[2]) $(x[1]).title='Desactivado en la configuración de tu cuenta de TikTok'; });
+    revisar();
+  }
+
+  function revisar(){
+    var com=$('comercial').checked, propia=$('marca-propia').checked, terc=$('contenido-marca').checked, priv=$('privacidad').value;
+    $('comercial-ops').hidden=!com;
+    // el contenido de marca no puede ser privado
+    var soloYo=$('privacidad').querySelector('option[value="SELF_ONLY"]');
+    if(soloYo){ soloYo.disabled=com&&terc; if(com&&terc&&priv==='SELF_ONLY'){ $('privacidad').value=''; priv=''; } }
+    $('contenido-marca').disabled=(priv==='SELF_ONLY'); $('op-marca').classList.toggle('off',priv==='SELF_ONLY');
+    $('nota-comercial').textContent = !com ? '' : (priv==='SELF_ONLY' ? 'El contenido de marca no puede publicarse en privado.' : ((!propia&&!terc) ? 'Elegí al menos una opción para poder publicar.' : ''));
+    var musica='<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Confirmación de uso de música</a>';
+    var marca='<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Política de contenido de marca</a>';
+    $('consentimiento').innerHTML='Al publicar, aceptás la '+(com&&terc ? marca+' y la '+musica : musica)+' de TikTok.';
+    var largo = creador && creador.max_seg && duracion && duracion>creador.max_seg;
+    $('dur').textContent = largo ? 'El video dura más de lo que permite tu cuenta ('+creador.max_seg+' segundos).' : '';
+    $('btn-publicar').disabled = !( $('archivo').files[0] && priv && !largo && (!com || propia || terc) );
+  }
+
+  $('archivo').addEventListener('change',function(){
+    var f=this.files[0], v=$('vista'); duracion=0;
+    if(f){ v.src=URL.createObjectURL(f); v.style.display='block'; v.onloadedmetadata=function(){ duracion=v.duration||0; revisar(); }; } else { v.style.display='none'; }
+    revisar();
+  });
+  ['privacidad','comercial','marca-propia','contenido-marca'].forEach(function(id){ $(id).addEventListener('change',revisar); });
+
+  $('btn-conectar').addEventListener('click',function(){
+    error(''); this.disabled=true; var b=this;
+    pedir('/tiktok/auth-url').then(function(d){ location.href=d.url; }).catch(function(e){ b.disabled=false; error(e.message); });
+  });
+
+  $('btn-desconectar').addEventListener('click',function(){
+    pedir('/tiktok/desconectar?sid='+encodeURIComponent(sid),{method:'POST'}).catch(function(){}).then(function(){
+      guardarSid(null); creador=null; $('paso-publicar').hidden=true; $('paso-conectar').hidden=false; $('btn-conectar').disabled=false; $('estado').innerHTML=''; });
+  });
+
+  $('form').addEventListener('submit',function(ev){
+    ev.preventDefault(); error('');
+    var f=$('archivo').files[0]; if(!f) return;
+    var info={titulo:$('titulo').value, privacidad:$('privacidad').value, comentarios:$('comentarios').checked, duo:$('duo').checked, pegar:$('pegar').checked,
+              marca_propia:$('comercial').checked&&$('marca-propia').checked, contenido_marca:$('comercial').checked&&$('contenido-marca').checked};
+    var b=$('btn-publicar'); b.disabled=true; b.textContent='Subiendo el video…';
+    $('estado').innerHTML='';
+    var cab=btoa(unescape(encodeURIComponent(JSON.stringify(info))));
+    pedir('/tiktok/publicar?sid='+encodeURIComponent(sid),{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Post-Info':cab},body:f})
+      .then(function(d){ b.textContent='TikTok está procesando el video…'; seguir(d.id,0); })
+      .catch(function(e){ b.textContent='Publicar en TikTok'; revisar(); error(e.message); });
+  });
+
+  function seguir(id,n){
+    pedir('/tiktok/estado?sid='+encodeURIComponent(sid)+'&id='+encodeURIComponent(id)).then(function(d){
+      var b=$('btn-publicar');
+      if(d.estado==='PUBLISH_COMPLETE'){ b.textContent='Publicar en TikTok'; $('estado').innerHTML='<div class="ok"><b>Publicado en TikTok.</b> El video ya está en @'+(creador.usuario||'')+'. Puede tardar unos minutos en verse en el perfil.</div>'; $('form').reset(); $('vista').style.display='none'; revisar(); return; }
+      if(d.estado==='FAILED'){ b.textContent='Publicar en TikTok'; revisar(); error('TikTok no pudo publicar el video ('+(d.motivo||'sin detalle')+').'); return; }
+      if(n>60){ b.textContent='Publicar en TikTok'; revisar(); $('estado').innerHTML='<div class="ok">El video se subió y TikTok lo sigue procesando. Revisá el perfil en unos minutos.</div>'; return; }
+      setTimeout(function(){ seguir(id,n+1); },5000);
+    }).catch(function(e){ $('btn-publicar').textContent='Publicar en TikTok'; revisar(); error(e.message); });
+  }
+
+  // inicio: vuelta de TikTok con ?code=…&state=… o sesión guardada
+  var q=new URLSearchParams(location.search);
+  if(q.get('code')&&q.get('state')){
+    history.replaceState(null,'',location.pathname);
+    $('btn-conectar').disabled=true; $('btn-conectar').textContent='Conectando…';
+    pedir('/tiktok/canje?code='+encodeURIComponent(q.get('code'))+'&state='+encodeURIComponent(q.get('state')))
+      .then(function(d){ guardarSid(d.sid); mostrar(d.creador); })
+      .catch(function(e){ $('btn-conectar').disabled=false; $('btn-conectar').textContent='Conectar con TikTok'; error(e.message); });
+  } else if(q.get('error')){
+    history.replaceState(null,'',location.pathname); error('No se completó la conexión con TikTok.');
+  } else if(leerSid()){
+    sid=leerSid();
+    pedir('/tiktok/creador?sid='+encodeURIComponent(sid)).then(function(d){ mostrar(d.creador); }).catch(function(){ guardarSid(null); });
+  }
+  revisar();
+})();
+</script>
+</body></html>
