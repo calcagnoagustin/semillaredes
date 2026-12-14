@@ -1222,7 +1222,8 @@
     const ser=(k,L)=>(L||U).map(r=>[r,num(m(r)[k])]).filter(x=>x[1]!=null), sum=k=>ser(k).reduce((t,x)=>t+x[1],0), hay=k=>ser(k).length>0;
     const R={desde:U.length?String(U[0].desde).slice(0,10):null, n:U.length};
     const ft=ser('ig_followers_total',T); if(ft.length>=2){ R.ig0=ft[0][1]; R.ig1=ft[ft.length-1][1]; R.igDesde=String(ft[0][0].desde).slice(0,10); }
-    if(hay('ig_followers_nuevos')){ R.igNuevos=sum('ig_followers_nuevos'); const b=ser('ig_followers_nuevos').sort((a,c)=>c[1]-a[1])[0]; if(b&&b[1]>0) R.mejor={n:b[1],d:String(b[0].desde).slice(0,10),h:String(b[0].hasta||b[0].desde).slice(0,10)}; }
+    if(hay('ig_followers_nuevos')){ R.igNuevos=sum('ig_followers_nuevos'); const ok=x=>{ const k=T.indexOf(x[0]), t=num(m(x[0]).ig_followers_total), pv=k>0?num(m(T[k-1]).ig_followers_total):null; return t!=null&&pv!=null&&Math.abs((t-pv)-x[1])<=Math.max(20,x[1]*.3); };   // 14/12: solo semanas confirmadas por el total de seguidores
+      const b=ser('ig_followers_nuevos').filter(ok).sort((a,c)=>c[1]-a[1])[0]; if(b&&b[1]>0) R.mejor={n:b[1],d:String(b[0].desde).slice(0,10),h:String(b[0].hasta||b[0].desde).slice(0,10)}; }
     if(hay('ig_inversion')){ R.inv=sum('ig_inversion'); const con=ser('ig_inversion').filter(x=>x[1]>0), seg=con.reduce((t,x)=>t+(num(m(x[0]).ig_followers_nuevos)||0),0); if(R.inv>0&&seg>0) R.cps=R.inv/seg; }
     if(hay('ig_visitas')) R.visitas=sum('ig_visitas');
     if(hay('msj_mensajes')) R.msj=sum('msj_mensajes');
@@ -1230,7 +1231,7 @@
     const so=ser('sp_oyentes_perfil',T).length>=2?ser('sp_oyentes_perfil',T):ser('sp_monthly',T); if(so.length>=2){ R.sp0=so[0][1]; R.sp1=so[so.length-1][1]; R.spMax=Math.max(...so.map(x=>x[1])); }
     if(hay('sp_streams')) R.streams=sum('sp_streams');
     if(hay('yt_views')) R.yt=sum('yt_views');
-    const ciu=T.map(r=>m(r).ig_ciudades).filter(x=>Array.isArray(x)&&x.length).pop(); if(ciu) R.ciudades=ciu.slice(0,3).map(c=>({n:String(c.nombre||'').split(',')[0],s:c.seguidores}));
+    const ciu=T.map(r=>m(r).ig_ciudades).filter(x=>Array.isArray(x)&&x.length).pop(); if(ciu) R.ciudades=ciu.slice(0,3).map(c=>({n:({'Mexico City':'Ciudad de México','Buenos Aires':'Buenos Aires','Sao Paulo':'San Pablo','São Paulo':'San Pablo','New York':'Nueva York'})[String(c.nombre||'').split(',')[0]]||String(c.nombre||'').split(',')[0],s:c.seguidores}));
     R.tareas=(D.tareas||[]).filter(t=>t.estado==='hecha').length; R.metas=metas(0,1).filter(x=>x.ok);
     return R; }
   const fch22=f=>{ const d=new Date(f+'T12:00:00'); return d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]; };
@@ -1238,13 +1239,13 @@
     S.push({c:'navy',ic:'tu-proyecto',k:'Semilla Recap 2026',t:`${esc(nom)}, este fue tu año`,s:'Tocá para ver cómo creció tu proyecto.'});
     if(R.ig0!=null&&R.ig1>R.ig0) S.push({c:'oliva',ic:'seguidores-instagram',k:'Tu comunidad',big:'+'+nf(R.ig1-R.ig0),t:'personas nuevas te siguen en Instagram',s:`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores desde el ${fch22(R.igDesde)}.`});
     else if(R.ig1!=null) S.push({c:'oliva',ic:'seguidores-instagram',k:'Tu comunidad',big:nf(R.ig1),t:'personas te siguen en Instagram',s:''});
-    if(R.mejor) S.push({c:'coral',ic:'meta-alcanzada',k:'Tu mejor semana',big:'+'+nf(R.mejor.n),t:'seguidores en una sola semana',s:`Fue del ${fch22(R.mejor.d)} al ${fch22(R.mejor.h)}.`});
+    if(R.mejor) S.push({c:'coral',ic:'meta-alcanzada',k:'Tu mejor momento',big:'+'+nf(R.mejor.n),t:(new Date(R.mejor.h)-new Date(R.mejor.d))/864e5<=8?'seguidores nuevos en una sola semana':'seguidores nuevos en un solo período',s:`Fue del ${fch22(R.mejor.d)} al ${fch22(R.mejor.h)}.`});
     if(R.visitas>0) S.push({c:'crema',ic:'alcance',k:'Te descubrieron',big:nf(R.visitas),t:'visitas a tu perfil de Instagram',s:'Cada visita es alguien que quiso saber más de vos.'});
     if(R.inv>0) S.push({c:'navy',ic:'retorno-anuncios',k:'Tu publicidad',big:mon(R.inv),t:'invertidos para hacer crecer tu comunidad',s:R.cps?`Cada seguidor nuevo te costó en promedio ${mon(R.cps)}.`:''});
     if(R.sp1!=null) S.push({c:'oliva',ic:'oyentes-spotify',k:'Tu música en Spotify',big:nf(R.spMax),t:'oyentes mensuales en tu mejor momento',s:R.streams?`Y sumaste ${nf(R.streams)} reproducciones en el año.`:`Hoy tenés ${nf(R.sp1)} oyentes mensuales.`});
     else if(R.streams>0) S.push({c:'oliva',ic:'oyentes-spotify',k:'Tu música en Spotify',big:nf(R.streams),t:'reproducciones en el año',s:''});
     if(R.yt>0) S.push({c:'coral',ic:'vistas-youtube',k:'Tus videos',big:nf(R.yt),t:'vistas en YouTube',s:''});
-    if(R.msj>0) S.push({c:'crema',ic:'consultas',k:'Te escribieron',big:nf(R.msj),t:'consultas por tus anuncios',s:R.ventas?`Y ${nf(R.ventas)} ${R.ventas===1?'terminó':'terminaron'} en venta.`:''});
+    if(R.msj>0) S.push({c:'crema',ic:'consultas',k:'Te escribieron',big:nf(R.msj),t:'consultas por tus anuncios',s:R.ventas?`Y Meta registró ${nf(R.ventas)} ${R.ventas===1?'venta':'ventas'} desde tus anuncios.`:''});
     else if(R.ventas>0) S.push({c:'crema',ic:'ventas-meta',k:'Tus ventas',big:nf(R.ventas),t:'ventas registradas en el año',s:''});
     if(R.ciudades&&R.ciudades.length) S.push({c:'navy',ic:'donde-estan-tus-seguidores',k:'Dónde está tu gente',big:esc(R.ciudades[0].n),t:'es la ciudad donde más te siguen',s:R.ciudades.length>1?`Le siguen ${R.ciudades.slice(1).map(c=>esc(c.n)).join(' y ')}.`:''});
     if(R.tareas>0||R.metas.length) S.push({c:'oliva',ic:R.metas.length?'metas-cumplidas':'tareas',k:'Tu trabajo',big:R.metas.length?String(R.metas.length):nf(R.tareas),t:R.metas.length?(R.metas.length>1?'metas cumplidas':'meta cumplida'):'tareas hechas en la app',s:R.metas.length?esc(R.metas.map(x=>x.t).join(' · ')):''});
