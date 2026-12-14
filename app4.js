@@ -1251,7 +1251,7 @@
     S.push({c:'coral',ic:'lanzamientos',k:'Lo que viene',t:'Que 2027 sea todavía más grande',s:'Gracias por crecer con Semilla Redes. El árbol ya está en la semilla.',fin:1});
     return S; }
   function recapAbrir(){ const S=recapSlides(); let i=0, tm=null; if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap'; document.head.appendChild(f); }
-    const o=document.createElement('div'); o.id='rc26'; $('#v4').appendChild(o); document.body.style.overflow='hidden';
+    const o=document.createElement('div'); o.id='rc26'; document.body.appendChild(o); document.body.style.overflow='hidden';
     const cerrar=()=>{ clearTimeout(tm); o.remove(); document.body.style.overflow=''; };
     const ir2=n=>{ if(n<0) n=0; if(n>=S.length){ cerrar(); return; } i=n; const x=S[i]; clearTimeout(tm);
       o.className='rc26 '+x.c; o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button>
