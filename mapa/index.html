@@ -109,7 +109,7 @@ function pintar(d){
  if((c.objetivos||[]).length){h+=sec(c.objetivos.length>1?'Tus objetivos':'Tu objetivo');c.objetivos.forEach(function(o,i){h+='<div class="obj"><i>'+(i+1)+'</i><div><b>'+esc(o.titulo)+'</b><span>'+esc(o.detalle)+'</span>'+(o.plazo?'<em>'+esc(o.plazo)+'</em>':'')+'</div></div>'});h+='</section>'}
  if(c.frase)h+='<section style="padding-top:22px"><div class="cita">“'+esc(c.frase)+'”<small>Agus, en tu auditoría</small></div></section>';
  var p=c.propuesta;
- if(p){h+=sec('La propuesta')+'<div class="prop"><div class="et">Cómo te acompañamos</div><div class="plan">'+esc(p.plan)+'</div><div class="precio">'+esc(p.precio)+'</div><p>'+esc(p.por_que)+'</p>';
+ if(p){h+=sec('La propuesta')+'<div class="prop"><div class="et">Lo que te propuso Agus</div><div class="plan">'+esc(p.plan)+'</div><div class="precio">'+esc(p.precio)+'</div><p>'+esc(p.por_que)+'</p>';
   if((p.incluye||[]).length)h+='<ul class="l">'+p.incluye.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
   h+='<a class="btn rosa" target="_blank" rel="noopener" href="'+wa('Hola Agus, vi mi Mapa y quiero arrancar con '+p.plan)+'">Quiero arrancar</a></div>';
   if(p.alternativa)h+='<div class="alt"><b>Otra opción: '+esc(p.alternativa.plan)+'</b> ('+esc(p.alternativa.precio)+'). '+esc(p.alternativa.cuando)+'</div>';
