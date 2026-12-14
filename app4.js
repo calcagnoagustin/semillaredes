@@ -1281,6 +1281,7 @@
   #rc26 .rci{width:190px;height:170px;object-fit:contain;margin:8px 0 4px;background:#F7F1E6;border-radius:28px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
   #rc26.crema .rci{background:#fff}
   #rc26 .big{font:700 76px/.95 "Barlow Condensed",system-ui,sans-serif;letter-spacing:-1px;word-break:break-word}
+  #rc26 h2,#rc26 p,#rc26 .big,#rc26 .kk{color:inherit!important}
   #rc26 h2{margin:0;font:700 32px/1.08 "Barlow Condensed",system-ui,sans-serif}
   #rc26 p{margin:4px 0 0;font-size:18px;line-height:25px;opacity:.9}
   #rc26 .otra{margin-top:18px;border:2px solid currentColor;background:none;color:inherit;border-radius:12px;padding:12px 18px;font:700 16px/1 "DM Sans",system-ui,sans-serif}
@@ -2132,7 +2133,7 @@
 
   window.V3=function(d){
     D=d; V22=['eupatridas','eupatridas-1'].includes(slug);
-    if(!document.getElementById('v4css')){ const st=document.createElement('style'); st.id='v4css'; st.textContent=CSS+CSSRC; document.head.appendChild(st);
+    if(!document.getElementById('v4css')){ const st=document.createElement('style'); st.id='v4css'; st.textContent=CSS+CSSRC; if(RECAP_VER()){ const f3=document.createElement('link'); f3.rel='stylesheet'; f3.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap'; document.head.appendChild(f3); } document.head.appendChild(st);
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f);
       if(V22){ const s2=document.createElement('style'); s2.id='v22css'; s2.textContent=CSS22; document.head.appendChild(s2); const f2=document.createElement('link'); f2.rel='stylesheet'; f2.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,800&display=swap'; document.head.appendChild(f2); } }
     document.body.classList.add('v4');
