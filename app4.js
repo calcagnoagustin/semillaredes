@@ -1270,12 +1270,34 @@
       if(mus.paused&&!mute) o.addEventListener('click',()=>{ if(mus.paused&&!mute) mus.play().catch(()=>{}); },{once:true});
       if(!x.fin) tm=setTimeout(()=>ir2(i+1),x.c==='lgo'?2200:6500); };
     ir2(0); window.SRE&&window.SRE('recap_abrir',{}); }
+  function recapInvita(){   // 14/12 (Agus): pop up que invita a ver el Recap; aparece al abrir la app hasta que lo vea completo
+    if(document.getElementById('rcpop')) return;
+    if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:wght@700;800&display=swap'; document.head.appendChild(f); }
+    const o=document.createElement('div'); o.id='rcpop';
+    o.innerHTML=`<div class="cj"><div class="mk"><img src="/img/recap/marca.png" alt=""><span>SEMILLA <i>RECAP</i> <b>2026</b></span></div>
+      <span class="cut">${ic22('tu-proyecto','rci')}</span>
+      <h2>${esc(SALUDO())}, tu <em>2026</em> ya está listo</h2><p>Mirá cómo creció tu proyecto este año: tu comunidad, tu mejor contenido y tu lugar en Semilla.</p>
+      <button class="ver">Ver mi Recap</button><button class="no">Ahora no</button></div>`;
+    document.body.appendChild(o);
+    const fuera=()=>o.remove();
+    o.querySelector('.ver').onclick=()=>{ fuera(); recapAbrir(); }; o.querySelector('.no').onclick=fuera; o.onclick=e=>{ if(e.target===o) fuera(); };
+    window.SRE&&window.SRE('recap_invita',{}); }
   function recapCard(){ if(!RECAP_VER()) return ''; return `<button class="rcc" id="v4recap">${ic22('tu-proyecto','rcci')}<span><small>Semilla Recap</small><b>Tu 2026 en Semilla</b><em>Mirá cómo creció tu proyecto este año</em></span></button>`; }
   const CSSRC=`
   #v4 .rcc{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 18px;padding:16px;border:0;border-radius:20px;background:#1C3557;color:#F7F1E6;text-align:left;box-shadow:0 6px 18px rgba(28,53,87,.25)}
   #v4 .rcc .rcci{width:72px;height:72px;object-fit:contain;flex:none;background:#F7F1E6;border-radius:16px;padding:6px}
   #v4 .rcc span{display:flex;flex-direction:column;gap:2px} #v4 .rcc small{font:700 12px/1 "DM Sans",system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#E8D25A}
   #v4 .rcc b{font:700 26px/1.05 Fraunces,Georgia,serif} #v4 .rcc em{font-style:normal;font-size:14.5px;color:#DCD5C4}
+  #rcpop{position:fixed;inset:0;z-index:290;background:rgba(10,20,40,.62);display:flex;align-items:center;justify-content:center;padding:20px;animation:rcin .3s ease;font-family:"DM Sans",system-ui,sans-serif}
+  #rcpop .cj{width:100%;max-width:380px;background:#13294B;color:#F4ECDD;border-radius:26px;padding:26px 24px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.4);
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:7px 7px}
+  #rcpop .mk{display:flex;align-items:center;gap:10px;font:800 17px/1 Montserrat,"DM Sans",sans-serif;letter-spacing:2px} #rcpop .mk img{width:40px;height:40px;object-fit:contain} #rcpop .mk i{font-style:normal;font-weight:600} #rcpop .mk b{color:#E8D25A}
+  #rcpop .cut{display:grid;place-items:center;background:#F4ECDD;padding:14px 18px;border-radius:44% 56% 50% 50%/40% 46% 54% 60%;box-shadow:0 0 0 5px #FBF6EC,0 10px 24px rgba(0,0,0,.25);transform:rotate(-2deg);margin:6px 0}
+  #rcpop .cut .rci{width:150px;height:126px;object-fit:contain}
+  #rcpop h2{margin:4px 0 0;font:700 32px/1.06 Fraunces,Georgia,serif;letter-spacing:-.4px;color:#F4ECDD} #rcpop h2 em{font-style:normal;color:#E6806E}
+  #rcpop p{margin:0;font-size:16.5px;line-height:23px;color:#DCD5C4}
+  #rcpop .ver{width:100%;margin-top:8px;height:54px;border:0;border-radius:999px;background:#E6806E;color:#13294B;font:800 18px/1 "DM Sans",system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+  #rcpop .no{border:0;background:none;color:#C9C2B2;font:600 15px/1 "DM Sans",system-ui,sans-serif;padding:12px}
   #rc26{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 28px 48px;font-family:"DM Sans",system-ui,sans-serif;max-width:520px;margin:0 auto;animation:rcin .35s ease;overflow:hidden;
     background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px);background-size:7px 7px,11px 11px}
   @keyframes rcin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
@@ -2160,7 +2182,7 @@
     document.body.classList.add('v4');
     if(['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
     pintar(); cargarResto(); burbuja();
-    if(!window.__rcAuto){ window.__rcAuto=1; setTimeout(()=>{ try{ if(RECAP_VER()&&LS('recap_visto')!=='1'&&!document.getElementById('rc26')) recapAbrir(); }catch(e){} },2500); }   // 14/12: el Recap se abre solo al entrar hasta que lo vea completo try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
+    if(!window.__rcAuto){ window.__rcAuto=1; setTimeout(()=>{ try{ if(RECAP_VER()&&LS('recap_visto')!=='1'&&!document.getElementById('rc26')) recapInvita(); }catch(e){} },2500); }   // 14/12: el Recap se abre solo al entrar hasta que lo vea completo try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&document.getElementById('v4ms')) chatServidor(); });
     if(location.hash==='#ventas'&&!window.__v4v){ window.__v4v=1; setTimeout(()=>{ TAB='proyecto'; pintar(); ventas(); },1200); }
   };
