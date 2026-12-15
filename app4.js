@@ -1215,7 +1215,7 @@
   `;
 
   // ===================== Semilla Recap 2026 (14/12, Agus): historias tipo Wrapped con su diseño y su música. Datos: reportes + /web/recap (recap_gen.py) =====================
-  const RECAP_ON=['semilla-redes'];   // habilitado; el resto solo con &recap=1
+  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas'];   // habilitado; el resto solo con &recap=1
   const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||RECAP_ON.includes(slug);
   let RCX=null;
   function recapDatos(){ const Y='2026', m=r=>r.metricas||{}, num=v=>{ const n=Number(v); return v!=null&&v!==''&&isFinite(n)?n:null; };
@@ -1232,7 +1232,7 @@
     if(hay('sp_streams')) R.streams=sum('sp_streams');
     const so=ser('sp_oyentes_perfil',T).length?ser('sp_oyentes_perfil',T):ser('sp_monthly',T); if(so.length) R.spMax=Math.max(...so.map(x=>x[1]));
     if(hay('yt_views')) R.yt=sum('yt_views');
-    if(X.web_visitas&&WEBS.length) R.web=X.web_visitas;
+    if(X.web_visitas>=10&&WEBS.length) R.web=X.web_visitas;
     return R; }
   const fch22=f=>{ const d=new Date(f+'T12:00:00'); return d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]; };
   function recapSlides(){ const R=recapDatos(), S=[], nom=SALUDO();
