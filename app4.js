@@ -1256,11 +1256,11 @@
     const c=document.createElement('canvas'); c.width=1080; c.height=1920; const g=c.getContext('2d');
     const rr=(x,y,w,h,r)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
     g.fillStyle='#F2EFE5'; g.fillRect(0,0,1080,1920);
-    const lg=new Image(); lg.src='/img/recap/logo.png'; try{ await lg.decode(); g.drawImage(lg,240,110,600,600*lg.naturalHeight/lg.naturalWidth); }catch(e){}
+    const lg=new Image(); lg.src='/img/recap/logo.png'; try{ await lg.decode(); g.drawImage(lg,240,230,600,600*lg.naturalHeight/lg.naturalWidth); }catch(e){}
     g.textBaseline='alphabetic'; g.font='900 96px Fraunces';
     const a='Así fue mi ', b='2026', wa=g.measureText(a).width, wb=g.measureText(b).width, x0=540-(wa+wb)/2;
-    g.textAlign='left'; g.fillStyle='#13294B'; g.fillText(a,x0,410); g.fillStyle='#E6806E'; g.fillText(b,x0+wa,410);
-    g.textAlign='center'; g.fillStyle='#13294B'; g.font='800 38px Montserrat'; g.fillText(RCX&&RCX.ig?'@'+RCX.ig:SALUDO(),540,482);
+    g.textAlign='left'; g.fillStyle='#13294B'; g.fillText(a,x0,500); g.fillStyle='#E6806E'; g.fillText(b,x0+wa,500);
+    g.textAlign='center'; g.fillStyle='#13294B'; g.font='800 38px Montserrat'; g.fillText(RCX&&RCX.ig?'@'+RCX.ig:SALUDO(),540,568);
     const it=[];
     if(R.igApi&&R.igApi.neto>0) it.push(['+'+nf(R.igApi.neto),'seguidores nuevos en Instagram']);
     if(R.alcance) it.push([nf(R.alcance),'personas vieron mi contenido']);
@@ -1269,13 +1269,13 @@
     ((RCX&&RCX.extra)||[]).forEach(e=>{ if(e&&e.n>0) it.push([nf(e.n),e.t.replace(/\btus\b/g,'mis')]); });
     if((R.streams||0)>=100) it.push([nf(R.streams),'reproducciones en Spotify']);
     const C=[['#7A7A2C','#F4ECDD'],['#13294B','#F4ECDD'],['#E6806E','#13294B'],['#FBF7EF','#13294B']];
-    const L=it.slice(0,4), H=250, GAP=36; let y=560+((4-L.length)*(H+GAP))/2;
+    const L=it.slice(0,4), H=220, GAP=28; let y=650+((4-L.length)*(H+GAP))/2;
     L.forEach((t,i)=>{ const [bg,fg]=C[i]; g.fillStyle=bg; rr(80,y,920,H,44); g.fill(); if(i===3){ g.strokeStyle='#E3D9C6'; g.lineWidth=4; g.stroke(); }
       g.fillStyle=fg; let fs=120; g.font=`900 ${fs}px Fraunces`; while(g.measureText(t[0]).width>820&&fs>60){ fs-=4; g.font=`900 ${fs}px Fraunces`; }
       const an=g.measureText('0').actualBoundingBoxAscent; let fl=34; g.font=`800 ${fl}px Montserrat`; const lab=t[1].toUpperCase(); while(g.measureText(lab).width>840&&fl>22){ fl-=2; g.font=`800 ${fl}px Montserrat`; }
       const al=g.measureText('H').actualBoundingBoxAscent, top=y+(H-(an+38+al))/2;   // bloque número + etiqueta centrado en la tarjeta
       g.font=`900 ${fs}px Fraunces`; g.fillText(t[0],540,top+an); g.font=`800 ${fl}px Montserrat`; g.fillText(lab,540,top+an+38+al); y+=H+GAP; });
-    g.fillStyle='#13294B'; g.font='800 28px Montserrat'; g.fillText('SEMILLA RECAP 2026 · SEMILLAREDES.COM',540,1820);
+    g.fillStyle='#13294B'; g.font='800 28px Montserrat'; g.fillText('SEMILLA RECAP 2026 · SEMILLAREDES.COM',540,1680);
     return await new Promise(r=>c.toBlob(r,'image/png')); }
   window.__recapStory=()=>recapStory();
   async function recapAbrir(){ if(!RCX){ try{ RCX=await fetch(W+'/recap?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():{}); }catch(e){ RCX={}; } }
