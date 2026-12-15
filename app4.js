@@ -1215,7 +1215,7 @@
   `;
 
   // ===================== Semilla Recap 2026 (14/12, Agus): historias tipo Wrapped con su diseño y su música. Datos: reportes + /web/recap (recap_gen.py) =====================
-  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas','yamila-beraja','maria-marta-crespo','berco-estudio','felipe-gonzalez','federico-andahazi','spam-studio','flor-del-valle'];   // habilitado; el resto solo con &recap=1
+  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas','yamila-beraja','maria-marta-crespo','berco-estudio','felipe-gonzalez','federico-andahazi','spam-studio','flor-del-valle','piku-yoga','andrea-guedella','hernan-onirico','lu-glass','sin-fronteras-duo','alan-sutton','koino','flor-scott','lara-fichera','betsy-grinblat','silvina','jimena-mercedes','miri-marchese','xoan-curiel','emma-avila','los-soplafortune'];   // habilitado; el resto solo con &recap=1
   const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||RECAP_ON.includes(slug);
   let RCX=null;
   function recapDatos(){ const Y='2026', m=r=>r.metricas||{}, num=v=>{ const n=Number(v); return v!=null&&v!==''&&isFinite(n)?n:null; };
