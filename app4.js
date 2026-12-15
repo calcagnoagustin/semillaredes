@@ -1224,7 +1224,8 @@
     const ser=(k,L)=>(L||U).map(r=>[r,num(m(r)[k])]).filter(x=>x[1]!=null), sum=k=>ser(k).reduce((t,x)=>t+x[1],0), hay=k=>ser(k).length>0;
     const R={}, X=RCX||{};
     const ft=ser('ig_followers_total',T); const ahora=X.seguidores||(ft.length?ft[ft.length-1][1]:null);
-    if(ft.length&&ahora!=null){ R.ig0=ft[0][1]; R.ig1=ahora; R.igDesde=String(ft[0][0].desde).slice(0,10); }
+    if(X.altas!=null&&X.seguidores){ R.igApi={altas:X.altas,bajas:X.bajas||0,neto:X.altas-(X.bajas||0),hoy:X.seguidores}; }   // 14/12: del 1/1 a hoy, por API de Instagram
+    else if(ft.length&&ahora!=null){ R.ig0=ft[0][1]; R.ig1=ahora; R.igDesde=String(ft[0][0].desde).slice(0,10); }
     if(X.alcance) R.alcance=X.alcance;
     if(X.top&&X.top.alcance) R.top=X.top;
     if(X.puesto&&X.total) R.puesto={n:X.puesto,de:X.total};
@@ -1237,7 +1238,8 @@
   function recapSlides(){ const R=recapDatos(), S=[], nom=SALUDO();
     S.push({c:'lgo'});
     S.push({c:'navy',tapa:1,ic:'tu-proyecto',t:`${esc(nom)}, este <em>fue tu año</em>`,s:'Tocá para ver cómo creció tu proyecto.'});
-    if(R.ig0!=null&&R.ig1>R.ig0){ const ene=R.igDesde<='2026-01-31'; S.push({c:'oliva',k:'Tu comunidad',ic:'seguidores-instagram',big:'+'+nf(R.ig1-R.ig0),t:'personas nuevas te siguen en Instagram',s:ene?`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores en 2026.`:`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores desde el ${fch22(R.igDesde)}.`}); }
+    if(R.igApi&&R.igApi.neto>0) S.push({c:'oliva',k:'Tu comunidad',ic:'seguidores-instagram',big:'+'+nf(R.igApi.neto),t:'seguidores nuevos en Instagram en 2026',s:`Del 1 de enero a hoy pasaste de ${nf(R.igApi.hoy-R.igApi.neto)} a ${nf(R.igApi.hoy)} seguidores. Te empezaron a seguir ${nf(R.igApi.altas)} personas.`});
+    else if(R.ig0!=null&&R.ig1>R.ig0){ const ene=R.igDesde<='2026-01-31'; S.push({c:'oliva',k:'Tu comunidad',ic:'seguidores-instagram',big:'+'+nf(R.ig1-R.ig0),t:'personas nuevas te siguen en Instagram',s:ene?`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores en 2026.`:`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores desde el ${fch22(R.igDesde)}.`}); }
     if(R.alcance) S.push({c:'crema',k:'Te vieron',ic:'alcance',big:nf(R.alcance),t:'personas vieron tu contenido este año',s:'Sumando tus posteos, reels, historias y anuncios en Instagram.'});
     if(R.top) S.push({c:'coral',k:'Tu mejor contenido',img:R.top.img?`${W}/recap-img?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}`:null,ic:'meta-alcanzada',big:nf(R.top.alcance),t:'personas vieron tu publicación más vista',s:`${R.top.texto?'«'+esc(corta(R.top.texto,70))+'» · ':''}${R.top.fecha?fch22(R.top.fecha):''}`,link:R.top.link});
     if(R.puesto) S.push({c:'navy',k:'Tu lugar en Semilla',ic:'metas-cumplidas',big:'#'+R.puesto.n,t:`entre los ${nf(R.puesto.de)} proyectos de Semilla`,s:'Ranking por cantidad de personas que vieron tu contenido en 2026.'});
