@@ -1254,12 +1254,13 @@
     return S; }
   function recapAbrir(){ const S=recapSlides(); let i=0, tm=null; if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap'; document.head.appendChild(f); }
     const o=document.createElement('div'); o.id='rc26'; document.body.appendChild(o); document.body.style.overflow='hidden';
-    const cerrar=()=>{ clearTimeout(tm); o.remove(); document.body.style.overflow=''; };
+    const mus=new Audio('/audio/recap-2026.m4a'); mus.loop=true; mus.volume=.85; let mute=false; try{ const pr=mus.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}   // 14/12: música de Agus ("Presentación Semillaredes")
+    const cerrar=()=>{ clearTimeout(tm); try{ mus.pause(); }catch(e){} o.remove(); document.body.style.overflow=''; };
     const ir2=n=>{ if(n<0) n=0; if(n>=S.length){ cerrar(); return; } i=n; const x=S[i]; clearTimeout(tm);
-      o.className='rc26 '+x.c; o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button>
+      o.className='rc26 '+x.c; o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button><button class="snd" aria-label="${mute?'Activar':'Silenciar'} música">${I('auris')}${mute?'<span class="tc"></span>':''}</button>
         <div class="in"><span class="kk">${x.k}</span>${ic22(x.ic,'rci')}${x.big?`<b class="big">${x.big}</b>`:''}<h2>${x.t}</h2>${x.s?`<p>${x.s}</p>`:''}${x.fin?`<button class="otra">Ver de nuevo</button>`:''}</div>
         <button class="pv" aria-label="Anterior"></button><button class="nx" aria-label="Siguiente"></button>`;
-      o.querySelector('.x').onclick=cerrar; o.querySelector('.pv').onclick=()=>ir2(i-1); o.querySelector('.nx').onclick=()=>ir2(i+1); const ot=o.querySelector('.otra'); if(ot){ ot.onclick=e=>{ e.stopPropagation(); ir2(0); }; ot.style.position='relative'; ot.style.zIndex=5; }
+      o.querySelector('.x').onclick=cerrar; o.querySelector('.snd').onclick=e=>{ e.stopPropagation(); mute=!mute; mus.muted=mute; if(!mute) mus.play().catch(()=>{}); const b=o.querySelector('.snd'); b.innerHTML=I('auris')+(mute?'<span class="tc"></span>':''); b.setAttribute('aria-label',(mute?'Activar':'Silenciar')+' música'); }; o.querySelector('.pv').onclick=()=>ir2(i-1); o.querySelector('.nx').onclick=()=>ir2(i+1); const ot=o.querySelector('.otra'); if(ot){ ot.onclick=e=>{ e.stopPropagation(); ir2(0); }; ot.style.position='relative'; ot.style.zIndex=5; }
       if(!x.fin) tm=setTimeout(()=>ir2(i+1),6500); };
     ir2(0); window.SRE&&window.SRE('recap_abrir',{}); }
   function recapCard(){ if(!RECAP_VER()) return ''; return `<button class="rcc" id="v4recap">${ic22('meta-alcanzada','rcci')}<span><small>Semilla Recap</small><b>Tu 2026 en Semilla</b><em>Mirá cómo creció tu proyecto este año</em></span></button>`; }
@@ -1276,6 +1277,8 @@
   #rc26 .bars b{display:block;height:100%;width:0;background:currentColor} #rc26 .bars .ok b{width:100%} #rc26 .bars .on b{animation:rcbar 6.5s linear forwards}
   @keyframes rcbar{to{width:100%}}
   #rc26 .x{position:absolute;top:calc(26px + env(safe-area-inset-top,0px));right:12px;z-index:5;width:44px;height:44px;border:0;background:none;color:inherit;font-size:34px;line-height:1}
+  #rc26 .snd{position:absolute;top:calc(26px + env(safe-area-inset-top,0px));right:60px;z-index:5;width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0}
+  #rc26 .snd .i{width:24px;height:24px} #rc26 .snd .tc{position:absolute;width:28px;height:2px;background:currentColor;transform:rotate(-45deg)}
   #rc26 .pv,#rc26 .nx{position:absolute;top:70px;bottom:0;border:0;background:none;z-index:3} #rc26 .pv{left:0;width:30%} #rc26 .nx{right:0;width:70%}
   #rc26 .in{display:flex;flex-direction:column;align-items:flex-start;gap:10px;animation:rcin .45s ease}
   #rc26 .kk{font:700 13px/1 "DM Sans",system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.85}
