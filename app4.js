@@ -1250,8 +1250,36 @@
     S.push({c:'coral',k:'Lo que viene',ic:'lanzamientos',t:'Que 2027 sea todavía <em>más</em> grande',s:'Gracias por crecer con Semilla Redes. El árbol ya está en la semilla.',fin:1});
     return S; }
   const RCU='<svg class="ul" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 3, 120 2, 217 6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>';
+  async function recapStory(){   // 15/12 (Agus): imagen 1080x1920 para compartir el Recap en historias de Instagram
+    const R=recapDatos();
+    try{ await Promise.all(['900 120px Fraunces','900 96px Fraunces','800 34px Montserrat'].map(f=>document.fonts.load(f))); }catch(e){}
+    const c=document.createElement('canvas'); c.width=1080; c.height=1920; const g=c.getContext('2d');
+    const rr=(x,y,w,h,r)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
+    g.fillStyle='#F2EFE5'; g.fillRect(0,0,1080,1920);
+    const lg=new Image(); lg.src='/img/recap/logo.png'; try{ await lg.decode(); g.drawImage(lg,240,110,600,600*lg.naturalHeight/lg.naturalWidth); }catch(e){}
+    g.textBaseline='alphabetic'; g.font='900 96px Fraunces';
+    const a='Así fue mi ', b='2026', wa=g.measureText(a).width, wb=g.measureText(b).width, x0=540-(wa+wb)/2;
+    g.textAlign='left'; g.fillStyle='#13294B'; g.fillText(a,x0,410); g.fillStyle='#E6806E'; g.fillText(b,x0+wa,410);
+    g.textAlign='center'; g.fillStyle='#13294B'; g.font='800 38px Montserrat'; g.fillText(RCX&&RCX.ig?'@'+RCX.ig:SALUDO(),540,482);
+    const it=[];
+    if(R.igApi&&R.igApi.neto>0) it.push(['+'+nf(R.igApi.neto),'seguidores nuevos en Instagram']);
+    if(R.alcance) it.push([nf(R.alcance),'personas vieron mi contenido']);
+    if(R.top) it.push([nf(R.top.alcance),'vieron mi publicación más vista']);
+    if(R.puesto) it.push(['#'+R.puesto.n,`entre ${nf(R.puesto.de)} proyectos de Semilla`]);
+    ((RCX&&RCX.extra)||[]).forEach(e=>{ if(e&&e.n>0) it.push([nf(e.n),e.t.replace(/\btus\b/g,'mis')]); });
+    if((R.streams||0)>=100) it.push([nf(R.streams),'reproducciones en Spotify']);
+    const C=[['#7A7A2C','#F4ECDD'],['#13294B','#F4ECDD'],['#E6806E','#13294B'],['#FBF7EF','#13294B']];
+    const L=it.slice(0,4), H=250, GAP=36; let y=560+((4-L.length)*(H+GAP))/2;
+    L.forEach((t,i)=>{ const [bg,fg]=C[i]; g.fillStyle=bg; rr(80,y,920,H,44); g.fill(); if(i===3){ g.strokeStyle='#E3D9C6'; g.lineWidth=4; g.stroke(); }
+      g.fillStyle=fg; let fs=120; g.font=`900 ${fs}px Fraunces`; while(g.measureText(t[0]).width>820&&fs>60){ fs-=4; g.font=`900 ${fs}px Fraunces`; }
+      const an=g.measureText('0').actualBoundingBoxAscent; let fl=34; g.font=`800 ${fl}px Montserrat`; const lab=t[1].toUpperCase(); while(g.measureText(lab).width>840&&fl>22){ fl-=2; g.font=`800 ${fl}px Montserrat`; }
+      const al=g.measureText('H').actualBoundingBoxAscent, top=y+(H-(an+38+al))/2;   // bloque número + etiqueta centrado en la tarjeta
+      g.font=`900 ${fs}px Fraunces`; g.fillText(t[0],540,top+an); g.font=`800 ${fl}px Montserrat`; g.fillText(lab,540,top+an+38+al); y+=H+GAP; });
+    g.fillStyle='#13294B'; g.font='800 28px Montserrat'; g.fillText('SEMILLA RECAP 2026 · SEMILLAREDES.COM',540,1820);
+    return await new Promise(r=>c.toBlob(r,'image/png')); }
+  window.__recapStory=()=>recapStory();
   async function recapAbrir(){ if(!RCX){ try{ RCX=await fetch(W+'/recap?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():{}); }catch(e){ RCX={}; } }
-    const S=recapSlides(); let i=0, tm=null;
+    const S=recapSlides(); let i=0, tm=null, stP=null, stB=null;
     if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:wght@700;800&display=swap'; document.head.appendChild(f); }
     const o=document.createElement('div'); o.id='rc26'; document.body.appendChild(o); document.body.style.overflow='hidden';
     const mus=new Audio(new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')?'/audio/recap-2026.m4a':'/audio/recap-2026.mp3'); mus.loop=true; mus.volume=.85; let mute=false; try{ const pr=mus.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
@@ -1262,12 +1290,17 @@
       o.className='rc26 '+x.c+(x.tapa?' tapa':'')+(x.fin?' fin':'');
       o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button><button class="snd" aria-label="Silenciar música">${I('auris')}${mute?'<span class="tc"></span>':''}</button>
         ${x.c==='lgo'?`<div class="in lg"><img src="/img/recap/logo.png" alt="Semilla Redes"></div>`:x.tapa?`<div class="in"><div class="mk"><img src="/img/recap/marca.png" alt=""><span>SEMILLA <i>RECAP</i> <b>2026</b></span></div>${corte}<h2 class="tt2">${x.t}</h2><p>${x.s}</p><svg class="fl" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22 C 40 10, 80 8, 112 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M98 4 L114 14 L100 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`
-          :`<div class="in">${pill}${corte}${x.big?`<b class="big"><span>${x.big}</span></b>`:''}<h2>${x.t}</h2>${RCU}${x.s?`<p>${x.s}</p>`:''}${x.link?`<a class="otra" href="${esc(x.link)}" target="_blank" rel="noopener">Verla en Instagram</a>`:''}${x.fin?`<button class="otra">Ver de nuevo ›</button>`:''}</div>`}
+          :`<div class="in">${pill}${corte}${x.big?`<b class="big"><span>${x.big}</span></b>`:''}<h2>${x.t}</h2>${RCU}${x.s?`<p>${x.s}</p>`:''}${x.link?`<a class="otra" href="${esc(x.link)}" target="_blank" rel="noopener">Verla en Instagram</a>`:''}${x.fin?`<button class="otra comp">Compartir en mis historias</button><button class="otra">Ver de nuevo ›</button>`:''}</div>`}
         <button class="pv" aria-label="Anterior"></button><button class="nx" aria-label="Siguiente"></button>`;
       { const bg=o.querySelector('#rc26 .big'), sp=bg&&bg.querySelector('span'); if(sp){ sp.style.whiteSpace='nowrap'; let f=72; while(f>30&&sp.offsetWidth>bg.clientWidth-24){ f-=2; bg.style.fontSize=f+'px'; } } }   // 15/12: números largos en una sola línea
       o.querySelector('.x').onclick=cerrar; o.querySelector('.pv').onclick=()=>ir2(i-1); o.querySelector('.nx').onclick=()=>ir2(i+1);
       o.querySelector('.snd').onclick=e=>{ e.stopPropagation(); mute=!mute; mus.muted=mute; if(!mute) mus.play().catch(()=>{}); o.querySelector('.snd').innerHTML=I('auris')+(mute?'<span class="tc"></span>':''); };
-      const ot=o.querySelector('button.otra'); if(ot) ot.onclick=e=>{ e.stopPropagation(); ir2(0); };
+      const ot=o.querySelector('button.otra:not(.comp)'); if(ot) ot.onclick=e=>{ e.stopPropagation(); ir2(0); };
+      const cp=o.querySelector('button.comp'); if(cp){ if(!stP) stP=recapStory().then(bl=>stB=bl).catch(()=>null);
+        cp.onclick=async e=>{ e.stopPropagation(); const bl=stB||await stP; if(!bl) return; const f=new File([bl],'mi-recap-2026.png',{type:'image/png'});
+          window.SRE&&window.SRE('recap_compartir',{});
+          if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'Mi Recap 2026'}); }catch(err){} }
+          else { const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='mi-recap-2026.png'; document.body.appendChild(a); a.click(); a.remove(); } }; }
       if(x.fin) LS('recap_visto','1');   // 14/12 (Agus): visto completo = deja de aparecer solo; queda la tarjeta en Inicio
       if(mus.paused&&!mute) o.addEventListener('click',()=>{ if(mus.paused&&!mute) mus.play().catch(()=>{}); },{once:true});
       if(!x.fin) tm=setTimeout(()=>ir2(i+1),x.c==='lgo'?2200:6500); };
@@ -1325,7 +1358,7 @@
   #rc26 h2{margin:4px 0 0;font:700 34px/1.08 Fraunces,Georgia,serif;letter-spacing:-.5px;color:inherit}
   #rc26 .ul{width:130px;height:12px;color:#E6806E;margin:-2px 0 0} #rc26.coral .ul{color:#F3B07A}
   #rc26 p{margin:0;font-size:19px;line-height:27px;opacity:.95}
-  #rc26 .otra{position:relative;z-index:5;margin-top:10px;align-self:center;border:2px solid #13294B;background:#F4ECDD;color:#13294B;border-radius:999px;padding:14px 26px;font:700 18px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+  #rc26 .otra{position:relative;z-index:5;margin-top:10px;align-self:center;border:2px solid #13294B;background:#F4ECDD;color:#13294B;border-radius:999px;padding:14px 26px;font:700 18px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}#rc26 .otra.comp{background:#13294B;color:#F4ECDD;border-color:#13294B;margin-top:22px}
   #rc26.tapa .mk{display:flex;align-items:center;gap:12px;font:800 22px/1 Montserrat,"DM Sans",sans-serif;letter-spacing:2px;margin-bottom:8px} #rc26.tapa .mk img{width:52px;height:52px;object-fit:contain} #rc26.tapa .mk i{font-style:normal;font-weight:600} #rc26.tapa .mk b{color:#E8D25A}
   #rc26.tapa .cut{border-radius:44% 56% 50% 50%/40% 46% 54% 60%;padding:22px 26px} #rc26.tapa .cut .rci{width:240px;height:200px}
   #rc26 .tt2{font:700 50px/1.02 Fraunces,Georgia,serif;margin-top:10px} #rc26 .tt2 em,#rc26 h2 em{font-style:normal;color:#E6806E} #rc26.coral h2 em{color:#8E2F20} #rc26.fin h2{color:#13294B!important;font-size:44px} #rc26.fin .in p{color:#13294B!important}
