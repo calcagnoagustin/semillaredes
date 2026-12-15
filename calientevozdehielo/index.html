@@ -90,13 +90,29 @@ a{color:inherit}
 .precio span{font-size:15px;color:var(--crema);line-height:1.4}
 .precio span s{color:var(--gris2)}
 .valores{display:grid;gap:12px;margin-top:24px}
-.valores div{background:var(--bg2);border:1.5px solid var(--linea);border-radius:18px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.valores div.pre{border-color:rgba(253,222,136,.6);background:linear-gradient(120deg,rgba(253,222,136,.14),rgba(253,222,136,.04))}
+.valores>div{background:var(--bg2);border:1.5px solid var(--linea);border-radius:18px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.valores>div.pre{border-color:rgba(253,222,136,.6);background:linear-gradient(120deg,rgba(253,222,136,.14),rgba(253,222,136,.04))}
 .valores small{display:block;font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--oro)}
 .valores span{display:block;font-size:15px;color:var(--gris);margin-top:4px}
 .valores b{font-family:'Tinos',serif;font-weight:700;font-size:40px;color:var(--tinta);white-space:nowrap}
 .valores .pre b{color:var(--oro)}
 @media(min-width:800px){.valores{grid-template-columns:1fr 1fr}}
+.pago{margin-top:26px;display:grid;gap:12px}
+.tr{background:var(--bg2);border:1.5px solid var(--linea);border-radius:18px;padding:20px 22px}
+.tr small,.cuo small{display:block;font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--oro)}
+.tr p{margin:6px 0 14px;color:var(--crema);font-size:16px}
+.dato{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--linea)}
+.dato span{font-size:13px;color:var(--gris);display:block}
+.dato>div{min-width:0}.dato b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.2px;overflow-wrap:anywhere}
+.dato button{flex:0 0 auto;background:transparent;border:1.5px solid var(--oro);color:var(--oro);border-radius:99px;padding:8px 16px;font:600 14px Archivo,sans-serif;cursor:pointer}
+.dato button.ok{background:var(--oro);color:#22180A}
+.cuo{background:var(--bg2);border:1.5px solid var(--linea);border-radius:18px;padding:20px 22px}
+.cuo p{margin:6px 0 0;color:var(--crema);font-size:16px}
+.cuo .bts{display:grid;gap:10px;margin-top:14px}
+.cuo{align-self:start}.cuo .bts{grid-auto-rows:54px}.cuo .bts a{display:flex;justify-content:center;align-items:center;height:54px;border-radius:99px;background:var(--oro);color:#22180A;text-decoration:none;font-weight:700;font-size:17px}
+.cuo .bts a.alt{background:transparent;color:var(--oro);border:1.5px solid var(--oro)}
+.nota{margin:14px 0 0;font-size:15px;color:var(--gris)}
+@media(min-width:800px){.pago{grid-template-columns:1fr 1fr}}
 .pie{padding:26px 0 30px;border-top:1px solid var(--linea);font-size:14px;color:var(--gris2);text-align:center}
 .pie b{color:var(--tinta);font-weight:700;letter-spacing:.5px}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(30,23,18,.92);backdrop-filter:blur(10px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .25s}
@@ -151,7 +167,19 @@ a{color:inherit}
 <section class="sec" id="valor"><div class="wrap">
 <h2 class="h2">Valor del <i>laboratorio</i></h2>
 <div class="valores"><div class="pre" id="vpre"><div><small>Preventa</small><span>Hasta el viernes 15 de enero</span></div><b>$95.000</b></div><div><div><small>Precio</small><span>Desde el 15 de enero</span></div><b>$120.000</b></div></div>
-<p class="horario">Los cuatro encuentros. Escribinos <b style="color:var(--oro)">LORCA</b> por WhatsApp para reservar tu lugar.</p>
+<p class="horario">Los cuatro encuentros.</p>
+<div class="pago" id="pagar">
+<div class="tr"><small>En 1 pago · Transferencia</small><p>Caja de ahorro Banco Francés (BBVA) de Berconsky Roxana Graciela.</p>
+<div class="dato"><div><span>Alias</span><b>TEATROBERCO</b></div><button type="button" data-c="TEATROBERCO">Copiar</button></div>
+<div class="dato"><div><span>CBU</span><b>0170304540000037829333</b></div><button type="button" data-c="0170304540000037829333">Copiar</button></div>
+<div class="dato"><div><span>CUIL/CUIT/CDI</span><b>0027126923843</b></div></div>
+</div>
+<div class="cuo" id="cuotas"><small>En cuotas · Mercado Pago</small>
+<div id="cuoAntes"><p>Desde el 15 de enero también podés pagar en 3 o 6 cuotas.</p></div>
+<div id="cuoYa" hidden><p>Pagá en 3 o 6 cuotas con Mercado Pago.</p><div class="bts"><a href="https://mpago.li/1HFp6K5" target="_blank" rel="noopener" data-p="3">3 pagos</a><a class="alt" href="https://mpago.li/2UVfc7J" target="_blank" rel="noopener" data-p="6">6 pagos</a></div></div>
+</div>
+</div>
+<p class="nota">Después de pagar, mandanos el comprobante por WhatsApp con tu nombre y te confirmamos el lugar.</p>
 </div></section>
 
 <section class="cierre"><div class="wrap">
@@ -168,6 +196,11 @@ var WA='https://wa.me/5491130930375?text='+encodeURIComponent('LORCA · Hola! Qu
 document.querySelectorAll('a.wa').forEach(function(a){a.href=WA;a.target='_blank';a.rel='noopener';
  a.addEventListener('click',function(){try{fbq('track','Contact',{content_name:'Caliente voz de hielo',content_category:a.dataset.o});fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',value:new Date()<new Date('2027-01-16T00:00:00-03:00')?95000:120000,currency:'ARS',num_items:1})}catch(e){}})});
 var fin=new Date('2027-01-16T00:00:00-03:00');
+if(new Date()>=new Date('2027-01-15T00:00:00-03:00')){document.getElementById('cuoAntes').hidden=true;document.getElementById('cuoYa').hidden=false;}
+document.querySelectorAll('#cuoYa a').forEach(function(a){a.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',content_category:'cuotas_'+a.dataset.p,value:120000,currency:'ARS',num_items:1})}catch(e){}})});
+document.querySelectorAll('.dato button').forEach(function(bt){bt.addEventListener('click',function(){var t=bt.dataset.c;function ok(){bt.textContent='Copiado';bt.classList.add('ok');setTimeout(function(){bt.textContent='Copiar';bt.classList.remove('ok')},1800)}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,ok);else ok();
+ try{fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',content_category:'transferencia',value:new Date()<fin?95000:120000,currency:'ARS',num_items:1})}catch(e){}})});
 if(new Date()>=fin){var hp=document.getElementById('hp');hp.innerHTML='<b>$120.000</b><span>Los cuatro encuentros</span>';var vp=document.getElementById('vpre');if(vp)vp.remove();}
 var b=document.getElementById('barra'),h=document.querySelector('.hero');
 function v(){b.classList.toggle('ver',scrollY>h.offsetHeight-80)}addEventListener('scroll',v,{passive:true});v();
