@@ -166,7 +166,7 @@ a{color:inherit}
 (function(){
 var WA='https://wa.me/5491130930375?text='+encodeURIComponent('LORCA · Hola! Quiero recibir la información del laboratorio «Caliente voz de hielo» (intensivo de febrero) y del encuentro introductorio por Zoom.');
 document.querySelectorAll('a.wa').forEach(function(a){a.href=WA;a.target='_blank';a.rel='noopener';
- a.addEventListener('click',function(){try{fbq('track','Contact',{content_name:'Caliente voz de hielo',content_category:a.dataset.o})}catch(e){}})});
+ a.addEventListener('click',function(){try{fbq('track','Contact',{content_name:'Caliente voz de hielo',content_category:a.dataset.o});fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',value:new Date()<new Date('2027-01-16T00:00:00-03:00')?95000:120000,currency:'ARS',num_items:1})}catch(e){}})});
 var fin=new Date('2027-01-16T00:00:00-03:00');
 if(new Date()>=fin){var hp=document.getElementById('hp');hp.innerHTML='<b>$120.000</b><span>Los cuatro encuentros</span>';var vp=document.getElementById('vpre');if(vp)vp.remove();}
 var b=document.getElementById('barra'),h=document.querySelector('.hero');
