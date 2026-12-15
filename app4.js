@@ -1277,9 +1277,43 @@
       g.font=`900 ${fs}px Fraunces`; g.fillText(t[0],540,top+an); g.font=`800 ${fl}px Montserrat`; g.fillText(lab,540,top+an+38+al); y+=H+GAP; });
     g.fillStyle='#13294B'; g.font='800 28px Montserrat'; g.fillText('SEMILLA RECAP 2026 · SEMILLAREDES.COM',540,1680);
     return await new Promise(r=>c.toBlob(r,'image/png')); }
-  window.__recapStory=()=>recapStory();
+  window.__recapStory=()=>recapStory(); window.__recapPlaca=n=>{ const o=document.getElementById('rc26'); return recapPlaca(window.__rcS[n],o); };
+  async function recapPlaca(x,o){   // 15/12 (Agus): cada placa del Recap como imagen 1080x1920 para historias
+    try{ await Promise.all(['900 120px Fraunces','700 80px Fraunces','800 30px Montserrat','500 40px "DM Sans"'].map(f=>document.fonts.load(f))); }catch(e){}
+    const COL={navy:['#13294B','#F4ECDD','#F4ECDD','#E6806E'],oliva:['#7A7A2C','#F4ECDD','#F4ECDD','#F3B07A'],coral:['#E6806E','#FBF4E8','#FBF4E8','#8E2F20'],crema:['#F1EADF','#13294B','#13294B','#E6806E']};
+    let [bg,fgT,fgP,em]=COL[x.c]||COL.navy; if(x.fin){ fgT='#13294B'; fgP='#13294B'; }
+    const c=document.createElement('canvas'); c.width=1080; c.height=1920; const g=c.getContext('2d'); g.textBaseline='alphabetic';
+    const rr=(x0,y0,w,h,r)=>{ g.beginPath(); g.moveTo(x0+r,y0); g.arcTo(x0+w,y0,x0+w,y0+h,r); g.arcTo(x0+w,y0+h,x0,y0+h,r); g.arcTo(x0,y0+h,x0,y0,r); g.arcTo(x0,y0,x0+w,y0,r); g.closePath(); };
+    const cap=f=>{ g.font=f; return g.measureText('H').actualBoundingBoxAscent; };
+    const carga=src=>new Promise(r=>{ if(!src) return r(null); const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; });
+    const espaciado=(t,x0,y0,ls)=>{ for(const ch of t){ g.fillText(ch,x0,y0); x0+=g.measureText(ch).width+ls; } };
+    const anchoEsp=(t,ls)=>[...t].reduce((a,ch)=>a+g.measureText(ch).width+ls,0)-ls;
+    const segs=h=>{ const out=[]; String(h||'').replace(/<br\s*\/?>/g,' ').split(/(<em>|<\/em>)/).reduce((e,p)=>{ if(p==='<em>') return true; if(p==='</em>') return false; p.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").split(/\s+/).filter(Boolean).forEach(w=>out.push([w,e])); return e; },false); return out; };
+    const lineas=(ws,f,maxw)=>{ g.font=f; const L=[]; let cur=[], w=0; const sp=g.measureText(' ').width; ws.forEach(t=>{ const tw=g.measureText(t[0]).width; if(cur.length&&w+sp+tw>maxw){ L.push(cur); cur=[]; w=0; } w+=(cur.length?sp:0)+tw; cur.push(t); }); if(cur.length) L.push(cur); return L; };
+    g.fillStyle=bg; g.fillRect(0,0,1080,1920);
+    const marca=await carga('/img/recap/marca.png'); const cutEl=o.querySelector('.cut img'); const foto=x.img?await carga(x.img+(x.img.includes('?')?'&':'?')+'cv=1'):null; const ico=!x.img&&cutEl?await carga(cutEl.src):null;
+    // medidas del bloque
+    const fT=`700 ${x.fin||x.tapa?88:76}px Fraunces`, fP='500 40px "DM Sans"', LT=lineas(segs(x.t),fT,900), LP=x.s?lineas(segs(x.s),fP,900):[];
+    const hT=x.fin||x.tapa?96:84, hPill=x.k?76:0, hCut=foto?470:(ico?400:0), hBig=x.big?230:0;
+    const partes=[hPill,hCut,hBig,LT.length*hT,LP.length?(LP.length*54):0].filter(v=>v>0);
+    const total=partes.reduce((a,b)=>a+b,0)+44*(partes.length-1)+40;   // +40: subrayado
+    let y=Math.max(400,(400+1640-total)/2);
+    // encabezado fijo
+    g.fillStyle=fgT; const fH='800 28px Montserrat', aH=cap(fH); const tH='SEMILLA RECAP 2026', wH=anchoEsp(tH,4)+56; let xh=540-wH/2; if(marca) g.drawImage(marca,xh,300-22,44,44); espaciado(tH,xh+56,300+aH/2,4);
+    if(x.k){ const fK='800 30px Montserrat', aK=cap(fK), k=String(x.k).replace(/<[^>]+>/g,'').toUpperCase(), wk=anchoEsp(k,3.5)+48+16+28+30; rr(540-wk/2,y,wk,76,38); g.fillStyle='#F4ECDD'; g.fill(); if(marca) g.drawImage(marca,540-wk/2+16,y+14,48,48); g.fillStyle='#13294B'; espaciado(k,540-wk/2+16+48+16,y+38+aK/2,3.5); y+=76+44; }
+    if(foto){ g.save(); g.translate(540,y+235); g.rotate(-3*Math.PI/180); g.fillStyle='#FBF6EC'; g.fillRect(-235,-235,470,470); const s0=Math.min(foto.naturalWidth,foto.naturalHeight); g.drawImage(foto,(foto.naturalWidth-s0)/2,(foto.naturalHeight-s0)/2,s0,s0,-220,-220,440,440); g.restore(); y+=470+44; }
+    else if(ico){ g.beginPath(); g.arc(540,y+200,200,0,Math.PI*2); g.fillStyle='#FBF6EC'; g.fill(); g.beginPath(); g.arc(540,y+200,188,0,Math.PI*2); g.fillStyle='#F4ECDD'; g.fill(); const sc=Math.min(300/ico.naturalWidth,270/ico.naturalHeight); g.drawImage(ico,540-ico.naturalWidth*sc/2,y+200-ico.naturalHeight*sc/2,ico.naturalWidth*sc,ico.naturalHeight*sc); y+=400+44; }
+    if(x.big){ rr(90,y,900,230,40); g.fillStyle=x.c==='crema'?'#FBF7EF':'#F4ECDD'; g.fill(); let fs=150; g.font=`900 ${fs}px Fraunces`; const bt=String(x.big).replace(/<[^>]+>/g,''); while(g.measureText(bt).width>820&&fs>60){ fs-=4; g.font=`900 ${fs}px Fraunces`; } const ab=g.measureText('0').actualBoundingBoxAscent; g.fillStyle='#13294B'; g.textAlign='center'; g.fillText(bt,540,y+115+ab/2); g.textAlign='left'; y+=230+44; }
+    const aT=cap(fT); LT.forEach((L,i)=>{ let xx=90; g.font=fT; const sp=g.measureText(' ').width; L.forEach(t=>{ g.fillStyle=t[1]?em:fgT; g.fillText(t[0],xx,y+aT+i*hT); xx+=g.measureText(t[0]).width+sp; }); });
+    y+=LT.length*hT-(hT-aT)+22; g.strokeStyle=x.c==='coral'?'#F3B07A':'#E6806E'; g.lineWidth=10; g.lineCap='round'; g.beginPath(); g.moveTo(94,y+10); g.bezierCurveTo(180,y+2,300,y,394,y+6); g.stroke(); y+=40;
+    if(LP.length){ const aP=cap(fP); g.fillStyle=fgP; LP.forEach((L,i)=>{ g.font=fP; g.fillText(L.map(t=>t[0]).join(' '),90,y+aP+i*54); }); }
+    g.fillStyle=fgT; g.font='800 26px Montserrat'; g.textAlign='center'; g.fillText(((RCX&&RCX.ig)?'@'+RCX.ig+' · ':'')+'SEMILLAREDES.COM',540,1700); g.textAlign='left';
+    return await new Promise(r=>c.toBlob(r,'image/png')); }
+  async function recapCompartir(bl,nombre){ if(!bl) return; const f=new File([bl],nombre,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'Mi Recap 2026'}); }catch(err){} }
+    else { const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=nombre; document.body.appendChild(a); a.click(); a.remove(); } }
   async function recapAbrir(){ if(!RCX){ try{ RCX=await fetch(W+'/recap?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():{}); }catch(e){ RCX={}; } }
-    const S=recapSlides(); let i=0, tm=null, stP=null, stB=null;
+    const S=recapSlides(); let i=0, tm=null, stP=null, stB=null; const plP={}, plB={}; window.__rcS=S;
     if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:wght@700;800&display=swap'; document.head.appendChild(f); }
     const o=document.createElement('div'); o.id='rc26'; document.body.appendChild(o); document.body.style.overflow='hidden';
     const mus=new Audio(new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')?'/audio/recap-2026.m4a':'/audio/recap-2026.mp3'); mus.loop=true; mus.volume=.85; let mute=false; try{ const pr=mus.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
@@ -1288,7 +1322,7 @@
       const pill=x.k?`<span class="pill"><img src="/img/recap/marca.png" alt="">${x.k}</span>`:'';
       const corte=x.img?`<span class="cut foto"><img src="${x.img}" alt=""></span>`:x.ic?`<span class="cut">${ic22(x.ic,'rci')}</span>`:'';
       o.className='rc26 '+x.c+(x.tapa?' tapa':'')+(x.fin?' fin':'');
-      o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button><button class="snd" aria-label="Silenciar música">${I('auris')}${mute?'<span class="tc"></span>':''}</button>
+      o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button>${x.c!=='lgo'?`<button class="shr" aria-label="Compartir esta placa"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:''}<button class="snd" aria-label="Silenciar música">${I('auris')}${mute?'<span class="tc"></span>':''}</button>
         ${x.c==='lgo'?`<div class="in lg"><img src="/img/recap/logo.png" alt="Semilla Redes"></div>`:x.tapa?`<div class="in"><div class="mk"><img src="/img/recap/marca.png" alt=""><span>SEMILLA <i>RECAP</i> <b>2026</b></span></div>${corte}<h2 class="tt2">${x.t}</h2><p>${x.s}</p><svg class="fl" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22 C 40 10, 80 8, 112 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M98 4 L114 14 L100 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`
           :`<div class="in">${pill}${corte}${x.big?`<b class="big"><span>${x.big}</span></b>`:''}<h2>${x.t}</h2>${RCU}${x.s?`<p>${x.s}</p>`:''}${x.link?`<a class="otra" href="${esc(x.link)}" target="_blank" rel="noopener">Verla en Instagram</a>`:''}${x.fin?`<button class="otra comp">Compartir en mis historias</button><button class="otra">Ver de nuevo ›</button>`:''}</div>`}
         <button class="pv" aria-label="Anterior"></button><button class="nx" aria-label="Siguiente"></button>`;
@@ -1296,11 +1330,10 @@
       o.querySelector('.x').onclick=cerrar; o.querySelector('.pv').onclick=()=>ir2(i-1); o.querySelector('.nx').onclick=()=>ir2(i+1);
       o.querySelector('.snd').onclick=e=>{ e.stopPropagation(); mute=!mute; mus.muted=mute; if(!mute) mus.play().catch(()=>{}); o.querySelector('.snd').innerHTML=I('auris')+(mute?'<span class="tc"></span>':''); };
       const ot=o.querySelector('button.otra:not(.comp)'); if(ot) ot.onclick=e=>{ e.stopPropagation(); ir2(0); };
+      if(x.c!=='lgo'){ const n0=i; if(!plP[n0]) plP[n0]=recapPlaca(x,o).then(bl=>plB[n0]=bl).catch(()=>null);
+        o.querySelector('.shr').onclick=async e=>{ e.stopPropagation(); clearTimeout(tm); window.SRE&&window.SRE('recap_compartir_placa',{n:n0}); await recapCompartir(plB[n0]||await plP[n0],`mi-recap-2026-${n0}.png`); }; }
       const cp=o.querySelector('button.comp'); if(cp){ if(!stP) stP=recapStory().then(bl=>stB=bl).catch(()=>null);
-        cp.onclick=async e=>{ e.stopPropagation(); const bl=stB||await stP; if(!bl) return; const f=new File([bl],'mi-recap-2026.png',{type:'image/png'});
-          window.SRE&&window.SRE('recap_compartir',{});
-          if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:'Mi Recap 2026'}); }catch(err){} }
-          else { const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='mi-recap-2026.png'; document.body.appendChild(a); a.click(); a.remove(); } }; }
+        cp.onclick=async e=>{ e.stopPropagation(); window.SRE&&window.SRE('recap_compartir',{}); await recapCompartir(stB||await stP,'mi-recap-2026.png'); }; }
       if(x.fin) LS('recap_visto','1');   // 14/12 (Agus): visto completo = deja de aparecer solo; queda la tarjeta en Inicio
       if(mus.paused&&!mute) o.addEventListener('click',()=>{ if(mus.paused&&!mute) mus.play().catch(()=>{}); },{once:true});
       if(!x.fin) tm=setTimeout(()=>ir2(i+1),x.c==='lgo'?2200:6500); };
@@ -1358,7 +1391,7 @@
   #rc26 h2{margin:4px 0 0;font:700 34px/1.08 Fraunces,Georgia,serif;letter-spacing:-.5px;color:inherit}
   #rc26 .ul{width:130px;height:12px;color:#E6806E;margin:-2px 0 0} #rc26.coral .ul{color:#F3B07A}
   #rc26 p{margin:0;font-size:19px;line-height:27px;opacity:.95}
-  #rc26 .otra{position:relative;z-index:5;margin-top:10px;align-self:center;border:2px solid #13294B;background:#F4ECDD;color:#13294B;border-radius:999px;padding:14px 26px;font:700 18px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}#rc26 .otra.comp{background:#13294B;color:#F4ECDD;border-color:#13294B;margin-top:22px}
+  #rc26 .otra{position:relative;z-index:5;margin-top:10px;align-self:center;border:2px solid #13294B;background:#F4ECDD;color:#13294B;border-radius:999px;padding:14px 26px;font:700 18px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}#rc26 .shr{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));right:106px;z-index:5;width:46px;height:46px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0;opacity:.85}#rc26 .otra.comp{background:#13294B;color:#F4ECDD;border-color:#13294B;margin-top:22px}
   #rc26.tapa .mk{display:flex;align-items:center;gap:12px;font:800 22px/1 Montserrat,"DM Sans",sans-serif;letter-spacing:2px;margin-bottom:8px} #rc26.tapa .mk img{width:52px;height:52px;object-fit:contain} #rc26.tapa .mk i{font-style:normal;font-weight:600} #rc26.tapa .mk b{color:#E8D25A}
   #rc26.tapa .cut{border-radius:44% 56% 50% 50%/40% 46% 54% 60%;padding:22px 26px} #rc26.tapa .cut .rci{width:240px;height:200px}
   #rc26 .tt2{font:700 50px/1.02 Fraunces,Georgia,serif;margin-top:10px} #rc26 .tt2 em,#rc26 h2 em{font-style:normal;color:#E6806E} #rc26.coral h2 em{color:#8E2F20} #rc26.fin h2{color:#13294B!important;font-size:44px} #rc26.fin .in p{color:#13294B!important}
