@@ -1275,7 +1275,7 @@
   #rc26{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 28px 48px;font-family:"DM Sans",system-ui,sans-serif;max-width:520px;margin:0 auto;animation:rcin .35s ease;overflow:hidden;
     background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px);background-size:7px 7px,11px 11px}
   @keyframes rcin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
-  #rc26.navy{background-color:#13294B;color:#F4ECDD} #rc26.oliva{background-color:#7A7A2C;color:#F4ECDD} #rc26.coral{background-color:#E6806E;color:#13294B} #rc26.crema,#rc26.lgo{background-color:#F1EADF;color:#13294B}
+  #rc26.navy{background-color:#13294B;color:#F4ECDD} #rc26.oliva{background-color:#7A7A2C;color:#F4ECDD} #rc26.coral{background-color:#E6806E;color:#13294B} #rc26.crema{background-color:#F1EADF;color:#13294B} #rc26.lgo{background:#F2EFE5;color:#13294B}
   #rc26.coral h2{color:#FBF4E8} #rc26.coral.rc26 .in p{color:#FBF4E8}
   #rc26 .bars{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:5px}
   #rc26 .bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden} #rc26.crema .bars i,#rc26.lgo .bars i{background:rgba(19,41,75,.18)}
@@ -1286,7 +1286,7 @@
   #rc26 .snd .i{width:24px;height:24px} #rc26 .snd .tc{position:absolute;width:28px;height:2px;background:currentColor;transform:rotate(-45deg)}
   #rc26 .pv,#rc26 .nx{position:absolute;top:80px;bottom:0;border:0;background:none;z-index:3} #rc26 .pv{left:0;width:30%} #rc26 .nx{right:0;width:70%}
   #rc26 .in{display:flex;flex-direction:column;align-items:flex-start;gap:12px;animation:rcin .45s ease;position:relative}
-  #rc26 .in.lg{align-items:center} #rc26 .in.lg img{width:100%;max-width:360px;mix-blend-mode:multiply}
+  #rc26 .in.lg{align-items:center} #rc26 .in.lg img{width:100%;max-width:360px}
   #rc26 .pill{align-self:center;display:inline-flex;align-items:center;gap:12px;background:#F4ECDD;color:#13294B;border-radius:999px;padding:9px 22px 9px 12px;font:800 17px/1 Montserrat,"DM Sans",sans-serif;letter-spacing:2.2px;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.12)}
   #rc26 .pill img{width:30px;height:30px;object-fit:contain}
   #rc26 .cut{align-self:center;display:grid;place-items:center;background:#F4ECDD;padding:16px;margin:4px 0;border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;box-shadow:0 0 0 5px #FBF6EC,0 10px 24px rgba(0,0,0,.2);transform:rotate(-2deg)}
