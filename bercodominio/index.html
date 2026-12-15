@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar bercoteatro.com.ar · BERCO</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Tinos:ital,wght@0,700;1,400&display=swap">
+<style>
+:root{--g:#e8eff0;--a:#fdde88;--bg:#1E1712;--bg2:#2A2018;--l:#3B2F24;--c:#E8DCC6;--m:#B9AC98}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--g);font:17px/1.6 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.lg{height:24px}
+h1{font:700 38px/1.05 Tinos,serif;margin:24px 0 8px}h1 i{font-weight:400;color:var(--a)}
+.sub{color:var(--c);margin:0 0 22px}
+.paso{background:var(--bg2);border:1.5px solid var(--l);border-radius:18px;padding:18px 20px;margin-top:14px}
+.paso small{display:block;font-weight:700;font-stretch:125%;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--a)}
+.paso p{margin:6px 0 0;color:var(--c)}
+.reg{margin-top:12px;border-top:1px solid var(--l)}
+.reg div{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--l);font-size:16px}
+.reg span{color:var(--m)}.reg b{font-weight:700;overflow-wrap:anywhere}
+.ojo{margin-top:14px;border-left:3px solid var(--a);padding-left:14px;color:var(--c);font-size:16px}
+.b{color:var(--g);font-weight:700}
+</style></head><body><div class="w">
+<img class="lg" src="logo.png" alt="BERCO | Estudio de Teatro">
+<h1>Conectar <i>bercoteatro.com.ar</i></h1>
+<p class="sub">Así tu web nueva va a verse en bercoteatro.com.ar. Son dos cambios en los DNS y nada más: de nuestro lado ya está todo listo.</p>
+
+<div class="paso"><small>Dónde se hace</small>
+<p>Hoy los DNS de <span class="b">bercoteatro.com.ar</span> están en <span class="b">Hostinger</span> (NIC.ar los tiene delegados ahí). Así que el cambio se hace en Hostinger, no en NIC.ar. Entrá a hpanel.hostinger.com → <span class="b">Dominios</span> → bercoteatro.com.ar → <span class="b">DNS / Nameservers</span>.</p></div>
+
+<div class="paso"><small>Paso 1 · Dominio principal</small>
+<p>Borrá los registros tipo <span class="b">A</span> (y ALIAS, si hay) con nombre <span class="b">@</span> y creá uno nuevo:</p>
+<div class="reg"><div><span>Tipo</span><b>A</b></div><div><span>Nombre</span><b>@</b></div><div><span>Apunta a</span><b>168.138.238.58</b></div><div><span>TTL</span><b>3600 (o el que venga)</b></div></div></div>
+
+<div class="paso"><small>Paso 2 · www</small>
+<p>Borrá el registro de <span class="b">www</span> que hay ahora (apunta a la CDN de Hostinger) y creá este:</p>
+<div class="reg"><div><span>Tipo</span><b>CNAME</b></div><div><span>Nombre</span><b>www</b></div><div><span>Apunta a</span><b>bercoteatro.com.ar</b></div></div>
+<p class="ojo">Si Hostinger tiene la <span class="b">CDN</span> activada para el dominio, apagala: si no, no deja cambiar el www.</p></div>
+
+<div class="paso"><small>No toques</small>
+<p>Los registros <span class="b">MX</span> y <span class="b">TXT</span>: son los de su correo en Hostinger. Si se quedan como están, el mail sigue funcionando igual.</p></div>
+
+<div class="paso"><small>Y listo</small>
+<p>El cambio tarda entre unos minutos y unas horas. Cuando bercoteatro.com.ar empiece a apuntar a la web nueva, el certificado de seguridad (https) se activa solo. Avisanos por WhatsApp cuando lo hayan hecho y lo revisamos.</p></div>
+
+<div class="paso"><small>Si después dejan Hostinger</small>
+<p>Antes de dar de baja la cuenta, avisanos: hay que mover los DNS (y el mail) a otro lado y cambiar la delegación en NIC.ar, para que la web no se caiga.</p></div>
+</div></body></html>
