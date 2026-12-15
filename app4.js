@@ -1445,11 +1445,11 @@
     if(SUBM!=='reporte'){
       const U=M.U, tot=M.ult('ig_followers_total'), nue=U.ig_followers_nuevos, meta=META();
       const LAB={ig_followers_nuevos:['Seguidores nuevos','n'],ig_conv:['Tasa de conversión: visitas al perfil que siguieron','%'],ig_visitas:['Visitas al perfil','n'],ig_alcance:['Alcance en Instagram','n'],ig_costo_follower:['Costo por seguidor','$2'],ig_inversion:['Invertido en seguidores','$'],
-        frm_visitas:['Visitas a la web','n'],frm_clics:['Clics al link','n'],frm_alcance:['Alcance de la campaña web','n'],frm_mensajes:['Mensajes','n'],frm_costo_visita:['Costo por visita','$2'],frm_inversion:['Invertido en la web','$'],
+        web_visitas:['Visitas a tu web','n'],web_consultas:['Consultas desde tu web','n'],web_spotify:['Clics a Spotify desde tu web','n'],web_youtube:['Clics a YouTube desde tu web','n'],frm_visitas:['Visitas a la web','n'],frm_clics:['Clics al link','n'],frm_alcance:['Alcance de la campaña web','n'],frm_mensajes:['Mensajes','n'],frm_costo_visita:['Costo por visita','$2'],frm_inversion:['Invertido en la web','$'],
         pres_gastado:['Invertido en el período','$'],ig_inversion_diaria:['Inversión diaria en seguidores','$'],tk_tickets:['Entradas vendidas por la pauta','n'],tk_costo_ticket:['Costo por entrada','$2'],tk_inversion:['Invertido en entradas','$'],tk_roas:['Retorno de lo invertido','x'],pres_diario:['Presupuesto diario','$'],sp_oyentes:['Oyentes en Spotify','n'],sp_oyentes_perfil:['Oyentes mensuales','n'],sp_seguidores:['Seguidores en Spotify','n'],sp_streams:['Reproducciones','n'],
         yt_subs:['Suscriptores en YouTube','n'],yt_subs_nuevos:['Suscriptores nuevos','n'],yt_vistas:['Vistas en YouTube','n'],vta_ventas:['Ventas','n'],vta_costo_venta:['Costo por venta','$2'],msj_mensajes:['Conversaciones','n'],msj_costo_mensaje:['Costo por conversación','$2']};
       const val=(k,t)=>{ const v=Number(U[k]); return t==='n'?nf(v):t==='%'?nf(v,1)+'%':t==='x'?nf(v,2)+'x':ESX()?XP()+nf(v,t==='$2'?2:(v<100?2:0)):'$ '+nf(v,0); };
-      const grupos=[['Entradas'+(U.tk_nombre?' · '+U.tk_nombre:''),'ticket','',k=>/^tk_[a-z]+$/.test(k)&&!/^tk_p\d/.test(k)],['Instagram','camara','r',k=>/^ig_/.test(k)],['Web y Formación','web','c',k=>/^frm_/.test(k)],['Spotify','musica','',k=>/^sp_/.test(k)],['YouTube','clip','r',k=>/^yt_/.test(k)],['Ventas y mensajes','bolsa','',k=>/^(vta|msj)_/.test(k)],['Inversión','billetera','c',k=>/^pres_/.test(k)]];
+      const grupos=[['Entradas'+(U.tk_nombre?' · '+U.tk_nombre:''),'ticket','',k=>/^tk_[a-z]+$/.test(k)&&!/^tk_p\d/.test(k)],['Instagram','camara','r',k=>/^ig_/.test(k)],['Tu web','web','c',k=>/^web_/.test(k)],['Web y Formación','web','c',k=>/^frm_/.test(k)],['Spotify','musica','',k=>/^sp_/.test(k)],['YouTube','clip','r',k=>/^yt_/.test(k)],['Ventas y mensajes','bolsa','',k=>/^(vta|msj)_/.test(k)],['Inversión','billetera','c',k=>/^pres_/.test(k)]];
       const tiles=f=>Object.keys(LAB).filter(k=>f(k)&&U[k]!=null&&k!=='ig_followers_total'&&!(k==='sp_oyentes'&&U.sp_oyentes_perfil!=null)).map(k=>{ const pp=pct(Number(U[k]),M.prom(k)), menos=/costo/.test(k);
         // 18/11 (Agus): cada métrica con su gráfica (barras de los últimos reportes; la última en azul)
         const S=M.R.slice(-8).map(r=>r.metricas[k]==null?null:Number(r.metricas[k])), ok=S.filter(x=>x!=null&&x>=0), mxS=Math.max(...ok,0);
@@ -1508,6 +1508,9 @@
       m:[[$(N('vta_costo_venta')),'por venta','vta_costo_venta',1],[$(N('vta_inversion')),'invertido','vta_inversion',1]]});
     if(N('tk_tickets')!=null) C.push({t:'Entradas'+(U.tk_nombre?' · '+U.tk_nombre:''),ic:'ticket',big:[N('tk_tickets'),'entradas vendidas','tk_tickets'],
       m:[[$(N('tk_costo_ticket')),'por entrada','tk_costo_ticket',1],[$(N('tk_inversion')),'invertido','tk_inversion',1],[N('tk_roas')!=null?nf(N('tk_roas'),2)+'x':'—','retorno de lo invertido','tk_roas']]});
+    // 15/12 (Agus): métricas de la web propia (contador de la app: visitas y toques a mensajes, Spotify y YouTube)
+    if(N('web_visitas')!=null) C.push({t:'Tu web',ic:'web',big:[N('web_visitas'),'visitas a tu web','web_visitas'],
+      m:[[nf(N('web_consultas')||0),'consultas','web_consultas'],[nf((N('web_spotify')||0)+(N('web_youtube')||0)),'clics a tu música','web_spotify']]});
     if(N('frm_visitas')!=null) C.push({t:'Tráfico a la web',ic:'web',big:[N('frm_visitas'),'visitas a la web','frm_visitas'],
       m:[[$(N('frm_costo_visita'),ESX()?2:0),'por visita','frm_costo_visita',1],[$(N('frm_inversion')),'invertido','frm_inversion',1]]});
     // 08/12 (Agus): cada campaña que corrió en el período tiene que estar, con sus números (las que no tienen tarjeta propia van acá)
