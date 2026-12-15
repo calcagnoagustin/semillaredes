@@ -1291,18 +1291,19 @@
     const segs=h=>{ const out=[]; String(h||'').replace(/<br\s*\/?>/g,' ').split(/(<em>|<\/em>)/).reduce((e,p)=>{ if(p==='<em>') return true; if(p==='</em>') return false; p.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").split(/\s+/).filter(Boolean).forEach(w=>out.push([w,e])); return e; },false); return out; };
     const lineas=(ws,f,maxw)=>{ g.font=f; const L=[]; let cur=[], w=0; const sp=g.measureText(' ').width; ws.forEach(t=>{ const tw=g.measureText(t[0]).width; if(cur.length&&w+sp+tw>maxw){ L.push(cur); cur=[]; w=0; } w+=(cur.length?sp:0)+tw; cur.push(t); }); if(cur.length) L.push(cur); return L; };
     g.fillStyle=bg; g.fillRect(0,0,1080,1920);
-    const marca=await carga('/img/recap/marca.png'); const cutEl=o.querySelector('.cut img'); const foto=x.img?await carga(x.img+(x.img.includes('?')?'&':'?')+'cv=1'):null; const ico=!x.img&&cutEl?await carga(cutEl.src):null;
+    const cutSrc=((o&&o.querySelector('.cut img'))||{}).src||null; const marca=await carga('/img/recap/marca.png'); const foto=x.img?await carga(x.img+(x.img.includes('?')?'&':'?')+'cv=1'):null; const ico=!x.img&&cutSrc?await carga(cutSrc):null;
     // medidas del bloque
     const fT=`700 ${x.fin||x.tapa?88:76}px Fraunces`, fP='500 40px "DM Sans"', LT=lineas(segs(x.t),fT,900), LP=x.s?lineas(segs(x.s),fP,900):[];
-    const hT=x.fin||x.tapa?96:84, hPill=x.k?76:0, hCut=foto?470:(ico?400:0), hBig=x.big?230:0;
-    const partes=[hPill,hCut,hBig,LT.length*hT,LP.length?(LP.length*54):0].filter(v=>v>0);
-    const total=partes.reduce((a,b)=>a+b,0)+44*(partes.length-1)+40;   // +40: subrayado
+    const hT=x.fin||x.tapa?96:84, hPill=x.k?76:0, hBig=x.big?230:0; let hCut=foto?470:(ico?400:0);
+    const suma=()=>{ const pt=[hPill,hCut,hBig,LT.length*hT,LP.length?(LP.length*54):0].filter(v=>v>0); return pt.reduce((a,b)=>a+b,0)+44*(pt.length-1)+40; };   // +40: subrayado
+    if(hCut&&suma()>1240) hCut=Math.max(240,hCut-(suma()-1240));   // si no entra, se achica la imagen
+    const total=suma(), k2=hCut/(foto?470:400);
     let y=Math.max(400,(400+1640-total)/2);
     // encabezado fijo
     g.fillStyle=fgT; const fH='800 28px Montserrat', aH=cap(fH); const tH='SEMILLA RECAP 2026', wH=anchoEsp(tH,4)+56; let xh=540-wH/2; if(marca) g.drawImage(marca,xh,300-22,44,44); espaciado(tH,xh+56,300+aH/2,4);
     if(x.k){ const fK='800 30px Montserrat', aK=cap(fK), k=String(x.k).replace(/<[^>]+>/g,'').toUpperCase(), wk=anchoEsp(k,3.5)+48+16+28+30; rr(540-wk/2,y,wk,76,38); g.fillStyle='#F4ECDD'; g.fill(); if(marca) g.drawImage(marca,540-wk/2+16,y+14,48,48); g.fillStyle='#13294B'; espaciado(k,540-wk/2+16+48+16,y+38+aK/2,3.5); y+=76+44; }
-    if(foto){ g.save(); g.translate(540,y+235); g.rotate(-3*Math.PI/180); g.fillStyle='#FBF6EC'; g.fillRect(-235,-235,470,470); const s0=Math.min(foto.naturalWidth,foto.naturalHeight); g.drawImage(foto,(foto.naturalWidth-s0)/2,(foto.naturalHeight-s0)/2,s0,s0,-220,-220,440,440); g.restore(); y+=470+44; }
-    else if(ico){ g.beginPath(); g.arc(540,y+200,200,0,Math.PI*2); g.fillStyle='#FBF6EC'; g.fill(); g.beginPath(); g.arc(540,y+200,188,0,Math.PI*2); g.fillStyle='#F4ECDD'; g.fill(); const sc=Math.min(300/ico.naturalWidth,270/ico.naturalHeight); g.drawImage(ico,540-ico.naturalWidth*sc/2,y+200-ico.naturalHeight*sc/2,ico.naturalWidth*sc,ico.naturalHeight*sc); y+=400+44; }
+    if(foto){ const h2=hCut/2; g.save(); g.translate(540,y+h2); g.rotate(-3*Math.PI/180); g.fillStyle='#FBF6EC'; g.fillRect(-h2,-h2,hCut,hCut); const s0=Math.min(foto.naturalWidth,foto.naturalHeight), m=15*k2; g.drawImage(foto,(foto.naturalWidth-s0)/2,(foto.naturalHeight-s0)/2,s0,s0,-h2+m,-h2+m,hCut-2*m,hCut-2*m); g.restore(); y+=hCut+44; }
+    else if(ico){ const r0=hCut/2; g.beginPath(); g.arc(540,y+r0,r0,0,Math.PI*2); g.fillStyle='#FBF6EC'; g.fill(); g.beginPath(); g.arc(540,y+r0,r0-12*k2,0,Math.PI*2); g.fillStyle='#F4ECDD'; g.fill(); const sc=Math.min(300*k2/ico.naturalWidth,270*k2/ico.naturalHeight); g.drawImage(ico,540-ico.naturalWidth*sc/2,y+r0-ico.naturalHeight*sc/2,ico.naturalWidth*sc,ico.naturalHeight*sc); y+=hCut+44; }
     if(x.big){ rr(90,y,900,230,40); g.fillStyle=x.c==='crema'?'#FBF7EF':'#F4ECDD'; g.fill(); let fs=150; g.font=`900 ${fs}px Fraunces`; const bt=String(x.big).replace(/<[^>]+>/g,''); while(g.measureText(bt).width>820&&fs>60){ fs-=4; g.font=`900 ${fs}px Fraunces`; } const ab=g.measureText('0').actualBoundingBoxAscent; g.fillStyle='#13294B'; g.textAlign='center'; g.fillText(bt,540,y+115+ab/2); g.textAlign='left'; y+=230+44; }
     const aT=cap(fT); LT.forEach((L,i)=>{ let xx=90; g.font=fT; const sp=g.measureText(' ').width; L.forEach(t=>{ g.fillStyle=t[1]?em:fgT; g.fillText(t[0],xx,y+aT+i*hT); xx+=g.measureText(t[0]).width+sp; }); });
     y+=LT.length*hT-(hT-aT)+22; g.strokeStyle=x.c==='coral'?'#F3B07A':'#E6806E'; g.lineWidth=10; g.lineCap='round'; g.beginPath(); g.moveTo(94,y+10); g.bezierCurveTo(180,y+2,300,y,394,y+6); g.stroke(); y+=40;
