@@ -1215,7 +1215,7 @@
   `;
 
   // ===================== Semilla Recap 2026 (14/12, Agus): historias tipo Wrapped con su diseño y su música. Datos: reportes + /web/recap (recap_gen.py) =====================
-  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas'];   // habilitado; el resto solo con &recap=1
+  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas','yamila-beraja','maria-marta-crespo','berco-estudio','felipe-gonzalez','federico-andahazi','spam-studio','flor-del-valle'];   // habilitado; el resto solo con &recap=1
   const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||RECAP_ON.includes(slug);
   let RCX=null;
   function recapDatos(){ const Y='2026', m=r=>r.metricas||{}, num=v=>{ const n=Number(v); return v!=null&&v!==''&&isFinite(n)?n:null; };
@@ -1242,6 +1242,7 @@
     else if(R.ig0!=null&&R.ig1>R.ig0){ const ene=R.igDesde<='2026-01-31'; S.push({c:'oliva',k:'Tu comunidad',ic:'seguidores-instagram',big:'+'+nf(R.ig1-R.ig0),t:'personas nuevas te siguen en Instagram',s:ene?`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores en 2026.`:`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores desde el ${fch22(R.igDesde)}.`}); }
     if(R.alcance) S.push({c:'crema',k:'Te vieron',ic:'alcance',big:nf(R.alcance),t:'personas vieron tu contenido este año',s:'Sumando tus posteos, reels, historias y anuncios en Instagram.'});
     if(R.top) S.push({c:'coral',k:'Tu mejor contenido',img:R.top.img?`${W}/recap-img?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}`:null,ic:'meta-alcanzada',big:nf(R.top.alcance),t:'personas vieron esta publicación, la más vista de tu año',s:`${R.top.texto?'«'+esc(corta(R.top.texto,60))+'» · ':''}${R.top.fecha?fch22(R.top.fecha)+'. ':''}${R.top.pago?`Contando orgánico y anuncios.`:''}`,link:R.top.link});
+    ((RCX&&RCX.extra)||[]).forEach(e=>{ if(e&&e.n>0) S.push({c:'oliva',k:esc(e.k),ic:e.ic,big:nf(e.n),t:esc(e.t),s:esc(e.s||'')}); });   // 15/12 (Agus): entradas vendidas (BERCO), wishlists (Spam Studio)
     if(R.puesto) S.push({c:'navy',k:'Tu lugar en Semilla',ic:'metas-cumplidas',big:'#'+R.puesto.n,t:`entre los ${nf(R.puesto.de)} proyectos de Semilla`,s:'Ranking por cantidad de personas que vieron tu contenido en 2026.'});
     if((R.streams||0)>=100||(R.spMax||0)>=50) S.push({c:'oliva',k:'Tu música en Spotify',ic:'oyentes-spotify',big:nf(R.streams||R.spMax),t:R.streams?'reproducciones en el año':'oyentes en tu mejor mes',s:R.streams&&R.spMax?`Hasta ${nf(R.spMax)} personas te escucharon en un mismo mes.`:''});
     if(R.yt) S.push({c:'crema',k:'Tus videos en YouTube',ic:'vistas-youtube',big:nf(R.yt),t:'vistas en el año',s:''});
