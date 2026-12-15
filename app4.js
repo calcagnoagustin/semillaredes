@@ -1251,7 +1251,7 @@
     const S=recapSlides(); let i=0, tm=null;
     if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:wght@700;800&display=swap'; document.head.appendChild(f); }
     const o=document.createElement('div'); o.id='rc26'; document.body.appendChild(o); document.body.style.overflow='hidden';
-    const mus=new Audio('/audio/recap-2026.m4a'); mus.loop=true; mus.volume=.85; let mute=false; try{ const pr=mus.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+    const mus=new Audio(new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')?'/audio/recap-2026.m4a':'/audio/recap-2026.mp3'); mus.loop=true; mus.volume=.85; let mute=false; try{ const pr=mus.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
     const cerrar=()=>{ clearTimeout(tm); try{ mus.pause(); }catch(e){} o.remove(); document.body.style.overflow=''; };
     const ir2=n=>{ if(n<0) n=0; if(n>=S.length){ cerrar(); return; } i=n; const x=S[i]; clearTimeout(tm);
       const pill=x.k?`<span class="pill"><img src="/img/recap/marca.png" alt="">${x.k}</span>`:'';
