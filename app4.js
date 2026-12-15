@@ -1235,7 +1235,7 @@
     return R; }
   const fch22=f=>{ const d=new Date(f+'T12:00:00'); return d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]; };
   function recapSlides(){ const R=recapDatos(), S=[], nom=SALUDO();
-    S.push({c:'logo'});
+    S.push({c:'lgo'});
     S.push({c:'navy',tapa:1,ic:'tu-proyecto',t:`${esc(nom)}, este <em>fue tu año</em>`,s:'Tocá para ver cómo creció tu proyecto.'});
     if(R.ig0!=null&&R.ig1>R.ig0){ const ene=R.igDesde<='2026-01-31'; S.push({c:'oliva',k:'Tu comunidad',ic:'seguidores-instagram',big:'+'+nf(R.ig1-R.ig0),t:'personas nuevas te siguen en Instagram',s:ene?`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores en 2026.`:`Pasaste de ${nf(R.ig0)} a ${nf(R.ig1)} seguidores desde el ${fch22(R.igDesde)}.`}); }
     if(R.alcance) S.push({c:'crema',k:'Te vieron',ic:'alcance',big:nf(R.alcance),t:'personas vieron tu contenido este año',s:'Sumando tus posteos, reels, historias y anuncios en Instagram.'});
@@ -1256,15 +1256,15 @@
     const ir2=n=>{ if(n<0) n=0; if(n>=S.length){ cerrar(); return; } i=n; const x=S[i]; clearTimeout(tm);
       const pill=x.k?`<span class="pill"><img src="/img/recap/marca.png" alt="">${x.k}</span>`:'';
       const corte=x.img?`<span class="cut foto"><img src="${x.img}" alt=""></span>`:x.ic?`<span class="cut">${ic22(x.ic,'rci')}</span>`:'';
-      o.className='rc26 '+x.c+(x.tapa?' tapa':'');
+      o.className='rc26 '+x.c+(x.tapa?' tapa':'')+(x.fin?' fin':'');
       o.innerHTML=`<div class="bars">${S.map((_,k)=>`<i class="${k<i?'ok':k===i?'on':''}"><b></b></i>`).join('')}</div><button class="x" aria-label="Cerrar">×</button><button class="snd" aria-label="Silenciar música">${I('auris')}${mute?'<span class="tc"></span>':''}</button>
-        ${x.c==='logo'?`<div class="in lg"><img src="/img/recap/logo.png" alt="Semilla Redes"></div>`:x.tapa?`<div class="in"><div class="mk"><img src="/img/recap/marca.png" alt=""><span>SEMILLA <i>RECAP</i> <b>2026</b></span></div>${corte}<h2 class="tt2">${x.t}</h2><p>${x.s}</p><svg class="fl" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22 C 40 10, 80 8, 112 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M98 4 L114 14 L100 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`
+        ${x.c==='lgo'?`<div class="in lg"><img src="/img/recap/logo.png" alt="Semilla Redes"></div>`:x.tapa?`<div class="in"><div class="mk"><img src="/img/recap/marca.png" alt=""><span>SEMILLA <i>RECAP</i> <b>2026</b></span></div>${corte}<h2 class="tt2">${x.t}</h2><p>${x.s}</p><svg class="fl" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22 C 40 10, 80 8, 112 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M98 4 L114 14 L100 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`
           :`<div class="in">${pill}${corte}${x.big?`<b class="big"><span>${x.big}</span></b>`:''}<h2>${x.t}</h2>${RCU}${x.s?`<p>${x.s}</p>`:''}${x.link?`<a class="otra" href="${esc(x.link)}" target="_blank" rel="noopener">Verla en Instagram</a>`:''}${x.fin?`<button class="otra">Ver de nuevo ›</button>`:''}</div>`}
         <button class="pv" aria-label="Anterior"></button><button class="nx" aria-label="Siguiente"></button>`;
       o.querySelector('.x').onclick=cerrar; o.querySelector('.pv').onclick=()=>ir2(i-1); o.querySelector('.nx').onclick=()=>ir2(i+1);
       o.querySelector('.snd').onclick=e=>{ e.stopPropagation(); mute=!mute; mus.muted=mute; if(!mute) mus.play().catch(()=>{}); o.querySelector('.snd').innerHTML=I('auris')+(mute?'<span class="tc"></span>':''); };
       const ot=o.querySelector('button.otra'); if(ot) ot.onclick=e=>{ e.stopPropagation(); ir2(0); };
-      if(!x.fin) tm=setTimeout(()=>ir2(i+1),x.c==='logo'?2200:6500); };
+      if(!x.fin) tm=setTimeout(()=>ir2(i+1),x.c==='lgo'?2200:6500); };
     ir2(0); window.SRE&&window.SRE('recap_abrir',{}); }
   function recapCard(){ if(!RECAP_VER()) return ''; return `<button class="rcc" id="v4recap">${ic22('tu-proyecto','rcci')}<span><small>Semilla Recap</small><b>Tu 2026 en Semilla</b><em>Mirá cómo creció tu proyecto este año</em></span></button>`; }
   const CSSRC=`
@@ -1275,11 +1275,11 @@
   #rc26{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 28px 48px;font-family:"DM Sans",system-ui,sans-serif;max-width:520px;margin:0 auto;animation:rcin .35s ease;overflow:hidden;
     background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px);background-size:7px 7px,11px 11px}
   @keyframes rcin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
-  #rc26.navy{background-color:#13294B;color:#F4ECDD} #rc26.oliva{background-color:#7A7A2C;color:#F4ECDD} #rc26.coral{background-color:#E6806E;color:#13294B} #rc26.crema,#rc26.logo{background-color:#F1EADF;color:#13294B}
+  #rc26.navy{background-color:#13294B;color:#F4ECDD} #rc26.oliva{background-color:#7A7A2C;color:#F4ECDD} #rc26.coral{background-color:#E6806E;color:#13294B} #rc26.crema,#rc26.lgo{background-color:#F1EADF;color:#13294B}
   #rc26.coral h2{color:#FBF4E8} #rc26.coral.rc26 .in p{color:#FBF4E8}
   #rc26 .bars{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:5px}
-  #rc26 .bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden} #rc26.crema .bars i,#rc26.logo .bars i{background:rgba(19,41,75,.18)}
-  #rc26 .bars b{display:block;height:100%;width:0;background:currentColor} #rc26 .bars .ok b{width:100%} #rc26 .bars .on b{animation:rcbar 6.5s linear forwards} #rc26.logo .bars .on b{animation-duration:2.2s}
+  #rc26 .bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden} #rc26.crema .bars i,#rc26.lgo .bars i{background:rgba(19,41,75,.18)}
+  #rc26 .bars b{display:block;height:100%;width:0;background:currentColor} #rc26 .bars .ok b{width:100%} #rc26 .bars .on b{animation:rcbar 6.5s linear forwards} #rc26.lgo .bars .on b{animation-duration:2.2s}
   @keyframes rcbar{to{width:100%}}
   #rc26 .x{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));right:10px;z-index:5;width:46px;height:46px;border:0;background:none;color:inherit;font-size:38px;line-height:1}
   #rc26 .snd{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));right:58px;z-index:5;width:46px;height:46px;border:0;background:none;color:inherit;display:grid;place-items:center;padding:0;opacity:.85}
@@ -1300,7 +1300,7 @@
   #rc26 .otra{position:relative;z-index:5;margin-top:10px;align-self:center;border:2px solid #13294B;background:#F4ECDD;color:#13294B;border-radius:999px;padding:14px 26px;font:700 18px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}
   #rc26.tapa .mk{display:flex;align-items:center;gap:12px;font:800 22px/1 Montserrat,"DM Sans",sans-serif;letter-spacing:2px;margin-bottom:8px} #rc26.tapa .mk img{width:52px;height:52px;object-fit:contain} #rc26.tapa .mk i{font-style:normal;font-weight:600} #rc26.tapa .mk b{color:#E8D25A}
   #rc26.tapa .cut{border-radius:44% 56% 50% 50%/40% 46% 54% 60%;padding:22px 26px} #rc26.tapa .cut .rci{width:240px;height:200px}
-  #rc26 .tt2{font:700 50px/1.02 Fraunces,Georgia,serif;margin-top:10px} #rc26 .tt2 em,#rc26 h2 em{font-style:normal;color:#E6806E} #rc26.coral h2 em{color:#8E2F20}
+  #rc26 .tt2{font:700 50px/1.02 Fraunces,Georgia,serif;margin-top:10px} #rc26 .tt2 em,#rc26 h2 em{font-style:normal;color:#E6806E} #rc26.coral h2 em{color:#8E2F20} #rc26.fin h2{color:#13294B!important;font-size:44px} #rc26.fin .in p{color:#13294B!important}
   #rc26.tapa p{font-size:21px} #rc26 .fl{width:120px;height:30px;color:#E8D25A;align-self:center;margin-top:6px}
   `;
 
