@@ -1266,6 +1266,8 @@
       o.querySelector('.x').onclick=cerrar; o.querySelector('.pv').onclick=()=>ir2(i-1); o.querySelector('.nx').onclick=()=>ir2(i+1);
       o.querySelector('.snd').onclick=e=>{ e.stopPropagation(); mute=!mute; mus.muted=mute; if(!mute) mus.play().catch(()=>{}); o.querySelector('.snd').innerHTML=I('auris')+(mute?'<span class="tc"></span>':''); };
       const ot=o.querySelector('button.otra'); if(ot) ot.onclick=e=>{ e.stopPropagation(); ir2(0); };
+      if(x.fin) LS('recap_visto','1');   // 14/12 (Agus): visto completo = deja de aparecer solo; queda la tarjeta en Inicio
+      if(mus.paused&&!mute) o.addEventListener('click',()=>{ if(mus.paused&&!mute) mus.play().catch(()=>{}); },{once:true});
       if(!x.fin) tm=setTimeout(()=>ir2(i+1),x.c==='lgo'?2200:6500); };
     ir2(0); window.SRE&&window.SRE('recap_abrir',{}); }
   function recapCard(){ if(!RECAP_VER()) return ''; return `<button class="rcc" id="v4recap">${ic22('tu-proyecto','rcci')}<span><small>Semilla Recap</small><b>Tu 2026 en Semilla</b><em>Mirá cómo creció tu proyecto este año</em></span></button>`; }
@@ -2157,7 +2159,8 @@
       if(V22){ const s2=document.createElement('style'); s2.id='v22css'; s2.textContent=CSS22; document.head.appendChild(s2); const f2=document.createElement('link'); f2.rel='stylesheet'; f2.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,800&display=swap'; document.head.appendChild(f2); } }
     document.body.classList.add('v4');
     if(['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
-    pintar(); cargarResto(); burbuja(); try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
+    pintar(); cargarResto(); burbuja();
+    if(!window.__rcAuto){ window.__rcAuto=1; setTimeout(()=>{ try{ if(RECAP_VER()&&LS('recap_visto')!=='1'&&!document.getElementById('rc26')) recapAbrir(); }catch(e){} },2500); }   // 14/12: el Recap se abre solo al entrar hasta que lo vea completo try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&document.getElementById('v4ms')) chatServidor(); });
     if(location.hash==='#ventas'&&!window.__v4v){ window.__v4v=1; setTimeout(()=>{ TAB='proyecto'; pintar(); ventas(); },1200); }
   };
