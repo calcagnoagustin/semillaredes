@@ -16,26 +16,8 @@
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1682488253615352');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-dsp]');if(a)try{fbq('trackCustom','EscoitarDisco',{plataforma:a.dataset.dsp})}catch(_){}});</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1682488253615352&ev=PageView&noscript=1" alt=""></noscript>
-<!-- Medición propia de Semilla (14/12/2026): visitas a esta página, toques a los botones de Spotify y YouTube y uso de los reproductores. Sin datos del visitante. -->
-<script>(function(){try{
-var U='https://vm.semillaredes.com/web/',P='treides-comigo',YO=0;try{YO=localStorage.getItem('sr_yo')==='1'?1:0}catch(e){}
-var pag=encodeURIComponent(location.href.split('?')[0].split('#')[0]);
-function env(u){try{fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'})}catch(x){new Image().src=u}}
-function clic(t,p){if(!YO)env(U+'clic?t='+t+'&p='+p+'&u='+pag)}
-if(!YO){var kv='sr_v_'+location.pathname;if(!sessionStorage.getItem(kv)){sessionStorage.setItem(kv,'1');
- var rf='';try{rf=document.referrer?new URL(document.referrer).hostname.toLowerCase():''}catch(x){}if(rf===location.hostname)rf='';
- var sp=new URLSearchParams(location.search),um=(sp.get('utm_medium')||'').toLowerCase(),o;
- if(/paid|cpc|ads|anuncio/.test(um))o='anuncio';else if(/instagram/.test(rf))o='ig';else if(/facebook|fb\.com|fb\.me/.test(rf))o='fb';else if(sp.get('fbclid'))o='meta';
- else if(/google|bing|duckduckgo|yahoo|ecosia/.test(rf))o='busc';else if(/whatsapp|wa\.me/.test(rf))o='wa';else if(/youtube/.test(rf))o='yt';else if(/semillaredes|semillaia/.test(rf))o='semilla';else o=rf?'otro':'directo';
- env(U+'vista?o='+o+'&p='+P+'&u='+pag)}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
- if(/spotify\.com/i.test(h))clic('spotify',P);else if(/youtube\.com|youtu\.be/i.test(h))clic('youtube',P)},true);
-/* reproductores incrustados: cuando alguien toca adentro del reproductor, la página pierde el foco y el foco queda en ese iframe (una vez por reproductor y visita) */
-var visto={};window.addEventListener('blur',function(){setTimeout(function(){var f=document.activeElement;if(!f||f.tagName!=='IFRAME')return;var src=f.getAttribute('src')||'';
- var t=/spotify/i.test(src)?'spotify':/youtube/i.test(src)?'youtube':'';if(!t||visto[t])return;visto[t]=1;clic(t,P+'-reproductor');
- try{fbq('trackCustom','EscoitarDisco',{plataforma:t,donde:'reproductor'})}catch(_){}
- setTimeout(function(){try{window.focus()}catch(_){}},400)},0)});
-}catch(e){}})();</script>
+<!-- Medición de lanzamiento de Semilla (16/12/2026): visitas y a qué red fue cada persona. Sin datos del visitante. -->
+<script src="https://semillaredes.com/assets/lanz.js" data-p="treides-comigo" defer></script>
 <style>
 :root{--tinta:#141210;--papel:#F2EBDF;--kraft:#D9C3A0;--kraft2:#C9AF86;--oxido:#A4502E;--gris:#5f574d;--linea:rgba(20,18,16,.16)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
