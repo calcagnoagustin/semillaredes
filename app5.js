@@ -279,7 +279,7 @@ window.V5F=function(A){
   #v4.v5 .at5{flex:1;min-width:0} #v4.v5 .at5 p{margin:8px 0;font-size:14px;line-height:19px;color:var(--g5)} #v4.v5 .at5 .mj5{display:block;width:max-content;margin-top:8px} #v4.v5 .at5 .bt5{font-size:16px;min-height:42px;padding:0 10px}
   #v4.v5 .tx5b p{margin:4px 0 0;font-size:14.5px;line-height:20px}
   #v4.v5 .va5{text-align:center;color:var(--g5);padding:22px 14px}
-  #v4.v5 .or5>.c22:first-child,#v4.v5 .or5>div>.c22:first-child{display:none}
+  #v4.v5 .or5>.c22:first-child,#v4.v5 .or5>div>.c22:first-child,#v4.v5 .or5>.c23:first-child,#v4.v5 .or5>div>.c23:first-child{display:none}
   #v4.v5 nav.v4n button.on{background:var(--o5)!important;color:#fff!important;border-radius:16px} #v4.v5 nav.v4n button.on span.ic{background:none!important;color:#fff} #v4.v5 nav.v4n button.on::after{display:none!important}
   `};
 };
