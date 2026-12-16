@@ -810,7 +810,8 @@
   }
 
   // ===================== SemillaIA 2.2 (12/12, Agus): rediseño con collage de grabados. Primero en Eupátridas =====================
-  let V22=false;   // se define en V3 (slug existe recién ahí)
+  let V22=false, V5=null;   // V5 (16/12): capa de diseño nuevo (app5.js), solo perfiles de prueba
+  // se define en V3 (slug existe recién ahí)
   const ICS='01-tu-proyecto 02-pincelada-titulo 03-inicio 04-metricas 05-formacion 06-tu-cuenta 07-agenda 08-tus-webs 09-herramientas 10-metas-cumplidas 11-tareas 12-chat-semilla 13-reunion-con-agus 14-seguidores-instagram 15-retorno-anuncios 16-consultas 17-ventas-meta 18-visitas-web 19-alcance 20-campanas 21-cuenta-publicitaria 22-publicos 23-donde-estan-tus-seguidores 24-contactos-web 25-entradas-vendidas 26-reservas 27-oyentes-spotify 28-vistas-youtube 29-wishlists-steam 30-resumen-periodo 31-meta-generica 32-convocatorias-personalizadas 33-playlists-para-tu-proyecto 34-ventas 35-archivos-semilla 36-shows-y-entradas 37-lanzamientos 38-clips-y-reels 39-flyers 40-stock 41-tarea-material 42-tarea-pieza-artistica 43-tarea-video 44-tarea-foto 45-tarea-texto-copy 46-tarea-reunion 47-tarea-pago 48-tarea-web 49-tarea-lanzamiento 50-tarea-show 51-tarea-publicidad 52-tarea-redes 53-tarea-generica 54-web-inicio 55-web-curso 56-web-evento 57-web-tienda 58-web-disco 59-web-galeria-obra 60-web-contacto 61-web-posgrado 62-web-generica 63-clase 64-clase-completada 65-archivo 66-material-descargable 67-presentarme 68-desestimar 69-dossier 70-memoria-del-proyecto 71-requisitos-ok 72-sin-metas 73-sin-tareas 74-sin-eventos 75-sin-webs 76-sin-conexion 77-proximamente 78-meta-alcanzada 79-cargando 80-yoga-esencial 81-posgrado 82-curso-pedagogia'.split(' ');
   const ic22=(n,cls)=>{ const f=ICS.find(x=>x.slice(3)===n)||'53-tarea-generica'; return `<img class="i22 ${cls||''}" src="/img/v22/ic-${f}.webp" alt="" decoding="async">`; };
   const MESL22=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], DIAL22=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
@@ -2029,18 +2030,19 @@
   // ---------- armado ----------
   function pintar(){
     let r=$('#v4'); if(!r){ r=document.createElement('div'); r.id='v4'; document.body.appendChild(r); }
-    const sc=TAB.startsWith('clase:')?scClase(TAB.slice(6)):TAB==='analisis'?scAnalisis():TAB==='cuenta'?scCuenta():TAB==='proyecto'?scProyecto():TAB==='metricas'?scMetricas():TAB==='formacion'?scFormacion():TAB==='shows'?scShows():TAB==='conv'?scConv():TAB==='stock'?scStock():scInicio();
-    const nb=TAB.startsWith('clase:')?'formacion':TAB==='analisis'?'metricas':TAB;
+    const s5=V5&&!TAB.startsWith('clase:')?V5.sc(TAB):null;
+    const sc=s5!=null?s5:TAB.startsWith('clase:')?scClase(TAB.slice(6)):TAB==='analisis'?scAnalisis():TAB==='cuenta'?scCuenta():TAB==='proyecto'?scProyecto():TAB==='metricas'?scMetricas():TAB==='formacion'?scFormacion():TAB==='shows'?scShows():TAB==='conv'?scConv():TAB==='stock'?scStock():scInicio();
+    const nb=(V5&&V5.nav(TAB))||(TAB.startsWith('clase:')?'formacion':TAB==='analisis'?'metricas':TAB);
     const N=[['inicio','casa','Inicio'],['proyecto','carpeta','Proyecto'],['metricas','barras','Métricas'],['formacion',V22?'libro':'gorro','Formación']];
     const spl=document.getElementById('v4splash'); if(spl) spl.remove();
     const app=document.getElementById('app'), wr=document.querySelector('.wrap'); if(app&&wr&&!wr.contains(app)) wr.appendChild(app);   // 18/11: el panel completo vuelve a su lugar antes de reescribir
     const HJ=[].slice.call(r.children).filter(x=>x.classList&&x.classList.contains('hoja'));   // 02/12/2026: las hojas abiertas (el chat, un formulario) sobreviven al repintado; antes se cerraban solas cuando llegaban datos
-    r.innerHTML=hd()+`<div class="sc on">${sc}</div>`+`<nav class="v4n" id="v3nav">${N.map(([k,ic,t])=>`<button data-ir="${k==='metricas'?'ia':k}" class="${nb===k?'on':''}"><span class="ic">${I(ic)}</span>${t}</button>`).join('')}</nav>`;
+    r.innerHTML=(V5?V5.hd():hd())+`<div class="sc on">${sc}</div>`+`<nav class="v4n" id="v3nav">${N.map(([k,ic,t])=>`<button data-ir="${k==='metricas'?'ia':k}" class="${nb===k?'on':''}"><span class="ic">${I(ic)}</span>${t}</button>`).join('')}</nav>`;
     HJ.forEach(x=>r.appendChild(x));
     if(V22){ const dd='1';   // 12/12 (Agus): Eupátridas queda con la opción 1 (Galería)
       r.className='v22 d'+dd; document.body.classList.add('b22'); ['1','2','3','4','5'].forEach(n=>document.body.classList.toggle('bd'+n,n===dd)); decorar22(r);
 }
-    eventos(r);
+    eventos(r); if(V5) V5.eventos(r);
     if(TAB==='inicio'&&RECAP_VER()){ const sc=r.querySelector('.sc'); if(sc&&sc.firstElementChild){ sc.firstElementChild.insertAdjacentHTML('afterend',recapCard()); const b=r.querySelector('#v4recap'); if(b) b.onclick=recapAbrir; } }
     { const cf=r.querySelector('#c22f'); if(cf) cf.onsubmit=e=>{ e.preventDefault(); const t=cf.querySelector('#c22i').value.trim(); chat(); if(t) setTimeout(()=>{ const i=document.getElementById('v4ci'), f=document.getElementById('v4cf'); if(i&&f){ i.value=t; f.requestSubmit(); } },80); }; }
     const td=r.querySelector('#v4todo'); if(app&&td){ td.appendChild(app); app.classList.remove('oculto'); if(LS('todo')==='1') td.open=true; td.ontoggle=()=>LS('todo',td.open?'1':'0'); }   // 18/11 (Agus): las gráficas de antes (panel completo, como en la app 3)
@@ -2247,12 +2249,14 @@
   }
 
   window.V3=function(d){
-    D=d; V22=['eupatridas','eupatridas-1'].includes(slug);
+    D=d; V22=['eupatridas','eupatridas-1','sin-fronteras-duo-2'].includes(slug);
+    if(!V5&&window.V5F&&slug==='sin-fronteras-duo-2'){ try{ V5=window.V5F({get D(){return D;},get FECHAS(){return FECHAS;},get NOT(){return NOT;},metricas,nf,esc,I,ic22,LS,INI,hoyISO,pintar,conexiones,scProyecto,scMetricas,scFormacion}); }catch(e){ V5=null; } }
     if(!document.getElementById('v4css')){ const st=document.createElement('style'); st.id='v4css'; st.textContent=CSS+CSSRC; if(RECAP_VER()){ const f3=document.createElement('link'); f3.rel='stylesheet'; f3.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap'; document.head.appendChild(f3); } document.head.appendChild(st);
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f);
       if(V22){ const s2=document.createElement('style'); s2.id='v22css'; s2.textContent=CSS22; document.head.appendChild(s2); const f2=document.createElement('link'); f2.rel='stylesheet'; f2.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,800&display=swap'; document.head.appendChild(f2); } }
+    if(V5&&!document.getElementById('v5css')){ const s5=document.createElement('style'); s5.id='v5css'; s5.textContent=V5.css; document.head.appendChild(s5); const f5=document.createElement('link'); f5.rel='stylesheet'; f5.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap'; document.head.appendChild(f5); }
     document.body.classList.add('v4');
-    if(['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
+    if(!(V5&&V5.ok(TAB))&&['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
     pintar(); cargarResto(); burbuja();
     if(!window.__rcAuto){ window.__rcAuto=1; setTimeout(()=>{ try{ if(RECAP_VER()&&LS('recap_visto')!=='1'&&!document.getElementById('rc26')) recapInvita(); }catch(e){} },2500); }   // 14/12: el Recap se abre solo al entrar hasta que lo vea completo try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&document.getElementById('v4ms')) chatServidor(); });
