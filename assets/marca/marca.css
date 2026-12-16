@@ -1,0 +1,16 @@
+/* MARCA SEMILLA — logos en HTML/CSS (fuente: /home/opc/semilla_marca en la VM). Requiere Inter 400/600/800 (+800 itálica para la etiqueta). */
+.sm-logo{display:inline-flex;align-items:center;gap:.62em;font:800 18px/1 Inter,system-ui,sans-serif;color:#1A2456;text-decoration:none;white-space:nowrap}
+.sm-logo.cr{color:#F2EDE4}
+.sm-logo img,.sm-logo svg{width:2.2em;height:2.2em;display:block;flex:none}
+.sm-logo b{font-weight:800;letter-spacing:.08em}
+.sm-logo small{font-weight:400;font-size:1em;letter-spacing:.3em}
+/* Semilla IA: isotipo | SEMILLA IA / DE SEMILLA REDES [BETA 2.2] */
+.sm-logo.ia{gap:.5em}
+.sm-logo.ia img,.sm-logo.ia svg{width:2.05em;height:2.05em}
+.sm-logo.ia>span{display:block;border-left:.09em solid currentColor;padding-left:.5em}
+.sm-logo.ia b{display:block;font-size:1.12em;letter-spacing:.05em;line-height:1}
+.sm-logo.ia b i{font-style:normal;color:#C97080}
+.sm-logo.ia small{display:block;font-weight:600;font-size:.34em;letter-spacing:.42em;line-height:1;margin-top:.55em}
+.sm-logo.ia em{display:inline-flex;transform:skewX(-12deg);font:italic 800 .5em/1 Inter,system-ui,sans-serif;border-radius:.3em;overflow:hidden;margin-left:.2em}
+.sm-logo.ia em u{text-decoration:none;padding:.26em .42em;border:.12em solid #C97080;border-right:0;color:#C97080;border-radius:.3em 0 0 .3em}
+.sm-logo.ia em s{text-decoration:none;padding:.38em .46em;background:#7A8A42;color:#F2EDE4}
