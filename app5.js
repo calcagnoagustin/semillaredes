@@ -45,27 +45,50 @@ window.V5F=function(A){
   function hitos(){ const M=A.metricas(), R=M.R, v=V(), H=[], PX=[], hoy=A.hoyISO(), D=A.D;
     if(R.length) H.push({f:R[0].desde,t:'Arrancamos a trabajar juntos',s:'Primer reporte de tu proyecto',ic:'tu-proyecto'});
     const obj=new Set();
-    (D.hitos||[]).forEach(h=>{ const o=Number(h.objetivo), r=R.find(x=>Number((x.metricas||{})[h.metrica])>=o), act=M.ult(h.metrica);
-      if(r){ H.push({f:r.hasta,t:'Meta cumplida',s:h.titulo,ic:'meta-alcanzada',hi:1}); if(h.metrica==='ig_followers_total') obj.add(o); }
-      else PX.push({t:h.titulo,s:act!=null?`Vas por ${nf(act)} · ${Math.min(99,Math.round(act*100/o))} %`:'Meta en marcha',ic:'meta-generica',pc:act!=null?Math.min(100,Math.round(act*100/o)):0,ir:'proyecto'}); });
+    const ML=A.metas(0,1)||[];   // mismo criterio que la lista de objetivos (qué está cumplido y cuánto falta)
+    (D.hitos||[]).forEach(h=>{ const o=Number(h.objetivo), x=ML.find(z=>String(z.id)===String(h.id))||{}, ks=[h.metrica].concat(/^sp_(monthly|oyentes|listeners|oyentes_perfil)$/.test(h.metrica)?['sp_oyentes_perfil']:[]);
+      const r=R.find(q=>ks.some(k=>Number((q.metricas||{})[k])>=o));
+      if(x.ok||(!('ok' in x)&&r)){ H.push({f:(r||R[R.length-1]).hasta,t:'Objetivo cumplido',s:x.t||h.titulo,ic:'meta-alcanzada',hi:1}); if(h.metrica==='ig_followers_total') obj.add(o); }
+      else PX.push({t:x.t||h.titulo,s:x.v!=null?`Vas por ${nf(x.v)} · ${x.pc} %`:'Objetivo en marcha',ic:A.icMeta22(h.metrica),pc:x.pc||0,ir:'hitos'}); });
     { const tot=M.ult('ig_followers_total')||0, paso=tot>=20000?5000:tot>=5000?1000:500; let ant=null;
       R.forEach(r=>{ const x=Number((r.metricas||{}).ig_followers_total); if(!x) return; if(ant!=null){ for(let n=Math.floor(ant/paso)*paso+paso;n<=x;n+=paso){ if(!obj.has(n)) H.push({f:r.hasta,t:`Pasaste los ${nf(n)} seguidores`,s:'Tu comunidad en Instagram sigue creciendo',ic:'seguidores-instagram'}); } } ant=x; }); }
     if(v) v.campanas.forEach(c=>{ if(c.desde) H.push({f:c.desde,t:'Campaña lanzada',s:`${c.nombre} · ${c.objetivo.toLowerCase()}`,ic:'campanas',ir:'camp:'+c.id});
       (c.publicos||[]).forEach(p=>{ if(p.inicio&&c.desde&&(new Date(p.inicio)-new Date(c.desde))>5*864e5) H.push({f:p.inicio,t:'Sumamos un público nuevo',s:`${p.nombre} · ${p.donde}`,ic:'publicos',ir:'camp:'+c.id+':p'}); }); });
     (A.FECHAS||[]).forEach(x=>{ const f=String(x.fecha||x.f||'').slice(0,10), t=x.titulo||x.t||''; if(!f) return; if(f<hoy) H.push({f,t:'Show',s:t,ic:'shows-y-entradas'}); else PX.unshift({f,t:'Show: '+t,s:fLarga(f),ic:'shows-y-entradas',ir:'proyecto'}); });
     if(R.length>1) H.push({f:R[R.length-1].hasta,t:'Reporte semanal enviado',s:`Ya van ${R.length} reportes de tu proyecto`,ic:'resumen-periodo',ir:'metricas'});
-    const pend=(D.tareas||[]).filter(t=>t.estado!=='hecha').slice(-2).reverse(); pend.forEach(t=>PX.push({t:'Tarea pendiente',s:t.titulo,ic:'tareas',ir:'proyecto'}));
     H.sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:(b.hi||0)-(a.hi||0)); PX.sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:1);
     return {H,PX}; }
   const filaH=(h,prox)=>`<${h.ir?'button data-ir="'+h.ir+'"':'div'} class="fh5 ${h.hi?'hi':''} ${prox?'px':''}"><span class="pt5"></span>${ic22(h.ic,'ih5')}<span class="th5">${h.f?`<small>${prox?'':fLarga(h.f)}</small>`:''}<b>${esc(h.t)}</b><span>${esc(h.s||'')}</span>${h.pc!=null?`<i class="ba5"><i style="width:${Math.max(4,h.pc)}%"></i></i>`:''}</span>${h.ir?I('chev','ch5'):''}</${h.ir?'button':'div'}>`;
   function cardHitos(){ const {H,PX}=hitos(), u=H[0], p=PX[0]; if(!u&&!p) return '';
-    return `<button class="k5 hc5" data-ir="hitos"><div class="s5 in"><h2>Hitos</h2><span class="lk5">Ver todos ${I('chev')}</span></div>
-      <div class="hg5">${u?`<div><small>Último hito · ${fLarga(u.f)}</small><span class="hx5">${ic22(u.ic,'ih5')}<span><b>${esc(u.t)}</b><span>${esc(u.s||'')}</span></span></span></div>`:''}${p?`<div class="px"><small>Lo que viene${p.f?' · '+fLarga(p.f):''}</small><span class="hx5">${ic22(p.ic,'ih5')}<span><b>${esc(p.t)}</b><span>${esc(p.s||'')}</span></span></span></div>`:''}</div></button>`; }
-  function scHitos(){ const {H,PX}=hitos(); const porAnio={}; H.forEach(h=>{ (porAnio[h.f.slice(0,4)]=porAnio[h.f.slice(0,4)]||[]).push(h); });
-    return hero('Tus','hitos','Todo lo que fuimos haciendo en tu proyecto, y lo que viene.','metas-cumplidas',['proyecto','Tu proyecto'])
-      +tiles([['Hitos logrados',nf(H.length),1],['Metas cumplidas',nf(H.filter(h=>h.hi).length)],['En camino',nf(PX.length)]])
-      +(PX.length?sec('Lo que viene')+`<div class="k5 lh5 px">${PX.map(h=>filaH(h,1)).join('')}</div>`:'')
-      +sec('Lo que ya hicimos')+Object.keys(porAnio).sort().reverse().map(a=>`<div class="an5">${a}</div><div class="k5 lh5">${porAnio[a].map(h=>filaH(h)).join('')}</div>`).join(''); }
+    return `<button class="k5 hc5" data-ir="hitos"><div class="s5 in"><h2>Objetivos</h2><span class="lk5">Ver todos ${I('chev')}</span></div>
+      <div class="hg5">${u?`<div><small>Último logro · ${fLarga(u.f)}</small><span class="hx5">${ic22(u.ic,'ih5')}<span><b>${esc(u.t)}</b><span>${esc(u.s||'')}</span></span></span></div>`:''}${p?`<div class="px"><small>Lo que viene${p.f?' · '+fLarga(p.f):''}</small><span class="hx5">${ic22(p.ic,'ih5')}<span><b>${esc(p.t)}</b><span>${esc(p.s||'')}</span></span></span></div>`:''}</div></button>`; }
+  function filaObj(x){ return `<button class="fb5" data-hito="${esc(x.id)}">${ic22(A.icMeta22(x.met),'ih5')}<span><b>${esc(x.t)}</b><small>${x.v==null?'Sin datos todavía':`${nf(x.v)} de ${nf(x.o)}`}</small><i class="ba5"><i style="width:${Math.max(4,x.pc||0)}%"></i></i></span><strong>${x.v==null?'—':x.pc+'%'}</strong></button>`; }
+  function enMarcha(){ const ML=A.metas(0,1), act=ML.filter(x=>!x.ok), cum=ML.filter(x=>x.ok);
+    return `<div class="k5 ob5">${act.length?act.map(filaObj).join(''):`<p class="gn5" style="margin:6px 0 10px">${cum.length?'Cumpliste todos tus objetivos. Sumá uno nuevo.':'Todavía no tenés objetivos. Sumá uno: por ejemplo, a cuántos seguidores querés llegar.'}</p>`}<button class="bt5 ol" data-hnueva="1">${I('mas')}Agregar objetivo</button></div>`; }
+  function bloqueObj(){ const {H}=hitos(), u=H[0];
+    return sec('Objetivos',`<button class="lk5" data-ir="hitos">Ver todo ${I('chev')}</button>`)+enMarcha()
+      +(u?`<button class="k5 ul5" data-ir="hitos">${ic22(u.ic,'ih5')}<span><small>Último logro · ${fLarga(u.f)}</small><b>${esc(u.t)}</b><span>${esc(u.s||'')}</span></span><em>${nf(H.length)} logros ${I('chev')}</em></button>`:''); }
+  function scHitos(){ const {H,PX}=hitos(); const porAnio={}; H.forEach(h=>{ (porAnio[h.f.slice(0,4)]=porAnio[h.f.slice(0,4)]||[]).push(h); }); const SH=PX.filter(h=>h.pc==null);
+    return hero('Tus','objetivos','A dónde querés llegar y todo lo que ya logramos en tu proyecto.','metas-cumplidas',['proyecto','Tu proyecto'])
+      +tiles([['Logros',nf(H.length),1],['Objetivos cumplidos',nf(H.filter(h=>h.hi).length)],['En marcha',nf(PX.filter(h=>h.pc!=null).length)]])
+      +sec('En marcha')+enMarcha()
+      +(SH.length?sec('Lo que viene')+`<div class="k5 lh5 px">${SH.map(h=>filaH(h,1)).join('')}</div>`:'')
+      +sec('Lo que ya logramos')+Object.keys(porAnio).sort().reverse().map(a=>`<div class="an5">${a}</div><div class="k5 lh5">${porAnio[a].map(h=>filaH(h)).join('')}</div>`).join(''); }
+  // ---------- playlists: la planilla de cada artista (16/12, Agus) ----------
+  const GS=id=>'https://docs.google.com/spreadsheets/d/'+id+'/edit';
+  const PL={'sin-fronteras-duo':[['Playlists de Sin Fronteras Duo','1o0sUYrXkk8szolEzpBN9TpfrEy047MaI7TwtLjhaAFo']],
+    'lu-glass':[['Playlists de Lu Glass','1nenufnydg13VlTjFn17PCeZh97Ef5ajp9P_m7SFgbOM'],['Playlists · ronda 2','1lGcBiZVV3Z7nHxke_gIpF960HW0XZozIfXAiEgf6cTk']],
+    'hernan-onirico':[['Playlists de Hernán Onírico','1brvC3aCOifyQSLeY9DywtpPXy8A45--tbAwBfNHFUhk'],['Playlists de artistas relacionados','1YbcBb4P1M1Q9Xve9p5XWJD4ZmzErqGVMpmtxY2dpIag']],
+    'felipe-gonzalez':[['Playlists de RÁU','1NlDvMrdqyJd28onswTAFPdNOl_vJ188E8MSG-L0dtRU'],['Playlists · lista ampliada','1S06DHG8AQh_HpjkakmdXHiOCkU3-O96tiIcGF1YGPV8']],
+    'flor-del-valle':[['Playlists de Flor del Valle','1iQR9jFmVeHZlfX-kA_XLIVd6tIajnv1FPRQLLWyAXTM']],
+    'marcos-cifuentes':[['Playlists de Marcos Cifuentes','1DJ_ehjxTU-EjkMYhM6g8bUzhD1VzoLjLLdmKAd_ucpY']]};
+  function cardPlaylists(){ const L=PL[String(A.slug||'').replace(/-\d+$/,'')]; if(!L) return '';
+    return sec('Playlists')+`<div class="k5 py5"><div class="ci5a">${ic22('playlists-para-tu-proyecto','im5c')}<div><b class="ti5">Tus playlists</b><small>La planilla con las playlists y los curadores para mover tu música.</small></div></div>${L.map(([t,id])=>`<a class="fy5" href="${GS(id)}" target="_blank" rel="noopener"><span><b>${esc(t)}</b><small>Planilla de Google · se abre aparte</small></span><i>Abrir ${I('ext')}</i></a>`).join('')}</div>`; }
+  // en las pantallas de siempre: «meta» pasa a «objetivo» (meta se confunde con Facebook)
+  const RX=[[/Nueva meta/g,'Nuevo objetivo'],[/Guardar meta/g,'Guardar objetivo'],[/Agregar meta/g,'Agregar objetivo'],[/Borrar esta meta/g,'Borrar este objetivo'],[/Las metas se arman/g,'Los objetivos se arman'],[/sumar una\./g,'sumar uno.'],[/Sumá una nueva/g,'Sumá uno nuevo'],[/Sumá una:/g,'Sumá uno:'],[/borrá alguna/g,'borrá alguno'],[/todas tus metas/g,'todos tus objetivos'],
+    [/Metas cumplidas/g,'Objetivos cumplidos'],[/Meta cumplida/g,'Objetivo cumplido'],[/Meta alcanzada/g,'Objetivo alcanzado'],[/Meta de /g,'Objetivo de '],[/^Meta$/,'Objetivo'],[/\bmetas\b/g,'objetivos'],[/\bmeta\b/g,'objetivo']];
+  function objTxt(el){ if(!el) return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ let t=n.nodeValue; if(!/meta/i.test(t)) continue; RX.forEach(([a,b])=>{ t=t.replace(a,b); }); if(t!==n.nodeValue) n.nodeValue=t; } }
+  function seccion(or,rx){ const hd=[...or.children].find(e=>e.classList.contains('s22')&&rx.test((e.querySelector('h2')||{}).textContent||'')); if(!hd) return []; const L=[hd]; let e=hd.nextElementSibling; while(e&&!e.classList.contains('s22')){ L.push(e); e=e.nextElementSibling; } return L; }
 
   // ---------- campañas ----------
   const activas=()=>((V()||{}).campanas||[]).filter(c=>c.estado==='activa');
@@ -148,13 +171,13 @@ window.V5F=function(A){
   function scInicio(){ const M=A.metricas(), U=M.U, R=M.R, D=A.D, h=new Date().getHours(), sal=h<6?'Hola':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches';
     const tot=M.ult('ig_followers_total'), nuevos=U.ig_followers_nuevos!=null?Number(U.ig_followers_nuevos):null, crece=nuevos!=null?nuevos>0:true;
     const redes=[]; const K=Object.keys(U); if(K.some(k=>/^ig_/.test(k))) redes.push('ig'); if(K.some(k=>/^fb_/.test(k))) redes.push('fb'); if(K.some(k=>/^tt_/.test(k))) redes.push('tt'); if(K.some(k=>/^yt_/.test(k))) redes.push('yt'); if(K.some(k=>/^sp_/.test(k))) redes.push('sp');
-    const T=[]; if(tot!=null) T.push(['Seguidores',nf(tot)]); if(nuevos!=null) T.push(['Nuevos',(nuevos>0?'+':'')+nf(nuevos),1]); if(U.ig_visitas!=null) T.push(['Visitas al perfil',nf(U.ig_visitas)]);
-    if(U.sp_listeners!=null) T.push(['Oyentes',nf(U.sp_listeners)]); else if(U.yt_views!=null) T.push(['Vistas YouTube',nf(U.yt_views)]);
+    const T=[]; if(tot!=null) T.push(['Seguidores en Instagram',nf(tot)]); if(nuevos!=null) T.push(['Nuevos seguidores esta semana',(nuevos>0?'+':'')+nf(nuevos),1]); if(U.ig_visitas!=null) T.push(['Visitas al perfil esta semana',nf(U.ig_visitas)]);
+    if(U.sp_listeners!=null) T.push(['Oyentes en Spotify esta semana',nf(U.sp_listeners)]); else if(U.yt_views!=null) T.push(['Vistas en YouTube esta semana',nf(U.yt_views)]);
     const P=R.slice(-12).filter(r=>r.metricas.ig_followers_total!=null).map(r=>[r.hasta,Number(r.metricas.ig_followers_total)]), pc=P.length>1&&P[0][1]?Math.round((P[P.length-1][1]-P[0][1])*1000/P[0][1])/10:null;
     const pend=(D.tareas||[]).filter(t=>t.estado!=='hecha').slice(-3).reverse();
     return hero(`${sal},<br>tu proyecto está`,crece?'creciendo':'en marcha','','estatua')
       +`<button class="k5 rd5" id="v5redes"><b>${plural(redes.length,'red<br>conectada','redes<br>conectadas')}</b><span class="rl5">${redes.map(r=>RED[r]).join('')}</span>${V()?`<span class="ma5">${RED.meta}<span><b>Meta Ads</b><small>Conectada</small></span></span>`:''}${I('chev','ch5')}</button>`
-      +(T.length?`<div class="k5 nm5k">${tiles(T.slice(0,4))}${P.length>1?`<div class="sp5"><p class="gt5">Tus seguidores en Instagram${pc!=null?`<span class="chp5">${I(pc>=0?'sube':'baja')}${pc>0?'+':''}${nf(pc,1)}%</span>`:''}</p>${curva(P,P.map(z=>z[1]),'#7E8034',x=>nf(x),1,1)}<p class="gn5">Últimas ${P.length} semanas${M.desde?` · los números de arriba son de la semana del ${fdm(M.desde)} al ${fdm(M.hasta)}`:''}</p></div>`:''}</div>`:'')
+      +(T.length?`<div class="k5 nm5k">${tiles(T.slice(0,4)).replace(/tl5 n\d/,"tl5 g22")}${P.length>1?`<div class="sp5"><p class="gt5">Tus seguidores en Instagram${pc!=null?`<span class="chp5">${I(pc>=0?'sube':'baja')}${pc>0?'+':''}${nf(pc,1)}%</span>`:''}</p>${curva(P,P.map(z=>z[1]),'#7E8034',x=>nf(x),1,1)}<p class="gn5">Últimas ${P.length} semanas${M.desde?` · «esta semana» va del ${fdm(M.desde)} al ${fdm(M.hasta)}`:''}</p></div>`:''}</div>`:'')
       +cardCampInicio()+cardHitos()
       +`<div class="k5 ta5"><div class="s5 in"><h2>Próximas tareas</h2><button class="lk5" data-ir="proyecto">Ver todas ${I('chev')}</button></div>${pend.length?pend.map(t=>`<button class="ft5" data-ir="proyecto"><i></i><span>${esc(t.titulo)}</span></button>`).join(''):'<p class="gn5">No tenés tareas pendientes.</p>'}</div>`
       +`<button class="k5 fo5" data-ir="formacion">${ic22('formacion','im5c')}<span><b class="ti5">Formación</b><small>Estrategia, contenido, anuncios y más para tu proyecto.</small></span><span class="bt5 co">Seguir aprendiendo ${I('flecha')}</span></button>`; }
@@ -163,23 +186,36 @@ window.V5F=function(A){
   return {
     ok:TABS,
     nav:t=>t==='hitos'?'proyecto':(t==='campanas'||/^camp:|^ad:/.test(t))?'metricas':null,
-    hd:()=>{ const NOT=A.NOT||[]; return `<div class="hd"><button class="marca" data-ir="inicio" aria-label="Inicio"><img class="lg5" src="/assets/semilla-logo-horizontal.png" alt="Semilla Redes"></button>
+    hd:()=>{ const NOT=A.NOT||[]; return `<div class="hd"><button class="marca" data-ir="inicio" aria-label="Inicio"><img class="lg5" src="/assets/semilla-logo-horizontal.png" alt="Semilla Redes"><span class="bv5">Beta · v2.2</span></button>
       <button class="rd" id="v4bell" aria-label="Avisos">${I('campana')}${NOT.some(n=>!n.leida)?'<span class="pt"></span>':''}</button><button class="rd av" data-ir="cuenta" aria-label="Tu cuenta">${esc(A.INI())}</button></div>`; },
     sc:t=>{ try{
       if(t==='inicio') return scInicio(); if(t==='hitos') return scHitos(); if(t==='campanas') return scCampanas();
       if(/^camp:/.test(t)){ const p=t.split(':'); return scCamp(p[1],p[2]||''); }
       if(/^ad:/.test(t)){ const p=t.split(':'); return scAd(p[1],p[2]); }
-      if(t==='proyecto') return hero('Tu','proyecto','Todo lo que construís, en un solo lugar.','tu-proyecto')+cardHitos()+`<div class="or5">${A.scProyecto()}</div>`;
+      if(t==='proyecto') return hero('Tu','proyecto','Todo lo que construís, en un solo lugar.','tu-proyecto')+`<div id="v5webs"></div>`+bloqueObj()+cardPlaylists()+`<div class="or5 pr">${A.scProyecto()}</div>`;
       if(t==='metricas') return hero('Tus','métricas','Cómo vienen tus redes, tus contenidos y tus campañas.','metricas')+cardCampInicio()+`<div class="or5">${A.scMetricas()}</div>`;
       if(t==='formacion') return hero('Tu','formación','Clases, drops y materiales para tu proyecto.','formacion')+`<div class="or5">${A.scFormacion()}</div>`;
     }catch(e){ console.error('V5',e); } return null; },
     eventos:r=>{ r.classList.add('v5');
+      const or=r.querySelector('.or5');
+      if(or&&or.classList.contains('pr')){ seccion(or,/Avance de tus metas/i).concat(seccion(or,/Metas cumplidas/i)).forEach(e=>e.remove());   // los objetivos ya van arriba, unificados
+        const W=seccion(or,/P[aá]ginas de tu web|Tu p[aá]gina web/i), dst=r.querySelector('#v5webs');   // Tus webs: bien arriba
+        if(W.length&&dst){ const h=W[0].querySelector('h2'); if(h) h.textContent=(A.WEBS||[]).length>1?'Tus webs':'Tu web'; W.forEach(e=>dst.appendChild(e)); }
+        if(r.querySelector('.py5')) or.querySelectorAll('[data-prox^="Playlists"]').forEach(e=>e.remove()); }
+      objTxt(or);
+      if(!r._v5mo){ r._v5mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.classList&&n.classList.contains('hoja')&&/meta/i.test((n.querySelector('h2')||{}).textContent||'')){ objTxt(n); n.querySelectorAll('[placeholder]').forEach(i=>{ i.placeholder=i.placeholder.replace(/\bmeta\b/g,'objetivo'); }); } }))); r._v5mo.observe(r,{childList:true}); }
       r.querySelectorAll('[data-v5per]').forEach(b=>b.onclick=()=>{ S.per=b.dataset.v5per; A.LS('v5per',S.per); const y=window.scrollY; A.pintar(); window.scrollTo(0,y); });
       const d=r.querySelector('.dt5'); if(d) d.ontoggle=()=>{ S.pau=d.open; };
       const rd=r.querySelector('#v5redes'); if(rd) rd.onclick=()=>A.conexiones&&A.conexiones(); },
     css:`
   #v4.v5{--n5:#1C3557;--o5:#7E8034;--o5d:#5F6124;--o5l:#DADCA6;--c5:#E9806E;--c5d:#C95B48;--k5:#FBF8F2;--l5:#E4DCCB;--g5:#5E5A52;--cr5:#F7F1E6}
   #v4.v5 .hd{background:var(--cr5)} #v4.v5 .hd .lg5{height:38px;width:auto;display:block}
+  #v4.v5 .hd .marca{gap:8px} #v4.v5 .bv5{font:700 11px/14px "DM Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--o5d);background:var(--o5l);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  #v4.v5 .tl5.g22{grid-template-columns:1fr 1fr;gap:12px 0} #v4.v5 .tl5.g22>div{border-left:1px solid var(--l5);padding:2px 10px} #v4.v5 .tl5.g22>div:nth-child(odd){border-left:0;padding-left:0} #v4.v5 .tl5.g22 small{font-size:11px;letter-spacing:.3px} #v4.v5 .tl5.g22 b{font-size:30px;line-height:32px}
+  #v4.v5 #v5webs:empty{display:none} #v4.v5 #v5webs{margin:0 0 4px}
+  #v4.v5 .ob5{padding:4px 14px 14px} #v4.v5 .fb5{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--l5);background:none;text-align:left;font:inherit;color:inherit;padding:12px 0} #v4.v5 .fb5>span{flex:1;min-width:0} #v4.v5 .fb5 b{display:block;font:800 20px/22px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--n5)} #v4.v5 .fb5 small{display:block;font-size:13.5px;line-height:18px;color:var(--g5)} #v4.v5 .fb5 strong{font:800 24px/26px "Barlow Condensed",sans-serif;color:var(--o5d);flex:none}
+  #v4.v5 .ul5{display:flex;align-items:center;gap:10px} #v4.v5 .ul5>span{flex:1;min-width:0} #v4.v5 .ul5 small{display:block;font:700 11px/15px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--o5d)} #v4.v5 .ul5 b{display:block;font:800 20px/22px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--n5)} #v4.v5 .ul5 span span{display:block;font-size:13.5px;line-height:18px;color:var(--g5)} #v4.v5 .ul5 em{font-style:normal;display:inline-flex;align-items:center;gap:2px;font:700 13px/18px "DM Sans",sans-serif;color:var(--o5d);white-space:nowrap} #v4.v5 .ul5 em svg{width:16px;height:16px}
+  #v4.v5 .py5 .ci5a{margin-bottom:2px} #v4.v5 .fy5{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--l5);text-decoration:none;color:inherit} #v4.v5 .fy5:last-child{border-bottom:0;padding-bottom:2px} #v4.v5 .fy5>span{flex:1;min-width:0} #v4.v5 .fy5 b{display:block;font-size:15.5px;line-height:20px;color:var(--n5)} #v4.v5 .fy5 small{display:block;font-size:13px;color:var(--g5)} #v4.v5 .fy5 i{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:var(--o5);color:#fff;border-radius:10px;padding:8px 12px;font:800 16px/18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px} #v4.v5 .fy5 i svg{width:15px;height:15px}
   #v4.v5 .sc{padding:0 16px 8px}
   #v4.v5 .h5{position:relative;margin:0 -16px 14px;padding:22px 16px 16px;min-height:132px;overflow:hidden;display:flex;align-items:flex-end}
   #v4.v5 .h5.gr{min-height:206px;align-items:center}
