@@ -25,7 +25,7 @@ if(!YO){var kv='sr_v_'+location.pathname;if(!sessionStorage.getItem(kv)){session
  else if(/google|bing|duckduckgo|yahoo|ecosia/.test(rf))o='busc';else if(/whatsapp|wa\.me/.test(rf))o='wa';else if(/youtube/.test(rf))o='yt';
  else if(/(^|\.)(t\.co|twitter\.com|x\.com)$/.test(rf))o='x';else if(/semillaredes|semillaia/.test(rf))o='semilla';else o=rf?'otro':'directo';
  env(U+'vista?o='+o+'&p='+P+'&u='+pag)}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var t=red(a.getAttribute('href'));if(t)clic(t,P)},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var t=a.getAttribute('data-red')||red(a.getAttribute('href'));if(t)clic(t,P)},true);
 /* reproductores incrustados: al tocar adentro la página pierde el foco y queda en el iframe (una vez por reproductor y visita) */
 var visto={};window.addEventListener('blur',function(){setTimeout(function(){var f=document.activeElement;if(!f||f.tagName!=='IFRAME')return;
  var t=red(f.getAttribute('src')||'');if(!t||visto[t])return;visto[t]=1;clic(t,P+'-reproductor');setTimeout(function(){try{window.focus()}catch(_){}},400)},0)});
