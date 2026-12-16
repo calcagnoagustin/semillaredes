@@ -994,12 +994,33 @@ function pintarAudova(d){
 // 16/12 (Agus): mapa de calor de audova.org en el panel, igual que el de Piku Yoga (js/calor.js en la web + calor.py cada 6 h)
 function cargarCalorA(){ const el=document.getElementById('calorA'); if(!el||el.dataset.ok) return; el.dataset.ok='1';
   fetch(API_WEB+'/calor-info?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():null).then(j=>{ const K=((j&&j.mapas)||[])[0]; if(!K) return;
-    const pct=[75,50,25].filter(p=>K.llega&&K.llega[p]!=null).map(p=>`<span>el ${p}% de las personas llega al</span> <b>${Math.round(K.llega[p]*100)}%</b> <span>de la página</span>`).join(', ');
-    el.innerHTML=`<h2>Mapa de calor de audova.org</h2><p class="sub"><span>Es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marcan hasta dónde baja.</span></p>
-      <div class="card" style="padding:14px"><p class="leyenda" style="margin:0 0 10px">${K.fuente==='clarity'?`<span>Con</span> <b>${K.sesiones}</b> <span>visitas de celular de los últimos 30 días, medidas con Microsoft Clarity. Los puntos muestran dónde toca la gente (los textos se ven ocultos por privacidad).</span>`:K.sesiones?`<span>Con</span> <b>${K.sesiones}</b> <span>visitas de celular de los últimos 30 días:</span> ${pct}.`:'<span>Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).</span>'}</p>
-      <div style="max-height:460px;overflow:auto;border-radius:12px;border:1px solid #ECE6DB"><img src="${K.img}" alt="Mapa de calor" style="width:100%;display:block"></div>
-      ${(K.bajan||[]).length?`<h3 style="margin:16px 0 8px;font-size:15px"><span>Hasta dónde bajan</span></h3>${K.bajan.map(([d,p])=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="flex:0 0 118px;font-size:13px"><span>${d===100?'Hasta el final':'Al '+d+'% de la página'}</span></span><span style="flex:1;height:14px;background:#EEF0F4;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(2,p)}%;background:#E6806E"></i></span><b style="flex:0 0 44px;text-align:right;font-size:14px">${Math.round(p)}%</b></div>`).join('')}<p class="leyenda" style="margin-top:6px"><span>Porcentaje de personas que llega a cada parte de la página.</span></p>`:''}
-      <p class="leyenda" style="margin-top:8px"><span>Actualizado</span> ${K.actualizado||''} · <a href="${K.img}" target="_blank" rel="noopener"><span>Abrir grande</span></a></p></div>`;
+    const B=K.bajan||[], b5=(B.find(x=>x[0]===5)||[])[1], b50=(B.find(x=>x[0]===50)||[])[1];
+    const barras=B.map(([d,p])=>`<div class="cA-f"><span class="cA-l"><span>${d===100?'Hasta el final':'Al '+d+'% de la página'}</span></span><span class="cA-b"><i style="width:${Math.max(3,p)}%"></i></span><b class="cA-n">${Math.round(p)}%</b></div>`).join('');
+    el.innerHTML=`<style>
+      #calorA .cA{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;background:#fff;border:1px solid #E6E8EE;border-radius:18px;padding:22px}
+      #calorA .cA-tel{width:100%;max-width:300px;margin:0 auto;border:8px solid #1A2456;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(26,36,86,.12)}
+      #calorA .cA-tel img{display:block;width:100%}
+      #calorA .cA-k{font-size:13px;color:#6B7280;margin:0 0 4px}
+      #calorA .cA-big{font:700 44px/1 Inter,system-ui,sans-serif;color:#1A2456;margin:0}
+      #calorA .cA-t{font-size:15px;color:#1A2456;margin:6px 0 18px;line-height:1.35}
+      #calorA .cA-f{display:grid;grid-template-columns:132px 1fr 44px;align-items:center;gap:10px;margin:9px 0}
+      #calorA .cA-l{font-size:13px;color:#374151}
+      #calorA .cA-b{height:12px;background:#EEF0F4;border-radius:6px;overflow:hidden}
+      #calorA .cA-b i{display:block;height:100%;background:#E6806E;border-radius:6px}
+      #calorA .cA-n{text-align:right;font-size:14px;color:#1A2456}
+      #calorA .cA-nota{font-size:12px;color:#6B7280;line-height:1.4;margin-top:14px}
+      @media (max-width:720px){ #calorA .cA{grid-template-columns:1fr;padding:16px;gap:20px} #calorA .cA-tel{max-width:260px} }
+    </style>
+    <h2>Mapa de calor de audova.org</h2><p class="sub"><span>Cómo usa la página la gente que entra desde el celular, últimos 30 días.</span></p>
+    <div class="cA">
+      <div><div class="cA-tel"><img src="${K.img}" alt="Mapa de calor"></div>
+        <p class="cA-nota" style="text-align:center"><span>Los círculos de color marcan dónde tocan. Los textos aparecen tapados porque Clarity los oculta por privacidad.</span></p></div>
+      <div>
+        ${b5!=null?`<p class="cA-k"><span>Se van sin bajar de la primera pantalla</span></p><p class="cA-big">${Math.round(100-b5)}%</p><p class="cA-t"><span>de las personas.</span> ${b50!=null?`<span>Solo el</span> <b>${Math.round(b50)}%</b> <span>llega a la mitad de la página.</span>`:''}</p>`:''}
+        <p class="cA-k" style="margin-bottom:6px"><span>Hasta dónde bajan</span></p>${barras}
+        <p class="cA-nota"><span>Con</span> <b>${K.sesiones||0}</b> <span>visitas de celular</span>${K.toques?` · <b>${K.toques}</b> <span>toques</span>`:''}. <span>Actualizado</span> ${K.actualizado||''} · <a href="${K.img}" target="_blank" rel="noopener"><span>Abrir grande</span></a></p>
+      </div>
+    </div>`;
     try{ aplicar(el); }catch(e){} }).catch(()=>{}); }
 setInterval(()=>{ if(slug==='audova') cargarCalorA(); },1500);
 function pintarTrafico(d){
@@ -2851,6 +2872,7 @@ function graficoDia(dias, campo, titulo, leyenda, color, esPlata){
 /* ===== Idioma: status en ingles para clientes con idioma 'auto' (se abre desde EE.UU.) o 'en' ===== */
 (function(){
 const DICT={
+'Cómo usa la página la gente que entra desde el celular, últimos 30 días.':'How people who visit from a phone use the page, last 30 days.','Los círculos de color marcan dónde tocan. Los textos aparecen tapados porque Clarity los oculta por privacidad.':'Colored circles show where people tap. Text is hidden because Clarity masks it for privacy.','Se van sin bajar de la primera pantalla':'Leave without scrolling past the first screen','de las personas.':'of people.','Solo el':'Only','llega a la mitad de la página.':'reach the middle of the page.','visitas de celular':'mobile visits','toques':'taps',
 'Hasta dónde bajan':'How far down people scroll','Hasta el final':'To the end','Porcentaje de personas que llega a cada parte de la página.':'Share of people who reach each part of the page.','visitas de celular de los últimos 30 días, medidas con Microsoft Clarity. Los puntos muestran dónde toca la gente (los textos se ven ocultos por privacidad).':'mobile visits in the last 30 days, measured with Microsoft Clarity. The dots show where people tap (text is hidden for privacy).',
 'Mapa de calor de audova.org':'audova.org heat map','Es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marcan hasta dónde baja.':'This is the page as seen on a phone. Red shows where people tap the most; the lines show how far down they scroll.','Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).':'We started measuring on Dec 16. The map fills in as people visit (it updates every 6 hours).','Con':'With','visitas de celular de los últimos 30 días:':'mobile visits in the last 30 days:','de las personas llega al':'of people reach','de la página':'of the page','Abrir grande':'Open full size','Actualizado':'Updated',
 'Cargando…':'Loading…','Campañas en detalle':'Campaigns in detail','Todas las campañas desde que arrancaron. Tocá «Ver más» para ver los gráficos y los anuncios.':'Every campaign since it started. Tap “See more” for charts and ads.',
