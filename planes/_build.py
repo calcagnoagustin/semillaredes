@@ -18,7 +18,7 @@ PLANES = [
        items=[("si", "<b>1 cambio en tu pauta por mes</b>, hecho por el equipo de Semilla"),
               ("si", "Seguimiento de tus campañas en la app"),
               ("no", "Sin reuniones ni campañas nuevas"),
-              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
+              ("si", "<b>Hasta 3 landings activas</b> en tu dominio")]),
   dict(codigo="reunion_mensual", nombre="Reunión Mensual", precio="90.000", usd="65", mp="4a8278db20594bb6835b022f54113027",
        para="Una charla por mes para decidir y lanzar.", color="rose", reuniones=1,
        items=[("si", "<b>1 reunión 1:1 por mes</b> con Agus por Zoom"),
@@ -32,14 +32,14 @@ PLANES = [
               ("si", "<b>1 cambio en tu pauta por semana</b> y campañas nuevas"),
               ("si", "<b>Web personalizada</b>, playlists y seguimiento de tu proyecto"),
               ("si", "Atención constante del equipo de Semilla"),
-              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
+              ("si", "<b>Páginas 100% personalizadas</b> y landings ilimitadas en tu dominio")]),
   dict(codigo="setup_inicial", nombre="Setup", precio="350.000", usd="230", mp="66d66ef24caf441a84ae403cd8b77fec",
        para="Construimos tu infraestructura digital.", color="rose", reuniones=4,
        items=[("si", "<b>Armamos toda tu infraestructura</b>: píxel de Meta, pasarela de pagos, gestión de clientes y agenda"),
               ("si", "<b>4 reuniones 1:1 por mes</b> con Agus por Zoom"),
               ("si", "<b>Contenido para tus redes</b>, hecho por el equipo"),
               ("si", "<b>1 cambio en tu pauta por semana</b> y campañas nuevas"),
-              ("si", "<b>Landings ilimitadas</b> en tu dominio")]),
+              ("si", "<b>Páginas 100% personalizadas</b> y landings ilimitadas en tu dominio")]),
 ]
 
 LOGO = '<svg viewBox="0 0 44 44" fill="none"><g stroke="#D8434F" stroke-width="1.6"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7B8A32"/><g fill="#D8434F"><circle cx="4" cy="22" r="2.6"/><circle cx="40" cy="22" r="2.6"/><circle cx="22" cy="4" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="8" cy="8" r="2.6"/><circle cx="36" cy="36" r="2.6"/><circle cx="36" cy="8" r="2.6"/><circle cx="8" cy="36" r="2.6"/></g></svg>'
@@ -399,7 +399,7 @@ body = f"""
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Qué es el hosting de la página?</summary><p>Es el lugar donde vive tu web para que esté online. En todos los planes está incluido: no pagás nada aparte y nosotros nos ocupamos de que funcione.</p></details>
     <details><summary>¿Qué dominio me dan?</summary><p>Un dominio propio para tu proyecto, por ejemplo tunombre.com o tunombre.art. Lo registramos nosotros, lo conectamos a tu web y lo renovamos mientras tengas el plan.</p></details>
-    <details><summary>¿Qué es una landing activa?</summary><p>Es una página tuya que está online en tu dominio: tu web principal o una página para un lanzamiento o una gira (por ejemplo tunombre.com/nuevo-disco). En Autogestión podés tener hasta 4 al mismo tiempo; cuando una ya no te sirve, la borrás desde la app y armás otra. Desde Publicidad Viva son ilimitadas.</p></details>
+    <details><summary>¿Qué es una landing activa?</summary><p>Es una página tuya que está online en tu dominio: tu web principal o una página para un lanzamiento o una gira (por ejemplo tunombre.com/nuevo-disco). En Autogestión podés tener hasta 4 al mismo tiempo y en Publicidad Viva hasta 3; cuando una ya no te sirve, la borrás desde la app y armás otra. Desde Reunión Mensual son ilimitadas, y desde Mentoría las páginas son 100% personalizadas.</p></details>
     <details><summary>¿Qué cuenta como un cambio en la pauta?</summary><p>Sumar contenido nuevo a tus anuncios, cambiar la segmentación o corregir una campaña que no está rindiendo. 1 por mes en Publicidad Viva, 2 en Reunión Mensual y 1 por semana en Mentoría y Setup. Los cambios que no usás no se acumulan para el mes siguiente.</p></details>
     <details><summary>¿Puedo lanzar una campaña nueva?</summary><p>Las campañas nuevas están incluidas desde Reunión Mensual. Si tenés Publicidad Viva, podés reservar una auditoría individual con Agus (60.000) o pasarte a Reunión Mensual, que ya la incluye.</p></details>
     <details><summary>¿Mentoría o Setup?</summary><p>Si ya tenés todo armado, Mentoría: te acompañamos para hacer crecer lo que ya existe. Si hay que armarlo, Setup: construimos tu infraestructura (píxel, pagos, gestión de clientes, agenda, web y contenido) y después seguís con Mentoría.</p></details>
