@@ -989,8 +989,18 @@ function campDetalleA(d){
 function pintarAudova(d){
   try{ const K=(d.campanas||[]).find(k=>(k.metricas||{}).tipo==='detalle'); window.__IMGA=(K&&K.metricas.imgs)||{}; }catch(e){}   // 02/11: miniaturas de los anuncios en los rankings
   const R=d.reportes||[], u=R[R.length-1]||null;
-  return `<h1>${d.cliente.nombre}</h1><p class="periodo">${u?`${fecha((u.metricas.cont_desde)||u.desde)} al ${fecha((u.metricas.cont_hasta)||u.hasta)}`:'Sin reportes cargados'}</p><p class="actA">Las métricas se actualizan todos los días. El reporte sale los jueves a las 7 am.</p>`+audovaSecciones(R,true)+campDetalleA(d);
+  return `<h1>${d.cliente.nombre}</h1><p class="periodo">${u?`${fecha((u.metricas.cont_desde)||u.desde)} al ${fecha((u.metricas.cont_hasta)||u.hasta)}`:'Sin reportes cargados'}</p><p class="actA">Las métricas se actualizan todos los días. El reporte sale los jueves a las 7 am.</p>`+audovaSecciones(R,true)+campDetalleA(d)+'<div id="calorA"></div>';
 }
+// 16/12 (Agus): mapa de calor de audova.org en el panel, igual que el de Piku Yoga (js/calor.js en la web + calor.py cada 6 h)
+function cargarCalorA(){ const el=document.getElementById('calorA'); if(!el||el.dataset.ok) return; el.dataset.ok='1';
+  fetch(API_WEB+'/calor-info?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():null).then(j=>{ const K=((j&&j.mapas)||[])[0]; if(!K) return;
+    const pct=[75,50,25].filter(p=>K.llega&&K.llega[p]!=null).map(p=>`<span>el ${p}% de las personas llega al</span> <b>${Math.round(K.llega[p]*100)}%</b> <span>de la página</span>`).join(', ');
+    el.innerHTML=`<h2>Mapa de calor de audova.org</h2><p class="sub"><span>Es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marcan hasta dónde baja.</span></p>
+      <div class="card" style="padding:14px"><p class="leyenda" style="margin:0 0 10px">${K.sesiones?`<span>Con</span> <b>${K.sesiones}</b> <span>visitas de celular de los últimos 30 días:</span> ${pct}.`:'<span>Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).</span>'}</p>
+      <div style="max-height:460px;overflow:auto;border-radius:12px;border:1px solid #ECE6DB"><img src="${K.img}" alt="Mapa de calor" style="width:100%;display:block"></div>
+      <p class="leyenda" style="margin-top:8px"><span>Actualizado</span> ${K.actualizado||''} · <a href="${K.img}" target="_blank" rel="noopener"><span>Abrir grande</span></a></p></div>`;
+    try{ aplicar(el); }catch(e){} }).catch(()=>{}); }
+setInterval(()=>{ if(slug==='audova') cargarCalorA(); },1500);
 function pintarTrafico(d){
   MON=(d.cliente.moneda||'USD');
   aplicarMarca(d.cliente.marca);
@@ -2840,6 +2850,7 @@ function graficoDia(dias, campo, titulo, leyenda, color, esPlata){
 /* ===== Idioma: status en ingles para clientes con idioma 'auto' (se abre desde EE.UU.) o 'en' ===== */
 (function(){
 const DICT={
+'Mapa de calor de audova.org':'audova.org heat map','Es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marcan hasta dónde baja.':'This is the page as seen on a phone. Red shows where people tap the most; the lines show how far down they scroll.','Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).':'We started measuring on Dec 16. The map fills in as people visit (it updates every 6 hours).','Con':'With','visitas de celular de los últimos 30 días:':'mobile visits in the last 30 days:','de las personas llega al':'of people reach','de la página':'of the page','Abrir grande':'Open full size','Actualizado':'Updated',
 'Cargando…':'Loading…','Campañas en detalle':'Campaigns in detail','Todas las campañas desde que arrancaron. Tocá «Ver más» para ver los gráficos y los anuncios.':'Every campaign since it started. Tap “See more” for charts and ads.',
 'Ver más':'See more','Activa':'Active','Pausada':'Paused','Desde el':'Since','por día':'per day','Invertido':'Spent','Registros':'Sign-ups','Costo por registro':'Cost per sign-up','Registros por día':'Sign-ups per day',
 'Leads':'Leads','Costo por lead':'Cost per lead','Leads por día':'Leads per day','Visitas al perfil':'Profile visits','Costo por visita al perfil':'Cost per profile visit','Visitas al perfil por día':'Profile visits per day',
