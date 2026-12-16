@@ -447,15 +447,20 @@ table{font-size:13px}
   <div class="sw"><i style="background:#24242C"></i><span><b>Tinta</b>#24242C</span></div>
   <div class="sw"><i style="background:#B9B4C4"></i><span><b>Mute</b>#B9B4C4</span></div>
 </div>
-<p class="small">Rosa y oliva reemplazaron a los viejos #C97080 y #7A8A42. Sobre navy: texto crema, acentos rosa y vino. Kickers color-coded por pilar: oliva = negocio, vino = comunicación, rosa = publicidad.</p>
+<p class="small">Rosa y oliva reemplazaron a los viejos #C97080 y #7A8A42 en todo menos el isotipo del logo, que conserva sus colores propios (rayos rosa #C97080, semilla verde #7A8A42). Sobre navy: texto crema, acentos rosa y vino. Kickers color-coded por pilar: oliva = negocio, vino = comunicación, rosa = publicidad.</p>
 
 <h3>Tipografía</h3>
 <ul>
   <li><b>Títulos:</b> Playfair Display (display 48–60 / H1 40 / H2 24–28)</li>
   <li><b>Cuerpo y UI:</b> Inter (16–21)</li>
   <li><b>Kicker:</b> Inter 700, mayúsculas, tracking ~+2.5px, 12–13px, oliva o rosa, precedido por semillita</li>
-  <li><b>Logotipo (no se toca):</b> "SEMILLA" en Anton · "REDES" en Oswald 200 con tracking amplio, ambos navy, texto pegado al iso</li>
+  <li><b>Logotipo (unificado el 16/12/2026):</b> isotipo a color + "SEMILLA" en Inter 800 (tracking .08em) y "REDES" en Inter 400 (tracking .3em), navy. Es el mismo del encabezado de semillaredes.com y va igual en todas las páginas, la app, los reportes y los contenidos. La versión anterior (isotipo dorado, Anton/Oswald) queda fuera de uso.</li>
 </ul>
+
+<h3 id="logo">Logo y marca (unificado 16/12/2026)</h3>
+<p>Un solo logo para todo. <b>Semilla Redes</b> es la marca; <b>Semilla IA</b> (semillaia.com) es la app, firmada "de Semilla Redes" y con la etiqueta Beta + versión mientras esté en prueba.</p>
+<p style="display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;background:#F2EDE4;border-radius:12px;padding:18px"><img src="assets/marca/semilla-redes-linea.png" alt="Semilla Redes" style="height:38px;width:auto"><img src="assets/marca/semilla-ia-beta.png" alt="Semilla IA, de Semilla Redes. Beta 2.2" style="height:44px;width:auto"></p>
+<p class="small">Siempre con el isotipo a color, sin redibujar ni cambiar tipografías. Guía completa y archivos: <code>/home/opc/semilla_marca/README.md</code>.</p>
 
 <h3>Reglas de layout</h3>
 <ul class="rosa">
@@ -472,12 +477,12 @@ table{font-size:13px}
 <ul>
   <li>Decks 16:9 landscape · carruseles de Instagram 1080×1350px</li>
   <li>QR: navy sobre blanco, semilla al centro, error correction H, apuntando a aguscalcagno.com/p/formacion-semilla-grupo</li>
-  <li>Vectores (usar siempre, nunca PNG): <code>assets/logo-semilla.svg</code> (isologo 1:1, gap central transparente para fondo navy) y <code>assets/semillita.svg</code> (trazos engrosados para 13–16px)</li>
+  <li><b>Logos oficiales (fuente única):</b> en la VM, <code>/home/opc/semilla_marca/</code> (con <code>README.md</code>, <code>gen.py</code> y <code>publicar.sh</code>); copia pública en <code>semillaredes.com/assets/marca/</code>. Isotipo en vector (<code>iso-semilla.svg</code>), PNG transparentes de Semilla Redes y Semilla IA, y <code>marca.css</code> para armarlos en HTML.</li>
   <li>Archivo maestro: "Identidad Semilla Redes.dc.html" — brand board, componentes, plantillas 9:16, feed + story, newsletter, hero de landing</li>
 </ul>
 <h3 id="diseno-reportes">Diseño de reportes para clientes (aprobado 16/11/2026)</h3>
 <p>Todo reporte para clientes sale con este diseño, armado sobre el de Koino: <b>siempre para celular</b>, en páginas verticales 4:5, una idea por página, letra grande y sin jerga ("entran / se van", nunca "saldo neto"). Papel crema con logo arriba a la izquierda, puntos arriba a la derecha, círculo rosa en el borde derecho, hojas oliva abajo a la izquierda y curva fina al pie; títulos en serif azul con una línea rosa en mayúsculas arriba; el dato principal en una caja azul con los números en rosa; portada azul con la imagen del cliente. Orden: portada → cómo vienen → qué vamos a hacer → cómo vamos a medir.</p>
-<p class="small">Código y guía de componentes en la VM: <code>/home/opc/semilla_reportes/semilla_reporte.py</code> y <code>README.md</code>. Logos: <code>assets/semilla-logo-horizontal.png</code> y <code>-crema.png</code>. Primer reporte con este diseño: Koino, seguidores y plan de campaña (16/11/2026).</p>
+<p class="small">Código y guía de componentes en la VM: <code>/home/opc/semilla_reportes/semilla_reporte.py</code> y <code>README.md</code>. Logos: <code>assets/semilla-logo-horizontal.png</code> y <code>-crema.png</code> (desde el 16/12 son copia de los oficiales de <code>/home/opc/semilla_marca/</code>). Primer reporte con este diseño: Koino, seguidores y plan de campaña (16/11/2026).</p>
 </section>
 
 <!-- 12 -->
