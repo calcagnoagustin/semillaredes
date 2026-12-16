@@ -176,6 +176,10 @@ a.mu:hover{background:rgba(255,90,95,.06)}
 footer{border-top:1px solid var(--linea);padding:28px 0;font-size:13.5px;color:var(--gris)}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer a{color:var(--gris);text-decoration:none}
+.venta{padding:46px 0 10px}.vcaja{display:grid;gap:22px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--linea);border-radius:24px;padding:18px;transition:border-color .2s}.vcaja:hover{border-color:var(--neon)}
+.vfotos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.vfotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.vtx{display:flex;flex-direction:column;gap:10px;padding:4px 6px 8px}.vtx b{font-family:'Syne',sans-serif;font-size:clamp(26px,6vw,38px);line-height:1.05}.vtx>span:not(.btn):not(.eti){color:var(--gris)}.vtx .btn{align-self:flex-start;margin-top:6px}
+@media(min-width:820px){.vcaja{grid-template-columns:1.1fr 1fr;align-items:center;padding:22px}}
 </style>
 <!-- Meta Pixel (MSR Digital Art) -->
 <script>
@@ -209,6 +213,13 @@ fbq('track','PageView');
     <div class="ctas"><a class="btn pri" href="#contacto" data-e="10">Conversemos</a><a class="btn sec" href="#servicios" data-e="11">Ver servicios</a></div>
   </div>
 </header>
+<!-- 16/12: acceso a la página de venta de obras -->
+<section class="venta" id="venta"><div class="wrap">
+<a class="vcaja" href="../msrdigitalartobras/">
+<span class="vfotos"><img src="../msrdigitalartobras/img/c/parana.jpg" alt="" loading="lazy"><img src="../msrdigitalartobras/img/c/hallazgo.jpg" alt="" loading="lazy"><img src="../msrdigitalartobras/img/c/conservacion.jpg" alt="" loading="lazy"></span>
+<span class="vtx"><span class="eti">Obras a la venta</span><b>Llevate una obra a tu casa</b><span>Obras de 30 × 30 y 30 × 40 cm de Paisaje de Datos y Humanidad y código. Consultás y comprás por WhatsApp.</span><span class="btn pri">Ver obras disponibles →</span></span>
+</a></div></section>
+
 
 <section class="quienes" id="paraquien" data-b="3">
   <div class="wrap">
