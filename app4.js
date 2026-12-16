@@ -1542,7 +1542,7 @@
       if(ytv!=null||yts!=null){ const m=[]; if(ytv!=null&&yts!=null) m.push([nf(yts),'suscriptores nuevos','yt_subs_nuevos']); if(N('yt_subs')!=null) m.push([nf(N('yt_subs')),'suscriptores en total','yt_subs']);
         C.push({t:'YouTube',ic:'play',otras:1,big:ytv!=null?[ytv,'vistas','yt_views']:[yts,'suscriptores nuevos','yt_subs_nuevos'],m}); }
       if(N('fb_nuevos')!=null) C.push({t:'Facebook',ic:'gente',otras:1,big:[N('fb_nuevos'),'seguidores nuevos','fb_nuevos'],m:[]}); }
-    const tarjeta=c=>`<div class="c5"><div class="h"><span class="tile">${I(c.ic)}</span><b>${esc(c.t)}${c.sub?`<small style="display:block;font-weight:400;opacity:.65;font-size:12px;margin-top:2px">${esc(c.sub)}</small>`:''}</b>${c.sin||c.otras?'':(c.estado==='pausada'?'<span class="vivo" style="opacity:.6">Pausada</span>':'<span class="vivo"><i></i>Activa</span>')}</div>
+    const tarjeta=c=>`<div class="c5"><div class="h"><span class="tile" data-ic="${c.ic}">${I(c.ic)}</span><b>${esc(c.t)}${c.sub?`<small style="display:block;font-weight:400;opacity:.65;font-size:12px;margin-top:2px">${esc(c.sub)}</small>`:''}</b>${c.sin||c.otras?'':(c.estado==='pausada'?'<span class="vivo" style="opacity:.6">Pausada</span>':'<span class="vivo"><i></i>Activa</span>')}</div>
       ${c.big?`<div class="n"><span class="v">${c.big[0]==null?'—':nf(c.big[0])}</span><span class="l">${esc(c.big[1])}</span>${c.big[2]?dlt(c.big[2]):''}</div>`:''}
       ${c.m.length?`<div class="m">${c.m.map(x=>`<div><b>${x[0]}</b><small>${esc(x[1])}</small>${x[2]?dlt(x[2],x[3]):''}</div>`).join('')}</div>`:''}
       ${c.sin?`<p class="sin">${esc(c.sin)}</p>`:''}</div>`;
