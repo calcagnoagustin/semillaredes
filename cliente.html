@@ -996,8 +996,9 @@ function cargarCalorA(){ const el=document.getElementById('calorA'); if(!el||el.
   fetch(API_WEB+'/calor-info?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():null).then(j=>{ const K=((j&&j.mapas)||[])[0]; if(!K) return;
     const pct=[75,50,25].filter(p=>K.llega&&K.llega[p]!=null).map(p=>`<span>el ${p}% de las personas llega al</span> <b>${Math.round(K.llega[p]*100)}%</b> <span>de la página</span>`).join(', ');
     el.innerHTML=`<h2>Mapa de calor de audova.org</h2><p class="sub"><span>Es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marcan hasta dónde baja.</span></p>
-      <div class="card" style="padding:14px"><p class="leyenda" style="margin:0 0 10px">${K.sesiones?`<span>Con</span> <b>${K.sesiones}</b> <span>visitas de celular de los últimos 30 días:</span> ${pct}.`:'<span>Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).</span>'}</p>
+      <div class="card" style="padding:14px"><p class="leyenda" style="margin:0 0 10px">${K.fuente==='clarity'?`<span>Con</span> <b>${K.sesiones}</b> <span>visitas de celular de los últimos 30 días, medidas con Microsoft Clarity. Los puntos muestran dónde toca la gente (los textos se ven ocultos por privacidad).</span>`:K.sesiones?`<span>Con</span> <b>${K.sesiones}</b> <span>visitas de celular de los últimos 30 días:</span> ${pct}.`:'<span>Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).</span>'}</p>
       <div style="max-height:460px;overflow:auto;border-radius:12px;border:1px solid #ECE6DB"><img src="${K.img}" alt="Mapa de calor" style="width:100%;display:block"></div>
+      ${(K.bajan||[]).length?`<h3 style="margin:16px 0 8px;font-size:15px"><span>Hasta dónde bajan</span></h3>${K.bajan.map(([d,p])=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="flex:0 0 118px;font-size:13px"><span>${d===100?'Hasta el final':'Al '+d+'% de la página'}</span></span><span style="flex:1;height:14px;background:#EEF0F4;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(2,p)}%;background:#E6806E"></i></span><b style="flex:0 0 44px;text-align:right;font-size:14px">${Math.round(p)}%</b></div>`).join('')}<p class="leyenda" style="margin-top:6px"><span>Porcentaje de personas que llega a cada parte de la página.</span></p>`:''}
       <p class="leyenda" style="margin-top:8px"><span>Actualizado</span> ${K.actualizado||''} · <a href="${K.img}" target="_blank" rel="noopener"><span>Abrir grande</span></a></p></div>`;
     try{ aplicar(el); }catch(e){} }).catch(()=>{}); }
 setInterval(()=>{ if(slug==='audova') cargarCalorA(); },1500);
@@ -2850,6 +2851,7 @@ function graficoDia(dias, campo, titulo, leyenda, color, esPlata){
 /* ===== Idioma: status en ingles para clientes con idioma 'auto' (se abre desde EE.UU.) o 'en' ===== */
 (function(){
 const DICT={
+'Hasta dónde bajan':'How far down people scroll','Hasta el final':'To the end','Porcentaje de personas que llega a cada parte de la página.':'Share of people who reach each part of the page.','visitas de celular de los últimos 30 días, medidas con Microsoft Clarity. Los puntos muestran dónde toca la gente (los textos se ven ocultos por privacidad).':'mobile visits in the last 30 days, measured with Microsoft Clarity. The dots show where people tap (text is hidden for privacy).',
 'Mapa de calor de audova.org':'audova.org heat map','Es la página como se ve en el celular. Lo rojo es donde más toca la gente; las líneas marcan hasta dónde baja.':'This is the page as seen on a phone. Red shows where people tap the most; the lines show how far down they scroll.','Empezamos a medir el 16/12. El mapa se completa solo a medida que entra gente (se actualiza cada 6 horas).':'We started measuring on Dec 16. The map fills in as people visit (it updates every 6 hours).','Con':'With','visitas de celular de los últimos 30 días:':'mobile visits in the last 30 days:','de las personas llega al':'of people reach','de la página':'of the page','Abrir grande':'Open full size','Actualizado':'Updated',
 'Cargando…':'Loading…','Campañas en detalle':'Campaigns in detail','Todas las campañas desde que arrancaron. Tocá «Ver más» para ver los gráficos y los anuncios.':'Every campaign since it started. Tap “See more” for charts and ads.',
 'Ver más':'See more','Activa':'Active','Pausada':'Paused','Desde el':'Since','por día':'per day','Invertido':'Spent','Registros':'Sign-ups','Costo por registro':'Cost per sign-up','Registros por día':'Sign-ups per day',
@@ -2935,6 +2937,7 @@ const REGLAS=[
  [/^Creado el (\d\d\/\d\d) · (.+) personas$/, (m,a,b)=>`Created on ${a} · ${b} people`],
  [/^Último evento: (\d\d\/\d\d)$/, (m,a)=>`Last event: ${a}`],
  [/^el (\d+)% de las personas llega al$/, (m,a)=>`${a}% of people reach`],
+ [/^Al (\d+)% de la página$/, (m,a)=>`${a}% of the page`],
 ];
 const norm=t=>t.replace(/\s+/g,' ').trim();
 const fechas=t=>t.replace(/\b([0-3]\d)\/([01]\d)\b/g,(m,d,mo)=>{const i=+mo-1; return i>=0&&i<12?`${MON[i]} ${+d}`:m;});
