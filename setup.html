@@ -302,19 +302,6 @@ src="https://www.facebook.com/tr?id=953367820005998&ev=PageView&noscript=1"
     </div>
   </section>
 
-  <section class="video" data-b="7">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow" data-e="56">Antes de seguir</span>
-        <h2 data-e="57">Agus te cuenta qué es el Setup Inicial.</h2>
-        <p data-e="58">Cómo trabajamos, qué vas a tener al final del proceso y para qué proyectos es.</p>
-      </div>
-      <div class="video-card" id="videoCard" role="button" tabindex="0" aria-label="Reproducir video">
-        <img src="https://i.ytimg.com/vi/XLwhgYAG5Ag/hqdefault.jpg" alt="Video: qué es el Setup Inicial" loading="lazy" data-e="59">
-        <div class="vc-over"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
-      </div>
-    </div>
-  </section>
 
   <section class="planes" id="planes" data-b="8">
     <div class="wrap">
@@ -370,7 +357,7 @@ src="https://www.facebook.com/tr?id=953367820005998&ev=PageView&noscript=1"
 
   <script>
     (function(){
-      var card=document.getElementById('videoCard');
+      var card=document.getElementById('videoCard');if(!card)return;
       function play(e){ if(e) e.preventDefault(); if(card.querySelector('iframe')) return;
         card.innerHTML='<iframe src="https://www.youtube.com/embed/XLwhgYAG5Ag?autoplay=1" title="Setup Inicial — Semilla Redes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'; }
       card.addEventListener('click',play);
