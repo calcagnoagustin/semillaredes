@@ -164,6 +164,21 @@ window.V5F=function(A){
       <p class="gn5" style="margin:10px 4px 0">${cap(PERL[S.per])} · según Meta.</p>`; }
 
   // ---------- inicio ----------
+  /* PORTADA (16/12, Agus): va cambiando sola. Sirve para saludar, informar y vender. Arriba siempre «SemillaIA — Tu app de artista».
+     Para sumar o cambiar una placa: agregar un objeto a la lista L (l1 = línea de arriba, hl = lo destacado, sub = bajada, cta = [texto, destino], art = ícono). */
+  function portadas(){ const M=A.metricas(), U=M.U, v=V(), L=[], h=new Date().getHours(), sal=h<6?'Hola':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches', hoy=A.hoyISO();
+    const nuevos=U.ig_followers_nuevos!=null?Number(U.ig_followers_nuevos):null;
+    L.push({l1:`${sal},<br>tu proyecto está`,hl:nuevos==null||nuevos>0?'creciendo':'en marcha',art:'estatua'});
+    if(nuevos>0) L.push({l1:'Esta semana sumaste',hl:`+${nf(nuevos)} seguidores`,sub:'Mirá de dónde vienen y cómo viene cada red.',cta:['Ver métricas','ia'],art:'seguidores-instagram'});
+    const AC=activas(); if(v&&AC.length&&new Set(AC.map(c=>c.res)).size===1){ const T=totales(AC,'u7'); if(T.res>0) L.push({l1:'Tu publicidad trajo',hl:`${nf(T.res)} ${esc(AC[0].res)}`,sub:`A ${pl(T.costo)} cada uno en los últimos 7 días.`,cta:['Ver campañas','campanas'],art:'campanas'}); }
+    const px=(A.FECHAS||[]).map(x=>({f:String(x.fecha||x.f||'').slice(0,10),t:x.titulo||x.t||''})).filter(x=>x.f>=hoy).sort((a,b)=>a.f<b.f?-1:1)[0];
+    if(px) L.push({l1:'Lo que viene',hl:fLarga(px.f),sub:esc(px.t),cta:['Ver agenda','proyecto'],art:'shows-y-entradas'});
+    L.push({l1:'¿Querés ir más lejos?',hl:'Reunión con Agus',sub:'Revisamos tu proyecto juntos y definimos los próximos pasos.',cta:['Agendar','https://semillaredes.com/auditoria-agus/'],art:'reunion-con-agus'});
+    return L; }
+  function portada(){ const L=portadas(); if(S.hi==null||S.hi>=L.length) S.hi=0;
+    return `<div class="h5 gr po5" id="v5port"><div class="kk5"><b>SemillaIA</b> — Tu app de artista</div><div class="ss5">${L.map((x,i)=>`<div class="sl5 ${i===S.hi?'on':''}">${x.art==='estatua'?`<div class="ar5 est">${ESTR()}<i class="mo5"></i><img src="/assets/arte-estatua.webp" alt=""></div>`:`<div class="ar5 ic">${ESTR()}<i class="mo5"></i>${ic22(x.art,'ai5')}</div>`}
+      <div class="tx5"><div class="t5"><span>${x.l1}</span><em>${x.hl}</em></div>${x.sub?`<p>${x.sub}</p>`:''}${x.cta?(/^https?:/.test(x.cta[1])?`<a class="bp5" href="${x.cta[1]}" target="_blank" rel="noopener">${x.cta[0]} ${I('flecha')}</a>`:`<button class="bp5" data-ir="${x.cta[1]}">${x.cta[0]} ${I('flecha')}</button>`):''}</div></div>`).join('')}</div>
+      ${L.length>1?`<div class="dp5">${L.map((x,i)=>`<button data-v5p="${i}" class="${i===S.hi?'on':''}" aria-label="Placa ${i+1}"></button>`).join('')}</div>`:''}</div>`; }
   function cardCampInicio(){ const v=V(); if(!v) return ''; const AC=activas(), L=AC.length?AC:v.campanas, T=totales(L,'u7'), c0=L[0], mixto=new Set(L.map(c=>c.res)).size>1;
     return `<div class="k5 ci5"><div class="ci5a">${ic22('campanas','im5c')}<div><b class="ti5"><span class="dot5"></span>${AC.length?plural(AC.length,'campaña activa','campañas activas'):'Campañas en pausa'}</b><small>Publicidad en ${esc(L[0].red.replace('Solo ',''))} · últimos 7 días</small></div></div>
       ${tiles(mixto?[['Inversión',pl(T.gasto)],['Alcance',nf(T.alcance),1]]:[['Inversión',pl(T.gasto)],[cap(c0.res),nf(T.res),1],['Costo por '+c0.res1,pl(T.costo),1]])}
@@ -175,7 +190,7 @@ window.V5F=function(A){
     if(U.sp_listeners!=null) T.push(['Oyentes en Spotify esta semana',nf(U.sp_listeners)]); else if(U.yt_views!=null) T.push(['Vistas en YouTube esta semana',nf(U.yt_views)]);
     const P=R.slice(-12).filter(r=>r.metricas.ig_followers_total!=null).map(r=>[r.hasta,Number(r.metricas.ig_followers_total)]), pc=P.length>1&&P[0][1]?Math.round((P[P.length-1][1]-P[0][1])*1000/P[0][1])/10:null;
     const pendT=(D.tareas||[]).filter(t=>t.estado!=='hecha'), pend=pendT.slice(0,3);   // las mismas 3 y en el mismo orden que en Tu proyecto
-    return hero(`${sal},<br>tu proyecto está`,crece?'creciendo':'en marcha','','estatua')
+    return portada()
       +`<button class="k5 rd5" id="v5redes"><b>${plural(redes.length,'red<br>conectada','redes<br>conectadas')}</b><span class="rl5">${redes.map(r=>RED[r]).join('')}</span>${V()?`<span class="ma5">${RED.meta}<span><b>Meta Ads</b><small>Conectada</small></span></span>`:''}${I('chev','ch5')}</button>`
       +(T.length?`<div class="k5 nm5k">${tiles(T.slice(0,4)).replace(/tl5 n\d/,"tl5 g22")}${P.length>1?`<div class="sp5"><p class="gt5">Tus seguidores en Instagram${pc!=null?`<span class="chp5">${I(pc>=0?'sube':'baja')}${pc>0?'+':''}${nf(pc,1)}%</span>`:''}</p>${curva(P,P.map(z=>z[1]),'#7E8034',x=>nf(x),1,1)}<p class="gn5">Últimas ${P.length} semanas${M.desde?` · «esta semana» va del ${fdm(M.desde)} al ${fdm(M.hasta)}`:''}</p></div>`:''}</div>`:'')
       +cardCampInicio()+cardHitos()
@@ -197,6 +212,9 @@ window.V5F=function(A){
       if(t==='formacion') return hero('Tu','formación','Clases, drops y materiales para tu proyecto.','formacion')+`<div class="or5">${A.scFormacion()}</div>`;
     }catch(e){ console.error('V5',e); } return null; },
     eventos:r=>{ r.classList.add('v5');
+      clearInterval(S.tm); { const po=r.querySelector('#v5port'), SL=po?[...po.querySelectorAll('.sl5')]:[], DT=po?[...po.querySelectorAll('[data-v5p]')]:[];
+        if(SL.length>1){ const ir=i=>{ S.hi=(i+SL.length)%SL.length; SL.forEach((e,k)=>e.classList.toggle('on',k===S.hi)); DT.forEach((e,k)=>e.classList.toggle('on',k===S.hi)); }, rel=()=>{ clearInterval(S.tm); S.tm=setInterval(()=>{ if(!document.hidden&&document.body.contains(po)) ir(S.hi+1); },6500); };
+          DT.forEach(b=>b.onclick=()=>{ ir(Number(b.dataset.v5p)); rel(); }); let x0=null; po.ontouchstart=e=>{ x0=e.touches[0].clientX; }; po.ontouchend=e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45){ ir(S.hi+(dx<0?1:-1)); rel(); } }; rel(); } }
       const or=r.querySelector('.or5');
       if(or&&or.classList.contains('pr')){ seccion(or,/Avance de tus metas/i).concat(seccion(or,/Metas cumplidas/i)).forEach(e=>e.remove());   // los objetivos ya van arriba, unificados
         const W=seccion(or,/P[aá]ginas de tu web|Tu p[aá]gina web/i), dst=r.querySelector('#v5webs');   // Tus webs: bien arriba
@@ -219,6 +237,13 @@ window.V5F=function(A){
   #v4.v5 .tile.rt5{background:none!important;border:0!important;padding:0} #v4.v5 .tile.rt5 svg{width:34px;height:34px;stroke:none;fill:initial}
   #v4.v5 .h5.cr5{position:relative;padding-left:40px} #v4.v5 .rl5i{position:absolute;left:0;top:2px;width:30px;height:30px} #v4.v5 .rl5i svg{width:30px;height:30px;display:block}
   #v4.v5 .kt5{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  #v4.v5 .po5{display:block;min-height:0;padding:14px 16px 12px}
+  #v4.v5 .kk5{position:relative;z-index:3;font:600 12px/16px "DM Sans",system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--o5d);margin:0 0 6px} #v4.v5 .kk5 b{font-weight:800;color:var(--n5)}
+  #v4.v5 .ss5{display:grid} #v4.v5 .sl5{grid-area:1/1;position:relative;min-height:176px;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s} #v4.v5 .sl5.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+  #v4.v5 .sl5 .ar5{right:-30px} #v4.v5 .sl5 .ar5.est{right:-38px} #v4.v5 .sl5 .ar5.ic{width:170px;height:160px} #v4.v5 .sl5 .ar5.ic .ai5{width:150px;height:150px;right:10px;top:2px} #v4.v5 .sl5 .ar5.ic .es5{width:128px;height:128px} #v4.v5 .sl5 .ar5.ic .mo5{width:118px;height:88px}
+  #v4.v5 .sl5 .t5 em{font-size:40px} #v4.v5 .sl5 p{margin:10px 0 0;font-size:14.5px;line-height:19px}
+  #v4.v5 .bp5{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:0;border-radius:10px;background:var(--n5);color:#F7F1E6;padding:9px 14px;font:800 16px/18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.6px;text-decoration:none} #v4.v5 .bp5 svg{width:16px;height:16px}
+  #v4.v5 .dp5{position:relative;z-index:3;display:flex;gap:6px;margin-top:8px} #v4.v5 .dp5 button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#D8D0BD;transition:width .25s} #v4.v5 .dp5 button.on{width:22px;border-radius:4px;background:var(--o5)}
   #v4.v5 #v5webs:empty{display:none} #v4.v5 #v5webs{margin:0 0 4px}
   #v4.v5 .ob5{padding:4px 14px 14px} #v4.v5 .fb5{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--l5);background:none;text-align:left;font:inherit;color:inherit;padding:12px 0} #v4.v5 .fb5>span{flex:1;min-width:0} #v4.v5 .fb5 b{display:block;font:800 20px/22px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--n5)} #v4.v5 .fb5 small{display:block;font-size:13.5px;line-height:18px;color:var(--g5)} #v4.v5 .fb5 strong{font:800 24px/26px "Barlow Condensed",sans-serif;color:var(--o5d);flex:none}
   #v4.v5 .ul5{display:flex;align-items:center;gap:10px} #v4.v5 .ul5>span{flex:1;min-width:0} #v4.v5 .ul5 small{display:block;font:700 11px/15px "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--o5d)} #v4.v5 .ul5 b{display:block;font:800 20px/22px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--n5)} #v4.v5 .ul5 span span{display:block;font-size:13.5px;line-height:18px;color:var(--g5)} #v4.v5 .ul5 em{font-style:normal;display:inline-flex;align-items:center;gap:2px;font:700 13px/18px "DM Sans",sans-serif;color:var(--o5d);white-space:nowrap} #v4.v5 .ul5 em svg{width:16px;height:16px}
