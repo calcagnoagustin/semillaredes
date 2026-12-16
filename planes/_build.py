@@ -34,12 +34,13 @@ PLANES = [
               ("si", "Atención constante del equipo de Semilla"),
               ("si", "<b>Páginas 100% personalizadas</b> y landings ilimitadas en tu dominio")]),
   dict(codigo="setup_inicial", nombre="Setup", precio="350.000", usd="230", mp="66d66ef24caf441a84ae403cd8b77fec",
-       para="Construimos tu infraestructura digital.", color="rose", reuniones=4,
-       items=[("si", "<b>Armamos toda tu infraestructura</b>: píxel de Meta, pasarela de pagos, gestión de clientes y agenda"),
+       para="En 90 días te dejamos toda tu infraestructura armada.", color="rose", reuniones=4, tag="90 días · 4 reuniones",
+       items=[("si", "<b>Pasarela de pagos, landing pages y embudos</b> armados"),
+              ("si", "<b>Píxel, públicos y publicidad</b> en marcha"),
+              ("si", "Gestión de clientes, agenda y contenido para tus redes"),
               ("si", "<b>4 reuniones 1:1 por mes</b> con Agus por Zoom"),
-              ("si", "<b>Contenido para tus redes</b>, hecho por el equipo"),
-              ("si", "<b>1 cambio en tu pauta por semana</b> y campañas nuevas"),
-              ("si", "<b>Páginas 100% personalizadas</b> y landings ilimitadas en tu dominio")]),
+              ("si", "<b>Páginas 100% personalizadas</b> y landings ilimitadas en tu dominio"),
+              ("si", "Son 3 meses. <b>Pagando todo junto, $900.000</b>")])
 ]
 
 LOGO = '<svg viewBox="0 0 44 44" fill="none"><g stroke="#D8434F" stroke-width="1.6"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7B8A32"/><g fill="#D8434F"><circle cx="4" cy="22" r="2.6"/><circle cx="40" cy="22" r="2.6"/><circle cx="22" cy="4" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="8" cy="8" r="2.6"/><circle cx="36" cy="36" r="2.6"/><circle cx="36" cy="8" r="2.6"/><circle cx="8" cy="36" r="2.6"/></g></svg>'
