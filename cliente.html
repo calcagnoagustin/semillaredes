@@ -2934,6 +2934,7 @@ const REGLAS=[
  [/^Creado el (\d\d\/\d\d) · menos de 1\.000 personas por ahora$/, (m,a)=>`Created on ${a} · under 1,000 people so far`],
  [/^Creado el (\d\d\/\d\d) · (.+) personas$/, (m,a,b)=>`Created on ${a} · ${b} people`],
  [/^Último evento: (\d\d\/\d\d)$/, (m,a)=>`Last event: ${a}`],
+ [/^el (\d+)% de las personas llega al$/, (m,a)=>`${a}% of people reach`],
 ];
 const norm=t=>t.replace(/\s+/g,' ').trim();
 const fechas=t=>t.replace(/\b([0-3]\d)\/([01]\d)\b/g,(m,d,mo)=>{const i=+mo-1; return i>=0&&i<12?`${MON[i]} ${+d}`:m;});
