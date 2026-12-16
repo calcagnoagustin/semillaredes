@@ -237,11 +237,11 @@ window.V5F=function(A){
   #v4.v5 .tile.rt5{background:none!important;border:0!important;padding:0} #v4.v5 .tile.rt5 svg{width:34px;height:34px;stroke:none;fill:initial}
   #v4.v5 .h5.cr5{position:relative;padding-left:40px} #v4.v5 .rl5i{position:absolute;left:0;top:2px;width:30px;height:30px} #v4.v5 .rl5i svg{width:30px;height:30px;display:block}
   #v4.v5 .kt5{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-  #v4.v5 .po5{display:block;min-height:0;padding:14px 16px 12px}
+  #v4.v5 .h5.gr.po5{display:block;min-height:0;padding:14px 16px 12px}
   #v4.v5 .kk5{position:relative;z-index:3;font:600 12px/16px "DM Sans",system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--o5d);margin:0 0 6px} #v4.v5 .kk5 b{font-weight:800;color:var(--n5)}
   #v4.v5 .ss5{display:grid} #v4.v5 .sl5{grid-area:1/1;position:relative;min-height:176px;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s} #v4.v5 .sl5.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
   #v4.v5 .sl5 .ar5{right:-30px} #v4.v5 .sl5 .ar5.est{right:-38px} #v4.v5 .sl5 .ar5.ic{width:170px;height:160px} #v4.v5 .sl5 .ar5.ic .ai5{width:150px;height:150px;right:10px;top:2px} #v4.v5 .sl5 .ar5.ic .es5{width:128px;height:128px} #v4.v5 .sl5 .ar5.ic .mo5{width:118px;height:88px}
-  #v4.v5 .sl5 .t5 em{font-size:40px} #v4.v5 .sl5 p{margin:10px 0 0;font-size:14.5px;line-height:19px}
+  #v4.v5 .h5.gr.po5 .sl5 .t5 em{font-size:38px} #v4.v5 .h5.gr.po5 .tx5{max-width:60%} #v4.v5 .sl5 p{margin:10px 0 0;font-size:14.5px;line-height:19px}
   #v4.v5 .bp5{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:0;border-radius:10px;background:var(--n5);color:#F7F1E6;padding:9px 14px;font:800 16px/18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.6px;text-decoration:none} #v4.v5 .bp5 svg{width:16px;height:16px}
   #v4.v5 .dp5{position:relative;z-index:3;display:flex;gap:6px;margin-top:8px} #v4.v5 .dp5 button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#D8D0BD;transition:width .25s} #v4.v5 .dp5 button.on{width:22px;border-radius:4px;background:var(--o5)}
   #v4.v5 #v5webs:empty{display:none} #v4.v5 #v5webs{margin:0 0 4px}
