@@ -996,7 +996,7 @@ function cargarCalorA(){ const el=document.getElementById('calorA'); if(!el||el.
   fetch(API_WEB+'/calor-info?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():null).then(j=>{ const K=((j&&j.mapas)||[])[0]; if(!K) return;
     const B=K.bajan||[], b5=(B.find(x=>x[0]===5)||[])[1], b50=(B.find(x=>x[0]===50)||[])[1];
     const barras=B.map(([d,p])=>`<div class="cA-f"><span class="cA-l"><span>${d===100?'Hasta el final':'Al '+d+'% de la página'}</span></span><span class="cA-b"><i style="width:${Math.max(3,p)}%"></i></span><b class="cA-n">${Math.round(p)}%</b></div>`).join('');
-    el.innerHTML=`<style>
+    if(!document.getElementById('cAcss')){const st=document.createElement('style');st.id='cAcss';st.textContent=`
       #calorA .cA{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;background:#fff;border:1px solid #E6E8EE;border-radius:18px;padding:22px}
       #calorA .cA-tel{width:100%;max-width:300px;margin:0 auto;border:8px solid #1A2456;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(26,36,86,.12)}
       #calorA .cA-tel img{display:block;width:100%}
@@ -1010,7 +1010,8 @@ function cargarCalorA(){ const el=document.getElementById('calorA'); if(!el||el.
       #calorA .cA-n{text-align:right;font-size:14px;color:#1A2456}
       #calorA .cA-nota{font-size:12px;color:#6B7280;line-height:1.4;margin-top:14px}
       @media (max-width:720px){ #calorA .cA{grid-template-columns:1fr;padding:16px;gap:20px} #calorA .cA-tel{max-width:260px} }
-    </style>
+    `;document.head.appendChild(st);}
+    el.innerHTML=`
     <h2>Mapa de calor de audova.org</h2><p class="sub"><span>Cómo usa la página la gente que entra desde el celular, últimos 30 días.</span></p>
     <div class="cA">
       <div><div class="cA-tel"><img src="${K.img}" alt="Mapa de calor"></div>
