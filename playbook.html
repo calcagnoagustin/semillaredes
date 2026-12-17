@@ -57,7 +57,7 @@ h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:
 <body>
 <div class="wrap">
   <h1>Playbook</h1>
-  <p class="lede">Lo que el sistema aprende de todos los proyectos. Se actualiza solo cada lunes y ya queda aplicado; acá podés deshacer, corregir o preguntar.</p>
+  <p class="lede">Lo que el sistema aprende de todos los proyectos. Se actualiza solo cada lunes y ya queda aplicado; acá podés deshacer, corregir o preguntar. También junta lo que se habla en los encuentros con clientes.</p>
 
   <div id="gate">
     <input type="password" id="tok" placeholder="Token de admin">
@@ -156,6 +156,27 @@ function pintar(){
     }).join('');
   } else {
     h+=`<div class="vacio">No hay nada nuevo para revisar.</div>`;
+  }
+
+  // 17/12/2026 (pedido Agus): lo que sale de los encuentros con clientes (transcripciones). Interno: SemillaIA no lo lee.
+  const enc=items.filter(x=>x.tipo==='encuentros'&&x.estado==='interno');
+  if(enc.length){
+    const grupo=(clase,tit,sub)=>{
+      const L=enc.filter(x=>(x.evidencia||{}).clase===clase).sort((p,q)=>((q.evidencia||{}).encuentros||0)-((p.evidencia||{}).encuentros||0));
+      if(!L.length) return '';
+      return `<div class="sec">${tit} · ${L.length}</div><div class="txt" style="margin:-4px 0 12px;opacity:.7">${sub}</div>`+L.map(x=>{
+        const ev=x.evidencia||{};
+        return `<div class="card">
+          <div class="top"><span class="pil ${x.pilar||'negocio'}">${x.pilar||''}</span><span class="conf">${ev.encuentros?ev.encuentros+' encuentros':''}</span></div>
+          <h2>${x.titulo}</h2>
+          <div class="txt" style="margin-top:6px">${limpio(x.contenido)}</div>
+          ${(ev.casos&&ev.casos.length)?`<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--navy)">Quién lo dijo · ${ev.casos.length}</summary><ul class="txt" style="margin:8px 0 0;padding-left:18px">${ev.casos.map(c=>`<li>${c}</li>`).join('')}</ul></details>`:''}
+          <div class="acc"><button class="no" data-no="${x.id}">No me sirve</button></div>
+        </div>`; }).join('');
+    };
+    h+=grupo('demanda','De los encuentros: lo que piden','Lo que más se repite en las reuniones con clientes y grupos. Solo lo ves vos.');
+    h+=grupo('producto','De los encuentros: qué podemos vender','Productos, servicios o funciones de la app que salen de esos pedidos.');
+    h+=grupo('drop','De los encuentros: drops posibles','Ideas de drop que nacen de lo que se habló.');
   }
 
   if(aprobados.length){
