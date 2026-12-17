@@ -51,6 +51,9 @@ ul.l li:before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9p
 .prop .precio{font:700 22px Inter,sans-serif;color:#F3A4B3;margin:0 0 14px}
 .prop p{font-size:16px;opacity:.95}
 .prop ul.l li:before{background:#F3A4B3}.prop ul.l{font-size:16px;margin-bottom:6px}
+.prop .pd{font-size:14.5px;font-weight:600;opacity:.9;margin:-8px 0 14px}.prop h4{font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F3A4B3;margin:16px 0 10px}
+.eta{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:15px 18px;margin:0 0 10px}.eta em{display:block;font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rosa)}.eta b{display:block;font:600 21px/1.2 Lora,serif;margin:2px 0 8px}.eta ul.l{font-size:15.5px}
+.sub{font:600 21px/1.25 Lora,serif;margin:22px 0 12px}.noinc{font-size:14.5px;opacity:.85;margin:4px 0 16px}
 .alt{font-size:15px;border-left:3px solid var(--oliva);padding:2px 0 2px 12px;margin:0 0 14px}
 .btn{display:block;text-align:center;text-decoration:none;font:700 17px Inter,sans-serif;border-radius:14px;padding:15px 16px;margin:12px 0 0;border:0;width:100%;cursor:pointer}
 .btn.rosa{background:var(--rosa);color:#fff}.btn.azul{background:var(--azul);color:var(--crema)}.btn.linea{background:transparent;color:var(--azul);border:2px solid var(--azul)}
@@ -109,18 +112,24 @@ function pintar(d){
  if((c.objetivos||[]).length){h+=sec(c.objetivos.length>1?'Tus objetivos':'Tu objetivo');c.objetivos.forEach(function(o,i){h+='<div class="obj"><i>'+(i+1)+'</i><div><b>'+esc(o.titulo)+'</b><span>'+esc(o.detalle)+'</span>'+(o.plazo?'<em>'+esc(o.plazo)+'</em>':'')+'</div></div>'});h+='</section>'}
  if(c.frase)h+='<section style="padding-top:22px"><div class="cita">“'+esc(c.frase)+'”<small>Agus, en tu auditoría</small></div></section>';
  var p=c.propuesta;
- if(p){h+=sec('La propuesta')+'<div class="prop"><div class="et">Lo que te propuso Agus</div><div class="plan">'+esc(p.plan)+'</div><div class="precio">'+esc(p.precio)+'</div><p>'+esc(p.por_que)+'</p>';
-  if((p.incluye||[]).length)h+='<ul class="l">'+p.incluye.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
-  h+='<a class="btn rosa" target="_blank" rel="noopener" href="'+wa('Hola Agus, vi mi Mapa y quiero arrancar con '+p.plan)+'">Quiero arrancar</a></div>';
-  if(p.alternativa)h+='<div class="alt"><b>Otra opción: '+esc(p.alternativa.plan)+'</b> ('+esc(p.alternativa.precio)+'). '+esc(p.alternativa.cuando)+'</div>';
+ if(p){var pz=p.presupuesto,li=function(a){return '<ul class="l">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},cta='<a class="btn rosa" target="_blank" rel="noopener" href="'+wa('Hola Agus, vi mi Mapa y quiero arrancar con '+p.plan)+'">Quiero arrancar</a>';
+  h+=sec(pz?'Tu presupuesto':'La propuesta')+'<div class="prop"><div class="et">Lo que te propuso Agus</div><div class="plan">'+esc(p.plan)+'</div><div class="precio">'+esc(p.precio)+'</div>'+(pz&&pz.precio_detalle?'<div class="pd">'+esc(pz.precio_detalle)+'</div>':'')+'<p>'+esc(p.por_que)+'</p>';
+  if((p.incluye||[]).length)h+=(pz?'<h4>Lo que te queda armado</h4>':'')+li(p.incluye);
+  h+=cta+'</div>';
+  if(pz){
+   if((pz.trabajo||[]).length)h+='<div class="sub">Cómo trabajamos</div><div class="caja">'+li(pz.trabajo)+'</div>';
+   if((pz.etapas||[]).length){h+='<div class="sub">Las etapas</div>';pz.etapas.forEach(function(e){h+='<div class="eta"><em>'+esc(e.dias)+'</em><b>'+esc(e.titulo)+'</b>'+li(e.items||[])+'</div>'})}
+   if((pz.no_incluye||[]).length)h+='<p class="noinc"><b>No incluye:</b> '+pz.no_incluye.map(esc).join(' ')+'</p>';
+  }
+  if(p.alternativa)h+='<div class="alt"><b>'+(pz?'Después de los 90 días: ':'Otra opción: ')+esc(p.alternativa.plan)+'</b> ('+esc(p.alternativa.precio)+'). '+esc(p.alternativa.cuando)+'</div>';
   h+='</section>'}
- if((c.pasos||[]).length){h+=sec('Tus próximos pasos')+'<div class="prog" id="prog"></div>';c.pasos.forEach(function(o,i){h+='<button type="button" class="paso" data-i="'+i+'"><span class="ch"></span><div><b>'+esc(o.titulo)+'</b><span>'+esc(o.detalle)+'</span><em class="q '+(o.quien==='semilla'?'sem">Lo hace Semilla':'vos">Lo hacés vos')+'</em></div></button>'});h+='</section>'}
+ if((c.pasos||[]).length){h+=sec(p&&p.presupuesto?'Para empezar':'Tus próximos pasos')+'<div class="prog" id="prog"></div>';c.pasos.forEach(function(o,i){h+='<button type="button" class="paso" data-i="'+i+'"><span class="ch"></span><div><b>'+esc(o.titulo)+'</b><span>'+esc(o.detalle)+'</span><em class="q '+(o.quien==='semilla'?'sem">Lo hace Semilla':'vos">Lo hacés vos')+'</em></div></button>'});h+='</section>'}
  h+=sec('Entrá a tu app')+'<div class="app"><div class="ic"><img src="/assets/icono-semillaia-192.png" alt=""><div><b>SemillaIA</b><span>Tu app de artista · gratis</span></div></div><p style="font-size:16px">Ahí seguís tu proyecto: tu panel con el reporte mensual, los drops y la comunidad.</p>'
   +'<div class="st"><i>1</i><div>Abrí <b>semillaia.com/app</b> desde tu celular.</div></div>'
   +'<div class="st"><i>2</i><div>Entrá con Google o con tu mail.'+(d.email?'<small>Usá el mismo de la auditoría: '+esc(d.email)+'</small>':'')+'</div></div>'
   +'<div class="st"><i>3</i><div>Creá tu proyecto y conectá tu Instagram.</div></div>'
   +'<a class="btn azul" target="_blank" rel="noopener" href="https://semillaia.com/app">Abrir SemillaIA</a><a class="btn linea" target="_blank" rel="noopener" href="https://semillaia.com/descargar">Guardarla en mi celular</a></div></section>';
- h+=sec('Cómo seguimos')+'<p>Este Mapa queda guardado en este link: podés volver cuando quieras y ir tildando tus pasos.</p><p>Si te trabás con algo o querés avanzar con la propuesta, escribime.</p>'
+ h+=sec('Cómo seguimos')+'<p>Este Mapa queda guardado en este link: podés volver cuando quieras y ir tildando tus pasos.</p><p>'+(p?'Para arrancar, o si te quedó alguna duda de la propuesta, escribime y lo cerramos.':'Si te trabás con algo, escribime.')+'</p>'
   +'<a class="btn rosa" target="_blank" rel="noopener" href="'+wa('Hola Agus, estuve viendo mi Mapa')+'">Escribirle a Agus</a><a class="btn linea" href="/auditoria-agus/">Reservar una auditoría de seguimiento</a></section>';
  h+='<footer><img src="/assets/semilla-logo-horizontal.png" alt="Semilla Redes">Este Mapa es solo tuyo: lo ve quien tenga este link.<br>Se armó a partir de la grabación de tu auditoría.</footer>';
  var m=document.getElementById('mapa');m.innerHTML=h;document.getElementById('carga').classList.add('oculto');m.classList.remove('oculto');
