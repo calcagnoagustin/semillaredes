@@ -176,8 +176,11 @@ window.V5F=function(A){
   function portadas(){ const M=A.metricas(), U=M.U, v=V(), L=[], h=new Date().getHours(), sal=h<6?'Hola':h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches', hoy=A.hoyISO();
     const nuevos=U.ig_followers_nuevos!=null?Number(U.ig_followers_nuevos):null;
     L.push({l1:`${sal},<br>tu proyecto está`,hl:nuevos==null||nuevos>0?'creciendo':'en marcha',art:'estatua'});
-    if(nuevos>0) L.push({l1:'Esta semana sumaste',hl:`+${nf(nuevos)} seguidores`,sub:'Mirá de dónde vienen y cómo viene cada red.',cta:['Ver métricas','ia'],art:'seguidores-instagram'});
-    const AC=activas(); if(v&&AC.length&&new Set(AC.map(c=>c.res)).size===1){ const T=totales(AC,'u7'); if(T.res>0) L.push({l1:'Tu publicidad trajo',hl:`${nf(T.res)} ${esc(AC[0].res)}`,sub:`A ${pl(T.costo)} cada uno en los últimos 7 días.`,cta:['Ver campañas','campanas'],art:'campanas'}); }
+    // 17/12 (Agus): un solo número de seguidores de la semana, el del reporte; si vino con costo por seguidor, es el de la publicidad y va en una sola placa
+    const cf=U.ig_costo_follower!=null?Number(U.ig_costo_follower):null, unaSola=nuevos>0&&cf>0;
+    if(nuevos>0) L.push(unaSola?{l1:'Esta semana sumaste',hl:`+${nf(nuevos)} seguidores`,sub:`Llegaron por tu publicidad, a ${pl(cf)} cada uno${M.desde?` (del ${fdm(M.desde)} al ${fdm(M.hasta)})`:''}.`,cta:['Ver campañas','campanas'],art:'campanas'}
+      :{l1:'Esta semana sumaste',hl:`+${nf(nuevos)} seguidores`,sub:'Mirá de dónde vienen y cómo viene cada red.',cta:['Ver métricas','ia'],art:'seguidores-instagram'});
+    const AC=activas(); if(!unaSola&&v&&AC.length&&new Set(AC.map(c=>c.res)).size===1){ const T=totales(AC,'u7'); if(T.res>0) L.push({l1:'Tu publicidad trajo',hl:`${nf(T.res)} ${esc(AC[0].res)}`,sub:`A ${pl(T.costo)} cada uno en los últimos 7 días.`,cta:['Ver campañas','campanas'],art:'campanas'}); }
     const px=(A.FECHAS||[]).map(x=>({f:String(x.fecha||x.f||'').slice(0,10),t:x.titulo||x.t||''})).filter(x=>x.f>=hoy).sort((a,b)=>a.f<b.f?-1:1)[0];
     if(px) L.push({l1:'Lo que viene',hl:fLarga(px.f),sub:esc(px.t),cta:['Ver agenda','proyecto'],art:'shows-y-entradas'});
     L.push({l1:'¿Querés ir más lejos?',hl:'Reunión con Agus',sub:'Revisamos tu proyecto juntos y definimos los próximos pasos.',cta:['Agendar','https://semillaredes.com/auditoria-agus/'],art:'reunion-con-agus'});
@@ -240,7 +243,7 @@ window.V5F=function(A){
     css:`
   #v4.v5{--n5:#1C3557;--o5:#7E8034;--o5d:#5F6124;--o5l:#DADCA6;--c5:#E9806E;--c5d:#C95B48;--k5:#FBF8F2;--l5:#E4DCCB;--g5:#5E5A52;--cr5:#F7F1E6}
   #v4.v5 .hd{background:var(--cr5)} #v4.v5 .hd .lg5{height:38px;width:auto;display:block}
-  #v4.v5 .hd .marca{gap:8px} #v4.v5 .hd .sm-logo{font-size:14px} #v4.v5 .hd .sm-logo small{color:inherit;text-transform:none} .sm-logo.ia small.baj5{font-size:.66em;font-weight:700;letter-spacing:.01em;margin-top:.32em;color:#7A8A42} #v4.v5 .bv5{font:700 11px/14px "DM Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--o5d);background:var(--o5l);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  #v4.v5 .hd .marca{gap:8px} #v4.v5 .hd .sm-logo{font-size:14px} #v4.v5 .hd .sm-logo small{color:inherit;text-transform:none} .sm-logo{font-size:15px} .sm-logo.ia small.baj5{font-size:.8em;font-weight:700;letter-spacing:0;margin-top:.3em;color:#1A2456} #v4.v5 .bv5{font:700 11px/14px "DM Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--o5d);background:var(--o5l);border-radius:999px;padding:3px 8px;white-space:nowrap}
   #v4.v5 .tl5.g22{grid-template-columns:1fr 1fr;gap:12px 0} #v4.v5 .tl5.g22>div{border-left:1px solid var(--l5);padding:2px 10px} #v4.v5 .tl5.g22>div:nth-child(odd){border-left:0;padding-left:0} #v4.v5 .tl5.g22 small{font-size:11px;letter-spacing:.3px} #v4.v5 .tl5.g22 b{font-size:30px;line-height:32px}
   #v4.v5 .tile.rt5{background:none!important;border:0!important;padding:0} #v4.v5 .tile.rt5 svg{width:34px;height:34px;stroke:none;fill:initial}
   #v4.v5 .h5.cr5{position:relative;padding-left:40px} #v4.v5 .rl5i{position:absolute;left:0;top:2px;width:30px;height:30px} #v4.v5 .rl5i svg{width:30px;height:30px;display:block}
