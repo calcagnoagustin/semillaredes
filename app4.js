@@ -1609,7 +1609,7 @@
   }
 
   // 17/11: estado de la cuenta publicitaria en Inicio (clave para Agus): activa, campañas, inversión diaria, saldo y cuándo se cobra
-  function bloqueCuenta(){ if(!CTA||!CTA.hay) return '';
+  function bloqueCuenta(){ if(!CTA||!CTA.hay) return ''; const P5c=P5.includes(slug)||slug==='sin-fronteras-duo-2';
     const DS=['dom','lun','mar','mié','jue','vie','sáb'], fch=f=>{ const x=new Date(String(f).slice(0,10)+'T12:00:00'); return DS[x.getDay()]+' '+x.getDate()+' '+MES[x.getMonth()]; };
     const una=(c,titulo)=>{ const P=c.pago||{}, us=P.moneda==='USD'||P.moneda==='EUR', pl=v=>v==null?'—':us?(P.moneda==='EUR'?'€ ':'USD ')+nf(v,2):'$ '+nf(v,0), met=String(P.metodo||'').replace(/\s*\*+\s*/,' ••'), px=P.proximo, N=(c.nombres||[]).filter(Boolean);
       const est=c.activa?'Activa':cap(c.estado||'');
@@ -1617,10 +1617,10 @@
         :`Se cobra sola${met?' a la '+esc(met):''} cuando el saldo llega ${P.umbral!=null?'a '+pl(P.umbral):'al límite que fija Meta'}${P.fecha_ciclo?` o el ${fch(P.fecha_ciclo)}, lo que pase primero`:''}.`;
       return `<div class="box cta4"><div class="c1"><span class="tile ${c.activa?'':'r'}">${I('megafono')}</span><span class="tx"><b>${esc(titulo)}</b><small>${nf(c.campanas||0)} ${c.campanas===1?'campaña corriendo':'campañas corriendo'}</small></span><span class="estado ${c.activa?'':'mal'}"><i class="led"></i>${esc(est)}</span></div>
         ${N.length?`<div class="cn">${N.map(z=>`<span>${esc(z)}</span>`).join('')}</div>`:''}
-        ${P5.includes(slug)&&!P.prepago?'':`<div class="dgrid c2">${P.inversion_diaria!=null?`<div class="dt"><b>${pl(P.inversion_diaria)}</b><small>Inversión por día</small></div>`:''}
-          ${px&&!P.prepago?`<div class="dt hi"><b>${fch(px.fecha)}</b><small>Próximo cobro · ${pl(px.monto)}${px.aprox?' aprox.':''}</small></div>`:P.saldo!=null&&!P5.includes(slug)?`<div class="dt"><b>${pl(P.saldo)}</b><small>Saldo a pagar</small></div>`:''}</div>`}
-        ${P5.includes(slug)&&!P.prepago?`<div class="dgrid c2"><div class="dt hi"><b>${pl(P.saldo)}</b><small>Debés hoy</small></div><div class="dt"><b>${P.inversion_diaria!=null?pl(P.inversion_diaria*7):'—'}</b><small>Próxima semana</small></div></div>`:''}
-        ${P.saldo!=null||P.umbral!=null?`<p class="como">${P5.includes(slug)&&P.inversion_diaria!=null?`Invertís ${pl(P.inversion_diaria)} por día. `:''}${P.saldo!=null&&px?`Hoy el saldo es de ${pl(P.saldo)}. `:''}${como}</p>`:''}
+        ${P5c&&!P.prepago?'':`<div class="dgrid c2">${P.inversion_diaria!=null?`<div class="dt"><b>${pl(P.inversion_diaria)}</b><small>Inversión por día</small></div>`:''}
+          ${px&&!P.prepago?`<div class="dt hi"><b>${fch(px.fecha)}</b><small>Próximo cobro · ${pl(px.monto)}${px.aprox?' aprox.':''}</small></div>`:P.saldo!=null&&!P5c?`<div class="dt"><b>${pl(P.saldo)}</b><small>Saldo a pagar</small></div>`:''}</div>`}
+        ${P5c&&!P.prepago?`<div class="dgrid c2"><div class="dt hi"><b>${pl(P.saldo)}</b><small>Debés hoy</small></div><div class="dt"><b>${P.inversion_diaria!=null?pl(P.inversion_diaria*7):'—'}</b><small>Próxima semana</small></div></div>`:''}
+        ${P.saldo!=null||P.umbral!=null?`<p class="como">${P5c&&P.inversion_diaria!=null?`Invertís ${pl(P.inversion_diaria)} por día. `:''}${P.saldo!=null&&px?`Hoy el saldo es de ${pl(P.saldo)}. `:''}${como}</p>`:''}
         ${c.act?`<a class="lk" style="margin:2px 16px 16px" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${encodeURIComponent(c.act)}" target="_blank" rel="noopener">Abrir en Meta ${I('ext')}</a>`:''}</div>`; };
     const L=(CTA.cuentas||[]).length>1?CTA.cuentas:[CTA];
     return `<div class="tt"><h2>${L.length>1?'Tus cuentas publicitarias':'Cuenta publicitaria'}</h2></div>${L.map((c,i)=>una(c,L.length>1?(c.nombre||'Cuenta '+(i+1)):'Anuncios en Meta')).join('<div style="height:12px"></div>')}`; }
@@ -2255,7 +2255,7 @@
 
   window.V3=function(d){
     D=d; V22=['eupatridas','eupatridas-1','sin-fronteras-duo-2'].includes(slug);
-    if(!V5&&window.V5F&&slug==='sin-fronteras-duo-2'){ try{ V5=window.V5F({get D(){return D;},get FECHAS(){return FECHAS;},get NOT(){return NOT;},get WEBS(){return WEBS;},slug,metas,icMeta22,catTarea22,ir,metricas,nf,esc,I,ic22,LS,INI,hoyISO,pintar,conexiones,scProyecto,scMetricas,scFormacion}); }catch(e){ V5=null; } }
+    if(!V5&&window.V5F&&slug==='sin-fronteras-duo-2'){ try{ V5=window.V5F({get D(){return D;},get FECHAS(){return FECHAS;},get NOT(){return NOT;},get WEBS(){return WEBS;},slug,metas,icMeta22,catTarea22,ir,metricas,nf,esc,I,ic22,LS,INI,hoyISO,pintar,conexiones,scProyecto,scMetricas,scFormacion,bloqueCuenta}); }catch(e){ V5=null; } }
     if(!document.getElementById('v4css')){ const st=document.createElement('style'); st.id='v4css'; st.textContent=CSS+CSSRC; if(RECAP_VER()){ const f3=document.createElement('link'); f3.rel='stylesheet'; f3.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap'; document.head.appendChild(f3); } document.head.appendChild(st);
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f);
       if(V22){ const s2=document.createElement('style'); s2.id='v22css'; s2.textContent=CSS22; document.head.appendChild(s2); const f2=document.createElement('link'); f2.rel='stylesheet'; f2.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,800&display=swap'; document.head.appendChild(f2); } }
