@@ -2255,7 +2255,7 @@
 
   window.V3=function(d){
     D=d; V22=['eupatridas','eupatridas-1','sin-fronteras-duo-2'].includes(slug);
-    if(!V5&&window.V5F&&slug==='sin-fronteras-duo-2'){ try{ V5=window.V5F({get D(){return D;},get FECHAS(){return FECHAS;},get NOT(){return NOT;},get WEBS(){return WEBS;},slug,metas,icMeta22,catTarea22,ir,metricas,nf,esc,I,ic22,LS,INI,hoyISO,pintar,conexiones,scProyecto,scMetricas,scFormacion,bloqueCuenta}); }catch(e){ V5=null; } }
+    if(!V5&&window.V5F&&slug==='sin-fronteras-duo-2'){ try{ V5=window.V5F({get D(){return D;},get FECHAS(){return FECHAS;},get NOT(){return NOT;},get WEBS(){return WEBS;},get REU(){return REU22;},slug,metas,icMeta22,catTarea22,ir,metricas,nf,esc,I,ic22,LS,INI,hoyISO,pintar,conexiones,scProyecto,scMetricas,scFormacion,bloqueCuenta}); }catch(e){ V5=null; } }
     if(!document.getElementById('v4css')){ const st=document.createElement('style'); st.id='v4css'; st.textContent=CSS+CSSRC; if(RECAP_VER()){ const f3=document.createElement('link'); f3.rel='stylesheet'; f3.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap'; document.head.appendChild(f3); } document.head.appendChild(st);
       const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@700&display=swap'; document.head.appendChild(f);
       if(V22){ const s2=document.createElement('style'); s2.id='v22css'; s2.textContent=CSS22; document.head.appendChild(s2); const f2=document.createElement('link'); f2.rel='stylesheet'; f2.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,800&display=swap'; document.head.appendChild(f2); } }

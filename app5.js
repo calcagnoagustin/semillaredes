@@ -48,7 +48,12 @@ window.V5F=function(A){
     const e=Math.pow(10,Math.floor(Math.log10(v))); let n=10*e; for(const m of [1,1.2,1.5,2,2.5,3,4,5,6,7.5,8,10]){ if(m*e>v*1.005){ n=Math.round(m*e); break; } }
     if(n>=o) return x; const c=n>=10000&&n%1000===0?(n/1000)+' mil':nf(n);
     return Object.assign({},x,{o:n,pc:Math.min(99,Math.round(v*100/n)),t:c+' '+SUF5[x.met]}); }
-  function metas5(){ return (A.metas(0,1)||[]).map(cerca5); }
+  const paso5=v=>{ const e=Math.pow(10,Math.floor(Math.log10(v))); for(const m of [1,1.2,1.5,2,2.5,3,4,5,6,7.5,8,10]){ if(m*e>v*1.005) return Math.round(m*e); } return 10*e; };
+  const corto5=n=>n>=10000&&n%1000===0?(n/1000)+' mil':nf(n);
+  function metas5(){ const L=(A.metas(0,1)||[]).map(cerca5), AUTO=['ig_followers_total','sp_followers','yt_subs'], N=[];
+    AUTO.forEach(k=>{ const cum=L.filter(x=>x.met===k&&x.ok); if(!cum.length||L.some(x=>x.met===k&&!x.ok)) return; const v=Number(cum[0].v); if(!(v>0)) return; const n=paso5(v);
+      N.push({ok:false,t:corto5(n)+' '+SUF5[k],v,o:n,pc:Math.min(99,Math.round(v*100/n)),met:k,id:''}); });
+    return N.concat(L); }
   function hitos(){ const M=A.metricas(), R=M.R, v=V(), H=[], PX=[], hoy=A.hoyISO(), D=A.D;
     if(R.length) H.push({f:R[0].desde,t:'Arrancamos a trabajar juntos',s:'Primer reporte de tu proyecto',ic:'tu-proyecto'});
     const obj=new Set();
@@ -183,7 +188,11 @@ window.V5F=function(A){
     const AC=activas(); if(!unaSola&&v&&AC.length&&new Set(AC.map(c=>c.res)).size===1){ const T=totales(AC,'u7'); if(T.res>0) L.push({l1:'Tu publicidad trajo',hl:`${nf(T.res)} ${esc(AC[0].res)}`,sub:`A ${pl(T.costo)} cada uno en los últimos 7 días.`,cta:['Ver campañas','campanas'],art:'campanas'}); }
     const px=(A.FECHAS||[]).map(x=>({f:String(x.fecha||x.f||'').slice(0,10),t:x.titulo||x.t||''})).filter(x=>x.f>=hoy).sort((a,b)=>a.f<b.f?-1:1)[0];
     if(px) L.push({l1:'Lo que viene',hl:fLarga(px.f),sub:esc(px.t),cta:['Ver agenda','proyecto'],art:'shows-y-entradas'});
-    L.push({l1:'¿Querés ir más lejos?',hl:'Reunión con Agus',sub:'Revisamos tu proyecto juntos y definimos los próximos pasos.',cta:['Agendar','https://semillaredes.com/auditoria-agus/'],art:'reunion-con-agus'});
+    // 17/12 (Agus): la placa de venta de la reunión solo para quien no tiene una agendada; el resto ve su próxima reunión
+    const reu=A.REU&&A.REU.inicio&&new Date(A.REU.inicio)>new Date()?new Date(A.REU.inicio):null;
+    if(reu){ const TZ='America/Argentina/Buenos_Aires', dia=reu.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:TZ}), hora=reu.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:TZ});
+      L.push({l1:'Próxima reunión',hl:esc(dia),sub:`A las ${hora} hs (hora de Argentina), con Agus.`,art:'reunion-con-agus'}); }
+    else L.push({l1:'¿Querés ir más lejos?',hl:'Reunión con Agus',sub:'Revisamos tu proyecto juntos y definimos los próximos pasos.',cta:['Agendar','https://semillaredes.com/auditoria-agus/'],art:'reunion-con-agus'});
     return L; }
   function portada(){ const L=portadas(); if(S.hi==null||S.hi>=L.length) S.hi=0;
     return `<div class="h5 gr po5" id="v5port"><div class="ss5">${L.map((x,i)=>`<div class="sl5 ${i===S.hi?'on':''}">${x.art==='estatua'?`<div class="ar5 est">${ESTR()}<i class="mo5"></i><img src="/assets/arte-estatua.webp" alt=""></div>`:`<div class="ar5 ic">${ESTR()}<i class="mo5"></i>${ic22(x.art,'ai5')}</div>`}
