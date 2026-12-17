@@ -1623,7 +1623,17 @@
         ${P.saldo!=null||P.umbral!=null?`<p class="como">${P5c&&P.inversion_diaria!=null?`Invertís ${pl(P.inversion_diaria)} por día. `:''}${P.saldo!=null&&px?`Hoy el saldo es de ${pl(P.saldo)}. `:''}${como}</p>`:''}
         ${c.act?`<a class="lk" style="margin:2px 16px 16px" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${encodeURIComponent(c.act)}" target="_blank" rel="noopener">Abrir en Meta ${I('ext')}</a>`:''}</div>`; };
     const L=(CTA.cuentas||[]).length>1?CTA.cuentas:[CTA];
-    return `<div class="tt"><h2>${L.length>1?'Tus cuentas publicitarias':'Cuenta publicitaria'}</h2></div>${L.map((c,i)=>una(c,L.length>1?(c.nombre||'Cuenta '+(i+1)):'Anuncios en Meta')).join('<div style="height:12px"></div>')}`; }
+    // 17/12 (Agus): botón de pausar campañas (solo perfiles habilitados en la VM). Solo pausa; prender, solo lo que se pausó desde acá.
+    const PZ=CTA.pausa, NP=PZ&&PZ.pausadas?PZ.pausadas:[];
+    const pz=!PZ||!PZ.habilitada?'':NP.length?`<div class="box" style="margin-top:12px;padding:16px"><b style="font-size:17px;color:var(--navy,#1A2456)">Tus campañas están en pausa</b><p class="como" style="margin:6px 0 12px;padding:0">Las pausaste desde la app${PZ.desde?' el '+esc(String(PZ.desde).slice(8,10)+'/'+String(PZ.desde).slice(5,7)):''}: ${NP.map(x=>esc(x.nombre)).join(', ')}. No se está invirtiendo.</p><button class="bt n" id="v4prender" style="width:100%;justify-content:center">Volver a prender</button></div>`
+      :(CTA.campanas>0?`<button class="bt" id="v4pausar" style="width:100%;justify-content:center;margin-top:12px">Pausar campañas</button>`:'');
+    return `<div class="tt"><h2>${L.length>1?'Tus cuentas publicitarias':'Cuenta publicitaria'}</h2></div>${L.map((c,i)=>una(c,L.length>1?(c.nombre||'Cuenta '+(i+1)):'Anuncios en Meta')).join('<div style="height:12px"></div>')}${pz}`; }
+  function pausaHoja(accion){ const P=accion==='pausar', N=P?((CTA&&CTA.nombres)||[]):(((CTA&&CTA.pausa)||{}).pausadas||[]).map(x=>x.nombre);
+    hoja(P?'Pausar campañas':'Volver a prender',`<p style="font-size:16px;line-height:24px;color:#4B4958;margin:0 0 14px">${P?`Se pausan todas tus campañas activas${N.length?' ('+N.map(esc).join(', ')+')':''} y dejás de invertir desde ahora. Podés volver a prenderlas cuando quieras desde acá. Al volver, pueden tardar unos días en rendir como antes.`:`Se vuelven a prender las campañas que pausaste${N.length?' ('+N.map(esc).join(', ')+')':''} y se retoma la inversión de siempre.`}</p><button class="bt n" id="v4pzok" style="width:100%;justify-content:center">${P?'Sí, pausar':'Sí, prender'}</button><p id="v4pzer" style="color:var(--vino);font-size:14px;margin:10px 0 0"></p>`,(h,c)=>{
+      const ok=h.querySelector('#v4pzok'); ok.onclick=async()=>{ ok.disabled=true; ok.textContent='Un momento…'; let j=null;
+        try{ j=await fetch(W+'/pausa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,accion})}).then(x=>x.json()); }catch(e){}
+        if(j&&j.ok){ try{ const n=await fetch(W+'/cuenta?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(x=>x.json()); if(n&&n.hay) CTA=n; else if(CTA) CTA.pausa=j.pausa; }catch(e){ if(CTA) CTA.pausa=j.pausa; } c(); pintar(); }
+        else { ok.disabled=false; ok.textContent=P?'Sí, pausar':'Sí, prender'; h.querySelector('#v4pzer').textContent=(j&&j.error)||'No se pudo. Probá de nuevo en un rato.'; } }; }); }
   /* 18/11 (Agus): campañas corriendo en Inicio, con su detalle por público y gráficas. Salen de sub_campanas (tipo 'destacada'), que actualiza destacada.py en la VM. */
   /* 18/11 (Agus, Hernán): comparación de costo por seguidor entre dos campañas (sub_campanas tipo 'cruce', lo arma cruce_seguidores.py).
      Meta no da seguidores por campaña: los seguidores nuevos de cada día se reparten según las visitas al perfil que trajo cada una. */
@@ -2058,7 +2068,7 @@
   function prox(t){ hoja(esc(t),`<p style="font-size:16px;line-height:24px;color:#4B4958">Esto está en camino. Va a aparecer acá apenas esté listo.</p><span class="prox">Próximamente</span>`); }
   async function recargar(){ const d=await rpc('sub_get',{p_slug:slug,p_k:tok}).catch(()=>null); if(d&&d.cliente){ D=d; window.__D=d; pintar(); } }
 
-  function eventos(r){
+  function eventos(r){ { const bp=r.querySelector('#v4pausar'), bq=r.querySelector('#v4prender'); if(bp) bp.onclick=()=>pausaHoja('pausar'); if(bq) bq.onclick=()=>pausaHoja('prender'); }
     r.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
     r.querySelectorAll('[data-prox]').forEach(b=>b.onclick=()=>prox(b.dataset.prox));
     { const lb=r.querySelector('#v4land'); if(lb) lb.onclick=async()=>{ lb.disabled=true; lb.textContent='Arrancando…'; window.SRE&&window.SRE('landing_crear',{}); let j=null;
