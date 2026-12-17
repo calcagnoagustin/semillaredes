@@ -1561,6 +1561,10 @@
     const paises=R.slice().reverse().map(r=>r.metricas.ig_paises).find(x=>x&&x.length), ciudades=R.slice().reverse().map(r=>r.metricas.ig_ciudades||r.metricas.ig_ciudades_camp).find(x=>x&&x.length);
     const lista=L=>{ const m=Math.max(...L.map(z=>Number(z.seguidores)||0))||1; return L.slice(0,10).map(z=>`<div class="row"><span class="tx"><b>${esc(PA[z.nombre]||z.nombre)}</b><span class="pb"><i style="width:${Math.max(3,Math.round((Number(z.seguidores)||0)*100/m))}%"></i></span></span><span class="costo"><b>${nf(z.seguidores)}</b></span></div>`).join(''); };
     const donde=paises||ciudades?`<details class="dsp5"><summary>${I('gente')}<span>Dónde están tus seguidores</span>${I('chev')}</summary><div class="box">${paises?`<div class="sub2" style="margin:12px 14px 4px">Países</div>${lista(paises)}`:''}${ciudades?`<div class="sub2" style="margin:12px 14px 4px">Ciudades</div>${lista(ciudades)}`:''}</div></details>`:'';
+    // 17/12: impacto en la zona foco (ej. Punta del Este) y perfil de quien hace clic
+    const zr=R.slice().reverse().find(r=>r.metricas.zona_foco||r.metricas.perfil_publico), ZF=zr&&zr.metricas.zona_foco, PP=(zr&&zr.metricas.perfil_publico)||[];
+    const zonaP=(ZF?`<div class="tt"><h2>Impacto en ${esc(ZF.nombre)}</h2></div><div class="box"><div class="row"><span class="tile c">${I('gente')}</span><span class="tx"><b>${nf(ZF.alcance)} personas vieron tus anuncios · ${nf(ZF.clics)} hicieron clic</b><small>${nf(ZF.pct_clics,1)}% de los clics y ${nf(ZF.pct_inversion,1)}% de lo invertido (${$(ZF.inversion)})</small></span></div>${(ZF.campanas||[]).map(z=>`<div class="row"><span class="tx"><b>${esc(z.nombre)}</b><small>${nf(z.alcance)} personas · ${nf(z.clics)} clics · ${$(z.inversion)}</small></span></div>`).join('')}</div>`:'')
+      +(PP.length?`<div class="tt"><h2>Quién hace clic</h2></div><div class="box">${PP.map(z=>`<div class="row"><span class="tx"><b>${esc(z.nombre)}</b><small>${nf(z.clics)} clics</small></span><span class="costo"><b>${nf(z.pct,1)}%</b></span></div>`).join('')}</div>`:'');
     let rep='';
     if(SUBM==='reporte'){
       rep=`<div class="tt" style="margin-top:4px"><h2>Lo que está corriendo</h2>${per?`<span class="pill">${I('cal')}${per}</span>`:''}</div>
@@ -1572,6 +1576,7 @@
         ${ht?`<div class="tt"><h2>Qué explica el cambio</h2></div><div class="box exp"><span class="tile" style="margin-top:0">${I('foco')}</span><p>${escB(ht)}</p></div>`:''}
         ${acc?`<div class="hacer" style="margin-top:16px"><div class="kk">${I('lista')}Qué hacer ${tj.cadencia&&tj.cadencia>8?'ahora':'esta semana'}</div><h3>${esc(acc.titulo)}</h3><button class="bt n" data-agendar="${esc(acc.titulo)}">${I('cal')}Agendar esta prueba</button></div>`:''}
         ${donde}
+        ${zonaP}
         <div class="pieR"><button class="lk" id="v4an">Ver análisis completo ${I('flecha')}</button><a class="bt" href="${W}/tarjeta?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download="reporte.jpg" target="_blank" style="height:46px">${I('bajar')}Descargar</a></div>`;
     } else {
       // ---- evolución: una gráfica por campaña (la cantidad en barras y, abajo, lo que costó cada una)
