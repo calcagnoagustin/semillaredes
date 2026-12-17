@@ -713,6 +713,21 @@ const tablaReg=(L,tit,ley,lab,k)=>{ L=(L||[]).filter(x=>Number(x[k])>0).sort((a,
   return `<details class="desglose ldDesp"><summary><h3>${tit}</h3><span class="fl">▸</span></summary><p class="leyenda">${ley}</p>
     <div class="fila2 cab2 conj" ${gc}><span>Región</span><span style="text-align:right">${lab}</span><span style="text-align:right">Invertido</span></div>
     ${L.map(x=>`<div class="fila2 conj" ${gc}><span class="nom">${x.nombre}</span><span class="v">${fmt(x[k])}</span><span class="c">${mon(x.inversion,2)}</span></div>`).join('')}</details>`; };
+// zona foco (ej. Punta del Este) y perfil de la gente que hace clic en los anuncios (17/12)
+const zonaPerfil=(R)=>{ const u=[...(R||[])].reverse().find(r=>r.metricas.zona_foco||r.metricas.perfil_publico); if(!u) return '';
+  const z=u.metricas.zona_foco, P=u.metricas.perfil_publico||[]; let h='';
+  const es=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  if(z){ const gc='style="grid-template-columns:1fr 70px 70px 84px;column-gap:8px"';
+    h+=`<details class="desglose ldDesp" open><summary><h3>Impacto en ${es(z.nombre)}</h3><span class="fl">▸</span></summary>
+    <p class="leyenda">Del ${fecha(u.desde)} al ${fecha(u.hasta)}, en ${es(z.nombre)} y alrededores: ${fmt(z.alcance)} personas vieron los anuncios y ${fmt(z.clics)} hicieron clic. Es el ${fmt(z.pct_clics,1)}% de los clics y el ${fmt(z.pct_inversion,1)}% de lo invertido.</p>
+    ${z.campanas&&z.campanas.length?`<div class="fila2 cab2 conj" ${gc}><span>Campaña</span><span style="text-align:right">Personas</span><span style="text-align:right">Clics</span><span style="text-align:right">Invertido</span></div>
+    ${z.campanas.map(x=>`<div class="fila2 conj" ${gc}><span class="nom">${es(x.nombre)}</span><span class="v">${fmt(x.alcance)}</span><span class="v">${fmt(x.clics)}</span><span class="c">${mon(x.inversion,2)}</span></div>`).join('')}`:''}</details>`; }
+  if(P.length){ const gc='style="grid-template-columns:1fr 70px 70px;column-gap:8px"';
+    h+=`<details class="desglose ldDesp"><summary><h3>Quién hace clic</h3><span class="fl">▸</span></summary>
+    <p class="leyenda">Edad y género de las personas que hicieron clic en los anuncios, de más a menos.</p>
+    <div class="fila2 cab2 conj" ${gc}><span>Perfil</span><span style="text-align:right">Clics</span><span style="text-align:right">%</span></div>
+    ${P.map(x=>`<div class="fila2 conj" ${gc}><span class="nom">${es(x.nombre)}</span><span class="v">${fmt(x.clics)}</span><span class="v">${fmt(x.pct,1)}%</span></div>`).join('')}</details>`; }
+  return h; };
 // seguidores por region (Instagram, total de la cuenta; solo cuentas con 100 seguidores o mas)
 const segRegion=(R)=>{ const uv=(R&&R.length)?R[R.length-1]:null;
   if(uv&&uv.metricas.ig_regiones&&uv.metricas.ig_regiones.length) return tablaReg(uv.metricas.ig_regiones,'Visitas al perfil por región','Cuántas visitas al perfil trajo la campaña de seguidores desde cada región y cuánto se invirtió en cada una.','Visitas','visitas');
@@ -928,7 +943,7 @@ function audovaSecciones(R,panel){
           ${convIG(R)}
         </div>
         ${conjIG(u)}
-        ${segRegion(R)}
+        ${segRegion(R)}${zonaPerfil(R)}
         ${R.filter(r=>r.metricas.ig_followers_total!=null).length>1?grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#518BAF'):''}
         ${R.filter(r=>r.metricas.ig_costo_follower!=null).length>1?grafico('Costo por seguidor','Cuánto cuesta cada seguidor nuevo. Mientras más baja la línea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#F15C32',true):''}
         ${grafNuevos(R,et)}${grafConv(R,et)}
@@ -1252,7 +1267,7 @@ function pintarTrafico(d){
       if(hay('ig_costo_follower'))
         h+=grafico('Costo por seguidor','Cuánto cuesta cada seguidor nuevo. Mientras más baja la línea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#F15C32',true);
       h+=grafNuevos(R,et);h+=grafConv(R,et);
-      h+=segRegion(R);
+      h+=segRegion(R)+zonaPerfil(R);
     }
   }
 
@@ -1438,7 +1453,7 @@ function pintarVentas(d){
     h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
     h+=grafico('Costo por seguidor','Cuánto cuesta cada seguidor nuevo. Mientras más baja la línea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
     h+=grafNuevos(R,et);h+=grafConv(R,et);
-    h+=segRegion(R);
+    h+=segRegion(R)+zonaPerfil(R);
   }
 
   // --- Ferias del Libro: acumulado de cada feria (el cron los trae de Meta) ---
@@ -1615,7 +1630,7 @@ function pintarMixto(d){
   else if(R.filter(r=>r.metricas.ig_inversion!=null).length>1 && R.filter(r=>r.metricas.ig_followers_total!=null).length<2)
     h+=grafico('Inversión en seguidores','Lo que se puso en la campaña de seguidores cada período.',R.map(r=>r.metricas.ig_inversion??null),et,'#87863A');
   h+=grafNuevos(R,et);h+=grafConv(R,et);
-  h+=segRegion(R);
+  h+=segRegion(R)+zonaPerfil(R);
 
   // interaccion: es Instagram, va pegada a seguidores
   const hayInter = !!u && u.metricas.int_interacciones!=null;   // solo si la campaña corrio en ESTE periodo (si se apago, la seccion se va)
@@ -1877,7 +1892,7 @@ function pintarSteam(d){
   h+=grafico('Seguidores','C&oacute;mo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
   h+=grafico('Costo por seguidor','Cu&aacute;nto cuesta cada seguidor nuevo. Mientras m&aacute;s baja la l&iacute;nea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
   h+=grafNuevos(R,et);h+=grafConv(R,et);
-  h+=segRegion(R);
+  h+=segRegion(R)+zonaPerfil(R);
 
   const haySteam = R.some(r=>r.metricas.stm_visitas!=null || r.metricas.stm_wishlist!=null);
   if(haySteam){
@@ -1960,7 +1975,7 @@ function pintar(d){ window.__D=d; if(MONEDA[slug]) d.cliente.moneda=MONEDA[slug]
   h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
   if(hay('ig_costo_follower')) h+=grafico('Costo por seguidor','Mientras más baja la línea, mejor: cada seguidor nuevo te sale menos.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
   h+=grafNuevos(R,et);h+=grafConv(R,et);
-  h+=segRegion(R);
+  h+=segRegion(R)+zonaPerfil(R);
   h+=fechasHTML(m.fechas,u);
 
   if(hay('sp_oyentes_perfil')||hay('sp_listeners')||hay('sp_monthly')||hay('sp_streams')||hay('sp_followers')){
