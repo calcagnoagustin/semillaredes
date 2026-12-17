@@ -42,10 +42,17 @@ window.V5F=function(A){
     meta:`<svg viewBox="0 0 30 24" aria-label="Meta"><path d="M15 12c-2-3.6-4-5.5-6.5-5.5C5.5 6.5 3 9 3 12s2.5 5.5 5.5 5.5c2.5 0 4.5-1.9 6.5-5.5zm0 0c2 3.6 4 5.5 6.5 5.5 3 0 5.5-2.5 5.5-5.5s-2.5-5.5-5.5-5.5c-2.5 0-4.5 1.9-6.5 5.5z" fill="none" stroke="#0668E1" stroke-width="2.6" stroke-linejoin="round"/></svg>`};
 
   // ---------- hitos: la línea de tiempo de lo que vamos haciendo (sale sola de los datos) ----------
+  // 17/12 (Agus): los objetivos tienen que ser posibles y cercanos: como máximo falta un 30 %. Si el cargado queda más lejos, se muestra el escalón cercano.
+  const SUF5={ig_followers_total:'seguidores en Instagram',ig_followers_nuevos:'seguidores nuevos en un período',ig_visitas:'visitas al perfil en un período',sp_oyentes_perfil:'oyentes mensuales en Spotify',sp_monthly:'oyentes mensuales en Spotify',sp_oyentes:'oyentes mensuales en Spotify',sp_followers:'seguidores en Spotify',sp_streams:'reproducciones en Spotify',yt_subs:'suscriptores en YouTube',yt_views:'vistas en YouTube en un período',msj_mensajes:'consultas',msj_conversiones:'ventas en un período',vta_ventas:'ventas en un período',tk_tickets:'entradas vendidas'};
+  function cerca5(x){ const v=Number(x.v), o=Number(x.o); if(x.ok||x.v==null||!(v>0)||!(o>0)||v/o>=.7||!SUF5[x.met]) return x;
+    const e=Math.pow(10,Math.floor(Math.log10(v))); let n=10*e; for(const m of [1,1.2,1.5,2,2.5,3,4,5,6,7.5,8,10]){ if(m*e>v*1.005){ n=Math.round(m*e); break; } }
+    if(n>=o) return x; const c=n>=10000&&n%1000===0?(n/1000)+' mil':nf(n);
+    return Object.assign({},x,{o:n,pc:Math.min(99,Math.round(v*100/n)),t:c+' '+SUF5[x.met]}); }
+  function metas5(){ return (A.metas(0,1)||[]).map(cerca5); }
   function hitos(){ const M=A.metricas(), R=M.R, v=V(), H=[], PX=[], hoy=A.hoyISO(), D=A.D;
     if(R.length) H.push({f:R[0].desde,t:'Arrancamos a trabajar juntos',s:'Primer reporte de tu proyecto',ic:'tu-proyecto'});
     const obj=new Set();
-    const ML=A.metas(0,1)||[];   // mismo criterio que la lista de objetivos (qué está cumplido y cuánto falta)
+    const ML=metas5()||[];   // mismo criterio que la lista de objetivos (qué está cumplido y cuánto falta)
     (D.hitos||[]).forEach(h=>{ const o=Number(h.objetivo), x=ML.find(z=>String(z.id)===String(h.id))||{}, ks=[h.metrica].concat(/^sp_(monthly|oyentes|listeners|oyentes_perfil)$/.test(h.metrica)?['sp_oyentes_perfil']:[]);
       const r=R.find(q=>ks.some(k=>Number((q.metricas||{})[k])>=o));
       if(x.ok||(!('ok' in x)&&r)){ H.push({f:(r||R[R.length-1]).hasta,t:'Objetivo cumplido',s:x.t||h.titulo,ic:'meta-alcanzada',hi:1}); if(h.metrica==='ig_followers_total') obj.add(o); }
@@ -63,7 +70,7 @@ window.V5F=function(A){
     return `<button class="k5 hc5" data-ir="hitos"><div class="s5 in"><h2>Objetivos</h2><span class="lk5">Ver todos ${I('chev')}</span></div>
       <div class="hg5">${u?`<div><small>Último logro · ${fLarga(u.f)}</small><span class="hx5">${ic22(u.ic,'ih5')}<span><b>${esc(u.t)}</b><span>${esc(u.s||'')}</span></span></span></div>`:''}${p?`<div class="px"><small>Lo que viene${p.f?' · '+fLarga(p.f):''}</small><span class="hx5">${ic22(p.ic,'ih5')}<span><b>${esc(p.t)}</b><span>${esc(p.s||'')}</span></span></span></div>`:''}</div></button>`; }
   function filaObj(x){ return `<button class="fb5" data-hito="${esc(x.id)}">${ic22(A.icMeta22(x.met),'ih5')}<span><b>${esc(x.t)}</b><small>${x.v==null?'Sin datos todavía':`${nf(x.v)} de ${nf(x.o)}`}</small><i class="ba5"><i style="width:${Math.max(4,x.pc||0)}%"></i></i></span><strong>${x.v==null?'—':x.pc+'%'}</strong></button>`; }
-  function enMarcha(){ const ML=A.metas(0,1), act=ML.filter(x=>!x.ok), cum=ML.filter(x=>x.ok);
+  function enMarcha(){ const ML=metas5(), act=ML.filter(x=>!x.ok), cum=ML.filter(x=>x.ok);
     return `<div class="k5 ob5">${act.length?act.map(filaObj).join(''):`<p class="gn5" style="margin:6px 0 10px">${cum.length?'Cumpliste todos tus objetivos. Sumá uno nuevo.':'Todavía no tenés objetivos. Sumá uno: por ejemplo, a cuántos seguidores querés llegar.'}</p>`}<button class="bt5 ol" data-hnueva="1">${I('mas')}Agregar objetivo</button></div>`; }
   function bloqueObj(){ const {H}=hitos(), u=H[0];
     return sec('Objetivos',`<button class="lk5" data-ir="hitos">Ver todo ${I('chev')}</button>`)+enMarcha()
