@@ -145,6 +145,8 @@ document.querySelectorAll('.it').forEach(function(a){
 });
 document.getElementById('lanzar').onclick=function(){var b=this,r=document.getElementById('rfin');b.disabled=true;
  var res={};document.querySelectorAll('.it').forEach(function(a){var id=a.dataset.id;if(st[id])res[a.querySelector('.ti').textContent+' ('+id+')']=st[id]});
- mandar('todo','lanzar',JSON.stringify({comentario:document.getElementById('nfin').value,items:res})).then(function(){r.textContent='¡Listo! Lo aplicamos hoy. Gracias 🙌';b.textContent='Enviado ✓'}).catch(function(){b.disabled=false;r.textContent='No se pudo enviar. Probá de nuevo.'})};
+ var L=[];Object.keys(res).forEach(function(n){var x=res[n];L.push((x.d==='si'?'✓ ':x.d==='no'?'✕ ':'• ')+n.replace(/ \(\d+\)$/,'')+(x.d==='si'?' → que siga / prender':x.d==='no'?' → pausar / apagado':'')+(x.n?' · '+x.n:''))});
+ var cm=document.getElementById('nfin').value;
+ fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:C,p:P,item:'cambios',decision:'todo',nota:(L.join('\n')||'Sin marcas')+(cm?'\nComentario: '+cm:'')})}).then(function(){r.textContent='¡Listo! Lo aplicamos hoy. Gracias 🙌';b.textContent='Enviado ✓'}).catch(function(){b.disabled=false;r.textContent='No se pudo enviar. Probá de nuevo.'})};
 })();
 </script></body></html>
