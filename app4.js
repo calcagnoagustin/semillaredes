@@ -639,7 +639,10 @@
     return L.map(V=>{ const w30=(V.clics||{}).wa||0, w7=(V.clics7||{}).wa||0;
       return `<div class="tt"><h2>${esc(V.titulo||V.web)}</h2><span class="pill">${I('cal')}Últimos 30 días</span></div>
       <div class="dgrid"><div class="dt"><b>${nf(V.mes||0)}</b><small>${V.mes===1?'Visita a la página':'Visitas a la página'}</small></div><div class="dt"><b>${nf(w30)}</b><small>${w30===1?'Tocó':'Tocaron'} WhatsApp</small></div></div>
-      <p class="pie3" style="margin:8px 2px 0">Últimos 7 días: ${nf(V.semana||0)} ${V.semana===1?'visita':'visitas'} y ${nf(w7)} ${w7===1?'toque':'toques'} a WhatsApp. Cuenta a quienes tocaron el botón; no todos terminan mandando el mensaje.</p>`; }).join(''); }
+      <p class="pie3" style="margin:8px 2px 0">Últimos 7 días: ${nf(V.semana||0)} ${V.semana===1?'visita':'visitas'} y ${nf(w7)} ${w7===1?'toque':'toques'} a WhatsApp. Cuenta a quienes tocaron el botón; no todos terminan mandando el mensaje.</p>${porAnuncio(V)}`; }).join(''); }
+  // 22/12 (Agus, Berco): qué anuncio trae visitas y toques a WhatsApp (código utm_content de cada anuncio)
+  function porAnuncio(V){ const P=V.por_anuncio||{}, N=V.anuncios||{}, L=Object.keys(P).map(k=>({k,n:N[k]||k.toUpperCase(),v:P[k][0],w:P[k][1]})).sort((a,b)=>b.w-a.w||b.v-a.v); if(!L.length) return '';
+    return `<div class="sub2">Qué anuncio trae consultas</div><div class="box">${L.map(x=>`<div class="row"><span class="tx"><b>${esc(x.n)}</b><small>${nf(x.v)} ${x.v===1?'visita':'visitas'}</small></span><span class="costo"><b>${nf(x.w)}</b><small>WhatsApp</small></span></div>`).join('')}</div>`; }
   function bloqueEntradas(){   // 24/11 (Agus): costo por entrada "posta" = invertido / entradas vendidas en la ticketera (sin invitados)
     const LR=(D.reportes||[]).filter(r=>r.metricas&&r.metricas.tk_tickets!=null).sort((x,y)=>x.hasta<y.hasta?-1:1).pop(); if(!LR) return '';
     const ULT=(D.reportes||[]).filter(r=>r.metricas).reduce((m,r)=>r.hasta>m?r.hasta:m,''); if(LR.hasta<ULT) return '';   // 22/12 (Agus): si el último reporte ya no trae entradas (Berco, Los Cuartos Oscuros terminó), no se muestra
