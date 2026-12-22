@@ -1,0 +1,29 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Conectá tu Instagram · Tu Agente Semilla</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--crema:#F2EDE4;--navy:#1A2456;--vino:#7A1F3A;--tinta:#24242C;--mute:#6B6878}
+*{box-sizing:border-box}body{margin:0;background:var(--crema);color:var(--tinta);font:18px/1.5 Inter,system-ui,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:34px 20px 70px}.logo{height:30px;display:block;margin-bottom:26px}
+h1{font:600 38px/1.1 'Playfair Display',Georgia,serif;color:var(--navy);margin:0 0 12px}p.l{margin:0 0 26px}
+.b{display:flex;align-items:center;gap:14px;width:100%;padding:22px 18px;margin-bottom:14px;border-radius:18px;text-decoration:none;color:#fff;font:800 21px Inter,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.15);background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888)}
+.b svg{width:36px;height:36px;flex:none}.b small{display:block;font:500 15px Inter;opacity:.9}
+.msg{border-radius:14px;padding:14px 16px;margin:0 0 20px;font-weight:600}.ok{background:#e6f4ec;color:#155c34}.er{background:#f8e6ea;color:var(--vino)}
+ol{padding-left:22px;margin:10px 0 0}li{margin-bottom:6px}.n{font-size:15px;color:var(--mute);margin-top:22px}
+.paso{background:#fff;border-radius:16px;padding:16px 18px;margin:18px 0;font-size:16px}.paso b{color:var(--navy)}</style></head><body><div class="w">
+<img class="logo" src="/assets/semilla-logo-horizontal.png" alt="Semilla Redes">
+<h1>Conectá tu Instagram</h1>
+<p class="l">Así <b>Tu Agente Semilla</b> lee tus comentarios y mensajes, te prepara las respuestas y te avisa cuando algo necesita que lo mires.</p>
+<div id="m"></div>
+<a class="b" id="bi" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg><span>Conectar Instagram<small>Entrás con tu cuenta y aceptás todo</small></span></a>
+<div class="paso"><b>Un paso más para los mensajes directos</b>, desde la app de Instagram en el celular:
+<ol><li>Perfil → menú ☰ → <b>Configuración</b></li><li><b>Mensajes y respuestas a historias</b></li><li><b>Controles de mensajes</b> → <b>Herramientas conectadas</b></li><li>Activá <b>Permitir acceso a los mensajes</b></li></ol></div>
+<p class="n">El agente no publica nada solo: cada respuesta la revisás vos (o Agus) antes de que salga. Podés desconectarlo cuando quieras desde la configuración de tu Facebook.</p>
+</div><script>
+(function(){var P=new URLSearchParams(location.search),c=P.get('c')||'',k=P.get('k')||'';
+document.getElementById('bi').href='https://vm.semillaredes.com/web/oauth/instagram/inicio?c='+encodeURIComponent(c)+'&k='+encodeURIComponent(k);
+var m=document.getElementById('m'),ok=P.get('ok'),er=P.get('error'),u=P.get('u'),f=P.get('faltan');
+function msg(cl,t){var d=document.createElement('div');d.className='msg '+cl;d.textContent=t;m.appendChild(d)}
+if(ok)msg('ok','¡Listo! Instagram'+(u?' (@'+u+')':'')+' quedó conectado con tu agente.'+(f?' Faltó aceptar algún permiso: si podés, tocá el botón de nuevo y aceptá todo.':''));
+if(er)msg('er',er==='link'?'Este link no es válido. Pedile uno nuevo a Agus.':er==='cancelado'?'No se completó la conexión. Probá de nuevo cuando quieras.':er==='vencido'?'Pasó mucho tiempo. Tocá el botón de nuevo.':er==='sin_ig'?'Entraste, pero no encontramos un Instagram profesional unido a tu página de Facebook. Avisale a Agus.':'No pudimos conectar ahora. Probá de nuevo en un rato.');
+if(!c||!k)msg('er','Abrí esta página desde el link que te mandó Agus.');})();
+</script></body></html>
