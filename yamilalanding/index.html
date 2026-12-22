@@ -135,6 +135,32 @@ section{padding:104px 0}
 .flota{position:fixed;right:20px;bottom:20px;z-index:20;width:58px;height:58px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(34,50,58,.28)}
 .flota svg{width:28px;height:28px}
 
+
+/* reserva */
+.reserva{background:var(--blanco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.reserva .cab{max-width:760px}
+.precio{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;height:40px;padding:0 18px;border-radius:999px;background:var(--fondo);border:1px solid var(--linea);font-size:15px;font-weight:600}
+.precio i{width:7px;height:7px;border-radius:50%;background:var(--verde);flex:none}
+.rpasos{max-width:820px;margin-top:52px;display:grid;gap:24px}
+.rpaso{border:1px solid var(--linea);border-radius:18px;background:var(--fondo);padding:28px}
+.rpaso .t{display:flex;align-items:flex-start;gap:14px}
+.rpaso .t span{width:36px;height:36px;border-radius:50%;background:var(--verde);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.rpaso .t h3{font-size:clamp(24px,2.4vw,30px);line-height:36px}
+.rpaso>p{color:var(--suave);margin:12px 0 0;font-size:16.5px}
+.calendly-inline-widget{min-width:280px;height:1000px;margin-top:20px;border-radius:12px;overflow:hidden;background:var(--blanco)}
+.listo{display:none;margin:18px 0 0;padding:14px 18px;border-radius:12px;background:#E3EEEC;color:var(--verde);font-weight:600;font-size:16px}
+.reserva.ok .listo{display:block}
+.datos{margin-top:20px;border:1px solid var(--linea);border-radius:14px;background:var(--blanco)}
+.dato{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--linea)}
+.dato:first-child{border-top:0}
+.dato div{min-width:0}
+.dato small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:600}
+.dato b{display:block;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.copiar{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--verde);background:transparent;color:var(--verde);font:600 14px 'Inter',sans-serif;cursor:pointer}
+.copiar{display:inline-flex;align-items:center;justify-content:center;gap:7px}.copiar svg{width:16px;height:16px;flex:none}.copiar.hecho{background:var(--verde);color:#fff}
+.rpaso .acciones{margin-top:20px}
+@media(max-width:600px){.rpaso{padding:22px 18px}.rpaso .t h3{font-size:22px}.calendly-inline-widget{height:1060px}.dato{padding:12px 12px;gap:10px}.dato b{font-size:15.5px}.copiar{width:40px;height:40px;padding:0}.copiar span{display:none}}
+@media(max-width:380px){.dato b{font-size:13.5px}.rpaso .t h3{font-size:20px}}
 @media(max-width:960px){
   section{padding:80px 0}
   .portada{grid-template-columns:1fr;gap:44px;padding-bottom:72px}
@@ -180,7 +206,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 </head>
 <body>
 
-<nav class="nav" data-b="1"><b data-e="1">Lic. Yamila Beraja<small>Psicóloga</small></b><div class="links"><a href="#modalidades" data-e="2">Modalidades</a><a href="#propuestas" data-e="3">Propuestas</a><a href="#sobre-mi" data-e="4">Sobre mí</a><a href="#contacto" data-e="5">Consultar</a></div></nav>
+<nav class="nav" data-b="1"><b data-e="1">Lic. Yamila Beraja<small>Psicóloga</small></b><div class="links"><a href="#modalidades" data-e="2">Modalidades</a><a href="#propuestas" data-e="3">Propuestas</a><a href="#sobre-mi" data-e="4">Sobre mí</a><a href="#reservar" data-e="166">Reservar</a><a href="#contacto" data-e="5">Consultar</a></div></nav>
 
 <header class="wrap portada" data-b="2">
   <div>
@@ -189,7 +215,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <p class="rol" data-e="8">Soy Yamila Beraja, Licenciada en Psicología (UBA). Acompaño a niños, adolescentes, jóvenes, adultos y adultos mayores, con y sin discapacidad.</p>
     <div class="acciones">
       <a class="btn pri" href="https://wa.me/5491124682803?text=Hola%20Yamila%2C%20quiero%20consultar%20por%20atenci%C3%B3n%20psicol%C3%B3gica" target="_blank" rel="noopener" data-e="9"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Consultar por WhatsApp</a>
-      <a class="btn sec" href="#propuestas" data-e="10">Ver propuestas</a>
+      <a class="btn sec" href="#reservar" data-e="10">Reservar entrevista online</a>
     </div>
     <ul class="creds" data-b="10">
       <li><i></i><span data-e="11">Lic. en Psicología · UBA</span></li>
@@ -203,6 +229,29 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <section class="modal" id="modalidades" data-b="3"><div class="wrap"><p class="eti" data-e="15">Modalidades de atención</p><h2 data-e="16">El lugar también es <em>parte del tratamiento</em></h2><p class="bajada" data-e="17">No todas las personas pueden o quieren trasladarse a un consultorio. Por eso elegimos juntos la modalidad que mejor se adapta a cada paciente y a su familia.</p><div class="tres"><div class="mod"><span class="num" data-e="18">01</span><h3 data-e="19">A domicilio</h3><p data-e="20">Me acerco al espacio habitual del paciente: su casa, una institución o el lugar donde el tratamiento tenga más sentido. Llevo los materiales que elijo para cada persona.</p><span class="zona" data-e="21">CABA y Zona Norte y alrededores</span></div><div class="mod"><span class="num" data-e="22">02</span><h3 data-e="23">En consultorio</h3><p data-e="24">Un espacio tranquilo y preparado para el encuentro, el juego y el trabajo con distintos materiales.</p><span class="zona" data-e="133">Villa Crespo y Zona Norte</span></div><div class="mod"><span class="num" data-e="25">03</span><h3 data-e="26">Online</h3><p data-e="27">Cuando la persona lo prefiere y la situación lo permite. También para orientación a familias y a estudiantes.</p></div></div></div></section>
 
 <section class="propuestas" id="propuestas" data-b="4"><div class="wrap"> <p class="eti" data-e="28">Propuestas</p> <h2 data-e="29">¿Cómo te puedo <em>acompañar</em>?</h2> <p class="bajada" data-e="30">Cada tratamiento se construye de manera singular, según la historia, los intereses y las necesidades de cada persona.</p> <div class="lista"> <div class="prop estrella"><span class="n" data-e="120">01</span><div><h3><span data-e="31">Psicoterapia a domicilio</span></h3><p data-e="33">Sesiones en el espacio habitual del paciente, pensadas especialmente cuando hay dificultades de movilidad, necesidades particulares o cuando el hogar es el lugar más adecuado para trabajar.</p></div><div class="para"><b data-e="34">Para quién</b><span data-e="35">Infancias, adultos mayores y personas con discapacidad.</span></div></div> <div class="prop"><span class="n" data-e="121">02</span><div><h3 data-e="36">Psicoterapia en consultorio</h3><p data-e="37">Un espacio de escucha y trabajo terapéutico para atravesar momentos difíciles, procesos emocionales y vinculares, en un consultorio tranquilo en Villa Crespo o Zona Norte.</p></div><div class="para"><b data-e="38">Para quién</b><span data-e="39">Adolescentes, jóvenes y adultos.</span></div></div> <div class="prop"><span class="n" data-e="134">03</span><div><h3 data-e="135">Psicoterapia online</h3><p data-e="136">El mismo espacio de escucha y trabajo terapéutico, por videollamada y desde donde estés.</p></div><div class="para"><b data-e="137">Para quién</b><span data-e="138">Adolescentes, jóvenes y adultos.</span></div></div> <div class="prop"><span class="n" data-e="122">04</span><div><h3 data-e="40">Psicoterapia con infancias</h3><p data-e="41">Un lugar seguro donde jugar, expresarse y sentirse escuchados, respetando los tiempos de cada niño y niña. Incluye entrevistas con la familia y, cuando hace falta, articulación con la escuela y otros profesionales.</p></div><div class="para"><b data-e="42">Para quién</b><span data-e="43">Niños, niñas y sus familias.</span></div></div> <div class="prop"><span class="n" data-e="123">05</span><div><h3 data-e="44">Atención de personas con discapacidad y TEA</h3><p data-e="45">Abordaje adaptado a las características, los modos de comunicación y los intereses de cada persona, con trabajo junto a la familia y al equipo de profesionales que la acompaña.</p></div><div class="para"><b data-e="46">Para quién</b><span data-e="47">Niños, adolescentes, jóvenes y adultos con discapacidad o con diagnóstico de TEA.</span></div></div> <div class="prop"><span class="n" data-e="124">06</span><div><h3 data-e="48">Estimulación cognitiva</h3><p data-e="49">Actividades para trabajar atención, memoria, lenguaje y planificación dentro del proceso terapéutico, para sostener capacidades y favorecer la autonomía.</p></div><div class="para"><b data-e="50">Para quién</b><span data-e="51">Adultos mayores y personas con discapacidad.</span></div></div> <div class="prop"><span class="n" data-e="125">07</span><div><h3 data-e="52">Orientación en crianza y acompañamiento familiar</h3><p data-e="53">Encuentros con madres, padres y familias para pensar juntos situaciones de la crianza y acompañar a quienes cuidan.</p></div><div class="para"><b data-e="54">Modalidad</b><span data-e="55">En consultorio u online.</span></div></div> <div class="prop"><span class="n" data-e="126">08</span><div><h3 data-e="56">Asesoramiento a escuelas e instituciones</h3><p data-e="57">Orientación sobre inclusión y abordaje de situaciones individuales, grupales e institucionales, con estudiantes, familias y equipos de trabajo.</p></div><div class="para"><b data-e="58">Para quién</b><span data-e="59">Escuelas, equipos docentes e instituciones.</span></div></div> <div class="prop"><span class="n" data-e="127">09</span><div><h3 data-e="60">Salidas culturales acompañadas</h3><p data-e="61">Propuestas para disfrutar de la cultura y la ciudad con acompañamiento profesional.</p></div><div class="para"><b data-e="62">Para quién</b><span data-e="63">Personas con discapacidad y adultos mayores.</span></div></div> <div class="prop"><span class="n" data-e="128">10</span><div><h3><span data-e="64">Orientación a estudiantes</span></h3><p data-e="66">Acompañamiento online para preparar parciales, finales y trabajos prácticos de carreras terciarias y universitarias.</p></div><div class="para"><b data-e="67">Para quién</b><span data-e="68">Estudiantes de nivel terciario y universitario.</span></div></div> </div> <div class="acciones" style="margin-top:40px"><a class="btn pri" href="https://wa.me/5491124682803?text=Hola%20Yamila%2C%20quiero%20consultar%20por%20una%20de%20tus%20propuestas" target="_blank" rel="noopener" data-e="69">Consultar disponibilidad</a></div> </div></section>
+
+<section class="reserva" id="reservar" data-b="11"><div class="wrap">
+<div class="cab"><p class="eti" data-e="150">Turnos online</p><h2 data-e="151">Reservá tu <em>entrevista online</em></h2><p class="bajada" data-e="152">Un primer encuentro de media hora por videollamada para conocernos y pensar juntos cómo seguir. Elegí el día y el horario, hacé la transferencia y mandame el comprobante por WhatsApp.</p><p class="precio"><i></i><span data-e="153">Online · 30 minutos · $25.000</span></p></div>
+<div class="rpasos">
+<div class="rpaso"><div class="t"><span>1</span><h3 data-e="154">Elegí día y horario</h3></div><p data-e="155">Estos son los horarios disponibles. Completá tus datos y la entrevista queda agendada.</p>
+<div class="calendly-inline-widget" data-url="https://calendly.com/yamiberaja/30min?hide_gdpr_banner=1&amp;primary_color=2f5d5a&amp;text_color=22323a&amp;background_color=fffdf9"></div>
+<p class="listo" data-e="156">Listo, tu entrevista quedó agendada. Ahora hacé la transferencia y mandame el comprobante.</p></div>
+<div class="rpaso" id="pagar"><div class="t"><span>2</span><h3 data-e="157">Transferí $25.000</h3></div><p data-e="158">Podés transferir desde cualquier banco o billetera virtual.</p>
+<div class="datos">
+<div class="dato"><div><small>Alias</small><b data-e="159">yamilaberaja.mp</b></div><button class="copiar" type="button" data-c="yamilaberaja.mp" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copiar</span></button></div>
+<div class="dato"><div><small>CVU</small><b data-e="160">0000003100041404644421</b></div><button class="copiar" type="button" data-c="0000003100041404644421" aria-label="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copiar</span></button></div>
+<div class="dato"><div><small>Titular</small><b data-e="161">Yamila Beraja</b></div></div>
+<div class="dato"><div><small>Monto</small><b data-e="162">$25.000</b></div></div>
+</div></div>
+<div class="rpaso"><div class="t"><span>3</span><h3 data-e="163">Mandá el comprobante</h3></div><p data-e="164">Enviá el comprobante de la transferencia por WhatsApp.</p>
+<div class="acciones"><a class="btn pri" id="btnComprobante" href="https://wa.me/5491124682803?text=Hola%20Yamila%2C%20reserv%C3%A9%20una%20entrevista%20online%20y%20te%20mando%20el%20comprobante%20de%20la%20transferencia%20de%20%2425.000." target="_blank" rel="noopener" data-e="165"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar comprobante</a></div></div>
+</div></div></section>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copiar');if(!b)return;var t=b.getAttribute('data-c');var ok=function(){var s=b.querySelector('span');s.textContent='Copiado';b.classList.add('hecho');setTimeout(function(){s.textContent='Copiar';b.classList.remove('hecho')},1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}else{var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(x){}i.remove()}});
+window.addEventListener('message',function(e){if(!e.data||!e.data.event||e.data.event.indexOf('calendly.')!==0)return;var s=document.getElementById('reservar');if(e.data.event==='calendly.date_and_time_selected'&&window.fbq)fbq('trackCustom','EligioHorario');if(e.data.event==='calendly.event_scheduled'){s.classList.add('ok');if(window.fbq)fbq('track','Schedule',{content_name:'Entrevista online'});setTimeout(function(){document.getElementById('pagar').scrollIntoView({behavior:'smooth',block:'start'})},2500)}});
+document.getElementById('btnComprobante').addEventListener('click',function(){if(window.fbq)fbq('trackCustom','Comprobante',{value:25000,currency:'ARS'})});
+</script>
 
 <section class="proceso" data-b="5">
   <div class="wrap">
