@@ -37,7 +37,8 @@ PLANES = [
        para="En 90 días te dejamos toda tu infraestructura armada.", color="rose", reuniones=4, tag="90 días · 4 reuniones",
        items=[("si", "<b>Pasarela de pagos, landing pages y embudos</b> armados"),
               ("si", "<b>Píxel, públicos y publicidad</b> en marcha"),
-              ("si", "Gestión de clientes, agenda y contenido para tus redes"),
+              ("si", "<b>12 contenidos</b> para tus redes, listos para publicar"),
+              ("si", "Gestión de clientes y agenda"),
               ("si", "<b>4 reuniones 1:1 por mes</b> con Agus por Zoom"),
               ("si", "<b>Páginas 100% personalizadas</b> y landings ilimitadas en tu dominio"),
               ("si", "Son 3 meses. <b>Pagando todo junto, $900.000</b>")])
