@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tu Agente Semilla</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f6f1e7;--navy:#1f2a44;--verde:#2f7d4f;--rojo:#c0392b;--amb:#d68910;--g:#6b6b6b;--l:#e6dfd2}
+*{box-sizing:border-box}body{margin:0;background:var(--crema);color:var(--navy);font:17px/1.5 Inter,Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:22px 18px 18px}.w{max-width:720px;margin:0 auto}
+.top small{font:800 11px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:#c9d3e6}
+.top h1{font-size:30px;line-height:1.1;margin:8px 0 4px}.top p{margin:0;color:#dfe5f1;font-size:15px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.res div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;text-align:center}
+.res b{display:block;font-size:26px}.res span{font-size:12px;color:#c9d3e6}
+main{padding:14px 14px 60px}.tabs{display:flex;gap:8px;margin:4px 0 14px}.tabs button{flex:1;height:44px;border-radius:99px;border:2px solid var(--navy);background:#fff;font:700 15px Inter;color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff}
+.dm{background:#fff4e0;border:1px solid #f1d39a;border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+.it{background:#fff;border:1px solid var(--l);border-radius:16px;padding:14px;margin-bottom:12px}
+.cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tag{font:800 11px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:99px;color:#fff}
+.alta{background:var(--rojo)}.media{background:var(--amb)}.baja{background:#8a94a6}.cat{background:#eef1f6;color:var(--navy)}
+.u{font-weight:700}.f{color:var(--g);font-size:13px;margin-left:auto}
+.tx{font-size:18px;margin:10px 0 6px}.post{font-size:13px;color:var(--g)}.post a{color:var(--g)}
+.rs{font-size:13px;font-weight:700;color:var(--g);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;border:1px solid var(--l);border-radius:12px;padding:10px;font:16px Inter;resize:vertical;color:var(--navy)}
+.bt{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}.bt button{height:50px;border-radius:99px;border:0;font:800 16px Inter}
+.ok{background:var(--verde);color:#fff}.ig{background:#eee;color:var(--navy)}.msg{font-size:14px;font-weight:700;margin-top:6px;min-height:18px}
+.hecho{color:var(--verde);font-weight:700;margin-top:8px}.vacio{text-align:center;color:var(--g);padding:40px 10px}
+</style></head><body>
+<header class="top"><div class="w"><small>Tu Agente Semilla</small><h1 id="nom">…</h1><p id="rev">Cargando…</p>
+<div class="res"><div><b id="n1">–</b><span>para mirar hoy</span></div><div><b id="n2">–</b><span>esperan respuesta</span></div><div><b id="n3">–</b><span>respondidos</span></div></div></div></header>
+<main><div class="w"><div id="dm"></div>
+<div class="tabs"><button id="t1" class="on">Para responder</button><button id="t2">Respondidos</button></div>
+<div id="lista"></div></div></main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),C=q.get('c'),K=q.get('k'),U='https://vm.semillaredes.com/web/',datos=[],vista='p';
+var CAT={compra:'Quiere comprar',pregunta:'Pregunta',elogio:'Elogio',queja:'Queja',critica:'Crítica',spam:'Spam',otro:'Otro'};
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fecha(f){try{var d=new Date(f);return d.toLocaleDateString('es-AR',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function pintar(){
+ var L=datos.filter(function(x){return vista==='p'?x.estado==='pendiente':x.estado!=='pendiente'&&x.estado!=='ignorado'||vista!=='p'&&x.estado==='ignorado'&&false});
+ if(vista!=='p')L=datos.filter(function(x){return x.estado==='respondido'||x.estado==='respondido_por_el'});
+ var h=L.map(function(x){
+  var cab='<div class="cab"><span class="tag '+esc(x.prioridad)+'">'+(x.prioridad==='alta'?'Mirar hoy':x.prioridad==='media'?'Responder':'Tranqui')+'</span><span class="tag cat">'+esc(CAT[x.categoria]||x.categoria)+'</span><span class="u">@'+esc(x.usuario)+'</span><span class="f">'+fecha(x.fecha)+'</span></div>';
+  var cuerpo='<p class="tx">'+esc(x.texto)+'</p><p class="post">En: <a href="'+esc(x.post_link)+'" target="_blank" rel="noopener">'+esc((x.post_texto||'').slice(0,70))+'…</a></p>';
+  if(x.estado==='pendiente') return '<article class="it" data-id="'+esc(x.id)+'">'+cab+cuerpo+'<p class="rs">Respuesta propuesta (podés cambiarla)</p><textarea rows="3">'+esc(x.respuesta)+'</textarea><div class="bt"><button class="ok">Responder</button><button class="ig">Ignorar</button></div><p class="msg"></p></article>';
+  return '<article class="it">'+cab+cuerpo+'<p class="hecho">✓ '+(x.estado==='respondido_por_el'?'Lo respondiste vos':'Respondido: «'+esc(x.respuesta_publicada)+'»')+'</p></article>';
+ }).join('');
+ document.getElementById('lista').innerHTML=h||'<p class="vacio">'+(vista==='p'?'No hay nada pendiente. 🙌':'Todavía no hay respuestas.')+'</p>';
+ document.querySelectorAll('.it[data-id]').forEach(function(a){
+  var id=a.dataset.id,m=a.querySelector('.msg');
+  a.querySelector('.ok').onclick=function(){var b=this,t=a.querySelector('textarea').value.trim();if(!t){m.textContent='Escribí la respuesta.';return}b.disabled=true;m.textContent='Publicando…';
+   accion({id:id,accion:'responder',texto:t}).then(function(r){if(r.ok){marcar(id,'respondido',t);m.textContent='¡Publicada!';setTimeout(pintar,700)}else{b.disabled=false;m.textContent='No se pudo: '+(r.error||'error')}})};
+  a.querySelector('.ig').onclick=function(){accion({id:id,accion:'ignorar'}).then(function(){marcar(id,'ignorado');pintar()})};
+ });
+ var p=datos.filter(function(x){return x.estado==='pendiente'});
+ document.getElementById('n1').textContent=p.filter(function(x){return x.prioridad==='alta'}).length;
+ document.getElementById('n2').textContent=p.length;
+ document.getElementById('n3').textContent=datos.filter(function(x){return x.estado==='respondido'||x.estado==='respondido_por_el'}).length;
+}
+function marcar(id,e,t){datos.forEach(function(x){if(x.id===id){x.estado=e;if(t)x.respuesta_publicada=t}})}
+function accion(o){o.c=C;o.k=K;return fetch(U+'agente-accion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).catch(function(){return{error:'sin conexión'}})}
+document.getElementById('t1').onclick=function(){vista='p';this.classList.add('on');document.getElementById('t2').classList.remove('on');pintar()};
+document.getElementById('t2').onclick=function(){vista='r';this.classList.add('on');document.getElementById('t1').classList.remove('on');pintar()};
+fetch(U+'agente?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(r){return r.json()}).then(function(d){
+ if(d.error){document.getElementById('rev').textContent=d.error;return}
+ datos=d.items||[];document.getElementById('nom').textContent=d.nombre;document.getElementById('rev').textContent='Revisado '+(d.revisado||'—')+' · se actualiza cada 30 minutos';
+ if(d.dm==='sin_acceso')document.getElementById('dm').innerHTML='<div class="dm"><b>Mensajes directos:</b> para que el agente también lea tus mensajes, en Instagram andá a Configuración → Mensajes y respuestas a historias → Herramientas conectadas → activá «Permitir acceso a los mensajes». Por ahora mira solo los comentarios.</div>';
+ pintar();
+});
+})();
+</script></body></html>
