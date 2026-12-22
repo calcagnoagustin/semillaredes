@@ -192,9 +192,10 @@ a{color:inherit}
 <div class="barra" id="barra"><a class="cta wa" href="#" data-o="barra" data-e="69">Quiero la información · LORCA</a></div>
 <script>
 (function(){
-var WA='https://wa.me/5491130930375?text='+encodeURIComponent('LORCA · Hola! Quiero recibir la información del laboratorio «Caliente voz de hielo» (intensivo de febrero) y del encuentro introductorio por Zoom.');
+var AD='';try{var uc=(new URLSearchParams(location.search).get('utm_content')||'').toLowerCase();if(/^[a-z0-9_-]{1,30}$/.test(uc))sessionStorage.setItem('sr_ad',uc);AD=(sessionStorage.getItem('sr_ad')||'').toUpperCase();}catch(e){}   /* 22/12: código del anuncio en el mensaje, para saber qué contenido trae cada consulta */
+var WA='https://wa.me/5491130930375?text='+encodeURIComponent('LORCA'+(AD?' '+AD:'')+' · Hola! Quiero recibir la información del laboratorio «Caliente voz de hielo» (intensivo de febrero) y del encuentro introductorio por Zoom.');
 document.querySelectorAll('a.wa').forEach(function(a){a.href=WA;a.target='_blank';a.rel='noopener';
- a.addEventListener('click',function(){try{fbq('track','Contact',{content_name:'Caliente voz de hielo',content_category:a.dataset.o});fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',value:new Date()<new Date('2027-01-16T00:00:00-03:00')?95000:120000,currency:'ARS',num_items:1})}catch(e){}})});
+ a.addEventListener('click',function(){try{fbq('track','Contact',{content_name:'Caliente voz de hielo',content_category:a.dataset.o,content_ids:[AD||'organico']});fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',value:new Date()<new Date('2027-01-16T00:00:00-03:00')?95000:120000,currency:'ARS',num_items:1})}catch(e){}})});
 var fin=new Date('2027-01-16T00:00:00-03:00');
 if(new Date()>=new Date('2027-01-15T00:00:00-03:00')){document.getElementById('cuoAntes').hidden=true;document.getElementById('cuoYa').hidden=false;}
 document.querySelectorAll('#cuoYa a').forEach(function(a){a.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{content_name:'Caliente voz de hielo',content_category:'cuotas_'+a.dataset.p,value:120000,currency:'ARS',num_items:1})}catch(e){}})});
