@@ -508,6 +508,7 @@
       ${hero}
       ${bloqueCuenta()}
       ${bloqueContactos()}
+      ${bloqueLandingInicio()}
       ${bloquePendientesSemilla()}
       ${bloqueVentasSemilla()}
       ${bloqueEntradas()}
@@ -633,8 +634,15 @@
     return `<div class="tt"><h2>Contactos de tu web</h2>${CONT.hoy?`<span class="pill">+${nf(CONT.hoy)} hoy</span>`:''}</div>
       <div class="dgrid"><div class="dt"><b>${nf(CONT.n||0)}</b><small>${CONT.n===1?'persona dejó su contacto':'personas dejaron su contacto'}</small></div><div class="dt"><b>${fu}</b><small>El último</small></div></div>
       <a class="bt" href="${W}/contactos.xlsx?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" download style="width:100%;margin-top:10px;height:48px;justify-content:center">${I('bajar')}Ver los contactos en Excel</a>`; }
+  // 22/12 (Agus, Berco): en Inicio, visitas y toques a WhatsApp de la página que va aparte (sitios.json: "inicio": true)
+  function bloqueLandingInicio(){ const L=(USOD||[]).filter(V=>V.inicio); if(!L.length) return '';
+    return L.map(V=>{ const w30=(V.clics||{}).wa||0, w7=(V.clics7||{}).wa||0;
+      return `<div class="tt"><h2>${esc(V.titulo||V.web)}</h2><span class="pill">${I('cal')}Últimos 30 días</span></div>
+      <div class="dgrid"><div class="dt"><b>${nf(V.mes||0)}</b><small>${V.mes===1?'Visita a la página':'Visitas a la página'}</small></div><div class="dt"><b>${nf(w30)}</b><small>${w30===1?'Tocó':'Tocaron'} WhatsApp</small></div></div>
+      <p class="pie3" style="margin:8px 2px 0">Últimos 7 días: ${nf(V.semana||0)} ${V.semana===1?'visita':'visitas'} y ${nf(w7)} ${w7===1?'toque':'toques'} a WhatsApp. Cuenta a quienes tocaron el botón; no todos terminan mandando el mensaje.</p>`; }).join(''); }
   function bloqueEntradas(){   // 24/11 (Agus): costo por entrada "posta" = invertido / entradas vendidas en la ticketera (sin invitados)
     const LR=(D.reportes||[]).filter(r=>r.metricas&&r.metricas.tk_tickets!=null).sort((x,y)=>x.hasta<y.hasta?-1:1).pop(); if(!LR) return '';
+    const ULT=(D.reportes||[]).filter(r=>r.metricas).reduce((m,r)=>r.hasta>m?r.hasta:m,''); if(LR.hasta<ULT) return '';   // 22/12 (Agus): si el último reporte ya no trae entradas (Berco, Los Cuartos Oscuros terminó), no se muestra
     const m=LR.metricas, us=ESX(), din=v=>v==null?'—':(us?XP():'$ ')+nf(Number(v),us||Number(v)<100?2:0), f=x=>{ const d=new Date(String(x).slice(0,10)+'T12:00:00'); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); };
     const VT=tkUlt(), tk=VT&&VT.nuevas_pauta!=null&&VT.semana_hasta&&String(VT.semana_hasta)>=String(LR.hasta)?VT:null;
     const vend=tk?Number(tk.nuevas_pauta):Number(m.tk_tickets), costo=tk?(vend>0&&m.tk_inversion!=null?Number(m.tk_inversion)/vend:null):m.tk_costo_ticket;
@@ -1800,7 +1808,7 @@
         TOT=`<div class="box" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span><b style="font-size:26px">${nf(sg)}</b> <small>seguidores nuevos en total · última semana</small></span><span style="text-align:right"><b>${sg?(us?'USD '+nf(g/sg,2):'$ '+nf(g/sg,0)):'—'}</b><br><small>por seguidor · ${U7.length} campañas</small></span></div><div style="height:12px"></div>`; } }
     return `<div class="tt"><h2>${L.length>1?'Tus campañas':'Tu campaña'}</h2></div>${TOT}${L.map(una).join('<div style="height:12px"></div>')}`; }
   /* 17/11: ticketera (Berco). La VM lee las entradas por función cada martes; María marca los invitados en una página aparte. */
-  function tkUlt(){ return Object.values((D.cliente||{}).ventas||{}).filter(x=>x&&x.tipo==='ticketera'&&Array.isArray(x.funciones)).sort((a,b)=>String(a.captura||a.actualizado)<String(b.captura||b.actualizado)?-1:1).pop()||null; }
+  function tkUlt(){ return Object.values((D.cliente||{}).ventas||{}).filter(x=>x&&x.tipo==='ticketera'&&Array.isArray(x.funciones)&&(Date.now()-new Date(String(x.captura||x.actualizado||'').slice(0,10)+'T12:00:00'))<21*864e5)   /* 22/12: capturas de más de 3 semanas ya no se muestran */.sort((a,b)=>String(a.captura||a.actualizado)<String(b.captura||b.actualizado)?-1:1).pop()||null; }
   // 10/12 (Agus): skill Convocatorias — 3 por semana con la fecha de cierre verificada en la página oficial
   function scConv(){ const C=CONV||{top:[],resto:[]};
     const fd=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear(); }, fl=s=>Math.round((new Date(s+'T12:00:00')-new Date())/864e5);
