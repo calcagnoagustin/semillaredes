@@ -505,7 +505,7 @@
     const prox=agenda().filter(x=>x.f>=hoyISO()).slice(0,2);
     const dr=DROPS[0];
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
-      ${hero}
+      ${hero}${btnCamp()}
       ${bloqueCuenta()}
       ${bloqueContactos()}
       ${bloqueLandingInicio()}
@@ -821,6 +821,9 @@
   }
 
   // ===================== SemillaIA 2.2 (12/12, Agus): rediseño con collage de grabados. Primero en Eupátridas =====================
+  /* 22/12 (Agus): botón "TUS CAMPAÑAS CON SEMILLAREDES" a la página de anuncios de cada cliente */
+  const ANUNCIOS={'federico-andahazi':'https://semillaredes.com/federicoandahazi/anuncios/','felipe-gonzalez':'https://semillaredes.com/rauosito/anuncios/','xoan-curiel':'https://semillaredes.com/xoancuriellanding/anuncios/','silvina':'https://semillaredes.com/msrdigitalartlanding/anuncios/','hernan-onirico':'https://semillaredes.com/hernanoniricolanding/anuncios/','maria-marta-crespo':'https://semillaredes.com/mariamartacrespopequenoformato/anuncios/'};
+  const btnCamp=()=>ANUNCIOS[slug]?`<a href="${ANUNCIOS[slug]}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;padding:18px 16px;border-radius:16px;background:#1A2456;color:#F2EDE4;text-decoration:none;font:800 15.5px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-align:center;box-shadow:0 6px 18px rgba(26,36,86,.25)">TUS CAMPAÑAS CON SEMILLAREDES <span style="font-size:18px">↗</span></a>`:'';
   let V22=false, V5=null;   // V5 (16/12): capa de diseño nuevo (app5.js), solo perfiles de prueba
   // se define en V3 (slug existe recién ahí)
   const ICS='01-tu-proyecto 02-pincelada-titulo 03-inicio 04-metricas 05-formacion 06-tu-cuenta 07-agenda 08-tus-webs 09-herramientas 10-metas-cumplidas 11-tareas 12-chat-semilla 13-reunion-con-agus 14-seguidores-instagram 15-retorno-anuncios 16-consultas 17-ventas-meta 18-visitas-web 19-alcance 20-campanas 21-cuenta-publicitaria 22-publicos 23-donde-estan-tus-seguidores 24-contactos-web 25-entradas-vendidas 26-reservas 27-oyentes-spotify 28-vistas-youtube 29-wishlists-steam 30-resumen-periodo 31-meta-generica 32-convocatorias-personalizadas 33-playlists-para-tu-proyecto 34-ventas 35-archivos-semilla 36-shows-y-entradas 37-lanzamientos 38-clips-y-reels 39-flyers 40-stock 41-tarea-material 42-tarea-pieza-artistica 43-tarea-video 44-tarea-foto 45-tarea-texto-copy 46-tarea-reunion 47-tarea-pago 48-tarea-web 49-tarea-lanzamiento 50-tarea-show 51-tarea-publicidad 52-tarea-redes 53-tarea-generica 54-web-inicio 55-web-curso 56-web-evento 57-web-tienda 58-web-disco 59-web-galeria-obra 60-web-contacto 61-web-posgrado 62-web-generica 63-clase 64-clase-completada 65-archivo 66-material-descargable 67-presentarme 68-desestimar 69-dossier 70-memoria-del-proyecto 71-requisitos-ok 72-sin-metas 73-sin-tareas 74-sin-eventos 75-sin-webs 76-sin-conexion 77-proximamente 78-meta-alcanzada 79-cargando 80-yoga-esencial 81-posgrado 82-curso-pedagogia'.split(' ');
@@ -853,7 +856,7 @@
 
   function scInicio22(){
     const M=metricas(), tot=M.ult('ig_followers_total'), meta=META(), hoy=new Date(), pend=(D.tareas||[]).filter(t=>t.estado!=='hecha'), dr=DROPS[0];
-    let h=cab22(`Hola, ${esc(SALUDO())}`,`${DIAL22[hoy.getDay()]} ${hoy.getDate()} de ${MESL22[hoy.getMonth()]}`,'inicio');
+    let h=cab22(`Hola, ${esc(SALUDO())}`,`${DIAL22[hoy.getDay()]} ${hoy.getDate()} de ${MESL22[hoy.getMonth()]}`,'inicio'); h+=btnCamp();
     if(tot!=null){ const sup=meta&&tot>=meta, pc=meta?Math.min(100,Math.round(tot*100/meta)):0;
       h+=sec22('Tu comunidad en Instagram',meta&&!sup?`Tu avance hacia los ${nf(meta)} seguidores.`:sup?`Superaste tu meta de ${nf(meta)} seguidores.`:'Seguidores totales en Instagram.')
         +`<div class="k22 com22"><div class="cr22">${ic22(sup?'meta-alcanzada':'seguidores-instagram','i56')}<div><b class="nn22">${nf(tot)}</b><small>seguidores</small></div></div>
