@@ -21,16 +21,17 @@
 fbq('init','495296833945503');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Un osito de peluche de Taiwán'});
 </script>
 <style>
-:root{--rosa:#ff74b6;--rosa2:#ffc2df;--negro:#160f12;--crema:#fff4f9}
+@font-face{font-family:Steelfish;src:url(https://semillaredes.com/assets/fonts/steelfish_bd.woff) format('woff');font-weight:700;font-display:swap}
+:root{--rosa:#e07ba6;--rosa2:#f4c3d6;--negro:#1d1216;--crema:#fff5f9}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--rosa);color:var(--negro);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#f2b3cc 0%,#e07ba6 38%,#c45c8a 78%,#a9466f 100%);color:var(--negro);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 main{min-height:100svh;max-width:520px;margin:0 auto;padding:26px 20px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.rau{font:400 52px/1 Anton,Impact,sans-serif;letter-spacing:2px;margin:0}
-.tapa{position:relative;width:74%;max-width:380px;margin-top:14px}
-.tapa img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 24px 50px rgba(22,15,18,.35);transform:rotate(-2deg)}
-.tapa .st{position:absolute;right:-6px;top:-12px;background:var(--negro);color:var(--rosa);font:800 13px/1 Inter;letter-spacing:2px;text-transform:uppercase;padding:9px 12px;border-radius:99px;transform:rotate(6deg)}
-h1{margin:22px 0 0;font:400 clamp(36px,11vw,58px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.rau{font:700 60px/1.05 Steelfish,Anton,Impact,sans-serif;letter-spacing:2px;margin:0}
+.tapa{position:relative;width:74%;max-width:380px;margin-top:18px}
+.tapa img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:14px 22px 40px rgba(60,10,35,.38),4px 6px 12px rgba(60,10,35,.25);transform:rotate(-2deg)}
+.tapa .st{position:absolute;right:-10px;bottom:-12px;background:var(--negro);color:#f4c3d6;font:800 10px/1 Inter;letter-spacing:1.5px;text-transform:uppercase;padding:7px 10px;border-radius:99px;transform:rotate(-2deg)}
+h1{margin:30px 0 0;font:700 clamp(44px,13vw,68px)/1.08 Steelfish,Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px}
 .ver{margin:10px 0 0;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.75}
 .bts{width:100%;display:grid;gap:12px;margin-top:22px}
 .bt{display:flex;align-items:center;justify-content:center;gap:12px;height:62px;border-radius:99px;text-decoration:none;font-weight:800;font-size:18px;transition:transform .12s}
@@ -49,7 +50,7 @@ h1{margin:22px 0 0;font:400 clamp(36px,11vw,58px)/.95 Anton,Impact,sans-serif;te
 .pie a{text-decoration:none;border-bottom:2px solid currentColor}
 .club{width:100%;margin-top:34px;background:var(--crema);border-radius:18px;padding:22px 18px 20px;box-shadow:0 18px 40px rgba(22,15,18,.18)}
 .club .k{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin:0}
-.club h2{margin:8px 0 6px;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.club h2{margin:8px 0 6px;font:700 38px/1.08 Steelfish,Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .club p.s{margin:0 0 16px;font-size:15px;font-weight:500;opacity:.8}
 .club form{display:grid;gap:10px}
 .club input{width:100%;height:54px;border-radius:99px;border:2px solid var(--negro);background:#fff;padding:0 20px;font:500 16px Inter,Arial,sans-serif;color:var(--negro);text-align:center}

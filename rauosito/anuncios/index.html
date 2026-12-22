@@ -1,96 +1,111 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>RÁU · Propuesta de lanzamientos</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>:root{--rosa:#ff74b6;--negro:#160f12;--crema:#fff4f9;--g:#5c4650;--l:#f3c6dc}
-*{box-sizing:border-box}body{margin:0;background:var(--crema);color:var(--negro);font:16px/1.55 Inter,Arial,sans-serif}
-a{color:inherit}
-.top{background:var(--rosa);padding:30px 18px 26px}
+<title>RÁU · Campañas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Steelfish;src:url(https://semillaredes.com/assets/fonts/steelfish_bd.woff) format('woff');font-weight:700;font-display:swap}
+:root{--rosa:#e07ba6;--negro:#1d1216;--crema:#fff5f9;--g:#5c4650;--l:#efd0de;--verde:#1f9d55;--rojo:#c0304a}
+*{box-sizing:border-box}body{margin:0;background:var(--crema);color:var(--negro);font:16px/1.5 Inter,Arial,sans-serif}
+.top{background:linear-gradient(180deg,#f2b3cc,#e07ba6 60%,#c45c8a);padding:28px 18px 24px}
 .w{max-width:900px;margin:0 auto}
-.k{font:700 11px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
-h1{font:400 46px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:12px 0 10px}
-.i{margin:0;font-size:16px}
-.d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.d div{background:var(--crema);border-radius:12px;padding:10px 12px}
-.d small{display:block;font:700 10px/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
-.d b{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-top:4px}
-main{padding:6px 18px 60px}
-section{margin-top:34px}
-h2{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
-.s{color:var(--g);font-size:15px;margin:6px 0 14px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.g{grid-template-columns:repeat(4,1fr)}}
-.g img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:10px;box-shadow:0 6px 18px rgba(22,15,18,.14)}
-.r{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
-.r a{display:block;text-decoration:none}
-.r img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:10px;box-shadow:0 6px 18px rgba(22,15,18,.14)}
-.r span{display:block;font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
-.r em{display:block;font-style:normal;font-weight:400;color:var(--g)}
-.lan{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--negro);color:#fff;border-radius:14px;padding:16px 18px;text-decoration:none}
-.lan b{display:block;font-size:16px}.lan small{display:block;color:#e7c9d7;font-size:13px;margin-top:2px}
-.lan i{flex:none;font-style:normal;background:var(--rosa);color:var(--negro);font-weight:700;font-size:14px;border-radius:999px;padding:9px 14px}
-.m{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.m li{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px 14px}
-.m b{display:block;font-size:15px}.m span{display:block;color:var(--g);font-size:14px;line-height:1.45;margin-top:2px}
-.n{margin-top:28px;font-size:14px;color:var(--g)}
-.g video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:10px;box-shadow:0 6px 18px rgba(22,15,18,.14)}.g video{width:100%;display:block;background:#160f12}.g .vv small{display:block;text-align:center;font-size:13px;color:#5c4650;margin-top:6px}
-.p{display:grid;gap:10px}
-.p div{background:#fff;border:1px solid var(--l);border-radius:14px;padding:16px}
-.p .n1{display:inline-block;font:400 22px/1 Anton,Impact,sans-serif;background:var(--rosa);border-radius:8px;padding:6px 9px;margin-bottom:8px}
-.p b{display:block;font-size:17px;line-height:1.3}
-.p span{display:block;color:var(--g);font-size:15px;line-height:1.5;margin-top:6px}
-.g9{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:700px){.g9{grid-template-columns:repeat(3,1fr)}}
-.g9 video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:10px;background:#160f12;box-shadow:0 6px 18px rgba(22,15,18,.14)}
-.g9 .pl video{aspect-ratio:4/5}
-.g9 small{display:block;font-size:13px;color:var(--g);margin-top:6px;line-height:1.35}
-.g9 small b{display:block;color:var(--negro);font-size:13px}
-.tg{display:inline-block;font:700 10px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--negro);color:#fff;border-radius:99px;padding:5px 8px;margin-bottom:6px}
-.pasos{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pasos li{counter-increment:p;background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px 14px 12px 50px;position:relative;font-size:15px;line-height:1.45}
-.pasos li::before{content:counter(p);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--rosa);font:700 13px/24px Inter,sans-serif;text-align:center}
-.pasos b{display:block}
-.pub{display:grid;gap:10px}@media(min-width:700px){.pub{grid-template-columns:1fr 1fr}}
-.pub div{background:#fff;border:1px solid var(--l);border-radius:14px;padding:16px}
-.pub .t{display:inline-block;font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;border-radius:99px;padding:6px 10px;margin-bottom:10px}
-.pub .fr{background:#dceaff}.pub .ti{background:var(--rosa)}
-.pub b{display:block;font-size:17px;line-height:1.3}
-.pub ul{margin:8px 0 0;padding-left:18px;color:var(--g);font-size:15px;line-height:1.5}
-.pub .inv{margin-top:12px;padding-top:10px;border-top:1px solid var(--l);font-size:15px}
-.pub .inv strong{font:400 24px/1 Anton,Impact,sans-serif}
-.tot{margin-top:10px;background:var(--negro);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px}
-.tot strong{font:400 24px/1 Anton,Impact,sans-serif;color:var(--rosa)}
+.k{font:800 11px/1 Inter;letter-spacing:.22em;text-transform:uppercase;margin:0}
+h1{font:700 52px/1.05 Steelfish,Impact,sans-serif;text-transform:uppercase;margin:10px 0 8px;letter-spacing:1px}
+.i{margin:0;font-size:16px;font-weight:500}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.d div{background:rgba(255,245,249,.92);border-radius:12px;padding:10px 12px}
+.d small{display:block;font:700 10px/1.2 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.d b{display:block;font-size:15px;line-height:1.3;margin-top:3px}
+main{padding:4px 18px 60px}section{margin-top:34px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{font:700 36px/1.08 Steelfish,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.5px}
+.lan{background:var(--negro);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:99px;padding:10px 16px}
+.s{color:var(--g);font-size:14px;margin:6px 0 14px}
+.g{display:grid;gap:14px}@media(min-width:700px){.g{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:42% 1fr;gap:12px;background:#fff;border:2px solid var(--l);border-radius:16px;padding:10px;transition:border-color .2s}
+.it.si{border-color:var(--verde)}.it.no{border-color:var(--rojo);opacity:.75}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#160f12;border-radius:10px;display:block}
+.ti{margin:2px 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.cp{margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.35}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bt button{height:44px;border-radius:99px;border:2px solid var(--negro);background:#fff;font:800 15px Inter;cursor:pointer;color:var(--negro)}
+.it.si .si{background:var(--verde);border-color:var(--verde);color:#fff}.it.no .no{background:var(--rojo);border-color:var(--rojo);color:#fff}
+textarea{width:100%;margin-top:8px;border:1px solid var(--l);border-radius:10px;padding:8px 10px;font:14px Inter;resize:vertical}
+.ok{margin:4px 0 0;font-size:12px;color:var(--verde);font-weight:700;min-height:16px}
+.fin{margin-top:40px;background:var(--negro);color:#fff;border-radius:18px;padding:22px 18px}
+.fin h2{color:#f4c3d6}.fin p{margin:6px 0 12px;color:#e9d3dd;font-size:15px}
+.fin textarea{background:#fff;color:var(--negro)}
+.fin button{width:100%;height:58px;margin-top:12px;border:0;border-radius:99px;background:var(--rosa);color:var(--negro);font:800 18px Inter;cursor:pointer}
+.fin .r{margin-top:10px;font-weight:700;color:#9be3b5;min-height:20px}
 </style></head><body>
-<header class="top"><div class="w">
-<p class="k">RÁU · Propuesta de lanzamientos</p>
-<h1>Una base para todos tus lanzamientos</h1>
-<p class="i">Este año tenés varios lanzamientos. La idea es armar una sola estructura que sirva para todos: anuncios que lleven a una landing de cada canción, con todo medido, y que esa landing además vaya juntando a tu público. Arrancamos con «Un osito de peluche de Taiwán».</p>
+<header class="top"><div class="w"><p class="k">RÁU · Campañas</p><h1>Aprobá tus anuncios</h1>
+<p class="i">Mirá las dos landings y cada anuncio con su copy. Marcá <b>✓ Va</b> o <b>✕ No va</b>, dejá un comentario si querés y al final tocá <b>Lanzar todo</b>. Lo que marques «No va» no sale.</p>
+<div class="d"><div><small>Campañas</small><b>2, separadas</b></div><div><small>Inversión</small><b>$3.000 por día cada una</b></div><div><small>Red</small><b>Solo Instagram</b></div><div><small>Público</small><b>Quienes interactuaron con tu Instagram o vieron tus videos</b></div></div>
 </div></header>
-<main><div class="w">
-<section><h2>La propuesta</h2><p class="s">Dos cosas a la vez, en cada lanzamiento.</p>
-<div class="p">
-<div><span class="n1">1</span><b>Escuchas, y saber qué las genera</b><span>Los anuncios llevan a la landing de la canción, que tiene el píxel de Meta conectado. Así sabemos qué contenido genera reproducciones en Spotify, plays en YouTube y en el video, y cuál no. Lo que funciona se queda con más presupuesto; lo que no, se apaga. Lo que aprendemos con el osito ya nos sirve para el próximo lanzamiento.</span></div>
-<div><span class="n1">2</span><b>Una base propia de tu público</b><span>Cada landing tiene un espacio para dejar el correo («avisame del próximo lanzamiento») y un botón para seguirte en Instagram. Esos correos quedan guardados en tu app de Semilla, sin otra plataforma en el medio, y la base crece con cada canción. Cuando salga la próxima, ya tenés a quién avisarle el mismo día.</span></div>
+<main><div class="w"><section><div class="cab"><h2>Un osito de peluche de Taiwán</h2><a class="lan" href="https://semillaredes.com/rauosito/" target="_blank" rel="noopener">Ver la landing ↗</a></div>
+<p class="s">Campaña aparte · $3.000 por día · todos los anuncios llevan a <b>semillaredes.com/rauosito/</b></p>
+<div class="g"><article class="it" data-id="o1">
+<div class="vid"><video src="rv_DWCxs-Gjh2R.mp4" poster="rv_DWCxs-Gjh2R.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Mini videoclip «Ya disponible»</p><p class="cp">¿Te acordás?<br>Un clásico de los Decadentes, pero diferente.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+<article class="it" data-id="o2">
+<div class="vid"><video src="rv_DWFFfTWjins.mp4" poster="rv_DWFFfTWjins.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Con el oso gigante</p><p class="cp">Un clásico, otra piel.<br>Los Decadentes como nunca los escuchaste.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+<article class="it" data-id="o3">
+<div class="vid"><video src="v4.mp4" poster="v4.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Placa «Ponele play» (prueba)</p><p class="cp">Ponele play</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+<article class="it" data-id="o4">
+<div class="vid"><video src="rv_DXcxIU8DntQ.mp4" poster="rv_DXcxIU8DntQ.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">«Nunca en mi vida gané un peluche»</p><p class="cp">¿Te acordás?<br>Un clásico de los Decadentes, pero diferente.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+<article class="it" data-id="o5">
+<div class="vid"><video src="rv_DWPnmz7jlBU.mp4" poster="rv_DWPnmz7jlBU.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Detrás de escena del video</p><p class="cp">Un clásico, otra piel.<br>Los Decadentes como nunca los escuchaste.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
 </div></section>
-<section><h2>Los contenidos para la prueba</h2><p class="s">9 contenidos del osito, todos con música y video: las 4 placas con el video adentro y 5 videos tuyos que ya funcionaron en Instagram. Dale play para verlos con sonido.</p>
-<div class="g9"><div class="pl"><span class="tg">Placa en video</span><video src="v3.mp4" poster="v3.jpg" controls playsinline preload="none"></video><small><b>Un clásico, otra piel</b>Con la canción sonando · <a href="v3.mp4" download>descargar</a></small></div><div class="pl"><span class="tg">Placa en video</span><video src="v4.mp4" poster="v4.jpg" controls playsinline preload="none"></video><small><b>Ponele play</b>Con la canción sonando · <a href="v4.mp4" download>descargar</a></small></div><div class="pl"><span class="tg">Placa en video</span><video src="v5.mp4" poster="v5.jpg" controls playsinline preload="none"></video><small><b>¿Te acordás?</b>Con la canción sonando · <a href="v5.mp4" download>descargar</a></small></div><div class="pl"><span class="tg">Placa en video</span><video src="v6.mp4" poster="v6.jpg" controls playsinline preload="none"></video><small><b>Un montón de ositos</b>Con la canción sonando · <a href="v6.mp4" download>descargar</a></small></div><div><span class="tg">Video tuyo</span><video src="rv_DWCxs-Gjh2R.mp4" poster="rv_DWCxs-Gjh2R.jpg" controls playsinline preload="none"></video><small><b>«Ya disponible»</b>El reel que más funcionó: 50.700 reproducciones · <a href="https://www.instagram.com/reel/DWCxs-Gjh2R/" target="_blank" rel="noopener">ver en Instagram</a></small></div><div><span class="tg">Video tuyo</span><video src="rv_DXcxIU8DntQ.mp4" poster="rv_DXcxIU8DntQ.jpg" controls playsinline preload="none"></video><small><b>«Nunca en mi vida gané un peluche»</b>6.500 reproducciones · <a href="https://www.instagram.com/reel/DXcxIU8DntQ/" target="_blank" rel="noopener">ver en Instagram</a></small></div><div><span class="tg">Video tuyo</span><video src="rv_DWPnmz7jlBU.mp4" poster="rv_DWPnmz7jlBU.jpg" controls playsinline preload="none"></video><small><b>«Soy un poco paranoico»</b>Detrás de escena del video · <a href="https://www.instagram.com/reel/DWPnmz7jlBU/" target="_blank" rel="noopener">ver en Instagram</a></small></div><div><span class="tg">Video tuyo</span><video src="rv_DaBtKc7uGx0.mp4" poster="rv_DaBtKc7uGx0.jpg" controls playsinline preload="none"></video><small><b>«Ya te empiezo a extrañar»</b>Con la canción y el video · <a href="https://www.instagram.com/reel/DaBtKc7uGx0/" target="_blank" rel="noopener">ver en Instagram</a></small></div><div><span class="tg">Video tuyo</span><video src="rv_DZu3vt4OAyo.mp4" poster="rv_DZu3vt4OAyo.jpg" controls playsinline preload="none"></video><small><b>«Inconscientes»</b>Humor con la letra · <a href="https://www.instagram.com/reel/DZu3vt4OAyo/" target="_blank" rel="noopener">ver en Instagram</a></small></div></div></section>
-<section><h2>La landing</h2><p class="s">Adonde llega la gente que toca un anuncio: Spotify, YouTube, el video, y ahora también el correo para los próximos lanzamientos y el botón para seguirte en Instagram.</p>
-<a class="lan" href="https://semillaredes.com/rauosito/" target="_blank" rel="noopener"><span><b>Un osito de peluche de Taiwán</b><small>semillaredes.com/rauosito</small></span><i>Ver ↗</i></a></section>
-<section><h2>Públicos</h2><p class="s">Probaríamos los mismos 9 contenidos con dos públicos distintos, cada uno en su propio conjunto, para ver con quién rinde más cada escucha.</p>
-<div class="pub">
-<div><span class="t fr">Público frío</span><b>Gente que todavía no te conoce</b><ul><li>México y Argentina</li><li>18 a 40 años</li><li>Gustos: indie, alternativo y rock latino</li></ul><p class="inv"><strong>$3.000</strong> por día</p></div>
-<div><span class="t ti">Público tibio</span><b>Gente que ya tuvo contacto con vos</b><ul><li>Quienes interactuaron con tus campañas anteriores</li><li>Quienes vieron tus videos</li><li>Quienes interactuaron con tus videos</li><li>Tus seguidores</li></ul><p class="inv"><strong>$3.000</strong> por día</p></div>
-</div>
-<p class="tot">Inversión sugerida: <strong>$6.000 por día</strong> en total, $3.000 en cada público.</p></section>
-<section><h2>Cómo hacemos la prueba</h2><p class="s">Solo Instagram, con los dos públicos de arriba.</p>
-<ol class="pasos">
-<li><b>Salen los 9 contenidos a la vez, en los dos públicos</b>Todos llevan a la landing del osito.</li>
-<li><b>Instagram reparte el presupuesto</b>Le da más a los que consiguen escuchas y menos a los que no.</li>
-<li><b>Te mostramos qué funcionó</b>Qué contenido y qué público trajeron más escuchas, a qué costo, cuántos fueron a Spotify, cuántos a YouTube y cuánta gente dejó su correo.</li>
-<li><b>Lo usamos en el próximo lanzamiento</b>Misma estructura, con lo que ya sabemos que anda.</li>
-</ol></section>
-<section><h2>Qué medimos</h2><p class="s">No buscamos solo clics: buscamos gente que escuche la canción y se quede.</p>
-<ul class="m">
-<li><b>Escuchas conseguidas</b><span>Cada vez que alguien toca Spotify, toca YouTube o le da play al video en la landing. Instagram aprende de esas personas y busca más gente parecida.</span></li>
-<li><b>Costo por escucha</b><span>Cuánto nos cuesta cada una de esas personas. Es el número que usamos para saber qué contenido anda mejor.</span></li>
-<li><b>Spotify y YouTube por separado</b><span>Cuántos eligen cada plataforma, para saber dónde está tu público.</span></li>
-<li><b>Contactos nuevos</b><span>Cuánta gente deja su correo para enterarse del próximo lanzamiento y cuántos tocan «Seguinos en Instagram».</span></li>
-</ul></section>
-</div></main></body></html>
+<section><div class="cab"><h2>Semana Santa</h2><a class="lan" href="https://semillaredes.com/rausemanasanta/" target="_blank" rel="noopener">Ver la landing ↗</a></div>
+<p class="s">Campaña aparte · $3.000 por día · todos los anuncios llevan a <b>semillaredes.com/rausemanasanta/</b></p>
+<div class="g"><article class="it" data-id="s1">
+<div class="vid"><video src="ss1.mp4" poster="ss1.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Semana Santa · idea 6</p><p class="cp">«Semana Santa», de RÁU. 🌼<br>Escuchala completa en Spotify.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+<article class="it" data-id="s2">
+<div class="vid"><video src="ss2.mp4" poster="ss2.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Semana Santa · idea 1</p><p class="cp">Una canción para escuchar despacio.<br>«Semana Santa», de RÁU.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+<article class="it" data-id="s3">
+<div class="vid"><video src="ss3.mp4" poster="ss3.jpg" controls playsinline preload="none"></video></div>
+<div class="tx"><p class="ti">Semana Santa · idea 7</p><p class="cp">Quizás sea tiempo.<br>«Semana Santa», de RÁU.</p>
+<div class="bt"><button class="si" type="button">✓ Va</button><button class="no" type="button">✕ No va</button></div>
+<textarea placeholder="Comentario (opcional)" rows="2"></textarea><p class="ok"></p></div></article>
+</div></section>
+
+<section class="fin"><h2>¿Está todo bien?</h2><p>Cuando toques el botón, salen las dos campañas con los anuncios que marcaste (los «No va» quedan afuera).</p>
+<textarea id="nfin" rows="3" placeholder="Algún comentario general (opcional)"></textarea>
+<button id="lanzar" type="button">Lanzar todo 🚀</button><p class="r" id="rfin"></p></section>
+</div></main>
+<script>
+(function(){
+var C='felipe-gonzalez',P='RÁU campañas',U='https://vm.semillaredes.com/web/aprobar',K='rau_camp_v1';
+var st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function guardar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function mandar(item,decision,nota){return fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:C,p:P,item:item,decision:decision,nota:nota||'',silencio:1})})}
+document.querySelectorAll('.it').forEach(function(a){
+ var id=a.dataset.id,t=a.querySelector('textarea'),ok=a.querySelector('.ok');
+ if(st[id]){a.classList.add(st[id].d);t.value=st[id].n||''}
+ function marcar(d){a.classList.remove('si','no');a.classList.add(d);st[id]={d:d,n:t.value};guardar();
+  mandar(id,d,t.value).then(function(){ok.textContent='Guardado'}).catch(function(){ok.textContent='No se pudo guardar, probá de nuevo'})}
+ a.querySelector('.si').onclick=function(){marcar('si')};a.querySelector('.no').onclick=function(){marcar('no')};
+ t.addEventListener('change',function(){var d=(st[id]&&st[id].d)||'nota';st[id]={d:d,n:t.value};guardar();mandar(id,d,t.value).then(function(){ok.textContent='Comentario guardado'})});
+});
+document.getElementById('lanzar').onclick=function(){var b=this,r=document.getElementById('rfin');b.disabled=true;
+ var res={};document.querySelectorAll('.it').forEach(function(a){var id=a.dataset.id;res[id]={d:(st[id]&&st[id].d)||'',n:a.querySelector('textarea').value}});
+ mandar('todo','lanzar',JSON.stringify({comentario:document.getElementById('nfin').value,items:res})).then(function(){r.textContent='¡Listo! Las campañas salen en un rato. Gracias 🙌';b.textContent='Enviado ✓'}).catch(function(){b.disabled=false;r.textContent='No se pudo enviar. Probá de nuevo.'})};
+})();
+</script></body></html>
