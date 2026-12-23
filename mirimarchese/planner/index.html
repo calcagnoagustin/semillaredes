@@ -40,7 +40,17 @@ body{background:#fff;color:#000}.bar{position:sticky;top:0;z-index:5;background:
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 6px}.btns span{background:#EFEFEF;border-radius:8px;text-align:center;font:600 14px/34px Inter}
 .ay{margin:10px 14px 0;background:#F6F3EC;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}.ay b{color:var(--a)}
 .tabs{display:flex;border-top:1px solid #EFEFEF;margin-top:12px}.tabs span{flex:1;text-align:center;padding:10px 0;border-top:1px solid #000;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase}
-.t .rg{position:absolute;left:4px;right:4px;bottom:4px;background:#F7D21E;color:#13304A;border-radius:6px;font:700 11px/1.9 Inter;text-align:center}
+.t .rg{position:absolute;left:0;right:0;top:0;background:#6E4A9E;color:#fff;font:800 15px/1.1 Inter;letter-spacing:.04em;text-align:center;padding:7px 2px 6px;z-index:1}.t .rg small{display:block;font:600 10px/1.3 Inter;letter-spacing:0;opacity:.9}
+.t.nu.rgb::after{border:4px solid #6E4A9E}.t.rgb .ti{display:none}
+.gb{margin:0 12px 10px;background:#F1EAF8;border-left:5px solid #6E4A9E;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;color:#2B1B40}.gb b{color:#6E4A9E}
+#pch{position:fixed;right:14px;bottom:16px;z-index:40;background:#1A2456;color:#fff;border:0;border-radius:99px;padding:13px 18px;font:700 15px Inter;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#pcw{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column}#pcw.on{display:flex}
+@media(min-width:640px){#pcw{inset:auto 16px 16px auto;width:400px;height:620px;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}}
+#pcw .h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #EEE}#pcw .h b{flex:1;font-size:16px}#pcw .h button{border:0;background:#F2F2F2;border-radius:99px;width:34px;height:34px;font-size:18px;cursor:pointer}
+#pcb{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FAFAF7}
+#pcb .m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.4;white-space:pre-wrap}#pcb .ia{background:#fff;border:1px solid #EAEAEA;align-self:flex-start}#pcb .yo{background:#1A2456;color:#fff;align-self:flex-end}
+#pcb .nt{font-size:12px;color:#6E4A9E;align-self:flex-start;margin:-4px 0 0 4px}#pcb .sg{display:flex;flex-wrap:wrap;gap:6px}#pcb .sg button{border:1px solid #D8D2C4;background:#fff;border-radius:99px;padding:7px 11px;font:600 13px Inter;cursor:pointer}
+#pcw .f{display:flex;gap:8px;padding:10px;border-top:1px solid #EEE}#pcw textarea{flex:1;border:1px solid #DDD;border-radius:14px;padding:10px;font:15px Inter;resize:none;height:46px}#pcw .f button{border:0;background:#1A2456;color:#fff;border-radius:14px;padding:0 16px;font:700 15px Inter}
 .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .t{position:relative;display:block;border:0;padding:0;background:#EEE;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
 .t img{width:100%;height:100%;object-fit:cover;display:block}
@@ -63,7 +73,7 @@ body{background:#fff;color:#000}.bar{position:sticky;top:0;z-index:5;background:
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style></head><body>
 <div class="bar"><b>mirimarcheseart</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/mirimarchese/perfil.jpg" alt=""><div class="ct"><div><b>273</b><small>publicaciones</small></div><div><b>1.873</b><small>seguidores</small></div><div><b>1.949</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/mirimarchese/perfil.jpg" alt=""><div class="ct"><div><b>273</b><small>publicaciones</small></div><div><b>1.874</b><small>seguidores</small></div><div><b>1.949</b><small>seguidos</small></div></div></div>
 <p class="nmb">Miri Marchese</p><p class="bio">Pintora figurativa · Buenos Aires · Miami<br>Pop · Comics · Figurativo<br>Encargos por mensaje</p><a class="wb" href="https://mirimarchese.art" target="_blank" rel="noopener">mirimarchese.art</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <p class="ay">Así va a quedar tu perfil. Los cuadros con <b>borde amarillo</b> son las 17 publicaciones que vienen, con su fecha. Tocá cada uno para verlo completo y marcar ✓ Va o ✕ No va.</p>
@@ -217,4 +227,20 @@ document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.i
     if(!j.ok){b.disabled=false;b.textContent='Guardar texto';msg(j.error||'No se pudo, probá de nuevo.',1);return}
     a.dataset.copy=t;cw.innerHTML=(t?'<p class="cap"><b>'+esc("mirimarcheseart")+'</b> '+esc(t).replace(/\n/g,'<br>')+'</p>':'<p class="cap vac">Sin texto: sale solo la imagen.</p>');cw.classList.add('ab');msg('Texto guardado ✓ Agus ya está avisado.')})
    .catch(function(){b.disabled=false;b.textContent='Guardar texto';msg('No se pudo guardar. Probá de nuevo.',1)})}}
-});})();</script></body></html>
+});
+var ay2=document.querySelector('.ay');if(ay2&&document.querySelector('.t.rgb'))ay2.insertAdjacentHTML('beforeend',' Los cuadros <b style="color:#6E4A9E">violetas con 🎬 GUION</b> son reels que grabás vos: adentro está el guion.');
+document.body.insertAdjacentHTML('beforeend','<button id="pch" type="button">✦ Hablá con Claude</button><div id="pcw"><div class="h"><b>✦ Claude · tu planner</b><button type="button" id="pcx" aria-label="Cerrar">×</button></div><div id="pcb"></div><div class="f"><textarea id="pct" placeholder="Escribime lo que quieras…"></textarea><button type="button" id="pce">Enviar</button></div></div>');
+var CH=[];try{CH=JSON.parse(localStorage.getItem('pl_chat_'+C)||'[]')}catch(e){}
+var SG=['¿Cómo grabo los reels con guion?','Cambiá el texto de la próxima publicación','Rehacé todo el planner con otro concepto'];
+function pint(){var b=document.getElementById('pcb');b.innerHTML=(CH.length?'':'<div class="m ia">Hola 👋 Soy Claude. Preguntame lo que quieras sobre tus publicaciones, pedime cambios de texto o decime que rehaga todo con otro concepto.</div><div class="sg">'+SG.map(function(t){return '<button type="button">'+esc(t)+'</button>'}).join('')+'</div>')+CH.map(function(m){return '<div class="m '+(m.rol==='ia'?'ia':'yo')+'">'+esc(m.texto)+'</div>'+(m.nota?'<p class="nt">'+esc(m.nota)+'</p>':'')}).join('');b.scrollTop=b.scrollHeight;
+ b.querySelectorAll('.sg button').forEach(function(x){x.onclick=function(){document.getElementById('pct').value=x.textContent;document.getElementById('pct').focus()}})}
+function env(){var ta=document.getElementById('pct'),bt=document.getElementById('pce'),t=ta.value.trim();if(!t)return;CH.push({rol:'yo',texto:t});ta.value='';pint();bt.disabled=true;
+ var b=document.getElementById('pcb');b.insertAdjacentHTML('beforeend','<p class="nt">Claude está escribiendo…</p>');b.scrollTop=b.scrollHeight;
+ fetch(V+'planner-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:C,k:K,mensajes:CH.map(function(m){return{rol:m.rol,texto:m.texto}})})}).then(function(r){return r.json()}).then(function(j){bt.disabled=false;
+  var n=j.rehacer?'Estoy reescribiendo todos los textos: en unos minutos recargá la página para verlos.':(j.cambios&&j.cambios.length?'Texto cambiado ✓ Recargá la página en un minuto para verlo.':'');
+  CH.push({rol:'ia',texto:j.respuesta||j.error||'No pude responder.',nota:n});try{localStorage.setItem('pl_chat_'+C,JSON.stringify(CH.slice(-30)))}catch(e){}pint()})
+ .catch(function(){bt.disabled=false;CH.push({rol:'ia',texto:'No pude responder ahora. Probá de nuevo.'});pint()})}
+document.getElementById('pch').onclick=function(){document.getElementById('pcw').classList.add('on');pint();setTimeout(function(){document.getElementById('pct').focus()},100)};
+document.getElementById('pcx').onclick=function(){document.getElementById('pcw').classList.remove('on')};
+document.getElementById('pce').onclick=env;document.getElementById('pct').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();env()}};
+})();</script></body></html>
