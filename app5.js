@@ -17,16 +17,8 @@ window.V5F=function(A){
 
   // ---------- piezas ----------
   const ESTR=c=>`<svg class="es5" viewBox="0 0 200 200" aria-hidden="true"><polygon fill="${c||'#E9806E'}" points="100,0 116,62 168,22 136,78 200,82 140,106 190,150 128,132 138,198 100,142 62,198 72,132 10,150 60,106 0,82 64,78 32,22 84,62"/></svg>`;
-  /* 23/12 (Agus): los recortes son los de la lámina «Sistema visual cultural · Opción 3», tal cual (img/lam3) */
-  const L3='/img/lam3/', V3='?v=2';
-  const LAM3={'tu-proyecto':'proyecto','metricas':'metricas','campanas':'campanas','metas-cumplidas':'crecimiento','formacion':'notas','ventas-meta':'campanas','consultas':'campanas','seguidores-instagram':'audiencia','shows-y-entradas':'shows'};
-  const arte3=art=>art==='estatua'?`<div class="ar5 co"><img src="${L3}h-bowie.webp${V3}" alt=""></div>`:art==='reunion-con-agus'?`<div class="ar5 co mg"><img src="${L3}h-magritte.webp${V3}" alt=""></div>`:LAM3[art]?`<div class="ar5 tira"><img src="${L3}g-${LAM3[art]}.webp${V3}" alt=""></div>`:`<div class="ar5 ic">${ESTR()}<i class="mo5"></i>${ic22(art,'ai5')}</div>`;
-  const IC12={folder:'<path d="M3 7.5a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',bars:'<path d="M6 20v-6M12 20V9M18 20V4"/>',users:'<circle cx="9" cy="8" r="3.4"/><path d="M2.6 20c0-3.5 2.8-5.8 6.4-5.8s6.4 2.3 6.4 5.8"/><path d="M15.6 4.9a3.2 3.2 0 0 1 0 6.2M17.8 14.5c2.2.6 3.7 2.4 3.7 5.1"/>',music:'<path d="M9 18V5.5l11-2.2v12.4"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15.8" r="2.5"/>',mega:'<path d="M3 10v4a1 1 0 0 0 1 1h2.5L14 19V5L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17.5 9.2a4 4 0 0 1 0 5.6M7 15v3a2 2 0 0 0 2 2h1.2"/>',pen:'<path d="M4 20l1-4.2L16.4 4.4a2.2 2.2 0 0 1 3.2 3.2L8.2 19z"/><path d="M14.5 6.5l3 3"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/>',ticket:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/>',video:'<rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="M16 10.6l5.5-3v8.8l-5.5-3z"/>',note:'<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M8 9h4M8 13h3M8 17h6"/><path d="M13 12.2l.6-2.6 6-6a1.5 1.5 0 0 1 2.1 2.1l-6 6z"/>',cursor:'<path d="M5 3.5l14 7.4-6 1.9 3.5 6.3-2.7 1.4-3.4-6.6L6 17.5z"/>',sprout:'<g stroke="#5F7A1F"><path d="M12 21v-8.5"/><path d="M12 13c0-4-2.6-6.6-7.6-6.6C4.4 10.6 7 13 12 13z" fill="#B9C76A"/><path d="M12 11c0-3.6 2.3-6.2 7.6-6.2 0 4.2-2.6 6.2-7.6 6.2z" fill="#B9C76A"/></g>'};
-  const F12=[['proyecto','Proyecto','proyecto','folder'],['metricas','Métricas','metricas','bars'],['audiencia','Audiencia','metricas','users'],['playlists','Playlists','proyecto','music'],['campanas','Campañas','campanas','mega'],['inspiracion','Inspiración','formacion','pen'],['redes','Redes','metricas','share'],['shows','Shows','proyecto','ticket'],['reels','Reels','proyecto','video'],['notas','Notas / Ideas','proyecto','note'],['web','Tu web','proyecto','cursor'],['crecimiento','Crecimiento','hitos','sprout']];
-  const grilla12=()=>`<div class="g12">${F12.map(x=>`<button data-ir="${x[2]}"><span class="im"><img src="${L3}g-${x[0]}.webp${V3}" alt="" decoding="async"></span><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="#1C3557" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC12[x[3]]}</svg><b>${x[1]}</b></span></button>`).join('')}</div>`;
-  const cierre12=()=>`<div class="bn12"><img src="${L3}banner.webp${V3}" alt="" decoding="async" loading="lazy"><div class="t5 sm"><span>Una app para crear,<br>gestionar y hacer crecer</span><em>tu proyecto artístico.</em></div></div>`;
   function hero(l1,hl,sub,art,atras){
-    const a=arte3(art);
+    const a=art==='estatua'?`<div class="ar5 est">${ESTR()}<i class="mo5"></i><img src="/assets/arte-estatua.webp" alt=""></div>`:`<div class="ar5 ic">${ESTR()}<i class="mo5"></i>${ic22(art,'ai5')}</div>`;
     return `<div class="h5 ${art==='estatua'?'gr':''}">${a}<div class="tx5">${atras?`<button class="vo5" data-ir="${atras[0]}">${I('atras')}${esc(atras[1])}</button>`:''}
       <div class="t5">${l1?`<span>${l1}</span>`:''}<em>${hl}</em></div>${sub?`<p>${sub}</p>`:''}</div></div>`; }
   const pill=on=>`<span class="pi5 ${on?'on':''}"><i></i>${on?'Activa':'Pausada'}</span>`;
@@ -203,7 +195,7 @@ window.V5F=function(A){
     else L.push({l1:'¿Querés ir más lejos?',hl:'Reunión con Agus',sub:'Revisamos tu proyecto juntos y definimos los próximos pasos.',cta:['Agendar','https://semillaredes.com/auditoria-agus/'],art:'reunion-con-agus'});
     return L; }
   function portada(){ const L=portadas(); if(S.hi==null||S.hi>=L.length) S.hi=0;
-    return `<div class="h5 gr po5" id="v5port"><div class="ss5">${L.map((x,i)=>`<div class="sl5 ${i===S.hi?'on':''}">${arte3(x.art)}
+    return `<div class="h5 gr po5" id="v5port"><div class="ss5">${L.map((x,i)=>`<div class="sl5 ${i===S.hi?'on':''}">${x.art==='estatua'?`<div class="ar5 est">${ESTR()}<i class="mo5"></i><img src="/assets/arte-estatua.webp" alt=""></div>`:`<div class="ar5 ic">${ESTR()}<i class="mo5"></i>${ic22(x.art,'ai5')}</div>`}
       <div class="tx5"><div class="t5"><span>${x.l1}</span><em>${x.hl}</em></div>${x.sub?`<p>${x.sub}</p>`:''}${x.cta?(/^https?:/.test(x.cta[1])?`<a class="bp5" href="${x.cta[1]}" target="_blank" rel="noopener">${x.cta[0]} ${I('flecha')}</a>`:`<button class="bp5" data-ir="${x.cta[1]}">${x.cta[0]} ${I('flecha')}</button>`):''}</div></div>`).join('')}</div>
       ${L.length>1?`<div class="dp5">${L.map((x,i)=>`<button data-v5p="${i}" class="${i===S.hi?'on':''}" aria-label="Placa ${i+1}"></button>`).join('')}</div>`:''}</div>`; }
   function cardCampInicio(){ const v=V(); if(!v) return ''; const AC=activas(), L=AC.length?AC:v.campanas, T=totales(L,'u7'), c0=L[0], mixto=new Set(L.map(c=>c.res)).size>1;
@@ -219,12 +211,12 @@ window.V5F=function(A){
     const pendT=(D.tareas||[]).filter(t=>t.estado!=='hecha'), pend=pendT.slice(0,3);   // las mismas 3 y en el mismo orden que en Tu proyecto
     return portada()
       +`<button class="k5 rd5" id="v5redes"><b>${plural(redes.length,'red<br>conectada','redes<br>conectadas')}</b><span class="rl5">${redes.map(r=>RED[r]).join('')}</span>${V()?`<span class="ma5">${RED.meta}<span><b>Meta Ads</b><small>Conectada</small></span></span>`:''}${I('chev','ch5')}</button>`
-      +grilla12()   /* 23/12: las 12 funciones de la lámina Opción 3, cada una con su recorte */
+      +`<div class="ac6">${[['proyecto','Proyecto','proyecto'],['metricas','Métricas','metricas'],['playlists','Playlists','proyecto'],['campanas','Campañas','campanas'],['reels','Reels','proyecto'],['crecimiento','Crecimiento','hitos']].map(x=>`<button data-ir="${x[2]}"><img src="/img/v23/g-${x[0]}.svg?v=4" alt=""><span>${x[1]}</span></button>`).join('')}</div>`   /* 23/12: accesos del Inicio, como la lámina Opción 3 */
       +(A.bloqueCuenta?`<div class="cta5">${A.bloqueCuenta()}</div>`:'')
       +(T.length?`<div class="k5 nm5k">${tiles(T.slice(0,4)).replace(/tl5 n\d/,"tl5 g22")}${P.length>1?`<div class="sp5"><p class="gt5">Tus seguidores en Instagram${pc!=null?`<span class="chp5">${I(pc>=0?'sube':'baja')}${pc>0?'+':''}${nf(pc,1)}%</span>`:''}</p>${curva(P,P.map(z=>z[1]),'#7E8034',x=>nf(x),1,1)}<p class="gn5">Últimas ${P.length} semanas${M.desde?` · «esta semana» va del ${fdm(M.desde)} al ${fdm(M.hasta)}`:''}</p></div>`:''}</div>`:'')
       +cardCampInicio()+cardHitos()
       +`<div class="k5 ta5"><div class="s5 in"><h2>Recomendaciones</h2><button class="lk5" data-v5t="1">${pendT.length>3?`Ver las ${pendT.length}`:'Ver todas'} ${I('chev')}</button></div><p class="gn5" style="margin:-2px 0 8px">Basadas en la inteligencia colectiva de los artistas y la IA.</p>${pend.length?`<div class="k23 kt5">${pend.map(t=>`<div class="t23"><button class="cb22" data-hecha="${t.id}" data-est="hecha" aria-label="Marcar como hecha"></button>${ic22(A.catTarea22(t)[0],'ti')}<button class="tx" data-tarea="${t.id}"><b>${esc(t.titulo)}</b></button></div>`).join('')}</div>`:'<p class="gn5">No tenés recomendaciones pendientes.</p>'}</div>`
-      +`<button class="k5 fo5" data-ir="formacion">${ic22('formacion','im5c')}<span><b class="ti5">Formación</b><small>Estrategia, contenido, anuncios y más para tu proyecto.</small></span><span class="bt5 co">Seguir aprendiendo ${I('flecha')}</span></button>`+cierre12(); }
+      +`<button class="k5 fo5" data-ir="formacion">${ic22('formacion','im5c')}<span><b class="ti5">Formación</b><small>Estrategia, contenido, anuncios y más para tu proyecto.</small></span><span class="bt5 co">Seguir aprendiendo ${I('flecha')}</span></button>`; }
 
   const TABS=t=>t==='inicio'||t==='hitos'||t==='campanas'||/^camp:/.test(t)||/^ad:/.test(t);
   return {
@@ -261,19 +253,6 @@ window.V5F=function(A){
     css:`
   #v4.v5{--n5:#1C3557;--o5:#7E8034;--o5d:#5F6124;--o5l:#DADCA6;--c5:#E9806E;--c5d:#C95B48;--k5:#FBF8F2;--l5:#E4DCCB;--g5:#5E5A52;--cr5:#F7F1E6}
   #v4.v5 .hd{background:var(--cr5)} #v4.v5 .hd .lg5{height:38px;width:auto;display:block}
-  #v4.v5 .g12{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}
-  #v4.v5 .g12 button{border:1px solid #E7DAC0;background:#FCF4E6;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;color:var(--n5);box-shadow:0 2px 0 rgba(28,53,87,.07)}
-  #v4.v5 .g12 .im{display:block;aspect-ratio:3.5/1;background:#FBF2E3;border-bottom:1.5px solid #D2C8B2;overflow:hidden}
-  #v4.v5 .g12 .im img{width:100%;height:100%;object-fit:cover;display:block}
-  #v4.v5 .g12 .lb{display:flex;align-items:center;gap:8px;padding:9px 10px 10px;min-width:0}
-  #v4.v5 .g12 .lb svg{width:27px;height:27px;flex:none}
-  #v4.v5 .g12 .lb b{font:italic 800 22px/22px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.2px;white-space:nowrap}
-  #v4.v5 .ar5.co{right:-16px;top:auto;bottom:-34px;transform:none;width:172px;height:auto} #v4.v5 .sl5 .ar5.co{right:-16px}
-  #v4.v5 .ar5.co img{display:block;width:100%;height:auto}
-  #v4.v5 .ar5.co.mg{width:186px}
-  #v4.v5 .ar5.tira,#v4.v5 .sl5 .ar5.tira{width:204px;height:auto;right:-24px;transform:translateY(-50%) rotate(-4deg);filter:drop-shadow(0 3px 0 rgba(28,53,87,.12))}
-  #v4.v5 .ar5.tira img{display:block;width:100%;height:auto;border-radius:2px}
-  #v4.v5 .bn12{margin:22px -16px 6px;text-align:left} #v4.v5 .bn12 img{display:block;width:100%;height:auto} #v4.v5 .bn12 .t5{padding:10px 16px 0;font-size:30px} #v4.v5 .bn12 .t5 em{font-size:32px}
   #v4.v5 .ac6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:16px 2px 6px} #v4.v5 .ac6 button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font:800 17px/20px "Barlow Condensed",sans-serif;color:var(--n5);letter-spacing:.2px} #v4.v5 .ac6 img{width:76px;height:76px;display:block}
   #v4.v5 .hd .marca{gap:8px} #v4.v5 .hd .sm-logo{font-size:14px} #v4.v5 .hd .sm-logo small{color:inherit;text-transform:none} #v4.v5 .hd .sm-logo{font-size:16px} #v4.v5 .hd .sm-logo.ia b{font-weight:900} #v4.v5 .hd .sm-logo.ia b i{color:#E2604E} #v4.v5 .hd .sm-logo.ia small.baj5{position:relative;display:inline-block;font-size:.86em;font-style:italic;font-weight:800;letter-spacing:0;margin-top:.22em;padding-bottom:.34em;color:#1A2456} #v4.v5 .hd .sm-logo.ia small.baj5::after{content:"";position:absolute;left:-.15em;right:-.35em;bottom:0;height:.3em;border-top:.13em solid #E2604E;border-radius:50%/100% 100% 0 0} #v4.v5 .hd .sm-logo.ia svg g[stroke]{stroke:#E2604E} #v4.v5 .hd .sm-logo.ia svg g[fill]{fill:#E2604E} #v4.v5 .hd .sm-logo.ia em u{border-color:#E2604E;color:#E2604E} #v4.v5 .bv5{font:700 11px/14px "DM Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--o5d);background:var(--o5l);border-radius:999px;padding:3px 8px;white-space:nowrap}
   #v4.v5 .tl5.g22{grid-template-columns:1fr 1fr;gap:12px 0} #v4.v5 .tl5.g22>div{border-left:1px solid var(--l5);padding:2px 10px} #v4.v5 .tl5.g22>div:nth-child(odd){border-left:0;padding-left:0} #v4.v5 .tl5.g22 small{font-size:11px;letter-spacing:.3px} #v4.v5 .tl5.g22 b{font-size:30px;line-height:32px}
