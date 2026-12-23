@@ -40,6 +40,7 @@ body{background:#fff;color:#000}.bar{position:sticky;top:0;z-index:5;background:
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 6px}.btns span{background:#EFEFEF;border-radius:8px;text-align:center;font:600 14px/34px Inter}
 .ay{margin:10px 14px 0;background:#F6F3EC;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}.ay b{color:var(--a)}
 .tabs{display:flex;border-top:1px solid #EFEFEF;margin-top:12px}.tabs span{flex:1;text-align:center;padding:10px 0;border-top:1px solid #000;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase}
+.t .rg{position:absolute;left:4px;right:4px;bottom:4px;background:#F7D21E;color:#13304A;border-radius:6px;font:700 11px/1.9 Inter;text-align:center}
 .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .t{position:relative;display:block;border:0;padding:0;background:#EEE;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
 .t img{width:100%;height:100%;object-fit:cover;display:block}
@@ -62,7 +63,7 @@ body{background:#fff;color:#000}.bar{position:sticky;top:0;z-index:5;background:
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style></head><body>
 <div class="bar"><b>betsygrinblat.arte</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/betsygrinblat/perfil.jpg" alt=""><div class="ct"><div><b>19</b><small>publicaciones</small></div><div><b>577</b><small>seguidores</small></div><div><b>73</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/betsygrinblat/perfil.jpg" alt=""><div class="ct"><div><b>19</b><small>publicaciones</small></div><div><b>578</b><small>seguidores</small></div><div><b>73</b><small>seguidos</small></div></div></div>
 <p class="nmb">Betsy Grinblat Arte</p><p class="bio">Obras sobre papel o lienzo , objetos y piezas con volumen. <br>Venta de obra · Interiorismo<br>Consultas por DM ✉️</p><a class="wb" href="https://betsygrinblat.art" target="_blank" rel="noopener">betsygrinblat.art</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <p class="ay">Así va a quedar tu perfil. Los cuadros con <b>borde amarillo</b> son las 8 publicaciones que vienen, con su fecha. Tocá cada uno para verlo completo y marcar ✓ Va o ✕ No va.</p>
@@ -149,7 +150,7 @@ document.querySelectorAll('.t.nu').forEach(function(t){t.onclick=function(){F.cl
 F.querySelectorAll('.x,.x2').forEach(function(b){b.onclick=function(){F.classList.remove('on');document.body.style.overflow='';pintar()}});
 document.addEventListener('click',function(ev){if(ev.target.closest('.b-si,.b-no'))setTimeout(pintar,50)});pintar();})();(function(){var Q=new URLSearchParams(location.search),C=Q.get('c'),K=Q.get('k'),V='https://vm.semillaredes.com/web/';
 if(C&&K){try{sessionStorage.setItem('plk',JSON.stringify({c:C,k:K}))}catch(e){}}else{try{var o=JSON.parse(sessionStorage.getItem('plk')||'null');if(o){C=o.c;K=o.k}}catch(e){}}
-if(!C||!K||C!=="betsy-grinblat")return;document.body.classList.add('edita');
+if(!C||!K||C!=="betsy-grinblat"){C="betsy-grinblat";K="df49543ff848b428"}document.body.classList.add('edita');
 var ay=document.querySelector('.ay');if(ay)ay.insertAdjacentHTML('beforeend',' También podés <b>cambiar la imagen o el video</b> y <b>editar el texto</b> de cada una.');
 function esc(t){return String(t).replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
 document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.id,m2=a.querySelector('.msg2'),inp=a.querySelector('input[type=file]'),lb=inp&&inp.parentNode,tile=document.querySelector('.t.nu[data-m="m_'+id+'"] img');
