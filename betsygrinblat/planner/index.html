@@ -160,9 +160,9 @@ document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.i
   fetch(V+'planner-subir?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)+'&id='+encodeURIComponent(id)+'&i='+i+'&nom='+encodeURIComponent(f.name),{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f})
   .then(function(r){return r.json()}).then(function(j){lb.classList.remove('ocu');inp.value='';if(!j.ok){msg(j.error||'No se pudo, probá de nuevo.',1);return}
    var u=URL.createObjectURL(f),md=a.querySelector('.md');
-   if(vid){md.className='md r';md.innerHTML='<video src="'+u+'" controls playsinline></video><span class="tg">Reel</span>';var p=md.nextElementSibling;if(p&&p.classList.contains('pts'))p.remove();lb.lastChild.textContent=' Cambiar video'}
+   if(vid){md.className='md r';md.innerHTML='<video src="'+u+'" controls playsinline></video><span class="tg">Reel</span>';var p=md.nextElementSibling;if(p&&p.classList.contains('pts'))p.remove();lb.lastChild.textContent='📷 Cambiar video'}
    else if(sl&&sl.children.length>1&&j.tipo!=='imagen'){sl.children[i].src=u}
-   else{md.className='md';md.innerHTML='<div class="sl"><img src="'+u+'" alt=""></div>';lb.lastChild.textContent=' Cambiar imagen'}
+   else{md.className='md';md.innerHTML='<div class="sl"><img src="'+u+'" alt=""></div>';lb.lastChild.textContent='📷 Cambiar imagen'}
    if(tile&&(!vid)&&(i===0||!sl))tile.src=u;
    msg('Listo, quedó cambiado ✓ Agus ya está avisado.')}).catch(function(){lb.classList.remove('ocu');msg('No se pudo subir. Revisá tu conexión y probá de nuevo.',1)})};
  var bt=a.querySelector('.b-tx');if(bt)bt.onclick=function(){var cw=a.querySelector('.cw');if(cw.querySelector('.ted'))return;var old=cw.innerHTML;
