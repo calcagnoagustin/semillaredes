@@ -1,6 +1,7 @@
 /* Semilla IA · app v4 «La app del artista» (16/11/2026). Por ahora SOLO en semillaredes.com/semillaredes (slug semilla-redes).
    Diseño de Agus: 4 pestañas (Inicio · Proyecto · Métricas · Formación) + Tu cuenta en el avatar.
    Usa los mismos datos que el panel clásico (window.__D) y los endpoints de la VM. Lo que todavía no está listo dice «Próximamente». */
+var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y reels» (videolyrics) habilitado
 (function(){
   if(window.V3) return;
   (function(){ const st=document.createElement('style'); st.id='v4pre'; st.textContent=`html,body{background:#F6F1EA!important}.wrap{display:none!important}
@@ -762,7 +763,7 @@
       {t:'Materiales',e:im5('materiales'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
       {t:'Shows y entradas',e:im5('shows'),s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
       {t:'Lanzamientos',e:im5('lanzamientos'),vivo:false,at:'data-prox="Lanzamientos"'},
-      {t:'Clips y reels',e:im5('clips'),vivo:false,at:'data-prox="Clips y reels"'},
+      {t:'Clips y reels',e:im5('clips'),s:'Videolyrics para YouTube y Reels',c:'#5B3E86',b:'Armar video',vivo:!!REELS23[slug],at:REELS23[slug]?`onclick="location.href='/${REELS23[slug]}/reels/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}'"`:'data-prox="Clips y reels"'},   // 23/12 (Agus): videolyrics
       {t:'Flyers',e:im5('flyers'),vivo:false,at:'data-prox="Flyers"'}
     ].filter(x=>!(x.solo&&!x.vivo));
     const viv=TOOLS.filter(x=>x.vivo), prox=TOOLS.filter(x=>!x.vivo);
@@ -932,7 +933,7 @@
       {i:'archivos-semilla',t:'Archivos de Semilla',s:'Encontrá tus plantillas y materiales.',b:'Abrir archivos',vivo:true,at:'id="v4mat"'},
       {i:'shows-y-entradas',t:'Shows y entradas',s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana.':nf(vt.total_locs||vt.ventas)+' entradas vendidas.'):'',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"',p:'Shows y entradas'},
       {i:'lanzamientos',t:'Lanzamientos',vivo:false,p:'Lanzamientos'},
-      {i:'clips-y-reels',t:'Clips y reels',vivo:false,p:'Clips y reels'},
+      {i:'clips-y-reels',t:'Clips y reels',s:'Videolyrics para YouTube y Reels.',b:'Armar video',vivo:!!REELS23[slug],at:REELS23[slug]?`onclick="location.href='/${REELS23[slug]}/reels/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}'"`:'',p:'Clips y reels'},
       {i:'flyers',t:'Flyers',vivo:false,p:'Flyers'}
     ].filter(x=>!(x.solo&&!x.vivo));
     const tv=T.filter(x=>x.vivo), tp=T.filter(x=>!x.vivo);

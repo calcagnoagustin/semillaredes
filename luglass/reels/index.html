@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clips y reels · Lu Glass</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0A0809;--n2:#141013;--p:#E6E3EA;--p2:#B9B4C0;--l:#C7B6E3;--a:#E5B485;--g:#857F8A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--n);color:var(--p);font:400 16px/1.5 Montserrat,system-ui,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:18px 18px 80px}
+.vo{display:inline-flex;align-items:center;gap:6px;color:var(--p2);text-decoration:none;font-size:14px;padding:6px 0;background:none;border:0;cursor:pointer;font-family:inherit}
+h1{font-weight:300;font-size:40px;line-height:1.05;margin:18px 0 6px;letter-spacing:-.01em}h1 em{font-family:'Pinyon Script',cursive;font-style:normal;color:var(--a);font-size:1.15em}
+.bj{color:var(--p2);margin:0 0 22px;font-size:15px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 26px}
+.pasos div{background:var(--n2);border:1px solid #2a2329;border-radius:14px;padding:12px 10px;font-size:13px;line-height:1.35;color:var(--p2)}
+.pasos b{display:block;color:var(--a);font-size:22px;font-weight:600;margin-bottom:4px}
+.card{background:var(--n2);border:1px solid #2a2329;border-radius:18px;padding:18px;margin-bottom:18px}
+label.t{display:block;font-weight:600;font-size:14px;margin:0 0 6px;color:var(--p)}label.t small{font-weight:400;color:var(--g)}
+input[type=text],textarea{width:100%;background:var(--n);color:var(--p);border:1px solid #3a3239;border-radius:12px;padding:12px;font:16px Montserrat,sans-serif;margin-bottom:16px}
+textarea{min-height:220px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{outline:2px solid var(--l);outline-offset:1px}
+.arch{display:flex;align-items:center;gap:12px;border:1px dashed #4a404a;border-radius:12px;padding:14px;margin-bottom:16px;cursor:pointer}
+.arch .ic{width:42px;height:42px;border-radius:10px;background:#231c22;display:grid;place-items:center;font-size:20px;flex:none}
+.arch b{display:block;font-weight:500;font-size:15px}.arch small{color:var(--g);font-size:13px}
+.arch.ok{border-style:solid;border-color:var(--l)}
+.bar{height:4px;background:#2a2329;border-radius:9px;overflow:hidden;margin:-8px 0 16px;display:none}.bar i{display:block;height:100%;width:0;background:var(--l);transition:width .2s}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font:600 16px Montserrat,sans-serif;background:var(--a);color:var(--n);cursor:pointer}
+.btn:disabled{opacity:.5}.msg{font-size:14px;margin:10px 0 0;color:var(--l)}.msg.er{color:#F08A8A}
+h2{font-weight:300;font-size:26px;margin:30px 0 12px}
+.vid{background:var(--n2);border:1px solid #2a2329;border-radius:18px;overflow:hidden;margin-bottom:16px}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vid .in{padding:14px 16px}.vid .tt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.vid .tt b{font-weight:500;font-size:17px}
+.est{font-size:12px;font-weight:600;border-radius:99px;padding:4px 9px;white-space:nowrap;background:#2a2329;color:var(--p2)}.est.listo{background:#2f2a1f;color:var(--a)}.est.error{background:#3a1f22;color:#F08A8A}
+.es{color:var(--p2);font-size:14px;margin:6px 0 0}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dl a{text-align:center;text-decoration:none;color:var(--p);border:1px solid #3a3239;border-radius:12px;padding:10px 6px;font-size:14px;font-weight:500}
+.dl a.pr{background:var(--p);color:var(--n);border-color:var(--p);grid-column:1/-1}
+.co{margin-top:12px;display:flex;gap:8px}.co input{margin:0;flex:1;padding:10px;font-size:15px}.co button{border:0;border-radius:12px;background:#2a2329;color:var(--p);padding:0 14px;font:500 14px Montserrat}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--g);border-top-color:var(--a);border-radius:50%;animation:g 1s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes g{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.vac{color:var(--g);font-size:14px}
+</style></head><body><div class="w">
+<button class="vo" type="button" onclick="history.length>1?history.back():location.href='../'">← Volver a tu app</button>
+<h1>Clips y <em>reels</em></h1>
+<p class="bj">Subí un tema con su letra y te armamos el videolyric para YouTube, más un clip vertical con el estribillo para Reels y Shorts.</p>
+<div class="pasos"><div><b>1</b>Subí el audio del tema</div><div><b>2</b>Pegá la letra, una frase por renglón</div><div><b>3</b>En unos minutos tenés los videos</div></div>
+
+<div class="card">
+<label class="t" for="tit">Nombre del tema</label><input type="text" id="tit" placeholder="Por ejemplo: Mina Loy" maxlength="80">
+<label class="t">Audio del tema <small>(MP3 o WAV, la versión final)</small></label>
+<label class="arch" id="aA"><input type="file" id="fA" accept="audio/*,.mp3,.wav,.m4a,.aiff,.flac" hidden><span class="ic">🎵</span><span><b id="aT">Elegir audio</b><small id="aS">Tocá para subirlo</small></span></label>
+<div class="bar" id="bA"><i></i></div>
+<label class="t" for="let">Letra <small>(una frase por renglón, tal como se canta; repetí el estribillo cada vez que vuelve)</small></label>
+<textarea id="let" placeholder="Primera frase&#10;Segunda frase&#10;…"></textarea>
+<label class="t">Imagen de fondo <small>(opcional: si no subís nada, usamos la tapa del disco)</small></label>
+<label class="arch" id="aI"><input type="file" id="fI" accept="image/*" hidden><span class="ic">🖼️</span><span><b id="iT">Elegir imagen</b><small id="iS">JPG o PNG, mejor cuadrada</small></span></label>
+<div class="bar" id="bI"><i></i></div>
+<button class="btn" id="go" type="button">Armar mi videolyric</button><p class="msg" id="msg"></p>
+</div>
+
+<h2>Tus videos</h2><div id="lis"><p class="vac">Cargando…</p></div>
+</div>
+<script>
+(function(){var Q=new URLSearchParams(location.search),C=Q.get('c'),K=Q.get('k'),V='https://vm.semillaredes.com/web/';
+if(C&&K){try{sessionStorage.setItem('vlk',JSON.stringify({c:C,k:K}))}catch(e){}}else{try{var o=JSON.parse(sessionStorage.getItem('vlk')||'null');if(o){C=o.c;K=o.k}}catch(e){}}
+var $=function(i){return document.getElementById(i)},AUD=null,IMG=null,polling=null;
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+if(!C||!K){$('lis').innerHTML='<p class="vac">Abrí esta página desde tu app para usarla.</p>';$('go').disabled=true;return}
+function api(p,b){b=b||{};b.c=C;b.k=K;return fetch(V+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function subir(f,que,bar,cb){var x=new XMLHttpRequest();bar.style.display='block';bar.firstChild.style.width='0';
+ x.open('POST',V+'reels-subir?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)+'&que='+que+'&nom='+encodeURIComponent(f.name));
+ x.setRequestHeader('Content-Type',f.type||'application/octet-stream');
+ x.upload.onprogress=function(e){if(e.lengthComputable)bar.firstChild.style.width=Math.round(e.loaded/e.total*100)+'%'};
+ x.onload=function(){bar.style.display='none';var j={};try{j=JSON.parse(x.responseText)}catch(e){j={error:x.status===413?'El archivo es muy pesado.':'No se pudo subir.'}}cb(j)};
+ x.onerror=function(){bar.style.display='none';cb({error:'No se pudo subir. Revisá tu conexión.'})};x.send(f)}
+$('fA').onchange=function(){var f=this.files[0];if(!f)return;AUD=null;$('aA').classList.remove('ok');$('aT').textContent=f.name;$('aS').textContent='Subiendo…';
+ subir(f,'audio',$('bA'),function(j){if(!j.ok){$('aS').textContent=j.error||'No se pudo subir.';return}AUD=j.id;$('aA').classList.add('ok');
+  $('aS').textContent='Listo ✓ '+Math.floor(j.duracion/60)+':'+('0'+j.duracion%60).slice(-2)+' min';if(!$('tit').value)$('tit').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ')})};
+$('fI').onchange=function(){var f=this.files[0];if(!f)return;IMG=null;$('aI').classList.remove('ok');$('iT').textContent=f.name;$('iS').textContent='Subiendo…';
+ subir(f,'imagen',$('bI'),function(j){if(!j.ok){$('iS').textContent=j.error||'No se pudo subir.';return}IMG=j.id;$('aI').classList.add('ok');$('iS').textContent='Lista ✓'})};
+$('go').onclick=function(){var m=$('msg'),b=this;m.className='msg';
+ if(!AUD){m.className='msg er';m.textContent='Primero subí el audio del tema.';return}
+ if($('let').value.trim().split('\n').filter(function(x){return x.trim()}).length<2){m.className='msg er';m.textContent='Pegá la letra completa, una frase por renglón.';return}
+ b.disabled=true;b.textContent='Enviando…';
+ api('reels-crear',{titulo:$('tit').value,letra:$('let').value,audio:AUD,imagen:IMG}).then(function(j){b.disabled=false;b.textContent='Armar mi videolyric';
+  if(!j.ok){m.className='msg er';m.textContent=j.error||'No se pudo.';return}
+  m.textContent='¡Listo! Ya lo estamos armando: tarda unos minutos. Lo vas a ver acá abajo.';AUD=null;IMG=null;$('fA').value='';$('fI').value='';$('tit').value='';$('let').value='';
+  ['aA','aI'].forEach(function(i){$(i).classList.remove('ok')});$('aT').textContent='Elegir audio';$('aS').textContent='Tocá para subirlo';$('iT').textContent='Elegir imagen';$('iS').textContent='JPG o PNG, mejor cuadrada';cargar()})
+ .catch(function(){b.disabled=false;b.textContent='Armar mi videolyric';m.className='msg er';m.textContent='No se pudo enviar. Probá de nuevo.'})};
+var EST={en_cola:'En cola',sincronizando:'Sincronizando la letra',armando:'Armando el video',listo:'Listo',error:'No salió'};
+function cargar(){api('reels-lista').then(function(j){if(!j.ok){$('lis').innerHTML='<p class="vac">'+esc(j.error||'No pude cargar tus videos.')+'</p>';return}
+ var T=j.trabajos||[],enc=false;
+ $('lis').innerHTML=T.length?T.map(function(t){var l=t.estado==='listo';if(!l&&t.estado!=='error')enc=true;
+  return '<div class="vid" data-id="'+esc(t.id)+'">'+(l?'<video src="'+esc(t.youtube)+'" poster="'+esc(t.poster)+'" controls playsinline preload="none"></video>':'')+
+   '<div class="in"><div class="tt"><b>'+esc(t.titulo)+'</b><span class="est '+esc(t.estado)+'">'+(l||t.estado==='error'?'':'<span class="spin"></span>')+esc(EST[t.estado]||t.estado)+'</span></div>'+
+   (l?'<div class="dl"><a class="pr" href="'+esc(t.youtube)+'" download>⬇ Video para YouTube (horizontal)</a><a href="'+esc(t.vertical)+'" download>⬇ Clip vertical</a><a href="'+esc(t.srt)+'" download>⬇ Subtítulos .srt</a></div>'+
+    '<div class="co"><input type="text" placeholder="¿Algo quedó corrido? Contanos" maxlength="500"><button type="button">Enviar</button></div><p class="es"></p>'
+   :(t.estado==='error'?'<p class="es">'+esc(t.error||'No salió. Ya le avisamos a Agus.')+'</p>':'<p class="es">Tarda unos minutos. Podés cerrar esta página: el video queda acá.</p>'))+'</div></div>'}).join(''):'<p class="vac">Todavía no armaste ningún videolyric.</p>';
+ document.querySelectorAll('.vid .co button').forEach(function(bt){bt.onclick=function(){var v=bt.closest('.vid'),inp=v.querySelector('.co input'),es=v.querySelector('.es');if(!inp.value.trim())return;bt.disabled=true;
+  api('reels-comentar',{id:v.dataset.id,texto:inp.value}).then(function(r){bt.disabled=false;if(r.ok){inp.value='';es.textContent='Gracias, ya le llegó a Agus ✓'}else es.textContent=r.error||'No se pudo enviar.'})}});
+ clearTimeout(polling);if(enc)polling=setTimeout(cargar,15000)}).catch(function(){$('lis').innerHTML='<p class="vac">No pude cargar tus videos. Revisá tu conexión.</p>'})}
+cargar();})();
+</script></body></html>
