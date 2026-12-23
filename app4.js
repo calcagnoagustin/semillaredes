@@ -506,7 +506,7 @@
     const dr=DROPS[0];
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
       ${hero}${btnCamp()}
-      ${(()=>{ const P={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese'}[slug]; if(!P) return '';   // 22/12 (Agus): Planner de contenido y Tus anuncios
+      ${(()=>{ const P={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes'}[slug]; if(!P) return '';   // 22/12 (Agus): Planner de contenido y Tus anuncios
         return `<div class="box" style="margin-top:12px"><a class="row" href="/${P}/planner/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" style="text-decoration:none;color:inherit"><span class="tile">${I('grilla')}</span><span class="tx"><b>Planner de contenido</b><small>Tus próximas publicaciones, para aprobar</small></span><span class="go">${I('chev')}</span></a><a class="row" href="/${P}/anuncios/" style="text-decoration:none;color:inherit"><span class="tile">${I('megafono')}</span><span class="tx"><b>Tus anuncios</b><small>Los anuncios que están al aire</small></span><span class="go">${I('chev')}</span></a></div>`; })()}
       ${bloqueCuenta()}
       ${bloqueContactos()}
@@ -866,7 +866,7 @@
           <button class="o22" data-ir="ia">Ver mi comunidad</button></div>`; }
     const Q=[];
     // 22/12 (Agus): Planner de contenido y Tus anuncios (cada publicación/anuncio tal cual sale en Instagram, para aprobar o comentar)
-    const PLAN22={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese'}[slug];
+    const PLAN22={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes'}[slug];
     if(PLAN22){ Q.push(fila22('agenda','Planner de contenido','Tus próximas publicaciones, para aprobar',`href="/${PLAN22}/planner/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}"`)); Q.push(fila22('campanas','Tus anuncios','Los anuncios que están al aire',`href="/${PLAN22}/anuncios/"`)); }
     if(CONV&&(CONV.top||[]).length) Q.push(fila22('convocatorias-personalizadas','Explorar convocatorias',`${nf((CONV.top||[]).length+(CONV.resto||[]).length)} abiertas para vos`,'data-ir="conv"'));
     Q.push(pend.length?fila22('tareas','Revisar tareas',`${pend.length} pendiente${pend.length>1?'s':''}`,'data-ir="proyecto"'):fila22('tareas','Sumar una tarea','Anotá lo próximo que tenés que hacer','id="v4tarea"'));
