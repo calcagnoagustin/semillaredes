@@ -559,6 +559,8 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   // 24/11 (Agus): en Inicio, entradas vendidas por la pauta y costo por entrada (último reporte)
   // 25/11 (Agus): reservas que carga el cliente (Bodegón Pará); se activa con sub_clientes.reservas_on
   let RSV=null;
+  let PLS=null;   // 24/12: playlists sugeridas (3 por vez) con botón para contactar al curador
+  const PLSget=()=>{ if(PLS===null){ PLS={cargando:1,items:[]}; rpc('sub_playlists_get',{p_slug:slug,p_k:tok}).then(d=>{ PLS=d&&d.ok?d:{items:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ PLS={items:[]}; }); } return PLS; };
   function bloqueReservas(){
     if(RSV===null){ RSV={cargando:1}; rpc('sub_reservas_get',{p_slug:slug,p_k:tok}).then(d=>{ RSV=d&&!d.error?d:{on:false}; if(RSV.on&&TAB==='inicio') pintar(); }).catch(()=>{ RSV={on:false}; }); return ''; }
     if(!RSV.on) return '';
@@ -758,7 +760,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
       {t:'Convocatorias personalizadas',e:im5('convocatorias'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
-      {t:'Playlists para tu proyecto',e:im5('playlists'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:false,at:'data-prox="Playlists para tu proyecto"'},
+      {t:'Playlists para tu proyecto',e:im5('playlists'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:!!(PLSget().items||[]).length,at:(PLSget().items||[]).length?'id="v4pls"':'data-prox="Playlists para tu proyecto"'},
       {t:'Cargar ventas',e:im5('ventas'),s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
       {t:'Materiales',e:im5('materiales'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
       {t:'Shows y entradas',e:im5('shows'),s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'):'Tus fechas con venta de entradas',c:'#B0284A',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"'},
@@ -818,6 +820,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       <div class="skills">${SK.map(([t,ic,s])=>{ const vt=t==='Shows y entradas'?tkUlt():null;
         if(t==='Cargar ventas') return `<button class="sk" id="v4vtas"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Cargar</span></span></button>`;
         if(t==='Clips y reels'&&REELS23[slug]) return `<button class="sk" onclick="location.href='/${REELS23[slug]}/reels/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}'"><span class="tile">${I(ic)}</span><b>${t}</b><small>Videolyrics para YouTube y Reels</small><span class="pie2"><span class="prox vivo">Armar video</span></span></button>`;   // 23/12 (Agus)
+        if(t==='Playlists para tu proyecto'&&(PLSget().items||[]).length) return `<button class="sk" id="v4pls"><span class="tile">${I(ic)}</span><b>${t}</b><small>Curadores para contactar</small><span class="pie2"><span class="prox vivo">${PLS.items.length} para vos</span></span></button>`;
         if(t==='Materiales') return `<button class="sk" id="v4mat"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">Ver</span></span></button>`;
         if(t==='Convocatorias personalizadas'&&CONV&&(CONV.top||[]).length) return `<button class="sk" data-ir="conv"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${CONV.top.length} nuevas</span></span></button>`;
         return vt?`<button class="sk" data-ir="shows"><span class="tile">${I(ic)}</span><b>${t}</b><small>${s}</small><span class="pie2"><span class="prox vivo">${vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana':nf(vt.total_locs||vt.ventas)+' entradas vendidas'}</span></span></button>`
@@ -929,7 +932,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     // herramientas
     const T=[
       {i:'convocatorias-personalizadas',t:'Convocatorias',s:CONV&&(CONV.top||[]).length?`${nf((CONV.top||[]).length+(CONV.resto||[]).length)} abiertas para vos.`:'',b:'Ver convocatorias',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"',p:'Convocatorias personalizadas'},
-      {i:'playlists-para-tu-proyecto',t:'Playlists',vivo:false,p:'Playlists para tu proyecto'},
+      {i:'playlists-para-tu-proyecto',t:'Playlists',s:(PLSget().items||[]).length?'Curadores listos para que los contactes.':'',b:'Ver playlists',vivo:!!(PLSget().items||[]).length,at:'id="v4pls"',p:'Playlists para tu proyecto'},
       {i:'ventas',t:'Ventas',s:'Llevá un registro de lo que vendés.',b:'Registrar venta',vivo:hayVtas,at:'id="v4vtas"',solo:true},
       {i:'archivos-semilla',t:'Archivos de Semilla',s:'Encontrá tus plantillas y materiales.',b:'Abrir archivos',vivo:true,at:'id="v4mat"'},
       {i:'shows-y-entradas',t:'Shows y entradas',s:vt?(vt.nuevas_semana!=null?nf(vt.nuevas_pauta)+' vendidas esta semana.':nf(vt.total_locs||vt.ventas)+' entradas vendidas.'):'',b:'Ver entradas',vivo:!!vt,at:'data-ir="shows"',p:'Shows y entradas'},
@@ -2110,7 +2113,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     r.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{ if(b.disabled) return; WL_I=(WL_I==null?0:WL_I)+Number(b.dataset.wl); pintar(); });
     r.querySelectorAll('[data-hnueva]').forEach(b=>b.onclick=nuevaMeta); r.querySelectorAll('[data-hito]').forEach(b=>b.onclick=()=>verMeta(b.dataset.hito));
     const on=(id,f)=>{ const e=r.querySelector('#'+id); if(e) e.onclick=f; };
-    on('v4an',()=>ir('analisis')); on('v4tarea',()=>nuevaTarea('')); on('v4chat',chat); on('v4fecha',nuevaFecha); on('v4bell',avisos); on('v4cx',conexiones); on('v4mat',materiales); on('v4vtas',ventas); on('v4resv',reservas); on('v4stkg',guardarStock);
+    on('v4an',()=>ir('analisis')); on('v4tarea',()=>nuevaTarea('')); on('v4chat',chat); on('v4fecha',nuevaFecha); on('v4bell',avisos); on('v4cx',conexiones); on('v4mat',materiales); on('v4pls',playlistsSug); on('v4vtas',ventas); on('v4resv',reservas); on('v4stkg',guardarStock);
     on('v4nt',()=>nuevaTarea('')); on('v4vw',()=>{ LS('verwebs',LS('verwebs')==='1'?'0':'1'); pintar(); }); on('v4vh',()=>{ LS('verhechas',LS('verhechas')==='1'?'0':'1'); pintar(); });
     on('v4vt',()=>{ LS('vertodas',LS('vertodas')==='1'?'0':'1'); pintar(); });
     on('v4play',()=>{ const v=r.querySelector('#v4vid'); const id=TAB.slice(6); v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; });
@@ -2161,6 +2164,14 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       q('#v4vd').value=''; q('#v4vm').value=''; q('#v4ver').textContent='Venta agregada ✓'; q('#v4vl').innerHTML=lista(); enl(); }; }
     const volver=()=>{ B.forEach((b,i)=>{ if(lugar[i].parentNode) lugar[i].parentNode.replaceChild(b,lugar[i]); }); };
     const ob=new MutationObserver(()=>{ if(!document.body.contains(h)){ volver(); ob.disconnect(); } }); ob.observe(h.parentNode,{childList:true}); }
+  function playlistsSug(){ const it=(PLSget().items||[]);
+    const card=(x,i)=>`<div class="box" style="margin-bottom:12px;padding:14px"><b>${esc(x.nombre)}</b><small style="display:block;opacity:.7;margin:2px 0 6px">${esc(x.curador||'')}${x.seguidores?' · '+nf(x.seguidores)+' seguidores':''}</small>${x.motivo?`<p style="font-size:13px;margin:6px 0">${esc(x.motivo)}</p>`:''}<details><summary style="font-size:13px;cursor:pointer">Ver el mensaje</summary><p style="font-size:13px;white-space:pre-wrap;margin:8px 0">${esc(x.mensaje)}</p></details><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><a class="bt" href="${esc(x.link)}" target="_blank" rel="noopener" style="text-decoration:none">Escuchar</a><button class="bt n" data-pc="${i}">${x.email?'Contactar por mail':'Contactar por Instagram'}</button></div><p class="pie3" id="pcm${i}"></p></div>`;
+    hoja('Playlists para vos',`<p style="font-size:14px;margin:0 0 12px">Estos curadores encajan con tu música. Tocá <b>Contactar</b>: el mensaje ya está escrito con el link.</p>${it.length?it.map(card).join(''):'<div class="box"><div class="vacio">Por ahora no hay playlists nuevas. Te avisamos cuando haya.</div></div>'}`,(h)=>{
+      h.querySelectorAll('[data-pc]').forEach(b=>b.onclick=async()=>{ const i=+b.dataset.pc, x=it[i], m=h.querySelector('#pcm'+i);
+        if(x.email){ location.href='mailto:'+x.email+'?subject='+encodeURIComponent(x.asunto||'')+'&body='+encodeURIComponent(x.mensaje); m.textContent='Se abrió tu mail con el mensaje listo ✓'; }
+        else { let ok=false; try{ await navigator.clipboard.writeText(x.mensaje); ok=true; }catch(e){}
+          window.open('https://instagram.com/'+String(x.instagram||'').replace('@',''),'_blank'); m.textContent=ok?'Mensaje copiado ✓ Pegalo en el chat de Instagram.':'Abrí su Instagram y pegá el mensaje de arriba.'; }
+        rpc('sub_playlist_marcar',{p_slug:slug,p_k:tok,p_id:x.id,p_estado:'contactada'}).catch(()=>null); b.textContent='Contactado ✓'; PLS=null; }); }); }
   function materiales(){ const href=u=>{ u=String(u||'').trim(); return !u?'#':/^https?:\/\//i.test(u)?u:'https://'+u; };
     const lista=()=>{ const A=D.activos||[]; return A.length?`<div class="box">${A.map(a=>`<div class="row"><span class="tile">${I(a.tipo==='link'||a.url?'link':'folder')}</span><a class="tx" href="${esc(href(a.url))}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>${esc(a.titulo||'Material')}</b><small>${esc(a.descripcion||String(a.url||'').replace(/^https?:\/\//,''))}</small></a><button class="go" data-borra="${a.id}" aria-label="Borrar" style="background:none;border:0;padding:6px;color:var(--vino);font-size:13px;font-weight:700">Borrar</button></div>`).join('')}</div>`:`<div class="box"><div class="vacio">Todavía no hay materiales. Sumá links a tus fotos, logos, planillas o carpetas de Drive.</div></div>`; };
     hoja('Materiales',`<div id="v4ml">${lista()}</div>
