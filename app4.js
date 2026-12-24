@@ -1366,7 +1366,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     ir2(0); window.SRE&&window.SRE('recap_abrir',{}); }
   function recapInvita(){   // 14/12 (Agus): pop up que invita a ver el Recap; aparece al abrir la app hasta que lo vea completo
     if(document.getElementById('rcpop')) return;
-    if(document.querySelector('.tjFondo')){ clearTimeout(window._rcW); window._rcW=setTimeout(recapInvita,1500); return; }   // 24/12 (Agus): nunca tapar el reporte de la semana; el Recap espera a que lo cierre
+    if(window._rcTj||document.querySelector('.tjFondo')){ window._rcTj=1; return; }   // 24/12 (Agus): si hoy se abrió el reporte, el Recap no aparece solo en esta visita (no tapa el reporte); queda la tarjeta del Recap en Inicio
     if(!document.getElementById('rcfont')){ const f=document.createElement('link'); f.id='rcfont'; f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:wght@700;800&display=swap'; document.head.appendChild(f); }
     const o=document.createElement('div'); o.id='rcpop';
     o.innerHTML=`<div class="cj"><div class="mk"><img src="/img/recap/marca.png" alt=""><span>SEMILLA <i>RECAP</i> <b>2026</b></span></div>
@@ -1376,7 +1376,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     document.body.appendChild(o);
     const fuera=()=>o.remove();
     o.querySelector('.ver').onclick=()=>{ fuera(); recapAbrir(); }; o.querySelector('.no').onclick=fuera; o.onclick=e=>{ if(e.target===o) fuera(); };
-    const mo=new MutationObserver(()=>{ if(!document.body.contains(o)){ mo.disconnect(); return; } if(document.querySelector('.tjFondo')){ mo.disconnect(); o.remove(); recapInvita(); } }); mo.observe(document.body,{childList:true});   // 24/12: si el reporte se abre después, el Recap se corre
+    const mo=new MutationObserver(()=>{ if(!document.body.contains(o)){ mo.disconnect(); return; } if(document.querySelector('.tjFondo')){ mo.disconnect(); o.remove(); window._rcTj=1; } }); mo.observe(document.body,{childList:true});   // 24/12: si el reporte se abre después, el Recap se va
     window.SRE&&window.SRE('recap_invita',{}); }
   function recapCard(){ if(!RECAP_VER()) return ''; return `<button class="rcc" id="v4recap">${ic22('tu-proyecto','rcci')}<span><small>Semilla Recap</small><b>Tu 2026 en Semilla</b><em>Mirá cómo creció tu proyecto este año</em></span></button>`; }
   const CSSRC=`
