@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTACT | DISPAROS</title><meta name="description" content="Andrea Guedella · fotografía artística · Buenos Aires">
+<link rel="icon" href="../img/3485fabac37a7283fed50mv2.png"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}html{background:#fff}body{font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block}
+.hd{position:relative;z-index:5;height:134px;background:rgba(252,250,250,.6)}
+.hd .in{position:relative;width:1440px;max-width:100%;height:134px;margin:0 auto}
+.lg{position:absolute;left:156px;top:44px;display:flex;align-items:center;gap:27px;text-decoration:none;color:#000}
+.lg img{width:63px;height:42px;object-fit:contain}.lg span{font:700 15px/1.25 Jost,'Futura',sans-serif;letter-spacing:.12em;text-align:center;width:123px}
+.nav{position:absolute;left:418px;top:14px;display:flex;gap:28px}
+.c{display:flex;align-items:center;justify-content:center;width:97px;height:97px;border-radius:50%;text-decoration:none;color:#000;font:700 10px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em;transition:transform .2s}
+.c:hover{transform:scale(1.08)}
+.soc{position:absolute;left:1232px;top:54px;display:flex;gap:7px}.soc img{width:26px;height:26px}
+.ft{font-size:11px;text-align:center;padding:24px 0 40px}
+.lb{position:fixed;inset:0;background:rgba(255,255,255,.96);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:90vh;object-fit:contain}.lb b{position:absolute;top:18px;right:26px;font-size:34px;font-weight:400;cursor:pointer}
+@media(max-width:900px){
+ .hd,.hd .in{height:auto}.hd .in{display:flex;flex-direction:column;align-items:center;padding:14px 10px 12px;gap:12px}
+ .lg,.nav,.soc{position:static}.nav{flex-wrap:wrap;justify-content:center;gap:8px}.c{width:62px;height:62px;font-size:8px}
+}.ct{position:relative;width:879px;max-width:calc(100% - 20px);height:586px;margin:25px auto 0;overflow:hidden}.ct>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct form{position:relative;width:690px;max-width:100%;margin:0 auto;padding:34px 20px 0;color:#fff;text-align:center}
+.ct h2{font:400 23px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.04em;margin-bottom:26px}
+.ct .fl{display:flex;gap:18px}.ct input,.ct textarea{width:100%;background:rgba(255,255,255,.12);border:0;border-bottom:1px solid rgba(255,255,255,.75);color:#fff;font:14px Arial,Helvetica,sans-serif;padding:10px 8px;outline:0}
+.ct input::placeholder,.ct textarea::placeholder{color:rgba(255,255,255,.8)}.ct textarea{height:150px;margin-top:18px;resize:none;border:1px solid rgba(255,255,255,.75)}
+.ct button{margin-top:22px;width:58px;height:58px;border-radius:50%;border:0;background:#FF00A8;color:#000;font:700 10px Arial,Helvetica,sans-serif;cursor:pointer}
+.ct .ms{margin-top:12px;font-size:14px;min-height:18px}
+@media(max-width:700px){.ct{height:auto;min-height:560px}.ct .fl{flex-direction:column;gap:12px}}</style></head><body><header class="hd"><div class="in"><a class="lg" href="../"><img src="../img/3485fabac37a7283fed50mv2.png" alt=""><span>ANDREA<br>GUEDELLA</span></a><nav class="nav"><a class="c" href="../artist/" style="background:#FFB700">ARTIST</a><a class="c" href="../series/" style="background:#00FF1A">SERIES</a><a class="c" href="../chapters/" style="background:#D68AF5">CHAPTERS</a><a class="c" href="../press/" style="background:#FF00A8">PRESS</a><a class="c" href="../potpourri/" style="background:#FBFF00">POTPOURRI</a><a class="c" href="../contact/" style="background:#00E1FF">CONTACT</a></nav><div class="soc"><a href="https://instagram.com/disparosaguedella" target="_blank" rel="noopener" aria-label="Instagram"><img src="../img/2f2a4dffa526d7a9843d46ea.png" alt="Instagram"></a><a href="https://www.facebook.com/disparosandreaguedella/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../img/204647a3bbd7eaa2827ed4f9.png" alt="Facebook"></a><a href="https://www.youtube.com/channel/UCGm50a7GPATyYU2B8Nzm3sA" target="_blank" rel="noopener" aria-label="YouTube"><img src="../img/f0cb42fbbaffcbc36280a64a.png" alt="YouTube"></a></div></div></header><main><div class="ct"><img src="../img/a4e7d8414617b6f95a482mv2.jpg" alt=""><form id="fk"><h2>WRITE TO US</h2><div class="fl"><input name="nombre" placeholder="Name" autocomplete="name"><input name="mail" type="email" placeholder="Email" required autocomplete="email"></div><textarea name="mensaje" placeholder="Write your message here..."></textarea><button type="submit">SEND</button><p class="ms"></p></form></div></main><script>document.getElementById('fk').onsubmit=function(ev){ev.preventDefault();var f=ev.target,m=f.querySelector('.ms');
+var d={c:'andrea-guedella',motivo:'contacto-web',nombre:f.nombre.value,mail:f.mail.value,mensaje:f.mensaje.value};m.textContent='Enviando…';
+fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(j.error){m.textContent=j.error;return}m.textContent='Thanks for submitting! · ¡Gracias por escribir!';f.reset()}).catch(function(){m.textContent='Error. Please try again.'})}</script><p class="ft">© 2020 Andrea Guedella. All Rights Reserved.</p></body></html>
