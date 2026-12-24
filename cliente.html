@@ -1106,6 +1106,12 @@ function pintarTrafico(d){
       ${dia?card('Inversión diaria',mon(dia,2),diaA?[dia,diaA]:null,2):''}
       ${card('Inversión total del período',mon(tot,2),totA?[tot,totA]:null,2,true)}
     </div>`;
+    // 24/12/2026 (Audova): presupuesto diario de HOY, conjunto por conjunto
+    if(Array.isArray(cu.pres_hoy)&&cu.pres_hoy.length){
+      const th=cu.pres_hoy.reduce((t,x)=>t+n(x.usd),0);
+      h+=`<h2>Presupuesto de hoy</h2><p class="sub"><span>Lo que está corriendo hoy, por día.</span></p><div class="tarj">${card('Total por día',mon(th,2),null,2,true)}</div>
+      <div class="desglose">${cu.pres_hoy.map(x=>`<div class="fila2 conj" style="grid-template-columns:1fr auto;column-gap:10px;align-items:center"><span class="nom">${x.n}</span><span class="c"><span>${mon(x.usd,2)}</span> <span>por día</span></span></div>`).join('')}</div>`;
+    }
   }
 
 
@@ -2916,7 +2922,7 @@ const DICT={
 'Público 1':'Audience 1','Público 2':'Audience 2','Público 3':'Audience 3','Crecimiento de la cuenta.':'Account growth.',
 'Nuevos en el período':'New this period','Visitas al perfil':'Profile visits','Conversión de visitas':'Visit conversion','Tasa de conversión de visitas a seguidores':'Visit-to-follower conversion rate','Procesado con IA, entrenada en el Método Semilla':'AI-processed, trained on the Semilla Method',
 'Costo por seguidor':'Cost per follower','Lo que se puso en pauta en este período.':'What went into ads this period.',
-'En tráfico':'On traffic','En seguidores':'On followers','Total':'Total','Inversión diaria':'Daily budget',
+'Presupuesto de hoy':'Today\u2019s daily budget','Lo que está corriendo hoy, por día.':'What is running today, per day.','Total por día':'Total per day','Registros · Profesionales':'Sign-ups · Professionals','Registros · Estudiantes':'Sign-ups · Students','Visitas a la web · Profesionales':'Website visits · Professionals','Visitas a la web · Estudiantes':'Website visits · Students','En tráfico':'On traffic','En seguidores':'On followers','Total':'Total','Inversión diaria':'Daily budget',
 'Todos los reportes.':'All reports.','Período':'Period','Costo x visita':'Cost per visit','Nuevos':'New','Seguidores en Instagram':'Instagram followers',
 'Seguidores nuevos por período':'New followers per period','Cómo viene creciendo la cuenta.':'How the account is growing.',
 'Las metas que nos pusimos para este proyecto. Podés sumar las tuyas.':'The goals we set for this project. You can add your own.',
