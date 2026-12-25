@@ -2829,6 +2829,11 @@ function ponerReporte(d){
   const abrir=()=>{ fondo.classList.remove('oculto'); try{ localStorage.setItem(clave,I.fecha); }catch(e){} const p=b.querySelector('.punto'); if(p) p.remove(); };
   const cerrar=()=>fondo.classList.add('oculto');
   b.onclick=abrir; fondo.querySelector('.x').onclick=cerrar;
+  window.SR_REP={nuevo:nuevo, hasta:I.hasta, abrir:()=>{   // 25/12 (Agus): botón fijo «Reporte» arriba en la app: la tarjeta del reporte si está, si no el resumen
+    const tk=(new URLSearchParams(location.search)).get('k')||'';
+    fetch(API_WEB+'/tarjeta.json?c='+encodeURIComponent(slugR)+'&k='+encodeURIComponent(tk)).then(r=>r.ok?r.json():null).then(t=>{
+      if(t&&t.hay&&t.hasta===I.hasta) verTarjeta(slugR,tk,I.hasta,()=>{ try{ localStorage.setItem(clave,I.fecha); }catch(e){} }); else abrir();
+    }).catch(()=>abrir()); }};
   fondo.querySelectorAll('[data-sracc]').forEach(x=>x.onclick=()=>srIr(x.dataset.sracc));
   fondo.querySelector('.descargar').onclick=async ev=>{
     const bt=ev.currentTarget; bt.textContent='Generando…';
@@ -2861,6 +2866,7 @@ function verTarjeta(slugR,tk,hasta,listo){
     <button class="tjVer" type="button">Ver el reporte completo</button></div>`;
   const img=f.querySelector('img');
   img.onload=()=>{ document.body.appendChild(f); listo&&listo(); };
+  img.onerror=()=>{ const bt=document.querySelector('.btnReporte'); if(bt) bt.click(); };   // 25/12: si la tarjeta no carga, el resumen
   const cerrar=()=>f.remove();
   f.querySelector('.tjX').onclick=cerrar;
   f.onclick=e=>{ if(e.target===f) cerrar(); };

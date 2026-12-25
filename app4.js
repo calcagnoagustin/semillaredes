@@ -63,7 +63,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   const CSS=`
   :root{--crema:#F6F1EA;--card:#FDFBF8;--linea:#ECE5DA;--navy:#1E2350;--navy2:#252B5C;--vino:#7A1F3A;--oliva:#5E6230;--oliva2:#87863A;--salvia:#E9EADB;--rosa:#F5E3E8;--celeste:#E6EAF5;--tinta:#1E2350;--mute:#5F5D6B;--suave:#8C8896}
   body.v4{margin:0;background:var(--crema)!important}
-  body.v4 .wrap,body.v4 .btnReporte,body.v4 .repFondo,body.v4 #v3chatb{display:none!important}
+  body.v4 .wrap,body.v4 .btnReporte,body.v4 #v3chatb{display:none!important} body.v4 .repFondo{z-index:300} body.v4 .repFondo.oculto{display:none!important} body.v4 .tjFondo{z-index:310}
   #v4{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased;max-width:520px;margin:0 auto;min-height:100vh;background:var(--crema);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   #v4 *{box-sizing:border-box}
   #v4 button{font:inherit;color:inherit;cursor:pointer}
@@ -75,6 +75,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   #v4 .hd .wm{font-weight:700;font-size:23px;letter-spacing:-.6px;line-height:1}
   #v4 .hd .wm b{color:var(--oliva2);font-weight:700}
   #v4 .hd .beta{font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--vino);border:1px solid var(--vino);border-radius:6px;padding:2px 5px 1px;line-height:1;text-transform:uppercase;margin-left:-2px}
+  #v4 .rpb{margin-left:auto;position:relative;height:38px;padding:0 15px;border-radius:999px;border:0;background:#1A2456;color:#fff;font:700 14px/1 inherit;letter-spacing:.01em;cursor:pointer;flex:none} #v4 .rpb .pt{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#E2767C;border:2px solid #fff} #v4 .rpb+.rd{margin-left:0}
   #v4 .rd{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:var(--card);display:grid;place-items:center;position:relative;padding:0}
   #v4 .rd .pt{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--vino);border:2px solid var(--card)}
   #v4 .av{background:var(--salvia);color:#4B4E25;font-weight:700;font-size:15px;border-color:transparent}
@@ -491,6 +492,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   // ---------- pantallas ----------
   function hd(){ const ini=INI();
     return `<div class="hd"><button class="marca" data-ir="inicio" aria-label="Inicio">${SEMI}<span class="wm">semilla<b>IA</b></span><span class="beta">Beta</span></button>
+      ${window.SR_REP?`<button class="rpb" id="v4rep" aria-label="Ver el último reporte">${window.SR_REP.nuevo?'<span class="pt"></span>':''}Reporte</button>`:''}
       <button class="rd" id="v4bell" aria-label="Avisos">${I('campana')}${NOT.some(n=>!n.leida)?'<span class="pt"></span>':''}</button>
       <button class="rd av" data-ir="cuenta" aria-label="Tu cuenta">${esc(ini)}</button></div>`; }
 
@@ -1241,7 +1243,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
 
   // ===================== Semilla Recap 2026 (14/12, Agus): historias tipo Wrapped con su diseño y su música. Datos: reportes + /web/recap (recap_gen.py) =====================
   const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas','yamila-beraja','maria-marta-crespo','berco-estudio','felipe-gonzalez','federico-andahazi','spam-studio','flor-del-valle','piku-yoga','andrea-guedella','hernan-onirico','lu-glass','sin-fronteras-duo','alan-sutton','koino','flor-scott','lara-fichera','betsy-grinblat','silvina','jimena-mercedes','miri-marchese','xoan-curiel','emma-avila','los-soplafortune'];   // habilitado; el resto solo con &recap=1
-  const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||RECAP_ON.includes(slug);
+  const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||(RECAP_ON.includes(slug)&&new Date()>=new Date('2026-12-31T00:00:00-03:00'));   // 25/12 (Agus): el Recap sale el 31/12
   let RCX=null;
   function recapDatos(){ const Y='2026', m=r=>r.metricas||{}, num=v=>{ const n=Number(v); return v!=null&&v!==''&&isFinite(n)?n:null; };
     const T=(D.reportes||[]).filter(r=>String(r.desde||'').startsWith(Y)).sort((a,b)=>String(a.desde)<String(b.desde)?-1:1);
@@ -2115,7 +2117,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     r.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{ if(b.disabled) return; WL_I=(WL_I==null?0:WL_I)+Number(b.dataset.wl); pintar(); });
     r.querySelectorAll('[data-hnueva]').forEach(b=>b.onclick=nuevaMeta); r.querySelectorAll('[data-hito]').forEach(b=>b.onclick=()=>verMeta(b.dataset.hito));
     const on=(id,f)=>{ const e=r.querySelector('#'+id); if(e) e.onclick=f; };
-    on('v4an',()=>ir('analisis')); on('v4tarea',()=>nuevaTarea('')); on('v4chat',chat); on('v4fecha',nuevaFecha); on('v4bell',avisos); on('v4cx',conexiones); on('v4mat',materiales); on('v4pls',playlistsSug); on('v4vtas',ventas); on('v4resv',reservas); on('v4stkg',guardarStock);
+    on('v4an',()=>ir('analisis')); on('v4tarea',()=>nuevaTarea('')); on('v4chat',chat); on('v4fecha',nuevaFecha); on('v4bell',avisos); on('v4rep',()=>{ const x=document.querySelector('#v4rep .pt'); if(x) x.remove(); if(window.SR_REP) window.SR_REP.abrir(); }); on('v4cx',conexiones); on('v4mat',materiales); on('v4pls',playlistsSug); on('v4vtas',ventas); on('v4resv',reservas); on('v4stkg',guardarStock);
     on('v4nt',()=>nuevaTarea('')); on('v4vw',()=>{ LS('verwebs',LS('verwebs')==='1'?'0':'1'); pintar(); }); on('v4vh',()=>{ LS('verhechas',LS('verhechas')==='1'?'0':'1'); pintar(); });
     on('v4vt',()=>{ LS('vertodas',LS('vertodas')==='1'?'0':'1'); pintar(); });
     on('v4play',()=>{ const v=r.querySelector('#v4vid'); const id=TAB.slice(6); v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; });
@@ -2308,7 +2310,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     document.body.classList.add('v4');
     if(!(V5&&V5.ok(TAB))&&['inicio','proyecto','metricas','formacion','cuenta','analisis','stock'].indexOf(TAB)<0) TAB='inicio';
     pintar(); cargarResto(); burbuja();
-    if(!window.__rcAuto){ window.__rcAuto=1; setTimeout(()=>{ try{ if(RECAP_VER()&&LS('recap_visto')!=='1'&&!document.getElementById('rc26')) recapInvita(); }catch(e){} },2500); }   // 14/12: el Recap se abre solo al entrar hasta que lo vea completo try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
+    if(!window.__rcAuto){ window.__rcAuto=1; setTimeout(()=>{ try{ if(RECAP_VER()&&LS('recap_visto')!=='1'&&!document.getElementById('rc26')&&!document.querySelector('.tjFondo,.repFondo:not(.oculto)')) recapInvita();   /* 25/12: no tapa el reporte */ }catch(e){} },2500); }   // 14/12: el Recap se abre solo al entrar hasta que lo vea completo try{ const ab=+LS('chatAb')||0; if(location.hash==='#chat'||(ab&&Date.now()-ab<15*60e3)) setTimeout(chat,400); }catch(e){}
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&document.getElementById('v4ms')) chatServidor(); });
     if(location.hash==='#ventas'&&!window.__v4v){ window.__v4v=1; setTimeout(()=>{ TAB='proyecto'; pintar(); ventas(); },1200); }
   };
