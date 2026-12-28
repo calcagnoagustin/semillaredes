@@ -303,7 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <a class="btn btn-red" href="#pagar" data-pagar data-e="17">Reservá tu sesión <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="#detalles" data-e="18">Más detalles</a>
         <a class="btn btn-olive" href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20consultar%20por%20la%20Auditor%C3%ADa" target="_blank" rel="noopener" data-e="19"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
-        <a class="usd" id="pg-cambiar" href="https://aguscalcagno.com/s/auditoria-inicial-con-agus" data-e="20">¿Estás fuera de Argentina? Pagá USD 45 con PayPal</a>
+        <a class="usd" id="pg-cambiar" href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20estoy%20fuera%20de%20Argentina%20y%20quiero%20reservar%20la%20Auditor%C3%ADa" data-e="20">¿Estás fuera de Argentina? Pagá USD 45 con PayPal</a>
       </aside>
 
   </div>
@@ -458,7 +458,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <script>
 (function(){
   var FN='https://fdrxsjphlvvwwknnrjtx.supabase.co/functions/v1/auditoria-pago';
-  var TZ='America/Argentina/Buenos_Aires',TU='https://aguscalcagno.com/s/auditoria-inicial-con-agus';
+  var TZ='America/Argentina/Buenos_Aires',TU='https://wa.me/5492665242011?text=Hola%20Agus%2C%20estoy%20fuera%20de%20Argentina%20y%20quiero%20reservar%20la%20Auditor%C3%ADa';
   // país: por la zona horaria del navegador; se puede cambiar a mano (link debajo del precio) o con ?pais=ar|ext
   var TZU='';try{TZU=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
   var esAR=!TZU||/^America\/(Argentina\/|Buenos_Aires$|Cordoba$|Catamarca$|Jujuy$|Mendoza$|Rosario$)/.test(TZU);

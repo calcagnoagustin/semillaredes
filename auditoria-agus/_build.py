@@ -4,7 +4,7 @@
 import re, pathlib
 aqui = pathlib.Path(__file__).parent
 src = (aqui.parent / "auditoria-con-agus" / "fuente.html").read_text(encoding="utf-8")
-TU = "https://aguscalcagno.com/s/auditoria-inicial-con-agus"
+TU = "https://wa.me/5492665242011?text=Hola%20Agus%2C%20estoy%20fuera%20de%20Argentina%20y%20quiero%20reservar%20la%20Auditor%C3%ADa"
 
 s = src
 s = s.replace('https://semillaredes.com/auditoria-con-agus/', 'https://semillaredes.com/auditoria-agus/')
@@ -116,7 +116,7 @@ js = r"""
 <script>
 (function(){
   var FN='https://fdrxsjphlvvwwknnrjtx.supabase.co/functions/v1/auditoria-pago';
-  var TZ='America/Argentina/Buenos_Aires',TU='https://aguscalcagno.com/s/auditoria-inicial-con-agus';
+  var TZ='America/Argentina/Buenos_Aires',TU='https://wa.me/5492665242011?text=Hola%20Agus%2C%20estoy%20fuera%20de%20Argentina%20y%20quiero%20reservar%20la%20Auditor%C3%ADa';
   // país: por la zona horaria del navegador; se puede cambiar a mano (link debajo del precio) o con ?pais=ar|ext
   var TZU='';try{TZU=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
   var esAR=!TZU||/^America\/(Argentina\/|Buenos_Aires$|Cordoba$|Catamarca$|Jujuy$|Mendoza$|Rosario$)/.test(TZU);
