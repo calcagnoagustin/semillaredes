@@ -626,7 +626,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       .cq h2{margin:0 0 2px;font-size:20px}.cq .s{margin:0 0 12px;font-size:14px;opacity:.7}
       .cqn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cqn>div{background:#F4EFE6;border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column}.cqn>div.ok{background:#E3EED9}
       .cqn b{display:block;font-size:30px;line-height:1.1}.cqn small{display:block;font-size:12.5px;line-height:1.25;margin-top:4px}.cqd{display:block;font-size:11px;opacity:.6;margin-top:4px}
-      .cqs{display:flex;justify-content:center;gap:8px;margin-top:auto;padding-top:10px}.cqs button{width:40px;height:40px;border-radius:12px;border:0;background:#1A2456;color:#fff;font-size:22px;line-height:1;font-family:inherit;cursor:pointer}.cqs button:disabled{opacity:.3}
+      .cqs{display:flex;justify-content:center;gap:8px;margin-top:auto;padding-top:10px}.cqs button{width:40px;height:40px;border-radius:12px;border:0;background:#1A2456!important;color:#fff!important;font-size:24px!important;font-weight:600;padding:0;line-height:1;font-family:inherit;cursor:pointer}.cqs button:disabled{opacity:.3}
       .cqt2{font-size:13.5px;margin:10px 2px 0;opacity:.8}</style>
       <div class="cq"><h2>Tus consultas</h2><p class="s">Últimos 7 días · sumá o restá cuando te escriben o te pagan</p>
       <div class="cqn"><div><b>${nf(t7)}</b><small>tocaron WhatsApp en tu web</small>${dif(t7,R.toques_ant)}</div>
