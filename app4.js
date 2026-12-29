@@ -508,7 +508,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     const prox=agenda().filter(x=>x.f>=hoyISO()).slice(0,2);
     const dr=DROPS[0];
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
-      ${bloqueConsultas()}${hero}${btnCamp()}
+      ${hero}${bloqueConsultas()}${btnCamp()}
       ${(()=>{ const P={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes','piku-yoga':'pikuyoga','lu-glass':'luglass','bodegon-para':'bodegonpara','yamila-beraja':'yamilaberaja'}[slug]; if(!P) return '';   // 22/12 (Agus): Planner de contenido y Tus anuncios
         return `<div class="box" style="margin-top:12px"><a class="row" href="/${P}/planner/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" style="text-decoration:none;color:inherit"><span class="tile">${I('grilla')}</span><span class="tx"><b>Planner de contenido</b><small>Tus próximas publicaciones, para aprobar</small></span><span class="go">${I('chev')}</span></a>${slug==='semilla-redes'?'':`<a class="row" href="/${P}/anuncios/" style="text-decoration:none;color:inherit"><span class="tile">${I('megafono')}</span><span class="tx"><b>Tus anuncios</b><small>Los anuncios que están al aire</small></span><span class="go">${I('chev')}</span></a>`}</div>`; })()}
       ${bloqueCuenta()}
@@ -616,47 +616,26 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   const CONSULTAS23={'yamila-beraja':1}; let CQ=null, CQ_AB=null, CQ_ED=null;
   const cqCarga=()=>fetch(W+'/consultas?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.json()).then(j=>{ CQ=j&&j.ok?j:{resumen:{},consultas:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ CQ={resumen:{},consultas:[]}; });
   const cqPost=(p,b)=>fetch(W+'/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({c:slug,k:tok},b))}).then(r=>r.json());
-  const CQE={consulto:'Consultó',pago:'Pagó la entrevista',no_siguio:'No siguió'};
+  /* 29/12 (Agus): sin nombres ni detalle de quién consulta (no se hace remarketing): solo se editan los números con − / +. */
   function bloqueConsultas(){ if(!CONSULTAS23[slug]) return '';
     if(CQ===null){ CQ={cargando:1}; cqCarga(); return ''; } if(CQ.cargando) return '';
-    const R=CQ.resumen||{}, L=CQ.consultas||[], t7=R.toques7||0, c7=R.consultas7||0, p7=R.pagos7||0;
+    const R=CQ.resumen||{}, t7=R.toques7||0, c7=R.consultas7||0, p7=R.pagos7||0;
     const dif=(a,b)=>b?`<span class="cqd">${a>=b?'+':''}${nf(a-b)} vs. semana anterior</span>`:'';
-    const fdm=f=>f?String(f).slice(8,10)+'/'+String(f).slice(5,7):'';
-    const hoyF=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
-    const form=x=>`<div class="cqf" data-cqid="${esc(x.id||'')}"><label>Nombre<input name="nombre" value="${esc(x.nombre||'')}" placeholder="Nombre de la persona"></label>
-      <label>WhatsApp<input name="whatsapp" inputmode="tel" value="${esc(x.whatsapp||'')}" placeholder="Opcional"></label>
-      <label>Fecha en que escribió<input name="fecha" type="date" value="${esc(x.fecha||hoyF)}"></label>
-      <label>Cómo llegó<select name="origen">${['Web','Instagram','Anuncio','Recomendación','Otro'].map(o=>`<option${(x.origen||'Web')===o?' selected':''}>${o}</option>`).join('')}</select></label>
-      <label>Qué pasó<select name="estado">${Object.keys(CQE).map(o=>`<option value="${o}"${(x.estado||'consulto')===o?' selected':''}>${CQE[o]}</option>`).join('')}</select></label>
-      <label>Mensaje de WhatsApp<textarea name="mensaje" rows="4" placeholder="Pegá acá lo que te escribió">${esc(x.mensaje||'')}</textarea></label>
-      <label>Nota<textarea name="nota" rows="2" placeholder="Opcional">${esc(x.nota||'')}</textarea></label>
-      <div class="cqb"><button class="bt" data-cqs="1">Guardar</button><button class="lk" data-cqc="1">Cancelar</button>${x.id?`<button class="lk" data-cqx="${esc(x.id)}" style="color:#9B2C2C;margin-left:auto">Borrar</button>`:''}</div></div>`;
-    const fila=x=>{ const ab=CQ_AB===x.id; return `<div class="cqr"><button class="cqt" data-cqo="${esc(x.id)}"><span class="cqe ${esc(x.estado||'consulto')}">${esc(CQE[x.estado]||'Consultó')}</span><b>${esc(x.nombre||'Sin nombre')}</b><small>${fdm(x.fecha)} · ${esc(x.origen||'Web')}${x.mensaje?' · '+esc(String(x.mensaje).slice(0,60))+(String(x.mensaje).length>60?'…':''):''}</small></button>
-      ${ab?(CQ_ED===x.id?form(x):`<div class="cqdet">${x.whatsapp?`<p><span>WhatsApp</span> ${esc(x.whatsapp)}</p>`:''}${x.mensaje?`<p class="cqm">${esc(x.mensaje)}</p>`:''}${x.nota?`<p><span>Nota</span> ${esc(x.nota)}</p>`:''}
-        <div class="cqb">${x.estado!=='pago'?`<button class="bt" data-cqp="${esc(x.id)}">Pagó la entrevista</button>`:''}<button class="lk" data-cqe="${esc(x.id)}">Editar</button></div></div>`):''}</div>`; };
+    const step=(campo,v)=>`<div class="cqs"><button data-cqa="${campo}" data-cqd="-1" aria-label="Restar"${v?'':' disabled'}>−</button><button data-cqa="${campo}" data-cqd="1" aria-label="Sumar">+</button></div>`;
     return `<style>.cq{background:#fff;border-radius:20px;padding:16px;margin:4px 0 16px;box-shadow:0 2px 10px rgba(26,36,86,.08)}
       .cq h2{margin:0 0 2px;font-size:20px}.cq .s{margin:0 0 12px;font-size:14px;opacity:.7}
-      .cqn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cqn div{background:#F4EFE6;border-radius:14px;padding:12px 8px;text-align:center}.cqn div.ok{background:#E3EED9}
+      .cqn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cqn>div{background:#F4EFE6;border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column}.cqn>div.ok{background:#E3EED9}
       .cqn b{display:block;font-size:30px;line-height:1.1}.cqn small{display:block;font-size:12.5px;line-height:1.25;margin-top:4px}.cqd{display:block;font-size:11px;opacity:.6;margin-top:4px}
-      .cqt2{font-size:13.5px;margin:10px 2px 0;opacity:.8}.cqadd{width:100%;margin-top:12px;height:48px;justify-content:center}
-      .cqr{border-top:1px solid #EEE8DD;padding:10px 0}.cqt{all:unset;cursor:pointer;display:block;width:100%}.cqt b{display:block;font-size:15.5px;margin-top:4px}.cqt small{display:block;font-size:13px;opacity:.65;margin-top:2px}
-      .cqe{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:#ECE6F5;color:#4B3A78}.cqe.pago{background:#DCEBCF;color:#2F5A1E}.cqe.no_siguio{background:#EEE;color:#777}
-      .cqdet p{margin:8px 0 0;font-size:14px}.cqdet span{opacity:.6;margin-right:4px}.cqm{background:#F4EFE6;border-radius:12px;padding:10px;white-space:pre-wrap}
-      .cqb{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}.cqf label{display:block;font-size:13px;font-weight:600;margin-top:10px}
-      .cqf input,.cqf select,.cqf textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #DDD5C6;border-radius:10px;padding:10px;font-size:16px;font-family:inherit;background:#fff}</style>
-      <div class="cq"><h2>Tus consultas</h2><p class="s">Últimos 7 días</p>
-      <div class="cqn"><div><b>${nf(t7)}</b><small>tocaron WhatsApp en tu web</small>${dif(t7,R.toques_ant)}</div><div><b>${nf(c7)}</b><small>te escribieron de verdad</small>${dif(c7,R.consultas_ant)}</div><div class="ok"><b>${nf(p7)}</b><small>pagaron la entrevista inicial</small>${dif(p7,R.pagos_ant)}</div></div>
-      ${c7?`<p class="cqt2">De ${nf(c7)} ${c7===1?'persona que escribió':'personas que escribieron'}, ${nf(p7)} ${p7===1?'pagó':'pagaron'} la entrevista inicial.${R.consultas>c7?` Desde que empezaste a anotar: ${nf(R.consultas)} consultas y ${nf(R.pagos)} ${R.pagos===1?'pago':'pagos'}.`:''}</p>`:''}
-      ${CQ_ED==='nuevo'?form({}):`<button class="bt cqadd" data-cqn="1">${I('mas')}Anotar una consulta</button>`}
-      ${L.length?`<div style="margin-top:10px">${L.slice(0,CQ.todas?999:5).map(fila).join('')}</div>${L.length>5&&!CQ.todas?`<button class="lk" data-cqv="1">Ver todas (${L.length})</button>`:''}`:''}</div>`; }
-  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-cqn],[data-cqo],[data-cqe],[data-cqc],[data-cqs],[data-cqx],[data-cqp],[data-cqv]'); if(!t) return; e.preventDefault(); const d=t.dataset;
-    if(d.cqn){ CQ_ED='nuevo'; pintar(); return; } if(d.cqv){ CQ.todas=1; pintar(); return; }
-    if(d.cqo){ CQ_AB=CQ_AB===d.cqo?null:d.cqo; CQ_ED=null; pintar(); return; } if(d.cqe){ CQ_AB=d.cqe; CQ_ED=d.cqe; pintar(); return; }
-    if(d.cqc){ CQ_ED=null; pintar(); return; }
-    if(d.cqp){ t.disabled=true; cqPost('consultas-guardar',{id:d.cqp,estado:'pago'}).then(cqCarga); return; }
-    if(d.cqx){ if(confirm('¿Borrar esta consulta?')){ CQ_AB=null; CQ_ED=null; cqPost('consultas-borrar',{id:d.cqx}).then(cqCarga); } return; }
-    if(d.cqs){ const f=t.closest('.cqf'), v={id:f.dataset.cqid||''}; f.querySelectorAll('input,select,textarea').forEach(i=>v[i.name]=i.value); t.disabled=true; t.textContent='Guardando…';
-      cqPost('consultas-guardar',v).then(()=>{ CQ_ED=null; return cqCarga(); }).catch(()=>{ t.disabled=false; t.textContent='Guardar'; alert('No se pudo guardar. Probá de nuevo.'); }); }
+      .cqs{display:flex;justify-content:center;gap:8px;margin-top:auto;padding-top:10px}.cqs button{width:40px;height:40px;border-radius:12px;border:0;background:#1A2456;color:#fff;font-size:22px;line-height:1;font-family:inherit;cursor:pointer}.cqs button:disabled{opacity:.3}
+      .cqt2{font-size:13.5px;margin:10px 2px 0;opacity:.8}</style>
+      <div class="cq"><h2>Tus consultas</h2><p class="s">Últimos 7 días · sumá o restá cuando te escriben o te pagan</p>
+      <div class="cqn"><div><b>${nf(t7)}</b><small>tocaron WhatsApp en tu web</small>${dif(t7,R.toques_ant)}</div>
+        <div><b>${nf(c7)}</b><small>te escribieron de verdad</small>${dif(c7,R.consultas_ant)}${step('escribieron',c7)}</div>
+        <div class="ok"><b>${nf(p7)}</b><small>pagaron la entrevista inicial</small>${dif(p7,R.pagos_ant)}${step('pagaron',p7)}</div></div>
+      ${c7?`<p class="cqt2">De ${nf(c7)} ${c7===1?'persona que escribió':'personas que escribieron'}, ${nf(p7)} ${p7===1?'pagó':'pagaron'} la entrevista inicial.</p>`:''}</div>`; }
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-cqa]'); if(!t) return; e.preventDefault(); if(t.disabled) return;
+    t.closest('.cqs').querySelectorAll('button').forEach(b=>b.disabled=true);
+    cqPost('consultas-ajustar',{campo:t.dataset.cqa,delta:+t.dataset.cqd}).then(cqCarga).catch(()=>{ alert('No se pudo guardar. Probá de nuevo.'); cqCarga(); });
   });
   let CW=null;
   function bloqueContactos(){
@@ -912,12 +891,13 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
 
   function scInicio22(){
     const M=metricas(), tot=M.ult('ig_followers_total'), meta=META(), hoy=new Date(), pend=(D.tareas||[]).filter(t=>t.estado!=='hecha'), dr=DROPS[0];
-    let h=cab22(`Hola, ${esc(SALUDO())}`,`${DIAL22[hoy.getDay()]} ${hoy.getDate()} de ${MESL22[hoy.getMonth()]}`,'inicio'); h+=btnCamp(); h+=bloqueConsultas();
+    let h=cab22(`Hola, ${esc(SALUDO())}`,`${DIAL22[hoy.getDay()]} ${hoy.getDate()} de ${MESL22[hoy.getMonth()]}`,'inicio'); h+=btnCamp();
     if(tot!=null){ const sup=meta&&tot>=meta, pc=meta?Math.min(100,Math.round(tot*100/meta)):0;
       h+=sec22('Tu comunidad en Instagram',meta&&!sup?`Tu avance hacia los ${nf(meta)} seguidores.`:sup?`Superaste tu meta de ${nf(meta)} seguidores.`:'Seguidores totales en Instagram.')
         +`<div class="k22 com22"><div class="cr22">${ic22(sup?'meta-alcanzada':'seguidores-instagram','i56')}<div><b class="nn22">${nf(tot)}</b><small>seguidores</small></div></div>
           ${meta?`<div class="b22"><i style="width:${Math.max(3,pc)}%"></i></div><p class="m22">${sup?'Meta alcanzada':`${pc} % de tu meta · faltan ${nf(meta-tot)}`}</p>`:''}
           <button class="o22" data-ir="ia">Ver mi comunidad</button></div>`; }
+    h+=bloqueConsultas();   // 29/12 (Agus): primero la presentación en azul, después las consultas
     const Q=[];
     // 22/12 (Agus): Planner de contenido y Tus anuncios (cada publicación/anuncio tal cual sale en Instagram, para aprobar o comentar)
     const PLAN22={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes','piku-yoga':'pikuyoga','lu-glass':'luglass','bodegon-para':'bodegonpara','yamila-beraja':'yamilaberaja'}[slug];
