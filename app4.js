@@ -562,7 +562,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   // 25/11 (Agus): reservas que carga el cliente (Bodegón Pará); se activa con sub_clientes.reservas_on
   let RSV=null;
   let PLS=null;   // 24/12: playlists sugeridas (3 por vez) con botón para contactar al curador
-  const PLSget=()=>{ if(PLS===null){ PLS={cargando:1,items:[]}; rpc('sub_playlists_get',{p_slug:slug,p_k:tok}).then(d=>{ PLS=d&&d.ok?d:{items:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ PLS={items:[]}; }); } return PLS; };
+  const PLSget=()=>{ if(PLS===null){ PLS={cargando:1,items:[]}; rpc('sub_playlists_get',{p_slug:slug,p_k:tok}).then(d=>{ PLS=d&&d.ok?d:{items:[]}; if((d&&d.items||[]).length&&(TAB==='inicio'||TAB==='proyecto')) pintar(); }).catch(()=>{ PLS={items:[]}; }); } return PLS; };
   function bloqueReservas(){
     if(RSV===null){ RSV={cargando:1}; rpc('sub_reservas_get',{p_slug:slug,p_k:tok}).then(d=>{ RSV=d&&!d.error?d:{on:false}; if(RSV.on&&TAB==='inicio') pintar(); }).catch(()=>{ RSV={on:false}; }); return ''; }
     if(!RSV.on) return '';
