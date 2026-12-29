@@ -215,7 +215,10 @@ document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.i
  if(st[id]){if(st[id].d)a.classList.add(st[id].d)}
  function dec(d){a.classList.remove('si','no');a.classList.add(d);st[id]={d:d};g();m(id+' · '+nm,d,t?t.value:'').then(function(){ms.textContent=d==='si'?'Listo, aprobado ✓':'Anotado: este no sale. Si querés, contanos por qué.'}).catch(function(){ms.textContent='No se pudo guardar, probá de nuevo'})}
  var bs=a.querySelector('.b-si'),bn=a.querySelector('.b-no');if(bs)bs.onclick=function(){dec('si')};if(bn)bn.onclick=function(){dec('no')};
- a.querySelector('.env').onclick=function(){if(!t.value.trim()){t.focus();return}var b=this;b.disabled=true;m(id+' · '+nm,'comentario',t.value).then(function(){ms.textContent='Comentario enviado. Agus lo ve y te responde.';t.value='';b.disabled=false}).catch(function(){ms.textContent='No se pudo enviar, probá de nuevo';b.disabled=false})};
+ a.querySelector('.env').onclick=function(){if(!t.value.trim()){t.focus();return}var b=this;b.disabled=true;ms.textContent='✦ Claude está aplicando tu cambio…';m(id+' · '+nm,'comentario',t.value).then(function(r){return r.json()}).then(function(j){ms.textContent=(j&&j.respuesta)||'Listo.';b.disabled=false;
+  if(j&&j.cambiado&&j.texto){t.value='';a.dataset.copy=j.texto;var cp=a.querySelector('.cap');if(cp){var u=cp.querySelector('b');cp.innerHTML=(u?u.outerHTML+' ':'')+j.texto.replace(/[&<>]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[x]}).replace(/
+/g,'<br>');cp.parentNode&&cp.parentNode.classList.add('ab')}ms.textContent+=' ✓'}})
+  .catch(function(){ms.textContent='No se pudo enviar, probá de nuevo';b.disabled=false})};
 });})();
 (function(){var K=Object.keys(localStorage).filter(function(k){return k.indexOf('pl_')===0})[0];
 function pintar(){var st={};try{st=JSON.parse(localStorage.getItem('pl_'+"yamila-beraja"+'_'+"Planner de contenido")||'{}')}catch(e){}
