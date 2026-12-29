@@ -93,11 +93,11 @@ document.querySelectorAll('[data-d]').forEach(function(a){a.addEventListener('cl
 var m=document.getElementById('marco'),puesto=false;
 function poner(){if(puesto)return;puesto=true;
  m.innerHTML='<iframe id="ytp" src="https://www.youtube.com/embed/2Q83BWgfh7w?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="RÁU - Un osito de peluche de Taiwán"></iframe>';
- try{fbq('track','Lead',{content_name:'Un osito de peluche de Taiwán',content_category:'youtube_play'});fbq('trackCustom','Play_YouTube',{cancion:'osito'})}catch(e){}
+ try{fbq('track','Lead',{content_name:'Un osito de peluche de Taiwán',content_category:'youtube_play'});srC('play_video');fbq('trackCustom','Play_YouTube',{cancion:'osito'})}catch(e){}
  var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
  window.onYouTubeIframeAPIReady=function(){var hitos={25:0,50:0,100:0};var p=new YT.Player('ytp',{events:{onStateChange:function(e){
   if(e.data===YT.PlayerState.PLAYING){var t=setInterval(function(){try{var d=p.getDuration(),c=p.getCurrentTime();if(!d)return;var pc=c/d*100;
-   [25,50,100].forEach(function(h){if(!hitos[h]&&pc>=(h===100?95:h)){hitos[h]=1;fbq('trackCustom','YouTube_'+h,{cancion:'osito'})}});
+   [25,50,100].forEach(function(h){if(!hitos[h]&&pc>=(h===100?95:h)){hitos[h]=1;srC('video_'+h);fbq('trackCustom','YouTube_'+h,{cancion:'osito'})}});
    if(p.getPlayerState()!==1)clearInterval(t)}catch(x){clearInterval(t)}},2000)}}}})};
 }
 m.addEventListener('click',poner);
@@ -111,12 +111,13 @@ function enviar(d,f){E.textContent='';var b=f.querySelector('button');b.disabled
  fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
  .then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){b.disabled=false;
   if(!x[0]){E.textContent=(x[1]&&x[1].error)||'No se pudo enviar. Probá de nuevo.';return}
-  document.getElementById('fmail').classList.add('oculto');O.style.display='block';
+  document.getElementById('fmail').classList.add('oculto');srC('mail_ok');O.style.display='block';
   try{fbq('track','CompleteRegistration',{content_name:'Próximos lanzamientos RÁU',status:'mail'});fbq('trackCustom','Contacto_mail',{cancion:'osito'})}catch(e){}
  }).catch(function(){b.disabled=false;E.textContent='No se pudo enviar. Probá de nuevo.'})}
 document.getElementById('fmail').addEventListener('submit',function(e){e.preventDefault();enviar({mail:this.mail.value.trim()},this)});
 })();
 </script>
+<script>function srC(t){try{var u='https://vm.semillaredes.com/web/clic?t='+t+'&p=rauosito&u='+encodeURIComponent(location.href.split('?')[0]);if(localStorage.getItem('sr_yo')==='1')return;fetch(u,{mode:'no-cors',keepalive:true})}catch(_){}}</script>
 <script src="https://semillaredes.com/assets/lanz.js" data-p="rauosito" defer></script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 </body>
