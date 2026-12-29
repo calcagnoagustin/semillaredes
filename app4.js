@@ -508,7 +508,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     const prox=agenda().filter(x=>x.f>=hoyISO()).slice(0,2);
     const dr=DROPS[0];
     return `<div class="hola"><h1>Hola, ${esc(nom)}</h1><span class="pill">${I('cal')}${fecha}</span></div>
-      ${hero}${bloqueConsultas()}${btnCamp()}
+      ${hero}${bloqueObjVentas()}${bloqueConsultas()}${btnCamp()}
       ${(()=>{ const P={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes','piku-yoga':'pikuyoga','lu-glass':'luglass','bodegon-para':'bodegonpara','yamila-beraja':'yamilaberaja','maria-marta-crespo':'mariamartacrespo','hernan-onirico':'hernanonirico','audova':'audova','spam-studio':'spamstudio','alan-sutton':'alansutton','federico-andahazi':'federicoandahazi','mavela':'mavela','felipe-gonzalez':'felipegonzalez','andrea-guedella':'andreaguedella','flor-del-valle':'flordelvalle','sin-fronteras-duo':'sinfronterasduo','berco-estudio':'bercoestudio','jimena-mercedes':'jimenamercedes'}[slug]; if(!P) return '';   // 22/12 (Agus): Planner de contenido y Tus anuncios
         return `<div class="box" style="margin-top:12px"><a class="row" href="/${P}/planner/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" style="text-decoration:none;color:inherit"><span class="tile">${I('grilla')}</span><span class="tx"><b>Planner de contenido</b><small>Tus próximas publicaciones, para aprobar</small></span><span class="go">${I('chev')}</span></a>${slug==='semilla-redes'?'':`<a class="row" href="/${P}/anuncios/" style="text-decoration:none;color:inherit"><span class="tile">${I('megafono')}</span><span class="tx"><b>Tus anuncios</b><small>Los anuncios que están al aire</small></span><span class="go">${I('chev')}</span></a>`}</div>`; })()}
       ${bloqueCuenta()}
@@ -617,6 +617,24 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   const cqCarga=()=>fetch(W+'/consultas?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.json()).then(j=>{ CQ=j&&j.ok?j:{resumen:{},consultas:[]}; if(TAB==='inicio') pintar(); }).catch(()=>{ CQ={resumen:{},consultas:[]}; });
   const cqPost=(p,b)=>fetch(W+'/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({c:slug,k:tok},b))}).then(r=>r.json());
   /* 29/12 (Agus): sin nombres ni detalle de quién consulta (no se hace remarketing): solo se editan los números con − / +. */
+  /* 29/12 (Agus): objetivo para lanzar la campaña de ventas (visitas, obras abiertas y pagos iniciados de los últimos 7 días, solo gente de anuncios) */
+  const OBJV={'maria-marta-crespo':'mariamartacrespopequenoformato'}; let OV=null;
+  function bloqueObjVentas(){ if(!OBJV[slug]) return '';
+    if(OV===null){ OV={cargando:1}; fetch('/'+OBJV[slug]+'/objetivo_ventas.json?v='+Date.now()).then(r=>r.json()).then(j=>{ OV=j; if(TAB==='inicio') pintar(); }).catch(()=>{ OV={err:1}; }); return ''; }
+    if(OV.cargando||OV.err||!OV.metas) return '';
+    const fd=d=>{ const x=String(d).split('-'); return +x[2]+'/'+(+x[1]); };
+    const F=[['visitas','Visitas a la página'],['aperturas','Obras abiertas'],['pagos','Pagos iniciados']];
+    const n=F.filter(([k])=>(OV.valores[k]||0)>=OV.metas[k]).length, listo=(OV.valores.pagos||0)>=OV.metas.pagos;
+    return `<style>.ov{background:#fff;border-radius:20px;padding:18px 16px;margin:4px 0 16px;box-shadow:0 2px 10px rgba(26,36,86,.08)}
+      .ov h2{margin:0 0 4px;font-size:21px;line-height:1.2}.ov .s{margin:0 0 14px;font-size:15px;opacity:.72;line-height:1.35}
+      .ov .r{margin:12px 0}.ov .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px}.ov .t b{font-size:22px}
+      .ov .t small{opacity:.65;font-size:14px}.ov .bb{height:12px;border-radius:6px;background:#E9E3D7;margin-top:6px;overflow:hidden}.ov .bb i{display:block;height:100%;border-radius:6px;background:#1A2456}
+      .ov .bb i.ok{background:#87863A}.ov .e{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:15.5px;line-height:1.35;background:${listo?'#E7EBD3':'#F2EDE4'}}</style>
+    <div class="ov"><h2>Objetivo: lanzar la campaña de ventas</h2>
+    <p class="s">Últimos 7 días (${fd(OV.desde)} al ${fd(OV.hasta)}), solo gente que llegó desde los anuncios.</p>
+    ${F.map(([k,t])=>{ const v=OV.valores[k]||0, m=OV.metas[k], pc=Math.min(100,Math.round(v*100/m)); return `<div class="r"><div class="t"><span>${t}</span><span><b>${nf(v)}</b> <small>de ${nf(m)}</small></span></div><div class="bb"><i class="${v>=m?'ok':''}" style="width:${Math.max(3,pc)}%"></i></div></div>`; }).join('')}
+    <div class="e">${listo?'<b>Llegamos al objetivo.</b> Ya se puede lanzar la campaña de ventas.':`Cuando lleguemos a <b>${nf(OV.metas.pagos)} pagos iniciados por semana</b>, lanzamos la campaña de ventas. Mientras tanto seguimos con la de tráfico.`}</div></div>`;
+  }
   function bloqueConsultas(){ if(!CONSULTAS23[slug]) return '';
     if(CQ===null){ CQ={cargando:1}; cqCarga(); return ''; } if(CQ.cargando) return '';
     const R=CQ.resumen||{}, t7=R.toques7||0, c7=R.consultas7||0, p7=R.pagos7||0;
@@ -897,7 +915,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
         +`<div class="k22 com22"><div class="cr22">${ic22(sup?'meta-alcanzada':'seguidores-instagram','i56')}<div><b class="nn22">${nf(tot)}</b><small>seguidores</small></div></div>
           ${meta?`<div class="b22"><i style="width:${Math.max(3,pc)}%"></i></div><p class="m22">${sup?'Meta alcanzada':`${pc} % de tu meta · faltan ${nf(meta-tot)}`}</p>`:''}
           <button class="o22" data-ir="ia">Ver mi comunidad</button></div>`; }
-    h+=bloqueConsultas();   // 29/12 (Agus): primero la presentación en azul, después las consultas
+    h+=bloqueObjVentas(); h+=bloqueConsultas();   // 29/12 (Agus): primero la presentación en azul, después las consultas
     const Q=[];
     // 22/12 (Agus): Planner de contenido y Tus anuncios (cada publicación/anuncio tal cual sale en Instagram, para aprobar o comentar)
     const PLAN22={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes','piku-yoga':'pikuyoga','lu-glass':'luglass','bodegon-para':'bodegonpara','yamila-beraja':'yamilaberaja','maria-marta-crespo':'mariamartacrespo','hernan-onirico':'hernanonirico','audova':'audova','spam-studio':'spamstudio','alan-sutton':'alansutton','federico-andahazi':'federicoandahazi','mavela':'mavela','felipe-gonzalez':'felipegonzalez','andrea-guedella':'andreaguedella','flor-del-valle':'flordelvalle','sin-fronteras-duo':'sinfronterasduo','berco-estudio':'bercoestudio','jimena-mercedes':'jimenamercedes'}[slug];
