@@ -80,10 +80,10 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="971a66fb07";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="31908e7637";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>luglassdreams</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/luglass/perfil.jpg" alt=""><div class="ct"><div><b>59</b><small>publicaciones</small></div><div><b>7.463</b><small>seguidores</small></div><div><b>1.534</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/luglass/perfil.jpg" alt=""><div class="ct"><div><b>59</b><small>publicaciones</small></div><div><b>7.465</b><small>seguidores</small></div><div><b>1.534</b><small>seguidos</small></div></div></div>
 <p class="nmb">Lu Glass</p><p class="bio">Dream popper @ Buenos Aires</p><a class="wb" href="https://luglassdreams.com/plutonica" target="_blank" rel="noopener">luglassdreams.com/plutonica</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <div class="mes"><div class="mtabs"><button type="button" class="mtab on" data-mes="2027-01">Enero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
@@ -319,4 +319,8 @@ window.plAplica=function(a,media,texto,quieto){if(typeof a==='string')a=document
   function pinta(){var s=(Date.now()-t0)/1000,p=Math.min(96,s/total*96),f=Math.max(1,Math.ceil((total-s)/60));i.style.width=p+'%';tx.textContent='✦ Armando el reel… '+Math.round(p)+' %'+(s<total?' · falta '+f+' min':' · ya casi')}
   pinta();a._pb=setInterval(pinta,1000)};
  window.plBarraFin=function(a){if(typeof a==='string')a=document.querySelector('.it[data-id="'+a+'"]');if(a){a._pbr=0;quita(a)}};})();
+
+/* 30/12 (Agus: «falta la imagen»): si una imagen todavía no está publicada, se pide directo al servidor de Semilla */
+document.addEventListener('error',function(ev){var i=ev.target;if(!i||i.tagName!=='IMG'||i.dataset.re)return;i.dataset.re='1';try{var u=new URL(i.src,location.href);if(u.origin!==location.origin)return;
+ var p=u.pathname;i.src='https://vm.semillaredes.com/web/'+(p.indexOf('/pub/')===0?'pubv/'+p.slice(5):'pubr'+p)}catch(e){}},true);
 </script></body></html>
