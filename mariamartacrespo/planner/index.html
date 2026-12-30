@@ -81,7 +81,7 @@ body{background:#fff;color:#000}.bar{position:sticky;top:0;z-index:5;background:
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style></head><body>
 <div class="bar"><b>mariamartacrespo.art</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/mariamartacrespo/perfil.jpg" alt=""><div class="ct"><div><b>1.513</b><small>publicaciones</small></div><div><b>32.280</b><small>seguidores</small></div><div><b>3.403</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/mariamartacrespo/perfil.jpg" alt=""><div class="ct"><div><b>1.513</b><small>publicaciones</small></div><div><b>32.281</b><small>seguidores</small></div><div><b>3.403</b><small>seguidos</small></div></div></div>
 <p class="nmb">Maria Marta Crespo - Artista visual contemporánea 🎨</p><p class="bio">✨ Obras únicas para espacios con identidad<br>.<br>🌍 Envío de obras al exterior y a todo el país🇦🇷<br>.<br>📩 Consultas por mensaje directo</p><a class="wb" href="https://www.mariamartacrespo.com" target="_blank" rel="noopener">www.mariamartacrespo.com</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <div class="mes"><div class="mtabs"><button type="button" class="mtab on" data-mes="2027-01">Enero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
@@ -212,7 +212,7 @@ document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.i
   ms.textContent=d!=='si'?'Anotado: este no sale. Si querés, contanos por qué.':(j&&j.estado==='programado'&&f?'Listo ✓ El contenido fue programado para el '+f+'.':(j&&j.reel_para_grabar&&f?'Aprobado ✓ Cuando subas el video grabado, queda programado para el '+f+'.':'Listo, aprobado ✓'))}).catch(function(){ms.textContent='No se pudo guardar, probá de nuevo'})}
  var bs=a.querySelector('.b-si'),bn=a.querySelector('.b-no');if(bs)bs.onclick=function(){dec('si')};if(bn)bn.onclick=function(){dec('no')};
  a.querySelector('.env').onclick=function(){if(!t.value.trim()){t.focus();return}var b=this;b.disabled=true;ms.textContent='✦ Estoy aplicando tu cambio… tarda unos segundos, no cierres la página.';m(id+' · '+nm,'comentario',t.value).then(function(r){return r.json()}).then(function(j){ms.textContent=(j&&j.respuesta)||'Listo.';b.disabled=false;
-  if(j&&j.cambiado&&j.texto){t.value='';a.dataset.copy=j.texto;var cp=a.querySelector('.cap');if(cp){var u=cp.querySelector('b');cp.innerHTML=(u?u.outerHTML+' ':'')+j.texto.replace(/[&<>]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[x]}).replace(/\n/g,'<br>');cp.parentNode&&cp.parentNode.classList.add('ab')}ms.textContent+=' ✓'}}
+  if(j&&j.cambiado&&j.texto){t.value='';a.dataset.copy=j.texto;var cp=a.querySelector('.cap');if(cp){var u=cp.querySelector('b');cp.innerHTML=(u?u.outerHTML+' ':'')+j.texto.replace(/[&<>]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[x]}).replace(/\n/g,'<br>');cp.parentNode&&cp.parentNode.classList.add('ab')}ms.textContent+=' ✓'}
   if(j&&j.reel_rehaciendo){t.value='';if(window.plReelVigila)window.plReelVigila()}})
   .catch(function(){ms.textContent='No se pudo enviar, probá de nuevo';b.disabled=false})};
 });})();
