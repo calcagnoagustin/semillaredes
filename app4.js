@@ -360,6 +360,16 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   #v4 .cnv .pr span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--oliva);margin-bottom:4px}
   #v4 .cnv .ba{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--vino);color:#fff;text-decoration:none;font-weight:700;font-size:15px;height:48px;border-radius:14px;margin-top:14px}
   #v4 .cnv .vf{display:block;width:100%;font-size:12px;color:var(--suave);text-align:center;margin-top:8px}
+  #v4 .cnv .cvk{margin-top:14px}
+  #v4 .cnv .cvk>span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--oliva)}
+  #v4 .cnv .cvk>small{display:block;font-size:12.5px;color:var(--mute);margin:3px 0 8px}
+  #v4 .cnv .cvk textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.45;padding:11px 12px;background:#F4F1EA;border:1px solid #ddd6c8;border-radius:12px;resize:vertical;color:var(--tinta)}
+  #v4 .cnv .cvk details{margin-top:8px;font-size:13.5px}
+  #v4 .cnv .cvk summary{font-weight:700;cursor:pointer;color:var(--navy)}
+  #v4 .cnv .cvk details p{white-space:pre-wrap;line-height:1.45;color:var(--mute);margin:8px 0 0}
+  #v4 .cnv .cvl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  #v4 .cnv .cvl a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;border:1px solid var(--linea);border-radius:999px;padding:8px 12px;max-width:100%}
+  #v4 .cnv .cvl a svg{width:13px;height:13px;flex:none}
 
   #v4 svg.i6 .o{fill:#7E8034;stroke:none}#v4 svg.i6 .o2{fill:#5F6228;stroke:none}#v4 svg.i6 .r{fill:#C46A64;stroke:none}#v4 svg.i6 .r2{fill:#A2504D;stroke:none}
   #v4 svg.i6 .c{fill:#FBF6EC;stroke:#D6C7AD;stroke-width:1.5}#v4 svg.i6 .c2{fill:#E3D6C1;stroke:none}
@@ -1884,15 +1894,29 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     const c=[...(CONV.top||[]),...(CONV.resto||[])].find(x=>x.titulo===t)||{};
     fetch(W+'/aprobar',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({c:slug,k:tok,p:'Convocatorias',item:String(t).slice(0,120),decision:nuevo||'deshizo',silencio:true,nota:[c.organiza,c.premio,c.costo,c.url,c.resumen].filter(Boolean).join(' · ').slice(0,900)})}).catch(()=>{});
     const caja=b.closest('.cvv'); if(caja) caja.outerHTML=cvBot(c.titulo?c:{titulo:t}); }); }
+  // 30/12 (Agus): igual que en Playlists, se facilita el contacto: presentación armada en el idioma de la convocatoria + todos los links
+  function cvK(c,i){ const L=[]; if(c.bases) L.push(['Bases',c.bases]); if(c.postular) L.push(['Formulario',c.postular]); L.push(['Página oficial',c.url]); (c.links||[]).forEach(x=>{ if(x&&x.u&&x.t) L.push([String(x.t).slice(0,40),x.u]); });
+    const u=new Set(), LL=L.filter(x=>x[1]&&!u.has(x[1])&&u.add(x[1])), id=c.idioma&&!/^espa/i.test(c.idioma)?c.idioma:'';
+    return `${c.mensaje?`<div class="cvk"><span>Tu presentación, lista para mandar${id?' · en '+esc(id):''}</span><small>Va en el idioma de la convocatoria. Podés editarla.</small><textarea data-cm="${i}" rows="9">${esc(c.mensaje)}</textarea>${c.mensaje_es?`<details><summary>Qué dice en español</summary><p>${esc(c.mensaje_es)}</p></details>`:''}</div>`:''}
+      <a class="ba" data-cp="${i}" href="${esc(c.postular||c.url)}" target="_blank" rel="noopener">${c.postular?'Postularme':'Ver la convocatoria'} ${I('ext')}</a>
+      ${c.email?`<a class="bt" data-cg="${i}" href="mailto:${esc(c.email)}" target="_blank" rel="noopener" style="margin-top:8px;font-size:15px;height:48px">Escribir por Gmail</a>`:''}
+      <p class="vf" id="cvm${i}" style="display:none"></p>
+      <div class="cvl">${LL.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ${I('ext')}</a>`).join('')}</div>`; }
+  if(!window.__cvkOn){ window.__cvkOn=1;
+    document.addEventListener('input',ev=>{ const t=ev.target; if(t&&t.dataset&&t.dataset.cm!=null&&CONV&&(CONV.top||[])[+t.dataset.cm]) CONV.top[+t.dataset.cm].mensaje=t.value; });
+    document.addEventListener('click',ev=>{ const a=ev.target.closest&&ev.target.closest('[data-cp],[data-cg]'); if(!a||!CONV) return;
+      const i=+(a.dataset.cp!=null?a.dataset.cp:a.dataset.cg), c=(CONV.top||[])[i]; if(!c) return; const m=document.getElementById('cvm'+i), di=x=>{ if(m){ m.style.display='block'; m.textContent=x; } };
+      if(a.dataset.cg!=null){ a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(c.email||'')+'&su='+encodeURIComponent(c.asunto||c.titulo||'')+'&body='+encodeURIComponent(c.mensaje||''); di('Se abrió Gmail con tu presentación lista. Revisala y enviá.'); }
+      else if(c.mensaje){ try{ navigator.clipboard.writeText(c.mensaje).then(()=>di(c.postular?'Tu presentación quedó copiada: pegala en el formulario.':'Tu presentación quedó copiada para pegarla donde te la pidan.')).catch(()=>{}); }catch(e){} } }); }
   function scConv(){ const C=CONV||{top:[],resto:[]};
     const fd=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear(); }, fl=s=>Math.round((new Date(s+'T12:00:00')-new Date())/864e5);
     const card=(c,i)=>`<div class="cnv"><div class="nr">${i+1}</div><h3>${esc(c.titulo)}</h3><div class="og">${esc(c.organiza||'')}</div>
       <div class="cvd"><div><span>Cierra</span><b>${fd(c.cierre)}</b><small>faltan ${fl(c.cierre)} días</small></div><div><span>Premio</span><b>${esc(c.premio||'—')}</b></div><div><span>Inscripción</span><b>${esc(c.costo||'no dice')}</b></div></div>
       ${c.por_que?`<p class="pq">${esc(c.por_que)}</p>`:''}${c.preparar?`<p class="pr"><span>Qué presentar</span>${esc(c.preparar)}</p>`:''}
-      <a class="ba" href="${esc(c.url)}" target="_blank" rel="noopener">Ver las bases ${I('ext')}</a><p class="vf">Fecha de cierre verificada en su página</p>${cvBot(c)}</div>`;
+      ${cvK(c,i)}<p class="vf">Fecha de cierre verificada en su página</p>${cvBot(c)}</div>`;
     const mas=(C.resto||[]).slice(0,30);
     return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Convocatorias personalizadas</h1>
-      <p class="sin" style="margin:6px 2px 0">Tres oportunidades abiertas que van con tu obra. Cada semana te buscamos nuevas en todo el mundo.</p>
+      <p class="sin" style="margin:6px 2px 0">Oportunidades abiertas que van con tu obra. Cada una viene con sus links y con tu presentación ya escrita en el idioma de la convocatoria.</p>
       ${(C.top||[]).length?C.top.map(card).join(''):'<div class="box" style="margin-top:14px"><div class="vacio">Esta semana no encontramos convocatorias para vos.</div></div>'}
       ${mas.length?`<details class="dsp5" style="margin-top:16px"><summary>${I('lista')}<span>Más opciones (${mas.length})</span>${I('chev')}</summary><div class="box">${mas.map(c=>`<div style="padding:4px 0 14px;border-bottom:1px solid var(--linea)"><a class="row" href="${esc(c.url)}" target="_blank" rel="noopener" style="border:0"><span class="tx"><b>${esc(c.titulo)}</b><small>Cierra ${fd(c.cierre)} · ${esc(c.costo||'no dice')}</small></span><span class="go">${I('ext')}</span></a>${cvBot(c)}</div>`).join('')}</div></details>`:''}`; }
   function scShows(){ return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Shows y entradas</h1>${tkBloque()||'<div class="box"><div class="vacio">Todavía no hay entradas para mostrar.</div></div>'}`; }
