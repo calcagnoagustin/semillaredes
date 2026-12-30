@@ -80,7 +80,7 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="2d7b75e09c";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="2f7183e1d8";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>hernanonirico</b><span class="pl">Planner</span></div>
 <div class="pf"><div class="pr"><img class="a" src="/hernanonirico/perfil.jpg" alt=""><div class="ct"><div><b>197</b><small>publicaciones</small></div><div><b>2.747</b><small>seguidores</small></div><div><b>859</b><small>seguidos</small></div></div></div>
@@ -273,7 +273,7 @@ document.querySelectorAll('.t.nu').forEach(function(t){t.onclick=function(){F.cl
 F.querySelectorAll('.x,.x2').forEach(function(b){b.onclick=function(){F.classList.remove('on');document.body.style.overflow='';pintar()}});
 document.addEventListener('click',function(ev){if(ev.target.closest('.b-si,.b-no'))setTimeout(pintar,50)});pintar();})();(function(){var Q=new URLSearchParams(location.search),C=Q.get('c'),K=Q.get('k'),V='https://vm.semillaredes.com/web/';
 if(C&&K){try{sessionStorage.setItem('plk',JSON.stringify({c:C,k:K}))}catch(e){}}else{try{var o=JSON.parse(sessionStorage.getItem('plk')||'null');if(o){C=o.c;K=o.k}}catch(e){}}
-if(!C||!K||C!=="hernan-onirico"){C="hernan-onirico";K="9fbec270a85c2eaf"}document.body.classList.add('edita');
+if(!C||!K||C!=="hernan-onirico"){C="hernan-onirico";K="9fbec270a85c2eaf"}document.body.classList.add('edita');window.plCK={c:C,k:K,v:V};
 var ay=document.querySelector('.ay');if(ay)ay.insertAdjacentHTML('beforeend',' También podés <b>cambiar la imagen o el video</b> y <b>editar el texto</b> de cada una.');
 function esc(t){return String(t).replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
 document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.id,m2=a.querySelector('.msg2'),inp=a.querySelector('input[type=file]'),lb=inp&&inp.parentNode,tile=document.querySelector('.t.nu[data-m="m_'+id+'"] img');
@@ -353,9 +353,9 @@ window.plAplica=function(a,media,texto,quieto){if(typeof a==='string')a=document
  if(texto!=null){a.dataset.copy=texto;var cp=a.querySelector('.cap');if(cp){var u=cp.querySelector('b');cp.classList.remove('vac');cp.innerHTML=(u?u.outerHTML+' ':'')+String(texto).replace(/[&<>]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[x]}).replace(/\n/g,'<br>')}}};
 
 /* 29/12 (Agus): al abrir, el planner trae lo último de cada publicación (por si la página publicada quedó atrás) */
-(function(){try{fetch(V+'planner-vivo?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.items)return;
+(function(){try{var P=window.plCK;fetch(P.v+'planner-vivo?c='+encodeURIComponent(P.c)+'&k='+encodeURIComponent(P.k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.items)return;
  Object.keys(j.items).forEach(function(id){var a=document.querySelector('.it[data-id="'+id+'"]'),x=j.items[id];if(!a)return;
-  var act=[].map.call(a.querySelectorAll('.md .sl img'),function(i){return (i.getAttribute('src')||'').split('/').pop()}).join('|');
+  var act=[].map.call(a.querySelectorAll('.md .sl img'),function(i){return (i.getAttribute('src')||'').split('/').slice(-2).join('/')}).join('|');
   var m=(!x.video&&!a.querySelector('.md video')&&act!==x.firma)?x.media:null,t=(a.dataset.copy!==x.texto)?x.texto:null;
   if(m||t!=null){var sc=window.scrollY;window.plAplica(a,m,t,1);window.scrollTo(0,sc)}})}).catch(function(){})}catch(e){}})();
 </script></body></html>
