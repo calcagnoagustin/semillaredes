@@ -80,10 +80,10 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="bdcbcbb46c";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="089c223b4d";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>mirimarcheseart</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/mirimarchese/perfil.jpg" alt=""><div class="ct"><div><b>273</b><small>publicaciones</small></div><div><b>2.118</b><small>seguidores</small></div><div><b>1.782</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/mirimarchese/perfil.jpg" alt=""><div class="ct"><div><b>273</b><small>publicaciones</small></div><div><b>2.118</b><small>seguidores</small></div><div><b>1.780</b><small>seguidos</small></div></div></div>
 <p class="nmb">Miri Marchese</p><p class="bio">Pintora figurativa · Buenos Aires · Miami<br>Pop · Comics · Figurativo<br>Encargos por mensaje</p><a class="wb" href="https://mirimarchese.art" target="_blank" rel="noopener">mirimarchese.art</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <div class="mes"><div class="mtabs"><button type="button" class="mtab on" data-mes="2027-01">Enero</button><button type="button" class="mtab" data-mes="2027-02">Febrero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
@@ -304,6 +304,6 @@ window.plAplica=function(a,media,texto,quieto){if(typeof a==='string')a=document
 (function(){try{var P=window.plCK;fetch(P.v+'planner-vivo?c='+encodeURIComponent(P.c)+'&k='+encodeURIComponent(P.k),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.items)return;
  Object.keys(j.items).forEach(function(id){var a=document.querySelector('.it[data-id="'+id+'"]'),x=j.items[id];if(!a)return;
   var act=[].map.call(a.querySelectorAll('.md .sl img'),function(i){return (i.getAttribute('src')||'').split('/').slice(-2).join('/')}).join('|');
-  var m=(!x.video&&!a.querySelector('.md video')&&act!==x.firma)?x.media:null,t=(a.dataset.copy!==x.texto)?x.texto:null;
+  var m=(!x.video&&!a.querySelector('.md video')&&x.media.length&&x.media.every(function(u){return u.indexOf('/web/pubv/')>0})&&act!==x.firma)?x.media:null,t=(a.dataset.copy!==x.texto)?x.texto:null;
   if(m||t!=null){var sc=window.scrollY;window.plAplica(a,m,t,1);window.scrollTo(0,sc)}})}).catch(function(){})}catch(e){}})();
 </script></body></html>
