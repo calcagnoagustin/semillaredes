@@ -80,10 +80,10 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="c1af3c1b81";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="b5f4a79a59";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>alansuttonylascriaturitas</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/alansutton/perfil.jpg" alt=""><div class="ct"><div><b>510</b><small>publicaciones</small></div><div><b>719.603</b><small>seguidores</small></div><div><b>1.954</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/alansutton/perfil.jpg" alt=""><div class="ct"><div><b>510</b><small>publicaciones</small></div><div><b>719.611</b><small>seguidores</small></div><div><b>1.954</b><small>seguidos</small></div></div></div>
 <p class="nmb">Alan Sutton</p><p class="bio">booking @faderdigital <br>mgmt @manu.xls<br>🤘PRÓXIMOS SHOWS🤘<br>29/1 Parador Konex, CABA 🇦🇷</p><a class="wb" href="https://linktr.ee/alansuttonylascriaturitas" target="_blank" rel="noopener">linktr.ee/alansuttonylascriaturitas</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <div class="mes"><div class="mtabs"><button type="button" class="mtab on" data-mes="2027-01">Enero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
@@ -258,11 +258,11 @@ document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.i
  function dec(d){a.classList.remove('si','no');a.classList.add(d);st[id]={d:d};g();m(id+' · '+nm,d,t?t.value:'').then(function(r){return r.json().catch(function(){return {}})}).then(function(j){var MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],f='';if(j&&j.cuando){var p=String(j.cuando).slice(0,10).split('-');f=(+p[2])+' de '+MS[(+p[1])-1]}
   ms.textContent=d!=='si'?'Anotado: este no sale. Si querés, contanos por qué.':(j&&j.estado==='programado'&&f?'Listo ✓ El contenido fue programado para el '+f+'.':(j&&j.foto_para_subir&&f?'Aprobado ✓ Cuando subas la foto, queda programado para el '+f+'.':j&&j.reel_para_grabar&&f?'Aprobado ✓ Cuando subas el video grabado, queda programado para el '+f+'.':'Listo, aprobado ✓'))}).catch(function(){ms.textContent='No se pudo guardar, probá de nuevo'})}
  var bs=a.querySelector('.b-si'),bn=a.querySelector('.b-no');if(bs)bs.onclick=function(){dec('si')};if(bn)bn.onclick=function(){dec('no')};
- a.querySelector('.env').onclick=function(){if(!t.value.trim()){t.focus();return}var b=this;b.disabled=true;ms.textContent='✦ Estoy aplicando tu cambio… tarda unos segundos, no cierres la página.';m(id+' · '+nm,'comentario',t.value).then(function(r){return r.json()}).then(function(j){ms.textContent=(j&&(j.cambiado||j.imagen_cambiada))?'Listo':((j&&j.respuesta)||'Listo.');b.disabled=false;
+ a.querySelector('.env').onclick=function(){if(!t.value.trim()){t.focus();return}var b=this;b.disabled=true;ms.textContent='';var pb=window.plBarra?window.plBarra(a,12):null;m(id+' · '+nm,'comentario',t.value).then(function(r){return r.json()}).then(function(j){if(pb)pb.fin();ms.textContent=(j&&!j.reel_rehaciendo&&(j.cambiado||j.imagen_cambiada))?'Listo':((j&&j.respuesta)||'Listo.');b.disabled=false;
   if(j&&j.media&&j.media.length){t.value='';if(window.plAplica)window.plAplica(a,j.media);if(!j.cambiado)ms.textContent+=' ✓'}
   if(j&&j.cambiado&&j.texto){t.value='';a.dataset.copy=j.texto;var cp=a.querySelector('.cap');if(cp){var u=cp.querySelector('b');cp.innerHTML=(u?u.outerHTML+' ':'')+j.texto.replace(/[&<>]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[x]}).replace(/\n/g,'<br>');cp.parentNode&&cp.parentNode.classList.add('ab')}ms.textContent+=' ✓'}
-  if(j&&j.reel_rehaciendo){t.value='';if(window.plReelVigila)window.plReelVigila()}})
-  .catch(function(){ms.textContent='No se pudo enviar, probá de nuevo';b.disabled=false})};
+  if(j&&j.reel_rehaciendo){t.value='';ms.textContent='';if(window.plBarraReel)window.plBarraReel(a,(j.minutos||7)*60,0);if(window.plReelVigila)window.plReelVigila()}})
+  .catch(function(){if(pb)pb.fin();ms.textContent='No se pudo enviar, probá de nuevo';b.disabled=false})};
 });})();
 (function(){var K=Object.keys(localStorage).filter(function(k){return k.indexOf('pl_')===0})[0];
 function pintar(){var st={};try{st=JSON.parse(localStorage.getItem('pl_'+"alan-sutton"+'_'+"Planner de contenido")||'{}')}catch(e){}
@@ -335,7 +335,7 @@ document.getElementById('pce').onclick=env;document.getElementById('pct').onkeyd
  var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
  function q(u,o){return fetch(V+u,o).then(function(r){return r.json()})}
  var R={},polling=null;
- function pinta(){Object.keys(R).forEach(function(id){var a=document.querySelector('.it[data-id="'+id+'"]');if(!a)return;var r=R[id],T=r.tomas||[];if(!T.length)return;
+ function pinta(){Object.keys(R).forEach(function(id){var a=document.querySelector('.it[data-id="'+id+'"]');if(!a)return;var r=R[id],T=r.tomas||[];if(r.estado==='editando'){window.plBarraReel(a,(r.minutos||5)*60,r.lleva||0)}else{window.plBarraFin(a)}if(!T.length)return;
   var box=a.querySelector('.tm');if(!box){box=document.createElement('div');box.className='tm';var ref=a.querySelector('.ed')||a.querySelector('.ok3');ref.parentNode.insertBefore(box,ref)}
   var sub=r.subidas||[],ed=r.estado==='editando';
   box.innerHTML='<h4>🎬 Para editar este reel necesito:</h4><p class="ay2">Grabá cada toma con el celular en vertical y con buena luz, sin música de fondo (la voz tiene que escucharse clara). Subilas acá y yo edito el reel: lo recorto, le pongo subtítulos y música, y lo dejo programado para su fecha.</p><ol>'+
@@ -371,4 +371,18 @@ window.plAplica=function(a,media,texto,quieto){if(typeof a==='string')a=document
   var act=[].map.call(a.querySelectorAll('.md .sl img'),function(i){return (i.getAttribute('src')||'').split('/').slice(-2).join('/')}).join('|');
   var m=(!x.video&&!a.querySelector('.md video')&&x.media.length&&x.media.every(function(u){return u.indexOf('/web/pubv/')>0})&&act!==x.firma)?x.media:null,t=(a.dataset.copy!==x.texto)?x.texto:null;
   if(m||t!=null){var sc=window.scrollY;window.plAplica(a,m,t,1);window.scrollTo(0,sc)}})}).catch(function(){})}catch(e){}})();
+
+/* 30/12 (Agus): barra de progreso mientras SemillaIA hace el contenido */
+(function(){var st=document.createElement('style');st.textContent='.pbar{margin:10px 12px 4px;height:10px;border-radius:99px;background:#E9E4DA;overflow:hidden}.pbar i{display:block;height:100%;width:0;border-radius:99px;background:var(--a,#B9733F);transition:width .9s linear}.pbt{margin:4px 12px 10px;font:600 13px Inter,system-ui,sans-serif;color:#555}';document.head.appendChild(st);
+ function caja(a){var b=a.querySelector('.pbar');if(!b){var ref=a.querySelector('.ok3')||a.lastElementChild;b=document.createElement('div');b.className='pbar';b.innerHTML='<i></i>';var t=document.createElement('p');t.className='pbt';ref.parentNode.insertBefore(b,ref.nextSibling);b.parentNode.insertBefore(t,b.nextSibling)}return b}
+ function quita(a){var b=a.querySelector('.pbar'),t=a.querySelector('.pbt');if(b)b.remove();if(t)t.remove();if(a._pb){clearInterval(a._pb);a._pb=null}}
+ /* cambio corto (texto, imagen): avanza sola hasta el 92 % en «seg» segundos y se completa cuando llega la respuesta */
+ window.plBarra=function(a,seg){quita(a);var b=caja(a),i=b.firstChild,t0=Date.now();a.querySelector('.pbt').textContent='';
+  a._pb=setInterval(function(){var p=Math.min(92,(Date.now()-t0)/(seg*1000)*92);i.style.width=p+'%'},400);
+  return{fin:function(){clearInterval(a._pb);a._pb=null;i.style.width='100%';setTimeout(function(){if(!a._pbr)quita(a)},700)}}};
+ /* reel: minutos reales (lo que lleva sobre lo estimado), nunca llega al 100 % hasta que está */
+ window.plBarraReel=function(a,total,lleva){if(typeof a==='string')a=document.querySelector('.it[data-id="'+a+'"]');if(!a)return;if(a._pbr&&a._pb)return;quita(a);var b=caja(a),i=b.firstChild,tx=a.querySelector('.pbt'),t0=Date.now()-lleva*1000;a._pbr=1;
+  function pinta(){var s=(Date.now()-t0)/1000,p=Math.min(96,s/total*96),f=Math.max(1,Math.ceil((total-s)/60));i.style.width=p+'%';tx.textContent='✦ Armando el reel… '+Math.round(p)+' %'+(s<total?' · falta '+f+' min':' · ya casi')}
+  pinta();a._pb=setInterval(pinta,1000)};
+ window.plBarraFin=function(a){if(typeof a==='string')a=document.querySelector('.it[data-id="'+a+'"]');if(a){a._pbr=0;quita(a)}};})();
 </script></body></html>
