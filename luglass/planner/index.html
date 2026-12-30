@@ -85,7 +85,7 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 <div class="pf"><div class="pr"><img class="a" src="/luglass/perfil.jpg" alt=""><div class="ct"><div><b>59</b><small>publicaciones</small></div><div><b>7.464</b><small>seguidores</small></div><div><b>1.534</b><small>seguidos</small></div></div></div>
 <p class="nmb">Lu Glass</p><p class="bio">Dream popper @ Buenos Aires</p><a class="wb" href="https://luglassdreams.com/plutonica" target="_blank" rel="noopener">luglassdreams.com/plutonica</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
-<div class="mes"><div class="mtabs"><button type="button" class="mtab" data-mes="2026-12">Diciembre</button><button type="button" class="mtab on" data-mes="2027-01">Enero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
+<div class="mes"><div class="mtabs"><button type="button" class="mtab on" data-mes="2026-12">Diciembre</button><button type="button" class="mtab" data-mes="2027-01">Enero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
 <button type="button" class="apt" id="apt">✓ Aprobar todo el mes</button><p class="aptm" id="aptm"></p></div>
 <p class="ay">Este es tu planner del mes. Los cuadros con <b>borde amarillo</b> son las publicaciones que vienen, con su fecha. Tocá cada uno para verlo completo y marcar <b>✓ Va</b>: lo que aprobás queda <b>aprobado</b> y Agus lo programa. Lo que marcás ✕ No va, no sale.</p>
 <div class="tabs"><span>▦ Publicaciones</span></div>
@@ -199,7 +199,7 @@ document.querySelectorAll('.it[data-id]').forEach(function(a){var id=a.dataset.i
 (function(){var K=Object.keys(localStorage).filter(function(k){return k.indexOf('pl_')===0})[0];
 function pintar(){var st={};try{st=JSON.parse(localStorage.getItem('pl_'+"lu-glass"+'_'+"Planner de contenido")||'{}')}catch(e){}
 document.querySelectorAll('.ap').forEach(function(a){var s=st[a.dataset.ap],d=(s&&s.d)||a.parentNode.dataset.st;a.className='ap'+(d?' '+d:'')})}
-var RM={"2026-12": {"n": 4, "p": 3, "rs": 0, "rg": 1, "nombre": "diciembre"}, "2027-01": {"n": 10, "p": 6, "rs": 0, "rg": 4, "nombre": "enero"}},ME="2027-01";
+var RM={"2026-12": {"n": 4, "p": 3, "rs": 0, "rg": 1, "nombre": "diciembre"}, "2027-01": {"n": 10, "p": 6, "rs": 0, "rg": 4, "nombre": "enero"}},ME="2026-12";
 function verMes(m){ME=m;document.querySelectorAll('.mtab').forEach(function(b){b.classList.toggle('on',b.dataset.mes===m)});
  document.querySelectorAll('.t.nu,.mo .it[data-mes]').forEach(function(t){t.classList.toggle('fu',t.dataset.mes!==m)});
  var r=RM[m];if(!r)return;document.getElementById('mtit').textContent='Planner de '+r.nombre;
