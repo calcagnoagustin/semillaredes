@@ -2,104 +2,103 @@
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Diciembre en números · Hernán Onírico</title>
+<title>Qué funcionó en diciembre · Hernán Onírico</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@300;400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--noche:#231B36;--noche2:#30264A;--lila:#B9A6D9;--lila2:#E4DAF3;--ambar:#E9A15B;--ambar2:#F4C892;--crema:#F7F1E8}
+:root{--noche:#231B36;--noche2:#30264A;--lila:#B9A6D9;--lila2:#E4DAF3;--ambar:#E9A15B;--ambar2:#F4C892;--crema:#F7F1E8;--ok:#9FD08A;--mal:#F08A80}
 *{box-sizing:border-box}body{margin:0;background:var(--noche);color:var(--crema);font:300 19px/1.55 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .w{max-width:620px;margin:0 auto;padding:0 20px}
-.hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;background:url(https://hernanonirico.com/img/hero.jpg) center/cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,27,54,.15) 0%,rgba(35,27,54,.55) 45%,var(--noche) 100%)}
-.hero .w{position:relative;padding-bottom:34px;width:100%}
+.hero{position:relative;min-height:68vh;display:flex;align-items:flex-end;background:url(https://hernanonirico.com/img/hero.jpg) center 30%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,27,54,.1) 0%,rgba(35,27,54,.6) 50%,var(--noche) 100%)}
+.hero .w{position:relative;padding-bottom:30px;width:100%}
 .k{font:600 13px/1 'Josefin Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ambar);margin:0 0 14px}
-h1{font:400 54px/1 'Cormorant Garamond',serif;margin:0 0 12px}h1 em,h2 em{color:var(--ambar2)}
-h2{font:400 40px/1.05 'Cormorant Garamond',serif;margin:0 0 10px}
+h1{font:400 52px/1 'Cormorant Garamond',serif;margin:0 0 10px}h1 em,h2 em{color:var(--ambar2)}
+h2{font:400 38px/1.05 'Cormorant Garamond',serif;margin:0 0 12px}
 .lead{margin:0;color:var(--lila2);font-size:18px}
-section{padding:44px 0;border-top:1px solid rgba(185,166,217,.18)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-.kpis div{background:rgba(48,38,74,.85);border:1px solid rgba(185,166,217,.25);border-radius:16px;padding:14px 10px;text-align:center}
-.kpis b{display:block;font:500 36px/1 Jost;color:var(--ambar2)}.kpis span{display:block;font-size:14px;color:var(--lila2);margin-top:6px;line-height:1.25}
-.p{color:var(--lila2);margin:0 0 16px}
-svg{width:100%;height:auto;display:block;margin:8px 0}
-.leg{display:flex;gap:16px;font-size:15px;color:var(--lila2);margin-top:4px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.big{font:500 64px/1 Jost;color:var(--ambar2)}
-.dias{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
-.dias div{background:var(--noche2);border-radius:14px;padding:12px 6px;text-align:center;font-size:15px;color:var(--lila2)}.dias b{display:block;font:500 24px/1.1 Jost;color:var(--crema)}
-.pide{background:var(--ambar);color:var(--noche);border-radius:16px;padding:16px 18px;font-weight:500;font-size:18px;line-height:1.4}
-.camp{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--noche2);border-radius:18px;padding:12px;margin:12px 0}
-.camp img{width:96px;height:96px;object-fit:cover;border-radius:12px}
-.camp h3{margin:0 0 4px;font:500 19px/1.25 Jost}.camp p{margin:0;font-size:15px;color:var(--lila2);line-height:1.4}
-.camp .n{font-weight:600;color:var(--ambar2)}
-.embudo{margin:18px 0}.embudo div{margin:8px auto;border-radius:12px;padding:14px;text-align:center;font-size:17px}
-.embudo b{font:500 30px/1 Jost;display:block}
-.ok{color:#CFE3B0}.no{color:#F2A7A0}
-ul{margin:0;padding-left:20px}li{margin:10px 0;color:var(--lila2)}li b{color:var(--crema);font-weight:500}
-.nota{font-size:14px;color:var(--lila);opacity:.8}
+section{padding:42px 0;border-top:1px solid rgba(185,166,217,.18)}
+.p{color:var(--lila2);margin:0 0 14px}
+svg{width:100%;height:auto;display:block;margin:10px 0}
+.ver{display:grid;gap:10px}
+.v{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:var(--noche2);border-radius:16px;padding:14px 16px;border-left:6px solid var(--lila)}
+.v b{font-weight:500;font-size:19px}.v small{display:block;color:var(--lila2);font-size:15px}
+.v.ok{border-color:var(--ok)}.v.mal{border-color:var(--mal)}.v.off{border-color:#8F84A8}
+.pill{font:600 13px/1 'Josefin Sans';letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok);color:#1d2a14}.pill.mal{background:var(--mal);color:#3a1210}.pill.off{background:#8F84A8;color:#1b1530}
+.cd{background:var(--noche2);border-radius:20px;overflow:hidden;margin:16px 0}
+.cdi{height:170px;background-size:cover;background-position:center 35%;position:relative}
+.bd{position:absolute;left:14px;top:14px}.bd{font:600 13px/1 'Josefin Sans';letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.bd.ok{background:var(--ok);color:#1d2a14}.bd.mal{background:var(--mal);color:#3a1210}.bd.off{background:#8F84A8;color:#1b1530}
+.cdt{padding:16px 18px 18px}.cdt h3{margin:0 0 6px;font:500 22px/1.2 Jost}.cdt p{margin:0 0 8px;color:var(--lila2);font-size:17px}
+.ac b{color:var(--ambar2);font-weight:500}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--lila2)}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pide{background:var(--ambar);color:var(--noche);border-radius:18px;padding:18px;font-weight:500;font-size:19px;line-height:1.4}
+.fn{display:flex;align-items:center;gap:10px;margin:10px 0}.fn div{flex:1;background:var(--noche2);border-radius:14px;padding:14px 8px;text-align:center;color:var(--lila2);font-size:15px}
+.fn b{display:block;font:500 34px/1 Jost;color:var(--crema)}.fn .x b{color:var(--mal)}.fn span{color:var(--lila);font-size:22px}
+.nota{font-size:14px;color:var(--lila);opacity:.85}
 footer{padding:30px 0 50px;text-align:center;font:400 12px 'Josefin Sans';letter-spacing:.25em;text-transform:uppercase;color:var(--lila)}
 </style></head><body>
 
 <header class="hero"><div class="w">
 <p class="k">Diciembre 2026 · campañas</p>
-<h1>Diciembre <em>en números.</em></h1>
-<p class="lead">Seguidores, contactos para la gira de verano y la Live Session.</p>
-<div class="kpis">
-<div><b>+372</b><span>seguidores en diciembre</span></div>
-<div><b>4</b><span>clics en WhatsApp</span></div>
-<div><b>1.523</b><span>visitas a tus páginas</span></div>
-</div>
+<h1>Qué funcionó <em>y qué no.</em></h1>
+<p class="lead">Seguidores, gira de verano en la costa y Live Session. Del 2 al 29 de diciembre.</p>
 </div></header>
 
 <section><div class="w">
-<p class="k">01 · Instagram</p>
-<h2>Tu comunidad <em>crece.</em></h2>
-<p class="p">De <b>1.946</b> seguidores en octubre a <b>2.747</b> hoy. Desde noviembre sumás entre 80 y 100 por semana, y cada seguidor cuesta menos de la mitad que en octubre.</p>
-<svg viewBox="0 0 640 330" role="img" aria-label="Seguidores nuevos por semana"><rect x="24.1" y="254.0" width="34.5" height="32.0" rx="5" fill="#B9A6D9"/><text x="41.3" y="245.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">16</text><text x="41.3" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">7/10</text><rect x="74.8" y="242.0" width="34.5" height="44.0" rx="5" fill="#B9A6D9"/><text x="92.0" y="233.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">22</text><rect x="125.4" y="250.0" width="34.5" height="36.0" rx="5" fill="#B9A6D9"/><text x="142.7" y="241.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">18</text><text x="142.7" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">21/10</text><rect x="176.1" y="202.0" width="34.5" height="84.0" rx="5" fill="#B9A6D9"/><text x="193.3" y="193.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">42</text><rect x="226.8" y="208.0" width="34.5" height="78.0" rx="5" fill="#B9A6D9"/><text x="244.0" y="199.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">39</text><text x="244.0" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">4/11</text><rect x="277.4" y="92.0" width="34.5" height="194.0" rx="5" fill="#B9A6D9"/><text x="294.7" y="83.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">97</text><rect x="328.1" y="104.0" width="34.5" height="182.0" rx="5" fill="#B9A6D9"/><text x="345.3" y="95.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">91</text><text x="345.3" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">18/11</text><rect x="378.8" y="122.0" width="34.5" height="164.0" rx="5" fill="#B9A6D9"/><text x="396.0" y="113.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">82</text><rect x="429.4" y="132.0" width="34.5" height="154.0" rx="5" fill="#E9A15B"/><text x="446.7" y="123.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">77</text><text x="446.7" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">2/12</text><rect x="480.1" y="72.0" width="34.5" height="214.0" rx="5" fill="#E9A15B"/><text x="497.3" y="63.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">107</text><rect x="530.8" y="124.0" width="34.5" height="162.0" rx="5" fill="#E9A15B"/><text x="548.0" y="115.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">81</text><text x="548.0" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">16/12</text><rect x="581.4" y="102.0" width="34.5" height="184.0" rx="5" fill="#E9A15B"/><text x="598.7" y="93.0" text-anchor="middle" font-size="19" font-weight="600" fill="#F7F1E8">92</text><text x="598.7" y="314" text-anchor="middle" font-size="17" fill="#B9A6D9">23/12</text></svg>
-<div class="leg"><span><i style="background:#B9A6D9"></i>Seguidores nuevos por semana</span><span><i style="background:#E9A15B"></i>Diciembre</span></div>
-<div class="dias" style="grid-template-columns:repeat(2,1fr)">
-<div><b>$754</b>por seguidor en octubre</div><div><b>$234</b>por seguidor hoy</div>
+<p class="k">El resumen</p>
+<h2>En 10 <em>segundos.</em></h2>
+<div class="ver">
+<div class="v ok"><div><b>Seguidores</b><small>+357 en diciembre · $229 cada uno</small></div><span class="pill ok">Mantener</span></div>
+<div class="v ok"><div><b>Cacao Ceremonial</b><small>la que trae contactos para la costa</small></div><span class="pill ok">Mantener</span></div>
+<div class="v mal"><div><b>Show a dúo</b><small>493 visitas, ningún contacto</small></div><span class="pill mal">Cambiar</span></div>
+<div class="v mal"><div><b>Live Session</b><small>174 visitas, nadie le dio play</small></div><span class="pill mal">Apagar</span></div>
+<div class="v off"><div><b>Gira Costa Atlántica</b><small>pausada el 16/12</small></div><span class="pill off">Apagada</span></div>
 </div>
 </div></section>
 
 <section><div class="w">
-<p class="k">02 · Contactos</p>
-<h2>Clics en <em>WhatsApp.</em></h2>
-<p class="p">Personas que tocaron el botón de WhatsApp en tus páginas de verano.</p>
-<div class="dias"><div><b>13</b>dic</div><div><b>20</b>dic</div><div><b>21</b>dic</div><div><b>24</b>dic</div></div>
-<div class="pide">Hernán, contanos: ¿te llegaron esos mensajes? ¿Alguno terminó en una fecha?</div>
+<p class="k">01 · La inversión</p>
+<h2>Dónde fue la plata <em>y qué trajo.</em></h2>
+<svg viewBox="0 0 460 506" role="img" aria-label="Inversión y resultado por campaña"><text x="0" y="26" font-size="26" font-weight="600" fill="#F7F1E8">Seguidores</text><text x="460" y="26" text-anchor="end" font-size="26" fill="#F4C892">$81.910</text><rect x="0" y="38" width="460" height="20" rx="10" fill="#30264A"/><rect x="0" y="38" width="453.5" height="20" rx="10" fill="#9FD08A"/><text x="0" y="86" font-size="21" fill="#E4DAF3">357 seguidores nuevos</text><text x="0" y="126" font-size="26" font-weight="600" fill="#F7F1E8">Cacao Ceremonial</text><text x="460" y="126" text-anchor="end" font-size="26" fill="#F4C892">$29.893</text><rect x="0" y="138" width="460" height="20" rx="10" fill="#30264A"/><rect x="0" y="138" width="165.5" height="20" rx="10" fill="#9FD08A"/><text x="0" y="186" font-size="21" fill="#E4DAF3">621 visitas · 2 WhatsApp</text><text x="0" y="226" font-size="26" font-weight="600" fill="#F7F1E8">Show a dúo</text><text x="460" y="226" text-anchor="end" font-size="26" fill="#F4C892">$29.503</text><rect x="0" y="238" width="460" height="20" rx="10" fill="#30264A"/><rect x="0" y="238" width="163.3" height="20" rx="10" fill="#F08A80"/><text x="0" y="286" font-size="21" fill="#E4DAF3">493 visitas · 0 WhatsApp</text><text x="0" y="326" font-size="26" font-weight="600" fill="#F7F1E8">Gira Costa Atlántica</text><text x="460" y="326" text-anchor="end" font-size="26" fill="#F4C892">$11.122</text><rect x="0" y="338" width="460" height="20" rx="10" fill="#30264A"/><rect x="0" y="338" width="61.6" height="20" rx="10" fill="#8F84A8"/><text x="0" y="386" font-size="21" fill="#E4DAF3">235 visitas · 1 WhatsApp</text><text x="0" y="426" font-size="26" font-weight="600" fill="#F7F1E8">Live Session</text><text x="460" y="426" text-anchor="end" font-size="26" fill="#F4C892">$10.818</text><rect x="0" y="438" width="460" height="20" rx="10" fill="#30264A"/><rect x="0" y="438" width="59.9" height="20" rx="10" fill="#F08A80"/><text x="0" y="486" font-size="21" fill="#E4DAF3">174 visitas · 0 play</text></svg>
+<div class="leg"><span><i style="background:#9FD08A"></i>Funciona</span><span><i style="background:#F08A80"></i>No funciona</span><span><i style="background:#8F84A8"></i>Apagada</span></div>
+</div></section>
+
+<section><div class="w">
+<p class="k">02 · Instagram</p>
+<h2>Seguidores: <em>funciona.</em></h2>
+<p class="p">De <b>1.946</b> en octubre a <b>2.747</b> hoy. Desde noviembre sumás entre 80 y 100 por semana.</p>
+<svg viewBox="0 0 640 300" role="img" aria-label="Seguidores nuevos por semana"><rect x="7.5" y="229.4" width="38.4" height="30.6" rx="6" fill="#B9A6D9"/><text x="26.7" y="220.4" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">16</text><text x="26.7" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">7/10</text><rect x="60.8" y="217.9" width="38.4" height="42.1" rx="6" fill="#B9A6D9"/><text x="80.0" y="208.9" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">22</text><text x="80.0" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">14/10</text><rect x="114.1" y="225.6" width="38.4" height="34.4" rx="6" fill="#B9A6D9"/><text x="133.3" y="216.6" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">18</text><rect x="167.5" y="179.7" width="38.4" height="80.3" rx="6" fill="#B9A6D9"/><text x="186.7" y="170.7" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">42</text><text x="186.7" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">28/10</text><rect x="220.8" y="185.4" width="38.4" height="74.6" rx="6" fill="#B9A6D9"/><text x="240.0" y="176.4" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">39</text><rect x="274.1" y="74.4" width="38.4" height="185.6" rx="6" fill="#B9A6D9"/><text x="293.3" y="65.4" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">97</text><text x="293.3" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">11/11</text><rect x="327.5" y="85.9" width="38.4" height="174.1" rx="6" fill="#B9A6D9"/><text x="346.7" y="76.9" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">91</text><rect x="380.8" y="103.1" width="38.4" height="156.9" rx="6" fill="#B9A6D9"/><text x="400.0" y="94.1" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">82</text><text x="400.0" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">25/11</text><rect x="434.1" y="112.7" width="38.4" height="147.3" rx="6" fill="#E9A15B"/><text x="453.3" y="103.7" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">77</text><rect x="487.5" y="55.3" width="38.4" height="204.7" rx="6" fill="#E9A15B"/><text x="506.7" y="46.3" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">107</text><text x="506.7" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">9/12</text><rect x="540.8" y="105.0" width="38.4" height="155.0" rx="6" fill="#E9A15B"/><text x="560.0" y="96.0" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">81</text><rect x="594.1" y="84.0" width="38.4" height="176.0" rx="6" fill="#E9A15B"/><text x="613.3" y="75.0" text-anchor="middle" font-size="20" font-weight="600" fill="#F7F1E8">92</text><text x="613.3" y="288" text-anchor="middle" font-size="18" fill="#B9A6D9">23/12</text></svg>
+<div class="leg"><span><i style="background:#B9A6D9"></i>Seguidores nuevos por semana</span><span><i style="background:#E9A15B"></i>Diciembre</span></div>
+<p class="p" style="margin-top:22px">Y cada seguidor cuesta la mitad que en octubre:</p>
+<svg viewBox="0 0 640 230" role="img" aria-label="Costo por seguidor por mes"><rect x="42.7" y="54.6" width="128.0" height="131.4" rx="8" fill="#B9A6D9"/><text x="106.7" y="44.6" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F1E8">$468</text><text x="106.7" y="216" text-anchor="middle" font-size="22" fill="#B9A6D9">Oct</text><rect x="256.0" y="138.8" width="128.0" height="47.2" rx="8" fill="#9FD08A"/><text x="320.0" y="128.8" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F1E8">$168</text><text x="320.0" y="216" text-anchor="middle" font-size="22" fill="#B9A6D9">Nov</text><rect x="469.3" y="121.7" width="128.0" height="64.3" rx="8" fill="#9FD08A"/><text x="533.3" y="111.7" text-anchor="middle" font-size="26" font-weight="600" fill="#F7F1E8">$229</text><text x="533.3" y="216" text-anchor="middle" font-size="22" fill="#B9A6D9">Dic</text></svg>
 </div></section>
 
 <section><div class="w">
 <p class="k">03 · Gira de verano</p>
 <h2>Shows en <em>la costa.</em></h2>
-<svg viewBox="0 0 640 286" role="img" aria-label="Visitas por campaña"><text x="0" y="36" font-size="27" fill="#F7F1E8">Cacao Ceremonial</text><rect x="0" y="50" width="390.3" height="32" rx="6" fill="#E9A15B"/><text x="402.3" y="75" font-size="26" font-weight="600" fill="#F7F1E8">621 visitas</text><text x="0" y="128" font-size="27" fill="#F7F1E8">Show a dúo</text><rect x="0" y="142" width="309.9" height="32" rx="6" fill="#B9A6D9"/><text x="321.9" y="167" font-size="26" font-weight="600" fill="#F7F1E8">493 visitas</text><text x="0" y="220" font-size="27" fill="#F7F1E8">Gira Costa Atlántica</text><rect x="0" y="234" width="147.7" height="32" rx="6" fill="#B9A6D9"/><text x="159.7" y="259" font-size="26" font-weight="600" fill="#F7F1E8">235 visitas</text></svg>
-<div class="camp"><img src="https://hernanonirico.com/img/cacao.jpg" alt=""><div><h3>Encuentros con Cacao Ceremonial</h3><p><span class="n">2 clics en WhatsApp</span> · $48 por visita<br>La que mejor funciona.</p></div></div>
-<div class="camp"><img src="https://hernanonirico.com/img/duo.jpg" alt=""><div><h3>Show en vivo a dúo</h3><p><span class="n">0 clics en WhatsApp</span> · $60 por visita<br>Entran a la página, pero todavía no escriben.</p></div></div>
-<div class="camp"><img src="https://hernanonirico.com/img/gira_web.jpg" alt=""><div><h3>Gira Costa Atlántica 2027</h3><p><span class="n">1 clic en WhatsApp</span> · pausada el 16/12<br>El anuncio recibía comentarios agresivos y los mensajes que llegaron no eran consultas.</p></div></div>
+<svg viewBox="0 0 460 372" role="img" aria-label="Visitas y WhatsApp por campaña de la costa"><text x="0" y="26" font-size="26" font-weight="600" fill="#F7F1E8">Cacao Ceremonial</text><rect x="0" y="38" width="442.5" height="26" rx="8" fill="#B9A6D9"/><text x="10" y="58" font-size="19" font-weight="600" fill="#231B36">621 visitas</text><circle cx="18" cy="92" r="15" fill="#9FD08A" stroke="#9FD08A" stroke-width="3"/><circle cx="62" cy="92" r="15" fill="#9FD08A" stroke="#9FD08A" stroke-width="3"/><circle cx="106" cy="92" r="15" fill="none" stroke="#5C5078" stroke-width="3"/><text x="150" y="100" font-size="21" fill="#E4DAF3">2 clics en WhatsApp</text><text x="0" y="150" font-size="26" font-weight="600" fill="#F7F1E8">Show a dúo</text><rect x="0" y="162" width="351.3" height="26" rx="8" fill="#B9A6D9"/><text x="10" y="182" font-size="19" font-weight="600" fill="#231B36">493 visitas</text><circle cx="18" cy="216" r="15" fill="none" stroke="#5C5078" stroke-width="3"/><circle cx="62" cy="216" r="15" fill="none" stroke="#5C5078" stroke-width="3"/><circle cx="106" cy="216" r="15" fill="none" stroke="#5C5078" stroke-width="3"/><text x="150" y="224" font-size="21" fill="#E4DAF3">0 clics en WhatsApp</text><text x="0" y="274" font-size="26" font-weight="600" fill="#F7F1E8">Gira Costa Atlántica</text><rect x="0" y="286" width="167.4" height="26" rx="8" fill="#B9A6D9"/><text x="10" y="306" font-size="19" font-weight="600" fill="#231B36">235 visitas</text><circle cx="18" cy="340" r="15" fill="#9FD08A" stroke="#9FD08A" stroke-width="3"/><circle cx="62" cy="340" r="15" fill="none" stroke="#5C5078" stroke-width="3"/><circle cx="106" cy="340" r="15" fill="none" stroke="#5C5078" stroke-width="3"/><text x="150" y="348" font-size="21" fill="#E4DAF3">1 clic en WhatsApp</text></svg>
+<div class="cd"><div class="cdi" style="background-image:url(https://hernanonirico.com/img/cacao.jpg)"><span class="bd ok">Funciona</span></div>
+<div class="cdt"><h3>Encuentros con Cacao Ceremonial</h3><p>La que más visitas y contactos trajo, y la visita más barata: $48.</p><p class="ac"><b>→ Mantener</b></p></div></div>
+<div class="cd"><div class="cdi" style="background-image:url(https://hernanonirico.com/img/duo.jpg)"><span class="bd mal">No funciona</span></div>
+<div class="cdt"><h3>Show en vivo a dúo</h3><p>Casi la misma plata que Cacao y ningún contacto. Los dueños de bares entran, miran y se van.</p><p class="ac"><b>→ Cambiar la placa y el texto. Si en una semana no trae contactos, apagarla y pasar la plata a Cacao.</b></p></div></div>
+<div class="cd"><div class="cdi" style="background-image:url(https://hernanonirico.com/img/gira_web.jpg)"><span class="bd off">Apagada</span></div>
+<div class="cdt"><h3>Gira Costa Atlántica 2027</h3><p>La pausamos el 16/12: el anuncio recibía comentarios agresivos y no llegaron consultas reales.</p><p class="ac"><b>→ Queda apagada.</b></p></div></div>
 </div></section>
 
 <section><div class="w">
 <p class="k">04 · Música</p>
-<h2>Live Session · <em>Se expande el infinito.</em></h2>
-<p class="p">Desde el 23/12, $10.818 invertidos.</p>
-<div class="embudo">
-<div style="width:100%;background:var(--lila)"><b style="color:var(--noche)">174</b><span style="color:var(--noche)">visitas a la página</span></div>
-<div style="width:62%;background:var(--noche2)"><b class="no">0</b>play en YouTube</div>
-<div style="width:46%;background:var(--noche2)"><b class="no">0</b>clics a Spotify</div>
-</div>
-<p class="p">La gente llega, pero no le da play. Hay que hacer que la música empiece apenas entran.</p>
+<h2>Live Session: <em>no funciona.</em></h2>
+<p class="p">Desde el 23/12, $10.818. La gente entra a la página y se va sin escuchar.</p>
+<div class="fn"><div><b>174</b>visitas</div><span>→</span><div class="x"><b>0</b>play</div><span>→</span><div class="x"><b>0</b>Spotify</div></div>
+<p class="p" style="margin-top:16px"><b style="color:var(--ambar2);font-weight:500">→ Apagar esta campaña</b> y rehacerla llevando a la gente directo al video en YouTube, o con el video arriba de todo y que arranque solo.</p>
 </div></section>
 
 <section><div class="w">
-<p class="k">05 · Lo que sigue</p>
-<h2>Próximos <em>pasos.</em></h2>
-<ul>
-<li><b>Seguidores:</b> seguimos igual, viene muy bien.</li>
-<li><b>Cacao Ceremonial:</b> sigue, es la que trae contactos.</li>
-<li><b>Show a dúo:</b> probamos otra placa y otro texto arriba de la página.</li>
-<li><b>Gira Costa Atlántica:</b> queda pausada.</li>
-<li><b>Live Session:</b> el video arriba de todo y que arranque solo, o llevar a la gente directo a YouTube.</li>
-</ul>
-<p class="nota" style="margin-top:22px">Montos en pesos argentinos. Del 9 al 29 de diciembre; seguidores desde octubre.</p>
+<p class="k">05 · Tu parte</p>
+<h2>Clics en <em>WhatsApp.</em></h2>
+<p class="p">4 personas tocaron el botón de WhatsApp en tus páginas de verano: el 13, 20, 21 y 24 de diciembre.</p>
+<div class="pide">Hernán, contanos: ¿te llegaron esos mensajes? ¿Alguno terminó en una fecha? Con eso sabemos qué campaña de la costa vale más.</div>
+<p class="nota" style="margin-top:24px">Montos en pesos argentinos. Datos de Meta y del píxel de tus páginas.</p>
 </div></section>
 <footer>Hernán Onírico · con Semilla Redes</footer>
 </body></html>
