@@ -1,1206 +1,248 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXRH3E28FF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JXRH3E28FF');
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Formación Semilla — El programa grupal para artistas</title>
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://semillaredes.com/formacion.html">
-  <meta property="og:title" content="Formación Semilla — El programa grupal para artistas">
-  <meta property="og:description" content="Para artistas que quieren gestionar, crecer y transformar su arte en un proyecto digital. Modelo de negocio, comunicación y publicidad avanzada para proyectos artísticos. Empieza el 7 de octubre.">
-  <meta property="og:image" content="https://semillaredes.com/assets/og-formacion.jpg">
-  <meta property="og:image:secure_url" content="https://semillaredes.com/assets/og-formacion.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="900">
-  <meta property="og:image:height" content="1125">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://semillaredes.com/assets/og-formacion.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cline x1='22' y1='22' x2='4' y2='22' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='40' y2='22' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='22' y2='4' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='22' y2='40' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='8' y2='8' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='36' y2='36' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='36' y2='8' stroke='%23C97080' stroke-width='1.5'/%3E%3Cline x1='22' y1='22' x2='8' y2='36' stroke='%23C97080' stroke-width='1.5'/%3E%3Cpath d='M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z' fill='%237A8A42'/%3E%3Ccircle cx='4' cy='22' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='40' cy='22' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='22' cy='4' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='22' cy='40' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='8' cy='8' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='36' cy='36' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='36' cy='8' r='2.5' fill='%23C97080'/%3E%3Ccircle cx='8' cy='36' r='2.5' fill='%23C97080'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --cream: #F2EDE4;
-      --cream-dark: #E8E0D4;
-      --navy: #1A2456;
-      --wine: #8B1E3F;
-      --wine-dark: #6E1631;
-      --rose: #E2767C;
-      --rose-soft: #F3D6D4;
-      --muted: #5E5A52;
-      --line: #D9D0C2;
-      --olive: #87863A;
-      --sand: #DFD3BE;
-      --text: #2A2A2A;
-      --white: #FDFAF6;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--cream);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    /* NAV (misma que la home) */
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-    nav { position: sticky; top: 0; z-index: 100; background: rgba(242,237,228,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .logo-icon { width: 40px; height: 40px; }
-    .logo-text { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: .08em; color: var(--navy); font-size: 18px; line-height: 1; }
-    .logo-text small { font-weight: 400; letter-spacing: .3em; color: var(--navy); font-size: 18px; }
-    .nav-links { display: flex; gap: 40px; font-weight: 600; font-size: 15px; }
-    .nav-links a { text-decoration: none; color: var(--navy); }
-    .nav-links a:hover { color: var(--wine); }
-    .nav-cta { background: var(--wine); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 22px; border-radius: 4px; white-space: nowrap; transition: background .2s; }
-    .nav-cta:hover { background: var(--wine-dark); }
-
-    /* HERO (estética de la home: collage con Agus) */
-    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); overflow: hidden; }
-    .hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px; align-items: center; }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--olive); }
-    .hero h1 { font-family: 'Playfair Display', serif; font-weight: 900; color: var(--navy); font-size: clamp(42px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 22px; }
-    .hero h1 .mark { color: var(--wine); background: linear-gradient(transparent 18%, var(--rose-soft) 18%, var(--rose-soft) 88%, transparent 88%); padding: 0 .08em; }
-    .hero h1 .corte { display: none; }
-    .hero p.lead { font-size: 19px; color: var(--text); max-width: 520px; margin-bottom: 28px; line-height: 1.5; }
-    .pilares-hero { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
-    .pilar-h { display: flex; align-items: center; gap: 12px; }
-    .pilar-h .ico { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; }
-    .pilar-h .ico svg { width: 22px; height: 22px; }
-    .pilar-h span { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.15; }
-    .pilar-h.negocio .ico { background: var(--olive); }
-    .pilar-h.comunicacion .ico { background: var(--rose); }
-    .pilar-h.publicidad .ico { background: var(--navy); }
-    .hero-art img { width: 100%; height: auto; display: block; }
-    .btn-link { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--wine); padding-bottom: 2px; }
-    .btn-link:hover { color: var(--wine); }
-
-    @media (max-width: 980px) {
-      .nav-links { display: none; }
-      .nav-cta { padding: 10px 16px; font-size: 14px; }
-      .wrap { padding: 0 22px; }
-      .hero { padding: 36px 0 40px; }
-      .hero .wrap { grid-template-columns: 1fr; gap: 10px; }
-      .hero-art { order: -1; max-width: 520px; margin: 0 auto; }
-      .hero h1 { font-size: clamp(36px, 9.5vw, 54px); }
-      .pilares-hero { gap: 18px; }
-      .pilar-h .ico { width: 36px; height: 36px; flex-basis: 36px; }
-      .pilar-h .ico svg { width: 18px; height: 18px; }
-      .hero .hero-ctas { flex-direction: column; align-items: stretch; gap: 12px; }
-      .hero .hero-ctas a { justify-content: center; }
-    }
-
-    .hero-sub {
-      font-size: 18px;
-      line-height: 1.7;
-      color: var(--text);
-      max-width: 620px;
-      margin-bottom: 40px;
-    }
-
-    .hero-meta {
-      display: flex;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-
-    .hero-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .hero-meta-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--olive);
-    }
-
-    .hero-meta-value {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--wine);
-      color: #fff;
-      padding: 16px 32px;
-      border-radius: 4px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .btn-primary:hover { background: var(--wine-dark); }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--navy);
-      padding: 16px 24px;
-      border-radius: 4px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1.5px solid var(--navy);
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover { background: var(--navy); color: var(--white); }
-
-    /* QUÉ ES */
-    .que-es {
-      background: var(--navy);
-      color: var(--white);
-      padding: 80px 48px;
-    }
-
-    .que-es-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 16px;
-    }
-
-    .que-es h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 24px;
-      max-width: 640px;
-    }
-
-    .que-es p {
-      font-size: 17px;
-      line-height: 1.8;
-      color: rgba(255,255,255,0.8);
-      max-width: 640px;
-      margin-bottom: 16px;
-    }
-
-    /* QUÉ TRABAJAMOS */
-    .pilares {
-      padding: 80px 48px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .pilares h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 48px;
-      line-height: 1.2;
-    }
-
-    .pilares-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-
-    .pilar-card {
-      background: var(--white);
-      border-radius: 8px;
-      padding: 36px 28px;
-      border-top: 4px solid var(--olive);
-    }
-
-    .pilar-num {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 16px;
-    }
-
-    .pilar-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .pilar-card p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #555;
-    }
-
-    /* PARA QUIÉN */
-    .para-quien {
-      background: var(--olive);
-      padding: 80px 48px;
-    }
-    .para-quien .section-label { color: var(--cream) !important; opacity: .8; }
-    .para-quien h2 { color: var(--cream); }
-    .para-quien .check-dot { background: var(--cream); margin-top: 8px; }
-    .para-quien .check-item p { color: var(--cream); }
-    .para-quien .btn-secondary { color: var(--cream); border-color: var(--cream); }
-    .para-quien .btn-secondary:hover { background: rgba(242,237,228,.12); }
-
-    .para-quien-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .para-quien h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 40px;
-      line-height: 1.2;
-    }
-
-    .checks-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .check-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .check-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--olive);
-      flex-shrink: 0;
-      margin-top: 6px;
-    }
-
-    .check-item p {
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text);
-    }
-
-    /* CÓMO FUNCIONA */
-    .como-funciona {
-      padding: 80px 48px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .como-funciona h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 48px;
-    }
-
-    .pasos {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .paso {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .paso-num {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--cream-dark);
-      line-height: 1;
-      font-family: 'Playfair Display', serif;
-    }
-
-    .paso h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: 0.02em;
-    }
-
-    .paso p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #666;
-    }
-
-    /* MINI BIO */
-    .mini-bio {
-      padding: 80px 48px;
-      background: var(--cream-dark);
-    }
-
-    .mini-bio-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .mini-bio-avatar {
-      width: 200px;
-      height: 200px;
-      border-radius: 16px;
-      flex-shrink: 0;
-      border: 4px solid var(--rose-soft);
-      background-image: url('assets/tienda/agus-cuadrada.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-    }
-
-    .mini-bio-text .section-label {
-      color: var(--olive);
-      letter-spacing: 0.15em;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .mini-bio-text h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-
-    .mini-bio-text p {
-      font-size: 16px;
-      line-height: 1.75;
-      color: #555;
-    }
-
-    @media (max-width: 768px) {
-      .mini-bio { padding: 60px 24px; }
-      .mini-bio-inner { grid-template-columns: 1fr; gap: 24px; }
-      .mini-bio-avatar { width: 80px; height: 80px; font-size: 28px; }
-    }
-
-    /* SEPARADOR QUOTE */
-    .quote-sep {
-      background: var(--olive);
-      padding: 64px 48px;
-      text-align: center;
-    }
-
-    .quote-sep blockquote {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .quote-sep .quote-main {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(24px, 3.5vw, 38px);
-      font-weight: 700;
-      font-style: italic;
-      color: var(--white);
-      line-height: 1.3;
-      margin-bottom: 20px;
-    }
-
-    .quote-sep .quote-sub {
-      font-size: 16px;
-      line-height: 1.7;
-      color: rgba(255,255,255,0.8);
-    }
-
-    @media (max-width: 768px) {
-      .quote-sep { padding: 48px 24px; }
-    }
-
-    /* TEMARIO */
-    .temario {
-      padding: 80px 48px;
-      background: var(--navy);
-    }
-
-    .temario-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .temario-inner > .section-label {
-      color: var(--rose);
-      letter-spacing: 0.15em;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .temario-inner > h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 56px;
-      line-height: 1.2;
-    }
-
-    .modulos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-
-    .modulo {
-      border-top: 2px solid var(--rose);
-      padding-top: 24px;
-    }
-
-    .modulo-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 20px;
-    }
-
-    .clase {
-      margin-bottom: 20px;
-    }
-
-    .clase-num {
-      font-size: 10px;
-      font-weight: 700;
-      color: rgba(255,255,255,0.3);
-      letter-spacing: 0.1em;
-      margin-bottom: 4px;
-    }
-
-    .clase p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: rgba(255,255,255,0.75);
-    }
-
-    @media (max-width: 768px) {
-      .temario { padding: 60px 24px; }
-      .modulos-grid { grid-template-columns: 1fr; gap: 40px; }
-    }
-
-    /* PRECIO */
-    .precio {
-      background: var(--navy);
-      padding: 80px 48px;
-    }
-
-    .precio-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .precio-left .section-label { color: var(--rose); }
-
-    .precio-left h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-
-    .precio-left p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: rgba(255,255,255,0.75);
-      margin-bottom: 32px;
-    }
-
-    .precio-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 12px;
-      padding: 40px 36px;
-    }
-
-    .precio-amount {
-      font-size: 42px;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .precio-period {
-      font-size: 14px;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 28px;
-    }
-
-    .precio-includes {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-
-    .precio-includes li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      color: rgba(255,255,255,0.85);
-    }
-
-    .precio-includes li::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--olive);
-      flex-shrink: 0;
-    }
-
-    .btn-white {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--white);
-      color: var(--navy);
-      padding: 16px 28px;
-      border-radius: 4px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.2s;
-      width: 100%;
-      justify-content: center;
-    }
-    .btn-white:hover { background: var(--cream); }
-
-    /* TESTIMONIOS */
-    .testimonios {
-      padding: 80px 48px;
-      background: var(--cream-dark);
-    }
-
-    .testimonios-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .testimonios h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(24px, 3vw, 36px);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 48px;
-    }
-
-    .testimonios-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .testi-card {
-      background: var(--white);
-      border-radius: 8px;
-      padding: 32px 28px;
-    }
-
-    .testi-quote {
-      font-size: 15px;
-      line-height: 1.7;
-      color: #444;
-      margin-bottom: 24px;
-      font-style: italic;
-    }
-
-    .testi-stars { color: #E2A93B; font-size: 15px; letter-spacing: 2px; display:block; margin-bottom: 12px; }
-    .testi-sub { font-size: 15px; color: #555; margin: -32px 0 40px; }
-    .testi-sub a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--navy); }
-    .testimonios h2 { margin-bottom: 44px; }
-    .testi-author {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: 0.05em;
-    }
-
-    .testi-role {
-      font-size: 12px;
-      color: var(--rose);
-      margin-top: 2px;
-    }
-
-    /* VIDEO SECTION */
-    .video-section-form {
-      padding: 80px 48px;
-      background: var(--cream-dark);
-    }
-
-    .video-form-inner {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .video-form-inner .section-label { color: var(--olive); }
-
-    .video-form-inner h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(24px, 3.5vw, 40px);
-      color: var(--navy);
-      margin-bottom: 32px;
-    }
-
-    .video-embed-form {
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-    }
-
-    .video-embed-form iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .video-section-form { padding: 60px 24px; }
-    }
-
-    /* CTA FINAL */
-    .cta-final {
-      padding: 100px 48px;
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .cta-final h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 20px;
-      line-height: 1.1;
-    }
-
-    .cta-final h2 em {
-      font-style: italic;
-      color: var(--rose);
-    }
-
-    .cta-final p {
-      font-size: 17px;
-      line-height: 1.7;
-      color: #555;
-      margin-bottom: 40px;
-    }
-
-    .cta-final .hero-ctas { justify-content: center; }
-
-    /* FOOTER */
-    footer { padding: 34px 0; border-top: 1px solid var(--line); }
-    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--wine); }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .hero { padding: 48px 24px 64px; }
-      .pilares { padding: 60px 24px; }
-      .pilares-grid { grid-template-columns: 1fr; }
-      .para-quien { padding: 60px 24px; }
-      .checks-grid { grid-template-columns: 1fr; }
-      .como-funciona { padding: 60px 24px; }
-      .pasos { grid-template-columns: 1fr 1fr; }
-      .precio { padding: 60px 24px; }
-      .precio-inner { grid-template-columns: 1fr; gap: 40px; }
-      .testimonios { padding: 60px 24px; }
-      .testimonios-grid { grid-template-columns: 1fr; }
-      .cta-final { padding: 60px 24px; }
-      .que-es { padding: 60px 24px; }
-      footer .wrap { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '953367820005998');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=953367820005998&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
-  <script>
-  /* Semilla: precio destacado según país. Argentina => ARS grande; resto => USD grande. ?moneda=usd|ars fuerza. */
-  (function(){try{var q=new URLSearchParams(location.search).get('moneda');var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');var ar=/Argentina|Buenos_Aires/i.test(tz);if(q==='usd')ar=false;if(q==='ars')ar=true;if(!ar)document.documentElement.classList.add('intl');}catch(e){}})();
-  </script>
-  <style>.p-intl{display:none}html.intl .p-ar{display:none}html.intl .p-intl{display:inline}html.intl div.p-intl{display:block}</style>
-<!-- seo-semilla -->
-<link rel="canonical" href="https://semillaredes.com/formacion.html">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Para artistas que quieren gestionar, crecer y transformar su arte en un proyecto digital. Modelo de negocio, comunicación y publicidad avanzada para proyectos artísticos. Empieza el 7 de octubre.">
-<meta property="og:site_name" content="Semilla Redes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "provider": {"@type": "Organization", "name": "Semilla Redes", "url": "https://semillaredes.com/"}, "name": "Formación Semilla — El programa grupal para artistas", "url": "https://semillaredes.com/formacion.html", "description": "Para artistas que quieren gestionar, crecer y transformar su arte en un proyecto digital. Modelo de negocio, comunicación y publicidad avanzada para proyectos artísticos. Empieza el 7 de octubre.", "image": "https://semillaredes.com/assets/og-formacion.jpg"}</script>
-<!-- /seo-semilla -->
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JXRH3E28FF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JXRH3E28FF');</script>
+<title>Formación Semilla — Un espacio de aprendizaje permanente para artistas</title>
+<meta name="description" content="Formación Semilla: un espacio de aprendizaje permanente para artistas. Un tema nuevo cada mes, dos grupos de trabajo por semana y toda la plataforma mientras estés suscripto. Entrás y salís cuando querés.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://semillaredes.com/formacion.html">
+<meta property="og:title" content="Formación Semilla — Un espacio de aprendizaje permanente">
+<meta property="og:description" content="Un tema nuevo cada mes, dos grupos de trabajo por semana y toda la plataforma mientras estés suscripto. Entrás y salís cuando querés.">
+<meta property="og:image" content="https://semillaredes.com/assets/og-formacion.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z' fill='%237A8A42'/%3E%3C/svg%3E">
+<style>
+:root{--cream:#F2EDE4;--cream-dark:#E8E0D4;--navy:#1A2456;--wine:#8B1E3F;--wine-dark:#6E1631;--rose:#E2767C;--rose-soft:#F3D6D4;--muted:#5E5A52;--line:#D9D0C2;--olive:#87863A;--sand:#DFD3BE;--text:#2A2A2A;--white:#FDFAF6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:100;background:rgba(242,237,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;flex:none}
+.logo-text{font-weight:800;letter-spacing:.08em;color:var(--navy);font-size:15px;line-height:1}
+.logo-text small{font-weight:500;font-size:11px;display:block;letter-spacing:.14em}
+.nav-cta{background:var(--navy);color:var(--white);text-decoration:none;font-weight:700;font-size:13px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--navy);line-height:1.12}
+section{padding:54px 0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin-bottom:14px}
+.hero{background:var(--navy);color:var(--cream);padding:56px 0 62px}
+.hero h1{color:var(--cream);font-size:40px;font-weight:900;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero p{font-size:17px;line-height:1.6;color:#D8D3C8;max-width:620px}
+.hero .eyebrow{color:var(--rose)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;text-align:center;border:2px solid transparent;cursor:pointer}
+.btn-rose{background:var(--rose);color:#3A0F1C}
+.btn-line{border-color:var(--cream);color:var(--cream)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-ghost{border-color:var(--navy);color:var(--navy)}
+.lead{font-size:18px;line-height:1.65;color:var(--muted);max-width:660px}
+h2.big{font-size:32px;margin-bottom:18px}
+.grid{display:grid;gap:16px;margin-top:28px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card .dia{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.card p{font-size:15px;line-height:1.6;color:var(--muted)}
+.lista{list-style:none;margin-top:22px}
+.lista li{position:relative;padding:13px 0 13px 30px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
+.lista li:before{content:"";position:absolute;left:4px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--olive)}
+.lista li b{color:var(--navy)}
+@media(max-width:760px){
+ .wrap{padding:0 16px}
+ section{padding:38px 0}
+ .hero{padding:40px 0 46px}
+ .hero h1{font-size:30px}
+ .hero p{font-size:16px}
+ h2.big{font-size:25px}
+ .g3,.g2{grid-template-columns:1fr}
+ .btn{width:100%;}
+ .nav-cta{font-size:12px;padding:9px 13px}
+ .logo-text{font-size:13px}
+}
+</style>
 </head>
 <body>
+<nav>
+ <div class="wrap">
+  <a href="https://semillaredes.com" class="logo">
+   <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#C97080" stroke-width="1.5"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7A8A42"/><g fill="#C97080"><circle cx="4" cy="22" r="2.5"/><circle cx="40" cy="22" r="2.5"/><circle cx="22" cy="4" r="2.5"/><circle cx="22" cy="40" r="2.5"/><circle cx="8" cy="8" r="2.5"/><circle cx="36" cy="36" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle cx="8" cy="36" r="2.5"/></g></svg>
+   <span class="logo-text">SEMILLA <small>REDES</small></span>
+  </a>
+  <a href="#precio" class="nav-cta">Entrar a la Formación →</a>
+ </div>
+</nav>
 
-  <!-- NAV -->
-  <nav data-b="1">
-    <div class="wrap">
-      <a href="https://semillaredes.com" class="logo">
-        <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#C97080" stroke-width="1.5"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7A8A42"/><line x1="22" y1="11" x2="22" y2="33" stroke="white" stroke-width="0.8" opacity="0.6"/><g fill="#C97080"><circle cx="4" cy="22" r="2.5"/><circle cx="40" cy="22" r="2.5"/><circle cx="22" cy="4" r="2.5"/><circle cx="22" cy="40" r="2.5"/><circle cx="8" cy="8" r="2.5"/><circle cx="36" cy="36" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle cx="8" cy="36" r="2.5"/></g></svg>
-        <span class="logo-text" data-e="1">SEMILLA <small>REDES</small></span>
-      </a>
-      <div class="nav-links">
-        <a href="https://semillaredes.com">Inicio</a>
-        <a href="https://semillaredes.com/#metodo">Método</a>
-        <a href="https://semillaredes.com/#servicios">Servicios</a>
-      </div>
-      <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" class="nav-cta" data-e="2">Sumate a la Formación →</a>
-    </div>
-  </nav>
+<div class="hero">
+ <div class="wrap">
+  <div class="eyebrow">Formación Semilla</div>
+  <h1>Un espacio de aprendizaje <em>permanente</em> para artistas.</h1>
+  <p>No es un curso de 90 días con principio y final. Es un lugar al que entrás, aprendés, trabajás tu proyecto con otros y te quedás el tiempo que quieras. Cada mes, un tema nuevo.</p>
+  <div class="hero-cta">
+   <a href="#precio" class="btn btn-rose">Quiero entrar</a>
+   <a href="#como" class="btn btn-line">Cómo funciona</a>
+  </div>
+ </div>
+</div>
 
-  <!-- HERO -->
-  <section class="hero" data-b="2">
-   <div class="wrap">
-   <div class="hero-copy">
-    <p class="eyebrow">Programa grupal &middot; Cupos limitados</p>
-    <h1 data-e="3">Formaci&oacute;n<br><span class="mark">Semilla.</span></h1>
-    <p class="lead">Para artistas que quieren gestionar, crecer y transformar su arte en un proyecto digital. Una clase por semana, Grupo Semilla en vivo y herramientas reales.</p>
-
-    <div class="pilares-hero">
-      <div class="pilar-h negocio">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FDFAF6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6c5 3.4 5 15.4 0 18.8-5-3.4-5-15.4 0-18.8Z"/><path d="M12 4.2v15.6"/></svg></span>
-        <span data-e="4">Modelo de<br>negocio</span>
-      </div>
-      <div class="pilar-h comunicacion">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FDFAF6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l6 4V5.5L8 9.5H5.5A1.5 1.5 0 0 0 4 11Z"/><path d="M18 9.2a4 4 0 0 1 0 5.6"/><path d="M8 16v3.5"/></svg></span>
-        <span data-e="5">Comunicaci&oacute;n</span>
-      </div>
-      <div class="pilar-h publicidad">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FDFAF6" stroke-width="1.9" stroke-linecap="round"><path d="M6 17.5v-4"/><path d="M12 17.5v-8"/><path d="M18 17.5v-11"/></svg></span>
-        <span data-e="6">Publicidad</span>
-      </div>
-    </div>
-
-    <div class="hero-ctas">
-      <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" class="btn-primary" data-e="7">
-        Sumate a la Formaci&oacute;n &rarr;
-      </a>
-      <a href="https://api.whatsapp.com/send/?phone=5492665242011&amp;text=Vi+la+landing+de+la+Formaci%C3%B3n+y+quer%C3%ADa+sacarme+algunas+dudas.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" class="btn-link" data-e="8">
-        Habl&aacute; con Agus &rarr;
-      </a>
-    </div>
+<section id="como">
+ <div class="wrap">
+  <div class="eyebrow">Cómo funciona</div>
+  <h2 class="big">Tres encuentros por semana.</h2>
+  <p class="lead">Dos son de trabajo sobre tu proyecto. Uno es la clase del mes, con un tema distinto cada vez. Todo en vivo, todo de una hora.</p>
+  <div class="grid g3">
+   <div class="card">
+    <div class="dia">Martes · 11 a 12 h</div>
+    <h3>Grupo Semilla</h3>
+    <p>Trabajo práctico sobre lo que estás haciendo ahora: tus campañas, tus precios, tu web, lo que no te sale. Traés tu caso y lo miramos entre todos.</p>
    </div>
-
-   <div class="hero-art">
-     <img src="assets/formacion-hero-2.webp" width="1400" height="788" alt="Agus Calcagno en collage editorial de arte y comunicación" fetchpriority="high" data-e="9">
+   <div class="card" style="border-color:var(--rose);border-width:2px">
+    <div class="dia" style="color:var(--wine)">Miércoles · 17 a 18 h</div>
+    <h3>La clase del mes</h3>
+    <p>El teórico. Cada mes un tema nuevo, en cuatro clases. Es la puerta de entrada: podés venir por un solo tema que te interesa y después seguir, o no.</p>
    </div>
+   <div class="card">
+    <div class="dia">Jueves · 15 a 16 h</div>
+    <h3>Grupo Semilla</h3>
+    <p>El mismo espacio que el martes, en otro horario, para que puedas venir al que te quede mejor. O a los dos.</p>
    </div>
-  </section>
+  </div>
+ </div>
+</section>
 
-  <!-- PARA QUIEN (verde) -->
-  <section class="para-quien" data-b="3">
-    <div class="para-quien-inner">
-      <p class="section-label" style="color:var(--rose);letter-spacing:0.15em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:16px;" data-e="10">¿Es para mí?</p>
-      <h2 data-e="11">Esto es para vos si…</h2>
-      <div class="checks-grid">
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="12">Sos artista, músico o creador y no sabés cómo traducir tu trabajo en ingresos digitales consistentes.</p>
-        </div>
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="13">Posteás pero no convertís — tenés presencia en redes pero sin claridad sobre qué vendés ni a quién.</p>
-        </div>
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="14">Sos community manager o Social Media Manager y querés especializarte en un nicho en crecimiento y con gente interesante.</p>
-        </div>
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="15">Querés aprender con otros artistas, no en solitario — el grupo es parte del valor.</p>
-        </div>
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="16">Ya hiciste cursos de redes y no te funcionaron — porque te enseñaron a postear, no a vender.</p>
-        </div>
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="17">Necesitás acompañamiento continuo, no una sesión y chau — seguimiento semana a semana.</p>
-        </div>
-        <div class="check-item">
-          <div class="check-dot"></div>
-          <p data-e="18">Estás dispuesto a trabajar tu proyecto en serio, con método y sin atajos.</p>
-        </div>
-      </div>
-      <div style="margin-top:32px;text-align:center;">
-        <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" class="btn-primary" data-e="19">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Sumate a la Formación
-        </a>
-        <a href="https://api.whatsapp.com/send/?phone=5492665242011&amp;text=Vi+la+landing+de+la+Formaci%C3%B3n+y+quer%C3%ADa+sacarme+algunas+dudas.&amp;type=phone_number&amp;app_absent=0" target="_blank" class="btn-secondary" data-e="20">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.128.557 4.127 1.529 5.862L.057 23.486a.5.5 0 00.609.61l5.624-1.472A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.079-1.39l-.364-.214-3.774.988.988-3.774-.214-.364A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill="currentColor"/></svg>
-          Hablá con Agus ahora
-        </a>
-      </div>
-    </div>
-  </section>
+<section style="background:var(--cream-dark)">
+ <div class="wrap">
+  <div class="eyebrow">Qué incluye</div>
+  <h2 class="big">Un solo pago por mes, y tenés todo.</h2>
+  <ul class="lista">
+   <li><b>Las clases del mes en vivo</b>, los miércoles, con el tema que esté corriendo.</li>
+   <li><b>Los dos Grupos Semilla por semana</b>, martes y jueves, para trabajar tu proyecto.</li>
+   <li><b>La plataforma completa</b>: todas las clases grabadas de las vueltas al sol anteriores, los materiales y las plantillas.</li>
+   <li><b>El Curso de Anuncios Avanzados en Meta</b>, grabado, que se vende aparte a quien no está en la Formación.</li>
+   <li><b>La app SemillaIA</b> para tu proyecto: planner de contenido, playlists, convocatorias, métricas y tu web.</li>
+   <li><b>El grupo de WhatsApp</b> y los Drops de cada viernes.</li>
+  </ul>
+  <p class="lead" style="margin-top:26px">Mientras pagás, tenés acceso a todo. El día que no quieras más, te das de baja y listo: no hay permanencia, no hay letra chica.</p>
+ </div>
+</section>
+<section id="temas">
+ <div class="wrap">
+  <div class="eyebrow">Los temas</div>
+  <h2 class="big">Un tema nuevo cada mes.</h2>
+  <p class="lead">Cada mes la clase del miércoles cambia de tema. Podés entrar por el que te interesa y quedarte, o venir solo ese mes. Los temas del año:</p>
+  <ul class="lista">
+   <li><b>Marzo</b> · Claude y agentes para proyectos culturales. Armar tus propios asistentes para contestar mensajes, ordenar tu contenido y sacarte de encima lo repetitivo.</li>
+   <li><b>Abril</b> · Anuncios en Meta para proyectos culturales. Públicos, presupuestos y qué mirar de verdad en los números.</li>
+   <li><b>Mayo</b> · Qué vendés, a quién y por qué te pagan. Modelo de negocio y verticales de ingreso.</li>
+   <li><b>Junio</b> · Cómo se arma un lanzamiento. Del primer teaser al día después.</li>
+   <li><b>Julio</b> · Contenido con criterio. Qué filmar, qué publicar y por qué.</li>
+   <li><b>Agosto</b> · Precios y los números de tu proyecto. Cuánto cobrar y cómo sostenerlo.</li>
+   <li><b>Septiembre</b> · Convocatorias, ferias y residencias. Dónde están y cómo se presenta una carpeta.</li>
+   <li><b>Octubre</b> · Tu web y tu ecosistema digital. La infraestructura que trabaja cuando vos no estás.</li>
+   <li><b>Noviembre</b> · Vender en fin de año. La única temporada alta que tiene el arte.</li>
+  </ul>
+  <p class="lead" style="margin-top:24px">Los Grupos Semilla de los martes y los jueves siguen igual todo el año, pase el tema que pase.</p>
+ </div>
+</section>
 
-  <!-- LA FORMACION ES UNA SUSCRIPCION -->
-  <section class="charla-countdown" style="background:var(--navy);color:var(--cream);padding:56px 24px;text-align:center;" data-b="4">
-    <div style="max-width:620px;margin:0 auto 30px;">
-      <p style="color:var(--cream);font-size:clamp(20px,3.4vw,32px);font-weight:800;line-height:1.25;margin:0 0 12px;" data-e="21">La Formaci&oacute;n es una suscripci&oacute;n. Pod&eacute;s sumarte cuando quieras.</p>
-      <p style="color:rgba(242,237,228,0.85);font-size:clamp(15px,2.4vw,19px);line-height:1.5;margin:0;" data-e="22">El ciclo formativo completo dura 90 d&iacute;as. Entr&aacute;s, arranc&aacute;s por la clase de esta semana y hac&eacute;s el ciclo entero.</p>
-    </div>
-    <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" class="btn-primary" style="background:var(--olive);color:var(--white);" data-e="23">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      SUMATE A LA FORMACI&Oacute;N
-    </a>
-  </section>
+<section id="precio" style="background:var(--navy);color:var(--cream)">
+ <div class="wrap">
+  <div class="eyebrow" style="color:var(--rose)">Precio</div>
+  <h2 class="big" style="color:var(--cream)">Entrás cuando querés. Te vas cuando querés.</h2>
+  <p class="lead" style="color:#D8D3C8">Un solo precio por mes. Sin permanencia, sin matrícula y sin diferencia entre el que recién llega y el que viene hace un año.</p>
+  <div class="grid g2">
+   <div class="card" style="background:var(--white)">
+    <div class="dia">Mensual</div>
+    <h3 style="font-size:34px">$90.000 <span style="font-size:15px;font-family:Inter,sans-serif;color:var(--muted);font-weight:600">por mes</span></h3>
+    <p style="margin:12px 0 18px">Todo: la clase del mes, los dos grupos por semana, la plataforma completa y la app. Se renueva solo todos los meses y lo cortás cuando quieras.</p>
+    <a href="#" data-plan="formacion_mensual" class="btn btn-navy" style="width:100%">Empezar ahora</a>
+   </div>
+   <div class="card" style="background:var(--white);border-color:var(--rose);border-width:2px">
+    <div class="dia" style="color:var(--wine)">Tres meses juntos</div>
+    <h3 style="font-size:34px">$240.000 <span style="font-size:15px;font-family:Inter,sans-serif;color:var(--muted);font-weight:600">los tres</span></h3>
+    <p style="margin:12px 0 18px">Lo mismo, pagando por adelantado: te sale $80.000 por mes en vez de $90.000. Para el que ya sabe que se queda.</p>
+    <a href="#" data-plan="formacion_trimestral" class="btn btn-navy" style="width:100%">Pagar los tres meses</a>
+   </div>
+  </div>
+  <div class="card" style="background:transparent;border-color:#3A4470;margin-top:16px">
+   <div class="dia" style="color:var(--rose)">Solo la plataforma</div>
+   <h3 style="color:var(--cream);font-size:24px">$45.000 por mes</h3>
+   <p style="color:#D8D3C8;margin-top:8px">Si no te dan los horarios de los vivos: acceso a todas las clases grabadas, al Curso de Anuncios Avanzados y a los materiales, sin los encuentros en vivo. Disponible desde ya.</p>
+   <a href="#" data-plan="formacion_plataforma" class="btn btn-line" style="margin-top:16px">Ver la plataforma</a>
+  </div>
+ </div>
+</section>
 
-  <!-- MOCKUP: ASÍ SE VE UNA CLASE -->
-  <section class="que-es" id="que-es" data-b="7">
-    <div class="que-es-inner">
-      <p class="section-label" data-e="27">El programa</p>
-      <h2 data-e="28">Una clase por semana. Grupo Semilla para consultas y seguimiento en vivo. Herramientas reales.</h2>
-      <p data-e="29">
-        Cada semana hay una clase teórica con un tema puntual, concreto y probado — y una hora de grupo Semilla para consultas en vivo con Agus sobre tu proyecto específico.
-      </p>
-      <p data-e="30">
-        El modelo que usamos — el Método Semilla — tiene tres ejes: negocio, comunicación y publicidad. Los tres juntos, no por separado.
-      </p>
-    </div>
-  </section>
+<section>
+ <div class="wrap">
+  <div class="eyebrow">La plataforma</div>
+  <h2 class="big">Todo en un solo lugar.</h2>
+  <p class="lead">Entrás con tu usuario y tenés las clases, los materiales y tu proyecto. No hay links sueltos, no hay carpetas compartidas, no hay que pedirle nada a nadie.</p>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Lo que es gratis</h3>
+    <p style="margin-top:8px">Los Drops de cada viernes, los videos del canal de YouTube y la charla abierta. Para eso no hace falta pagar nada ni dejar ningún dato.</p>
+   </div>
+   <div class="card">
+    <h3>Lo que es pago</h3>
+    <p style="margin-top:8px">Las clases completas, el Curso de Anuncios Avanzados, los materiales descargables, los encuentros en vivo y la app para tu proyecto. Se ve dentro de la plataforma, mientras estés suscripto.</p>
+   </div>
+  </div>
+  <div style="margin-top:26px"><a href="/formacion/plataforma.html" class="btn btn-ghost">Entrar a la plataforma</a></div>
+ </div>
+</section>
 
-  <!-- SEPARADOR QUOTE -->
-  <section class="quote-sep" data-b="8">
-    <blockquote>
-      <p class="quote-main" data-e="31">Los artistas no hacen contenido. Hacen arte.</p>
-      <p class="quote-sub" data-e="32">No pierdas el tiempo tratando de ser influencer. Seguí haciendo arte y conectate con quienes están buscando lo que vos hacés.</p>
-    </blockquote>
-  </section>
+<section style="background:var(--cream-dark)">
+ <div class="wrap">
+  <div class="eyebrow">Preguntas</div>
+  <h2 class="big">Lo que todos preguntan.</h2>
+  <ul class="lista">
+   <li><b>¿Tengo que saber algo antes de entrar?</b><br>No. Entra gente que recién arranca y gente que viene hace años. Los grupos son chicos justamente para eso.</li>
+   <li><b>¿Y si entro en junio y me perdí lo de marzo?</b><br>Lo de marzo está grabado en la plataforma y lo ves cuando quieras, mientras estés suscripto.</li>
+   <li><b>¿Puedo entrar un mes solo?</b><br>Sí. Entrás por el tema que te interesa y si no querés seguir, te das de baja. No hay permanencia.</li>
+   <li><b>¿Las clases quedan grabadas?</b><br>Las clases del mes sí. Los Grupos Semilla no se graban: son para hablar de tu proyecto con confianza.</li>
+   <li><b>¿Qué pasa si me doy de baja?</b><br>Perdés el acceso a la plataforma y a los vivos. Del grupo de WhatsApp no te saca nadie.</li>
+   <li><b>¿Se puede pagar desde afuera de Argentina?</b><br>Sí, escribinos y te pasamos el link en dólares.</li>
+  </ul>
+ </div>
+</section>
 
-  <!-- PILARES -->
-  <section class="pilares" data-b="9">
-    <p class="section-label" style="color:var(--olive);letter-spacing:0.15em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:16px;" data-e="33">El Método Semilla</p>
-    <h2 data-e="34">Tres pilares. Un sistema.</h2>
-    <div class="pilares-grid">
-      <div class="pilar-card">
-        <div class="pilar-num">01 · Negocio</div>
-        <h3 data-e="35">Modelo de negocio</h3>
-        <p data-e="36">Definís qué vendés, a quién y por qué alguien pagaría. Productos, verticales de ingreso, precios, objetivos reales.</p>
-      </div>
-      <div class="pilar-card">
-        <div class="pilar-num">02 · Comunicación</div>
-        <h3 data-e="37">Identidad y contenido</h3>
-        <p data-e="38">No pierdas el tiempo. Comunicá Marca y Producto. Tu voz, tu audiencia, tu mensaje. Comunicación que convierte — no solo que gusta.</p>
-      </div>
-      <div class="pilar-card">
-        <div class="pilar-num">03 · Publicidad</div>
-        <h3 data-e="39">Publicidad y ventas</h3>
-        <p data-e="40">Aprendé a hacer anuncios avanzados en Meta, cómo medir resultados y proyectar tu negocio.</p>
-      </div>
-    </div>
-  </section>
+<section style="background:var(--navy);color:var(--cream);text-align:center">
+ <div class="wrap">
+  <h2 class="big" style="color:var(--cream)">El árbol ya está en la semilla.</h2>
+  <p class="lead" style="color:#D8D3C8;margin:0 auto 26px">El potencial de tu proyecto ya existe. Lo que falta es ordenarlo, estructurarlo y hacerlo crecer.</p>
+  <a href="#precio" class="btn btn-rose" style="max-width:320px">Entrar a la Formación</a>
+ </div>
+</section>
 
-  <!-- PARA QUIÉN -->
-
-  <!-- CÓMO FUNCIONA -->
-  <section class="como-funciona" data-b="10">
-    <p class="section-label" style="color:var(--olive);letter-spacing:0.15em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:16px;" data-e="41">El formato</p>
-    <h2 data-e="42">Qué incluye cada semana</h2>
-    <div class="pasos">
-      <div class="paso">
-        <div class="paso-num">01</div>
-        <h4 data-e="43">Clase teórica semanal</h4>
-        <p data-e="44">Temas puntuales, concretos y probados: cómo hacer una campaña de seguidores calificados, tener un perfil limpio, lanzar en Spotify, pensar tu modelo de negocio, medir resultados, armar tu Excel de negocio digital y más.</p>
-      </div>
-      <div class="paso">
-        <div class="paso-num">02</div>
-        <h4 data-e="45">1h semanal de grupo Semilla</h4>
-        <p data-e="46">Espacio de consultas en vivo con Agus: elegís martes o jueves. Traés lo que estás haciendo — comunicación, campañas, modelo — y recibís feedback directo.</p>
-      </div>
-      <div class="paso">
-        <div class="paso-num">03</div>
-        <h4 data-e="47">Curso de anuncios avanzados en Meta</h4>
-        <p data-e="48">Acceso completo al curso de publicidad en Meta Ads: públicos, embudos, optimización. La herramienta más poderosa para crecer con criterio.</p>
-      </div>
-      <div class="paso">
-        <div class="paso-num">04</div>
-        <h4 data-e="49">Materiales y plantillas</h4>
-        <p data-e="50">Plantilla de control de campañas, planilla de negocio digital, planner de contenidos, briefing de artista y más recursos para implementar desde el día uno.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIMERA CLASE GRATIS -->
-  <section class="video-section-form" style="background:var(--navy);" data-b="11">
-    <div class="video-form-inner">
-      <p class="section-label" style="color:var(--rose);" data-e="51">Charla de presentaci&oacute;n &middot; grabada</p>
-      <h2 style="color:var(--cream);" data-e="52">Mir&aacute; la charla de presentaci&oacute;n.</h2>
-      <div class="video-embed-form">
-        <iframe src="https://www.youtube.com/embed/inMOGF-7154" title="Charla de presentaci&oacute;n de la Formaci&oacute;n Semilla" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- DÍAS Y HORARIOS -->
-  <section class="horarios" style="background:var(--cream-dark);padding:clamp(60px,8vw,80px) clamp(24px,5vw,48px);" data-b="12">
-    <div style="max-width:960px;margin:0 auto;">
-      <p class="section-label" style="color:var(--olive);letter-spacing:0.15em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:16px;" data-e="53">El cronograma</p>
-      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--navy);margin-bottom:16px;line-height:1.2;" data-e="54">Días y horarios</h2>
-      <p style="font-size:16px;line-height:1.7;color:#555;max-width:700px;margin-bottom:10px;" data-e="55">Todo queda <strong style="color:var(--navy);">grabado y accesible desde nuestra plataforma</strong> para que lo veas durante los 90 días de la cursada. Además, tenés acceso a todos los materiales.</p>
-      <p style="font-size:14px;font-weight:700;color:var(--rose);letter-spacing:0.03em;margin-bottom:36px;" data-e="56">Todos los horarios son de Argentina.</p>
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <div style="background:var(--white);border-radius:10px;border-left:4px solid var(--olive);padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div>
-            <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--navy);">Clases teóricas</div>
-            <div style="font-size:13px;color:#999;margin-top:2px;">En vivo · semanal</div>
-          </div>
-          <div style="font-size:16px;font-weight:600;color:var(--navy);">Miércoles · 17 a 18 hs</div>
-        </div>
-        <div style="background:var(--white);border-radius:10px;border-left:4px solid var(--olive);padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div>
-            <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--navy);">Grupos Semilla</div>
-            <div style="font-size:13px;color:#999;margin-top:2px;">Seguimiento y consultas en vivo</div>
-          </div>
-          <div style="font-size:16px;font-weight:600;color:var(--navy);">Martes 11 a 12 hs <span style="color:var(--rose);" data-e="57">ó</span> Jueves 15 a 16 hs</div>
-        </div>
-        <div style="background:var(--white);border-radius:10px;border-left:4px solid var(--rose);padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div>
-            <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--navy);">Curso de Anuncios Avanzados en Meta</div>
-            <div style="font-size:13px;color:#999;margin-top:2px;">8 horas grabadas</div>
-          </div>
-          <div style="font-size:16px;font-weight:600;color:var(--navy);">Siempre accesible con tu suscripción</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MINI BIO -->
-  <section class="mini-bio" data-b="13">
-    <div class="mini-bio-inner">
-      <div class="mini-bio-avatar"></div>
-      <div class="mini-bio-text">
-        <span class="section-label" data-e="58">Quién te acompaña</span>
-        <h3 data-e="59">Agus Calcagno</h3>
-        <p data-e="60">Es fundador de Semillaredes, agencias especializadas en redes sociales para artistas y proyectos musicales. Con más de 15 años de experiencia y habiendo trabajado con más de 150 artistas y proyectos culturales.</p>
-        <p style="margin-top:12px;" data-e="61">Su enfoque convierte proyectos culturales en negocios digitales sostenibles, con estrategias claras y efectivas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEMARIO -->
-  <section class="temario" data-b="14">
-    <div class="temario-inner">
-      <span class="section-label" data-e="62">Lo que vas a lograr</span>
-      <h2 data-e="63">12 clases. 3 módulos. Un sistema completo.</h2>
-      <div class="modulos-grid">
-
-        <div class="modulo">
-          <div class="modulo-label">Módulo 1 — Modelo de negocio</div>
-          <div class="clase">
-            <div class="clase-num">Clase 1</div>
-            <p data-e="64">Cómo pensar un proyecto artístico como un negocio digital</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 2</div>
-            <p data-e="65">Cómo pensar un producto como artista</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 3</div>
-            <p data-e="66">Cómo ordenar objetivos, propuesta y próximos pasos de un proyecto</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 4</div>
-            <p data-e="67">Excel de negocio: trabajamos con la plantilla de negocio para que puedas ordenar ingresos, egresos y empezar a proyectar</p>
-          </div>
-        </div>
-
-        <div class="modulo">
-          <div class="modulo-label">Módulo 2 — Comunicación</div>
-          <div class="clase">
-            <div class="clase-num">Clase 5</div>
-            <p data-e="68">Comunicar identidad: reflejar quién sos y cómo ordenar tus perfiles para que comuniquen quién sos</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 6</div>
-            <p data-e="69">Comunicar producto: cómo mostrar tu producto para que conecte con su público</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 7</div>
-            <p data-e="70">Cómo pensar contenidos para proyectos artísticos de forma sostenible</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 8</div>
-            <p data-e="71">Cómo hacer una campaña de lanzamiento: Spotify, Meta y YouTube</p>
-          </div>
-        </div>
-
-        <div class="modulo">
-          <div class="modulo-label">Módulo 3 — Publicidad</div>
-          <div class="clase">
-            <div class="clase-num">Clase 9</div>
-            <p data-e="72">Configurar Ads Manager y Business Manager: encuentro complemento del Curso de Anuncios Avanzados en Meta para Arte y Cultura</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 10</div>
-            <p data-e="73">Cómo hacer una campaña para conseguir seguidores constantes y de calidad</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 11</div>
-            <p data-e="74">Campaña de productos: lanzamientos, clases, eventos, etc.</p>
-          </div>
-          <div class="clase">
-            <div class="clase-num">Clase 12</div>
-            <p data-e="75">Métricas y Proyectiva: plantilla de seguimiento de campañas y cómo integrar todo el sistema desde lo comercial. Cierre — CLASE ESPECIAL DE 2 HORAS</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PRECIO -->
-  <section class="precio" data-b="15">
-    <div class="precio-inner">
-      <div class="precio-left">
-        <p class="section-label" data-e="76">La inversión</p>
-        <h2 data-e="77">Un lugar en el grupo Semilla</h2>
-        <p data-e="78">Clase teórica + grupo de consultas + curso de Meta Ads + plantillas. Todo lo que necesitás para ordenar y hacer crecer tu proyecto artístico.</p>
-        <p data-e="79">Es una suscripción mensual. Te sumás cuando quieras y hacés el ciclo completo de 90 días.</p>
-      </div>
-      <div class="precio-card">
-        <div class="precio-amount p-ar">$90.000</div>
-        <div class="precio-amount p-intl">USD 65</div>
-        <div class="precio-period p-ar">ARS por mes · <span style="color:var(--olive);font-weight:600;" data-e="80">USD 65/mes</span></div>
-        <div class="precio-period p-intl">por mes · <span style="color:var(--olive);font-weight:600;" data-e="81">$90.000 ARS/mes</span></div>
-        <div class="precio-period" style="margin-top:8px;font-weight:600;">Suscripción mensual · el ciclo formativo completo dura 90 días</div>
-        <ul class="precio-includes" data-b="16">
-          <li data-e="82">Clase teórica semanal con tema concreto</li>
-          <li data-e="83">1h semanal de grupo Semilla con Agus (martes o jueves)</li>
-          <li data-e="84">Curso de anuncios avanzados en Meta</li>
-          <li data-e="85">Plantilla de control de campañas publicitarias</li>
-          <li data-e="86">Planilla de negocio digital + planner de contenidos</li>
-          <li data-e="87">Briefing de artista y más materiales</li>
-        </ul>
-        <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" class="btn-white" data-e="88">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Sumate a la Formación
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIOS -->
-  <section class="testimonios" data-b="17">
-    <div class="testimonios-inner">
-      <p class="section-label" style="color:var(--olive);letter-spacing:0.15em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:12px;" data-e="89">Opiniones</p>
-      <h2 data-e="90">Lo que dicen en Google.</h2>
-      
-      <div data-semilla-resenas style="max-width:860px"></div>
-    </div>
-  </section>
-
-  <!-- CTA FINAL -->
-  <section class="cta-final" data-b="18">
-    <h2 data-e="105">El árbol ya está<br><em>en la semilla.</em></h2>
-    <p data-e="106">El potencial ya existe en tu proyecto. Semilla te ayuda a ordenarlo, estructurarlo y hacerlo crecer.</p>
-    <div class="hero-ctas">
-      <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" class="btn-primary" data-e="107">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Sumate a la Formación
-      </a>
-      <a href="https://api.whatsapp.com/send/?phone=5492665242011&amp;text=Vi+la+landing+de+la+Formaci%C3%B3n+y+quer%C3%ADa+sacarme+algunas+dudas.&amp;type=phone_number&amp;app_absent=0" target="_blank" class="btn-secondary" data-e="108">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.128.557 4.127 1.529 5.862L.057 23.486a.5.5 0 00.609.61l5.624-1.472A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.079-1.39l-.364-.214-3.774.988.988-3.774-.214-.364A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill="currentColor"/></svg>
-        Hablá con Agus ahora
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer data-b="19">
-    <div class="wrap">
-      <a href="https://semillaredes.com" class="logo"><svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#C97080" stroke-width="1.5"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7A8A42"/><line x1="22" y1="11" x2="22" y2="33" stroke="white" stroke-width="0.8" opacity="0.6"/><g fill="#C97080"><circle cx="4" cy="22" r="2.5"/><circle cx="40" cy="22" r="2.5"/><circle cx="22" cy="4" r="2.5"/><circle cx="22" cy="40" r="2.5"/><circle cx="8" cy="8" r="2.5"/><circle cx="36" cy="36" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle cx="8" cy="36" r="2.5"/></g></svg><span class="logo-text">SEMILLA <small>REDES</small></span></a>
-      <div class="footer-links">
-        <a href="https://semillaredes.com" data-e="110">Ver todos los servicios</a>
-        <a href="https://instagram.com/semillaredes" target="_blank" rel="noopener" data-e="111">@semillaredes</a>
-        <a href="https://aguscalcagno.com/p/formacion-semilla-grupo" data-e="112">Sumate a la Formaci&oacute;n</a>
-      </div>
-    </div>
-  </footer>
-
-<!-- Meta Pixel: evento Contact en clicks a WhatsApp -->
+<footer style="background:var(--cream);border-top:1px solid var(--line);padding:30px 0">
+ <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <a href="https://semillaredes.com" class="logo">
+   <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7A8A42"/></svg>
+   <span class="logo-text">SEMILLA <small>REDES</small></span>
+  </a>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px">
+   <a href="https://semillaredes.com" style="color:var(--muted);text-decoration:none">Servicios</a>
+   <a href="https://instagram.com/semillaredes" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none">@semillaredes</a>
+   <a href="/formacion/plataforma.html" style="color:var(--muted);text-decoration:none">Plataforma</a>
+  </div>
+ </div>
+</footer>
 <script>
-  document.addEventListener('click', function(e){
-      var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]');
-      if(a && typeof fbq === 'function'){ fbq('track','Contact'); }
+document.querySelectorAll('[data-plan]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var p = a.getAttribute('data-plan');
+    location.href = '/formacion/pagar.html?plan=' + encodeURIComponent(p);
   });
+});
 </script>
-
-<script src="https://semillaredes.com/assets/idioma.js" defer></script>
-<script src="https://vm.semillaredes.com/web/editor.js" defer></script>
-<script src="https://semillaredes.com/assets/puente.js?v=2" defer></script>
-<script src="https://semillaredes.com/assets/resenas.js?v=3" defer></script>
 </body>
 </html>
