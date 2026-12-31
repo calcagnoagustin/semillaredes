@@ -474,9 +474,12 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
 
   // ---------- estado ----------
   let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null, CONV=null, CONVA=null, WINFO={}, LANDT=null;
-  const CLASES=[['Modelo de negocio','maletin',[['HE8pjQ0pbV8','Presentación de la Formación'],['1IWynYu2gRI','Tu arte como negocio digital'],['sgggTfqdWjk','Pensá un producto como artista'],['t711FU0w5yk','Ordená tus objetivos y próximos pasos']]],
-    ['Comunicación','burbuja',[['84f7zYFQp3E','Excel de negocio: ingresos y gastos'],['8iI_anZtXpQ','Comunicá tu identidad'],['oo9d7a-02xw','Mostrá tu producto para que conecte'],['SN7WmmLunLY','Contenidos sostenibles']]],
-    ['Publicidad','megafono',[['ozn7ch2Ui3k','Campaña de lanzamiento: Spotify, Meta y YouTube'],['tv8hQXAMwKc','Configurá Ads Manager y Business Manager'],['Ec_YHoGOq34','Conseguí más seguidores'],['8ANApErBj2M','Campañas de productos'],['OsvHvTZlTk0','Métricas y proyectiva']]]];
+  // 31/12 (Agus): las clases viven en el Aula (vm.semillaredes.com/aula). Acá va solo el programa; los videos no se listan en la app.
+  const CLASES=[['Modelo de negocio','maletin',[['f01','Presentación de la Formación Semilla'],['f02','Cómo pensar un proyecto artístico como un negocio digital'],['f03','Cómo pensar un producto como artista'],['f04','Cómo ordenar objetivos, propuesta y próximos pasos'],['f05','El Excel de negocio']]],
+    ['Comunicación','burbuja',[['f06','Comunicar identidad'],['f07','Comunicar producto'],['f08','Cómo pensar contenidos de forma sostenible']]],
+    ['Publicidad','megafono',[['f09','Campaña de lanzamiento: Spotify, Meta y YouTube'],['f10','Configurar Ads Manager y Business Manager'],['f11','Campaña para conseguir seguidores'],['f12','Campaña de productos'],['f13','Métricas y proyectiva']]]];
+  /* Entrada al Aula sin clave: si la persona entró a la app con su Gmail o su código, va con esa misma sesión. */
+  const urlAula=()=>{ let t=''; try{ const x=JSON.parse(localStorage.getItem('sb-fdrxsjphlvvwwknnrjtx-auth-token')||'null'); if(x&&x.access_token&&x.expires_at&&x.expires_at*1000>Date.now()+60000) t=x.access_token; }catch(e){} return 'https://vm.semillaredes.com/aula/'+(t?'#sso='+t:''); };
   const TODAS=[]; CLASES.forEach(([m,ic,L])=>L.forEach(([id,t])=>TODAS.push({id,t,m,n:TODAS.length+1})));
   const hechas=()=>{ try{ return JSON.parse(LS('hechas')||'[]'); }catch(e){ return []; } };
 
@@ -537,7 +540,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       <div class="tt"><h2>Próximas fechas</h2><button class="lk" data-ir="proyecto">Ver agenda ${I('chev')}</button></div>
       <div class="box">${prox.length?prox.map(filaAgenda).join(''):`<div class="vacio">No tenés fechas próximas. Sumá una desde Proyecto.</div>`}</div>
       <div class="tt"><h2>Seguí aprendiendo</h2></div>
-      <div class="box"><button class="row" data-ir="formacion"><span class="tile">${I('gorro')}</span><span class="tx"><b>Formación Semilla</b><small>13 clases del Método Semilla</small></span><span class="prox">Próximamente</span></button></div>
+      <div class="box"><button class="row" data-ir="formacion"><span class="tile">${I('gorro')}</span><span class="tx"><b>Formación Semilla</b><small>Las clases del Método Semilla, en el Aula</small></span><span class="prox vivo">Entrar</span></button></div>
       ${dr?`<div class="tt" style="margin-top:22px"></div><a class="drop" href="${esc(dr.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
         <div class="tx"><div class="kk">Drop del viernes</div><h3>${esc(dr.titulo)}</h3><span class="lk">${dr.audio?"Leé o escuchá":"Leer el drop"} ${I("ext")}</span></div>
         <img src="/drops/img/drop-foto-${(dr.n%3)+1}.jpg" alt=""></a>`:''}
@@ -1015,8 +1018,9 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
         <div class="k22">${L.slice(q?0:1,q?8:7).map(x=>fila22('archivo',esc(x.titulo),`Drop #${x.n}${x.categoria?' · '+esc(x.categoria):''}`,`href="${esc(x.url)}" target="_blank" rel="noopener"`)).join('')||`<p class="nada22">No encontré drops con ese tema.</p>`}
         <a class="o22" href="https://semillaredes.com/drops/" target="_blank" rel="noopener">Ver todos los drops</a></div>`;
     h+=sec22('El programa','Modelo de negocio, comunicación y publicidad.','clase')
-      +`<div class="k22"><p class="pr22"><b>13 clases</b><span>en 3 módulos, con seguimiento de Agus.</span></p>${CLASES.map(([m,ic,Lc])=>`<div class="f22 px22">${ic22('clase','i40')}<span class="t22"><b>${m}</b><small>${Lc.length} clases</small><span class="chip22">Próximamente</span></span></div>`).join('')}
-        <a class="o22" href="https://aguscalcagno.com/p/formacion-semilla-grupo" target="_blank" rel="noopener">Conocé la Formación</a></div>`;
+      +`<div class="k22"><p class="pr22"><b>13 clases</b><span>en 3 módulos, con seguimiento de Agus.</span></p>${CLASES.map(([m,ic,Lc])=>`<div class="f22 px22">${ic22('clase','i40')}<span class="t22"><b>${m}</b><small>${Lc.length} clases</small><span class="chip22">En el Aula</span></span></div>`).join('')}
+        <a class="n22" href="https://vm.semillaredes.com/aula/" data-aula target="_blank" rel="noopener">Entrar al Aula</a>
+        <a class="o22" href="https://semillaredes.com/formacion" target="_blank" rel="noopener">Conocé la Formación</a></div>`;
     return h;
   }
 
@@ -2111,9 +2115,9 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     const H=hechas(), n=TODAS.filter(c=>H.includes(c.id)).length;
     let cont='';
     if(SUBF==='clases'){
-      cont=`<div class="forHero"><img class="decor" src="/assets/marca-semilla.png" alt=""><h3>Formación Semilla</h3><p style="margin:10px 0 16px;font-size:16px;line-height:23px;opacity:.92">Un grupo reducido con Agus para ordenar tu proyecto con el Método Semilla: modelo de negocio, comunicación y publicidad, con seguimiento semanal.</p><a class="bt" href="https://aguscalcagno.com/p/formacion-semilla-grupo" target="_blank" rel="noopener" style="display:inline-flex;background:#fff;border-color:#fff;color:#3F4526">Conocé la Formación ${I('ext')}</a></div>
+      cont=`<div class="forHero"><img class="decor" src="/assets/marca-semilla.png" alt=""><h3>Formación Semilla</h3><p style="margin:10px 0 16px;font-size:16px;line-height:23px;opacity:.92">Un grupo reducido con Agus para ordenar tu proyecto con el Método Semilla: modelo de negocio, comunicación y publicidad, con seguimiento semanal.</p><a class="bt" href="https://vm.semillaredes.com/aula/" data-aula target="_blank" rel="noopener" style="display:inline-flex;background:#fff;border-color:#fff;color:#3F4526">Entrar al Aula ${I('ext')}</a> <a class="bt" href="https://semillaredes.com/formacion" target="_blank" rel="noopener" style="display:inline-flex;background:transparent;border-color:#fff;color:#fff;margin-top:8px">Conocé la Formación</a></div>
         <div class="tt"><h2>El programa</h2><span class="pill">13 clases</span></div>
-        <div class="box">${CLASES.map(([m,ic,L],k)=>`<div class="row"><span class="tile ${['','r','c'][k]}">${I(ic)}</span><span class="tx"><b>${m}</b><small>${L.length} clases</small></span><span class="prox">Próximamente</span></div>`).join('')}</div>`;
+        <div class="box">${CLASES.map(([m,ic,L],k)=>`<div class="row"><span class="tile ${['','r','c'][k]}">${I(ic)}</span><span class="tx"><b>${m}</b><small>${L.length} clases</small></span><span class="prox vivo">En el Aula</span></div>`).join('')}</div>`;
     } else {
       const q=(LS('q')||'').toLowerCase(); const L=DROPS.filter(x=>!q||(x.titulo+' '+(x.categoria||'')+' '+(x.resumen||'')).toLowerCase().includes(q));
       const d0=L[0];
@@ -2201,6 +2205,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       if((WINFO.landing||{}).estado==='armando') landSeguir(); }
     r.querySelectorAll('[data-red]').forEach(b=>b.onclick=()=>{ LS('red',b.dataset.red); pintar(); });
     r.querySelectorAll('[data-subm]').forEach(b=>b.onclick=()=>{ SUBM=b.dataset.subm; LS('subm',SUBM); pintar(); window.scrollTo(0,0); });
+    r.querySelectorAll('[data-aula]').forEach(a=>a.onclick=()=>{ a.href=urlAula(); try{ window.SRE&&window.SRE('aula',{}); }catch(e){} });   // 31/12: entra al Aula con su sesión de la app
     r.querySelectorAll('[data-subf]').forEach(b=>b.onclick=()=>{ SUBF=b.dataset.subf; LS('subf2',SUBF); TAB='formacion'; LS('tab','formacion'); pintar(); window.scrollTo(0,0); });
     r.querySelectorAll('[data-clase]').forEach(b=>b.onclick=()=>ir('clase:'+b.dataset.clase));
     r.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>{ LS('mod',LS('mod')===b.dataset.mod?'':b.dataset.mod); pintar(); });

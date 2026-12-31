@@ -668,7 +668,7 @@ document.querySelectorAll('[data-plan]').forEach(function(a){
   a.addEventListener('click', function(e){
     e.preventDefault();
     var p = a.getAttribute('data-plan');
-    location.href = 'https://vm.semillaredes.com/aula/#cuenta';
+    location.href = 'https://vm.semillaredes.com/aula/?plan=' + encodeURIComponent(p);   // 31/12: el aula ya sabe qué plan eligió y sigue directo al pago
   });
 });
 </script>
