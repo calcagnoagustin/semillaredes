@@ -79,9 +79,10 @@ h2.big{font-size:32px;margin-bottom:18px}
 
 /* --- collage sticker (31/12 v2): recortes grandes, manchas rugosas, etiquetas --- */
 .hero{position:relative;overflow:hidden;background:var(--cream);color:var(--text);padding:46px 0 54px}
-.hero .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px 20px;align-items:center;align-content:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px 20px;align-items:center;align-content:center}
 .hero .htxt{grid-column:1}
-.col-art{grid-column:2;grid-row:1;position:relative;width:520px;height:430px;align-self:center;justify-self:center}
+.col-art{grid-column:2;grid-row:1;align-self:center;width:100%;min-width:0;display:flex;justify-content:center}
+.col-in{position:relative;width:520px;height:430px;flex:none}
 .hero h1{font-size:62px;font-weight:900;line-height:.98;color:var(--navy);letter-spacing:-.01em;margin:0}
 .hero h1 .anio{color:var(--wine)}
 .sub{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:27px;color:var(--navy);margin:16px 0 0;padding:2px 12px 4px;z-index:1}
@@ -129,9 +130,9 @@ h2.big{font-size:32px;margin-bottom:18px}
  .hero{padding:30px 0 36px}
  .hero .wrap{grid-template-columns:1fr;gap:4px}
  .hero .htxt,.col-art{grid-column:1}
- .col-art{grid-row:auto;margin:16px auto 0;transform:scale(.735);transform-origin:top center}
- .hero .wrap{padding-bottom:0}
- .col-art{margin-bottom:-114px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .col-art{grid-row:auto;margin-top:14px;overflow:hidden;height:314px}
+ .col-in{transform:scale(.725);transform-origin:top center}
  .hero h1{font-size:40px}
  .sub{font-size:21px;margin-top:12px}
  .sticker{font-size:19px;margin:20px 0 0 26px;padding:11px 17px}
@@ -172,18 +173,20 @@ h2.big{font-size:32px;margin-bottom:18px}
    </div>
   </div>
   <div class="col-art">
-   <span class="mancha m-oliva b1" style="width:215px;height:190px;left:14%;bottom:0"></span>
-   <span class="mancha m-rosac b2" style="width:220px;height:205px;right:16%;top:12%"></span>
-   <span class="estrella" style="width:148px;height:148px;left:0;top:4%"></span>
-   <span class="puntos" style="width:92px;height:56px;left:3%;bottom:14%"></span>
-   <img src="/assets/collage/edificio.png" alt="" style="height:195px;left:17%;bottom:2%">
-   <img src="/assets/collage/salto.png" alt="" style="height:172px;left:1%;top:0">
-   <img src="/assets/collage/busto.png" alt="" style="height:290px;right:15%;top:3%">
-   <span class="raya" style="width:148px;height:21px;right:18%;top:30%;transform:rotate(-7deg)"></span>
-   <img src="/assets/collage/ojo.png" alt="" style="height:92px;right:3%;top:0">
-   <img src="/assets/collage/megafono.png" alt="" style="height:134px;right:0;top:25%">
-   <img src="/assets/collage/maquina.png" alt="" style="height:122px;right:1%;bottom:0">
-   <span class="chispa" style="right:1%;top:16%"><span style="width:20px;transform:rotate(-28deg)"></span><span style="width:24px"></span><span style="width:20px;transform:rotate(28deg)"></span></span>
+   <div class="col-in">
+    <span class="mancha m-oliva b1" style="width:215px;height:190px;left:14%;bottom:0"></span>
+    <span class="mancha m-rosac b2" style="width:220px;height:205px;right:16%;top:12%"></span>
+    <span class="estrella" style="width:148px;height:148px;left:0;top:4%"></span>
+    <span class="puntos" style="width:92px;height:56px;left:3%;bottom:14%"></span>
+    <img src="/assets/collage/edificio.png" alt="" style="height:195px;left:17%;bottom:2%">
+    <img src="/assets/collage/salto.png" alt="" style="height:172px;left:1%;top:0">
+    <img src="/assets/collage/busto.png" alt="" style="height:290px;right:15%;top:3%">
+    <span class="raya" style="width:148px;height:21px;right:18%;top:30%;transform:rotate(-7deg)"></span>
+    <img src="/assets/collage/ojo.png" alt="" style="height:92px;right:3%;top:0">
+    <img src="/assets/collage/megafono.png" alt="" style="height:134px;right:0;top:25%">
+    <img src="/assets/collage/maquina.png" alt="" style="height:122px;right:1%;bottom:0">
+    <span class="chispa" style="right:1%;top:16%"><span style="width:20px;transform:rotate(-28deg)"></span><span style="width:24px"></span><span style="width:20px;transform:rotate(28deg)"></span></span>
+   </div>
   </div>
  </div>
 </div>
