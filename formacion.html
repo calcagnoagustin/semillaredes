@@ -81,7 +81,7 @@ h2.big{font-size:32px;margin-bottom:18px}
 .hero{position:relative;overflow:hidden;background:var(--cream);color:var(--text);padding:46px 0 54px}
 .hero .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px 20px;align-items:center;align-content:center}
 .hero .htxt{grid-column:1}
-.col-art{grid-column:2;grid-row:1;position:relative;min-height:430px;align-self:center}
+.col-art{grid-column:2;grid-row:1;position:relative;width:520px;height:430px;align-self:center;justify-self:center}
 .hero h1{font-size:62px;font-weight:900;line-height:.98;color:var(--navy);letter-spacing:-.01em;margin:0}
 .hero h1 .anio{color:var(--wine)}
 .sub{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:27px;color:var(--navy);margin:16px 0 0;padding:2px 12px 4px;z-index:1}
@@ -114,7 +114,7 @@ h2.big{font-size:32px;margin-bottom:18px}
 
 /* tira y fichas */
 .tira{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-weight:700;font-size:21px;color:var(--navy);padding:4px 10px;margin-bottom:28px;z-index:1}
-.tira b{position:relative;color:var(--wine);padding:1px 8px;background:var(--rose-soft);border-radius:46% 54% 50% 50%/60% 40% 58% 42%;box-shadow:0 0 0 3px var(--rose-soft)}
+.tira b{position:relative;color:#3A0F1C;padding:2px 10px;background:var(--rose);border-radius:46% 54% 50% 50%/60% 40% 58% 42%;box-shadow:0 0 0 3px var(--rose)}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 12px;margin-top:6px}
 .chip{text-align:center}
 .chip .ico{position:relative;height:118px;display:flex;align-items:flex-end;justify-content:center}
@@ -129,7 +129,9 @@ h2.big{font-size:32px;margin-bottom:18px}
  .hero{padding:30px 0 36px}
  .hero .wrap{grid-template-columns:1fr;gap:4px}
  .hero .htxt,.col-art{grid-column:1}
- .col-art{grid-row:auto;min-height:300px;margin-top:14px}
+ .col-art{grid-row:auto;margin:16px auto 0;transform:scale(.735);transform-origin:top center}
+ .hero .wrap{padding-bottom:0}
+ .col-art{margin-bottom:-114px}
  .hero h1{font-size:40px}
  .sub{font-size:21px;margin-top:12px}
  .sticker{font-size:19px;margin:20px 0 0 26px;padding:11px 17px}
