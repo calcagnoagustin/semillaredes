@@ -169,6 +169,90 @@ h2.big{font-size:32px;margin-bottom:18px}
  .grab{grid-template-columns:1fr}
  .grab .card img{width:58px}
 }
+
+/* ---- v3: numeros, grabado, a medida, asistente, alumnos, proyectos ---- */
+.pill{display:inline-block;background:var(--white);border:1.5px solid var(--navy);border-radius:9px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--navy);box-shadow:2px 3px 0 rgba(26,36,86,.1)}
+.navm{display:flex;gap:22px;font-size:13.5px;font-weight:600}
+.navm a{color:var(--navy);text-decoration:none}
+.navm a:hover{color:var(--wine)}
+h2.big em{font-style:normal;position:relative;white-space:nowrap;z-index:1}
+h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;bottom:4%;background:var(--rose-soft);border-radius:46% 54% 50% 50%/60% 40% 58% 42%;transform:rotate(-1deg);z-index:-1}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.num{background:var(--white);border:1.5px solid var(--navy);border-radius:14px;padding:18px 14px 16px;text-align:center;box-shadow:3px 4px 0 rgba(26,36,86,.14)}
+.num:nth-child(odd){transform:rotate(-1deg)}
+.num:nth-child(even){transform:rotate(1deg)}
+.num b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:46px;line-height:1;color:var(--wine)}
+.num span{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.3}
+.curso{background:var(--white);border:1.5px solid var(--navy);border-radius:18px;padding:24px;box-shadow:4px 5px 0 rgba(26,36,86,.13);position:relative;overflow:hidden}
+.curso .ic{position:absolute;right:-8px;top:-10px;width:118px;height:auto}
+.curso .hs{display:inline-block;background:var(--navy);color:var(--cream);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.curso h3{font-size:25px;max-width:72%;margin-bottom:8px}
+.curso>p{font-size:15px;line-height:1.6;color:var(--muted);max-width:76%}
+.curso ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:c}
+.curso ol li{counter-increment:c;position:relative;padding:9px 0 9px 38px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.4;color:#2A2A2A}
+.curso ol li:before{content:counter(c);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:var(--rose-soft);color:var(--wine);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.curso ol li small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin:10px 0 0 -38px;padding-left:0}
+.cursos{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:28px;align-items:start}
+.nube2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nube2 span{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.nube2 span:nth-child(4n+1){background:var(--rose-soft);border-color:var(--rose-soft)}
+.nube2 span:nth-child(7n+3){background:#DCDCA8;border-color:#DCDCA8}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.paso{background:var(--white);border:1.5px solid var(--navy);border-radius:16px;padding:20px;box-shadow:3px 4px 0 rgba(26,36,86,.13);position:relative}
+.paso .n{position:absolute;top:-16px;left:18px;width:36px;height:36px;border-radius:50%;background:var(--wine);color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 rgba(26,36,86,.2)}
+.paso img{height:84px;width:auto;display:block;margin:8px 0 10px}
+.paso h3{font-size:19px;margin-bottom:6px}
+.paso p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.ejem{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:22px;align-items:start}
+.ej{border-radius:16px;padding:18px 20px;font-size:14.5px;line-height:1.55}
+.ej .et{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;display:block}
+.ej.a{background:var(--navy);color:var(--cream)}
+.ej.a .et{color:var(--rose)}
+.ej.b{background:var(--white);border:1.5px solid var(--navy);box-shadow:3px 4px 0 rgba(26,36,86,.13)}
+.ej.b .et{color:var(--olive)}
+.ej.b .cm{border-left:3px solid var(--rose);padding:3px 0 3px 12px;margin-top:11px}
+.ej.b .cm b{display:block;font-family:'Playfair Display',serif;color:var(--navy);font-size:15.5px}
+.ej.b .cm small{color:var(--muted);font-size:13.5px}
+.botw{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:center}
+.botw ul{list-style:none;margin:18px 0 0;padding:0}
+.botw ul li{position:relative;padding:0 0 12px 30px;font-size:15.5px;line-height:1.5;color:#E4DFD4}
+.botw ul li:before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--rose)}
+.tel{background:var(--cream);border-radius:22px;padding:16px;box-shadow:5px 6px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;gap:10px}
+.tel .tt{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);text-align:center}
+.tel .q{align-self:flex-end;max-width:84%;background:var(--navy);color:var(--white);border-radius:16px 16px 5px 16px;padding:11px 14px;font-size:14.5px;line-height:1.5}
+.tel .r{align-self:flex-start;max-width:90%;background:var(--white);border:1px solid var(--line);color:#2A2A2A;border-radius:16px 16px 16px 5px;padding:11px 14px;font-size:14.5px;line-height:1.55}
+.tel .r a{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-family:'Playfair Display',serif;font-weight:700;color:var(--wine);font-size:14px;text-decoration:none}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.re{background:var(--white);border:1.5px solid var(--navy);border-radius:16px;padding:20px;box-shadow:3px 4px 0 rgba(26,36,86,.12)}
+.re:nth-child(3n+1){transform:rotate(-.6deg)}
+.re:nth-child(3n){transform:rotate(.6deg)}
+.re .st{color:#D39A1E;letter-spacing:2px;font-size:15px}
+.re p{font-size:15px;line-height:1.55;color:#2A2A2A;margin:8px 0 12px}
+.re b{font-family:'Playfair Display',serif;color:var(--navy);font-size:15.5px;display:block}
+.re small{font-size:12px;color:var(--muted)}
+.proy{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.pr{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;display:block;text-decoration:none;border:1.5px solid var(--navy);box-shadow:3px 4px 0 rgba(26,36,86,.14)}
+.pr img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.pr:hover img{filter:none}
+.pr div{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(26,36,86,.92));color:#fff}
+.pr div span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.pr div b{display:block;font-family:'Playfair Display',serif;font-size:14.5px;line-height:1.15;margin:3px 0}
+.pr div i{font-style:normal;font-size:11.5px;color:#DAD5CA}
+@media(max-width:860px){.navm{display:none}}
+@media(max-width:760px){
+ .nums{grid-template-columns:repeat(2,1fr);gap:12px}
+ .num b{font-size:38px}
+ .cursos{grid-template-columns:1fr}
+ .curso .ic{width:92px}
+ .curso h3{font-size:22px;max-width:68%}
+ .curso>p{max-width:100%}
+ .pasos{grid-template-columns:1fr;gap:26px}
+ .ejem{grid-template-columns:1fr}
+ .botw{grid-template-columns:1fr}
+ .res{grid-template-columns:1fr}
+ .re{transform:none!important}
+ .proy{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
@@ -178,6 +262,7 @@ h2.big{font-size:32px;margin-bottom:18px}
    <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#C97080" stroke-width="1.5"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7A8A42"/><g fill="#C97080"><circle cx="4" cy="22" r="2.5"/><circle cx="40" cy="22" r="2.5"/><circle cx="22" cy="4" r="2.5"/><circle cx="22" cy="40" r="2.5"/><circle cx="8" cy="8" r="2.5"/><circle cx="36" cy="36" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle cx="8" cy="36" r="2.5"/></g></svg>
    <span class="logo-text">SEMILLA <small>REDES</small></span>
   </a>
+  <div class="navm"><a href="#vivo">Curso del mes</a><a href="#grabado">Lo grabado</a><a href="#medida">A tu medida</a><a href="#alumnos">Alumnos</a><a href="#precio">Precio</a></div>
   <a href="#precio" class="nav-cta">Entrar a la Formación →</a>
  </div>
 </nav>
@@ -187,7 +272,7 @@ h2.big{font-size:32px;margin-bottom:18px}
   <div class="htxt">
    <h1>Formación Semilla <span class="anio">2027</span></h1>
    <div class="sub">Formación integral para artistas.</div>
-   <p class="baj">Un programa permanente para profesionalizar tu proyecto: ordenarlo como negocio, comunicarlo con identidad y hacerlo crecer. Entrás cuando querés y cada mes hay un tema nuevo.</p>
+   <p class="baj">Una formación adaptada a tu perfil de artista, a tus necesidades y a tus objetivos. Entrás y ya tenés 22 horas de clases para ver, un curso nuevo en vivo cada mes y la inteligencia de Semilla para guiarte.</p>
    <div class="hero-cta">
     <a href="#precio" class="btn btn-wine">Sumate a la Formación →</a>
     <a href="#como" class="btn btn-ghost">Conocé el programa</a>
@@ -197,9 +282,21 @@ h2.big{font-size:32px;margin-bottom:18px}
  </div>
 </div>
 
+<section style="padding:6px 0 30px">
+ <div class="wrap">
+  <div class="nums">
+   <div class="num"><b>22</b><span>horas de clases grabadas, listas para ver</span></div>
+   <div class="num"><b>17</b><span>clases completas en la plataforma</span></div>
+   <div class="num"><b>+4</b><span>horas nuevas cada mes, con el curso en vivo</span></div>
+   <div class="num"><b>113</b><span>Drops publicados, uno por semana</span></div>
+  </div>
+ </div>
+</section>
+
 <section style="padding-top:10px">
  <div class="wrap">
-  <div class="tira">Aprendé <b>Claude y agentes para artistas</b></div>
+  <div class="eyebrow">Todo lo que podés aprender</div>
+  <h2 class="big" style="margin-bottom:26px">Tu proyecto <em>entero</em>, no solo las redes.</h2>
   <div class="chips">
    <div class="chip"><div class="ico"><img src="/assets/collage/f-negocio.png" alt=""></div><span>Modelo de negocio</span></div>
    <div class="chip"><div class="ico"><img src="/assets/collage/f-identidad.png" alt=""></div><span>Identidad</span></div>
@@ -218,14 +315,15 @@ h2.big{font-size:32px;margin-bottom:18px}
  </div>
 </section>
 
-<section style="padding-top:6px">
+<section id="vivo" style="padding-top:6px">
  <div class="wrap">
   <div class="vivo">
    <div>
     <span class="env"><i></i>En vivo · Curso del mes</span>
     <h3>IA para artistas:<br>Claude y agentes</h3>
-    <p>Todos los miércoles de este mes, en vivo. Armamos juntos tus propios asistentes: que contesten los mensajes, ordenen tu contenido, armen tus placas y trabajen cuando vos no estás. Se arranca de cero, no hace falta saber nada de programación.</p>
+    <p>El primer curso del año, en vivo todos los miércoles de marzo. Armamos juntos tus propios asistentes: que contesten los mensajes, ordenen tu contenido, armen tus placas y trabajen cuando vos no estás. Se arranca de cero, no hace falta saber nada de programación.</p>
     <div class="datos">
+     <span>Arranca en marzo</span>
      <span>Miércoles de 17 a 18 h</span>
      <span>4 clases en vivo</span>
      <span>Queda grabado</span>
@@ -240,23 +338,101 @@ h2.big{font-size:32px;margin-bottom:18px}
  </div>
 </section>
 
-<section style="padding-top:34px">
+<section id="grabado" style="padding-top:44px">
  <div class="wrap">
   <div class="eyebrow">Y lo grabado</div>
-  <h2 class="big">Entrás hoy y ya hay 17 clases para ver.</h2>
-  <p class="lead">No empezás de cero esperando la próxima clase. Desde el primer día tenés todo lo que ya se dio, para mirar cuando quieras y las veces que quieras.</p>
-  <div class="grab">
-   <div class="card">
-    <img src="/assets/collage/f-negocio.png" alt="">
-    <div><div class="n">13 clases</div><h3>El Método Semilla</h3><p>El método completo en sus tres pilares: modelo de negocio, comunicación y publicidad.</p></div>
+  <h2 class="big">Entrás hoy y ya hay <em>22 horas</em> para ver.</h2>
+  <p class="lead">No empezás de cero esperando la próxima clase. Desde el primer día tenés dos cursos completos, para mirar cuando quieras y las veces que quieras. Y cada mes se suman cuatro horas más.</p>
+  <div class="cursos">
+   <div class="curso">
+    <img class="ic" src="/assets/collage/f-negocio.png" alt="">
+    <span class="hs">13 clases · casi 14 horas</span>
+    <h3>La Formación Semilla</h3>
+    <p>El método completo, clase por clase, en sus tres pilares.</p>
+    <ol>
+     <li><small>Quién soy y qué hago</small>Presentación de la Formación Semilla</li>
+     <li>Cómo pensar un proyecto artístico como un negocio digital</li>
+     <li>Cómo pensar un producto como artista</li>
+     <li>Cómo ordenar objetivos, propuesta y próximos pasos</li>
+     <li>El Excel de negocio</li>
+     <li><small>Cómo me comunico</small>Comunicar identidad</li>
+     <li>Comunicar producto: cómo mostrarlo para que conecte</li>
+     <li>Cómo pensar contenidos de forma sostenible</li>
+     <li><small>Cómo me conecto con los demás</small>Cómo hacer una campaña de lanzamiento: Spotify, Meta y YouTube</li>
+     <li>Configurar Ads Manager y Business Manager</li>
+     <li>Campaña para conseguir seguidores constantes y de calidad</li>
+     <li>Campaña de productos: lanzamientos, clases, eventos</li>
+     <li>Métricas y Proyectiva</li>
+    </ol>
    </div>
-   <div class="card">
-    <img src="/assets/collage/f-publicidad.png" alt="">
-    <div><div class="n">4 clases</div><h3>Anuncios Avanzados en Meta</h3><p>El curso grabado de publicidad para proyectos culturales, de punta a punta.</p></div>
+   <div>
+    <div class="curso">
+     <img class="ic" src="/assets/collage/f-publicidad.png" alt="">
+     <span class="hs">4 clases · más de 8 horas</span>
+     <h3>Anuncios Avanzados en Meta</h3>
+     <p>El curso de publicidad para proyectos culturales, de punta a punta.</p>
+     <ol>
+      <li>Arrancar: qué es una campaña y qué no</li>
+      <li>Públicos: a quién le hablás y cómo encontrarlo</li>
+      <li>Creatividades y presupuesto: qué poner y cuánto</li>
+      <li>Medir, optimizar y escalar sin romper lo que funciona</li>
+     </ol>
+    </div>
+    <div class="curso" style="margin-top:20px">
+     <img class="ic" src="/assets/collage/f-contenido.png" alt="">
+     <span class="hs">113 publicados</span>
+     <h3>Los Drops</h3>
+     <p>El newsletter de cada semana: una idea concreta para tu proyecto, en cinco minutos de lectura. <a href="/drops/" style="color:var(--wine);font-weight:700">Ver los últimos →</a></p>
+    </div>
    </div>
-   <div class="card">
-    <img src="/assets/collage/f-contenido.png" alt="">
-    <div><div class="n">Cada mes</div><h3>Las clases que pasaron</h3><p>Cada curso del mes queda grabado y sumado a la plataforma. La biblioteca crece sola.</p></div>
+  </div>
+  <p class="lead" style="margin-top:34px"><b>De qué se habla en las clases:</b></p>
+  <div class="nube2">
+   <span>Modelo de negocio</span><span>Producto</span><span>Precios</span><span>Ingresos</span><span>Objetivos</span><span>Planificación</span><span>CAC y LTV</span><span>La planilla de negocio</span>
+   <span>Identidad</span><span>Marca</span><span>Voz</span><span>Contenido</span><span>Reels</span><span>Constancia</span>
+   <span>Meta Ads</span><span>Públicos</span><span>Presupuesto</span><span>Píxel</span><span>Business Manager</span><span>Seguidores</span><span>Lanzamientos</span><span>Spotify</span><span>YouTube</span><span>Venta de entradas</span><span>Conversiones</span><span>Métricas</span><span>Proyección</span>
+  </div>
+ </div>
+</section>
+
+<section id="medida" style="background:var(--cream-dark)">
+ <div class="wrap">
+  <div class="eyebrow">A tu medida</div>
+  <h2 class="big">No es un curso igual para todos. <em>Se adapta a vos.</em></h2>
+  <p class="lead">Un músico que lanza un disco no necesita lo mismo que una pintora que quiere vender obra. Por eso, lo primero que hacés al entrar es contarnos tu proyecto.</p>
+  <div class="pasos">
+   <div class="paso"><span class="n">1</span><img src="/assets/collage/f-identidad.png" alt=""><h3>Contás tu proyecto</h3><p>Una evaluación corta al entrar: qué hacés, dónde estás hoy y qué querés lograr. En cuatro renglones alcanza.</p></div>
+   <div class="paso"><span class="n">2</span><img src="/assets/collage/f-audiencia.png" alt=""><h3>La IA de Semilla lo mira</h3><p>Evalúa tu proyecto contra todo el material que hay y te dice, en criollo, qué ve y por dónde conviene que empieces.</p></div>
+   <div class="paso"><span class="n">3</span><img src="/assets/collage/f-lanzamien.png" alt=""><h3>Te arma tu camino</h3><p>Las clases que te sirven a vos, en el orden que te conviene, y por qué cada una. De 22 horas, primero las que te mueven la aguja.</p></div>
+  </div>
+  <div class="ejem">
+   <div class="ej a"><span class="et">Ejemplo · lo que cuenta la artista</span>«Soy cantautora de folk de Rosario. Tengo 2.300 seguidores en Instagram, un EP en Spotify y toco una vez por mes. Quiero vivir de la música y no sé por dónde empezar a ordenar.»</div>
+   <div class="ej b"><span class="et">Lo que le devuelve la IA de Semilla</span>Tenés base: un EP publicado, una audiencia chica pero real y shows todos los meses. Lo que falta es orden: qué querés lograr, con qué ingresos y en qué etapas. Antes de tocar anuncios, conviene ordenar la cabeza y los números.
+    <div class="cm"><b>1 · Cómo ordenar objetivos, propuesta y próximos pasos</b><small>Vivir de la música es un objetivo grande: acá lo bajás a etapas y próximos pasos concretos.</small></div>
+    <div class="cm"><b>2 · Cómo pensar un proyecto artístico como un negocio digital</b><small>Te muestra de dónde pueden salir los ingresos de tu proyecto y cómo combinarlos.</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="background:var(--navy);color:var(--cream)">
+ <div class="wrap">
+  <div class="botw">
+   <div>
+    <div class="eyebrow" style="color:var(--rose)">Tu asistente</div>
+    <h2 class="big" style="color:var(--cream)">Preguntale a Semilla lo que quieras.</h2>
+    <p class="lead" style="color:#D6D1C6">Adentro de la plataforma tenés un asistente para tu proyecto. No es un chat genérico: responde con lo que aprendimos trabajando.</p>
+    <ul>
+     <li><b>Conoce tu proyecto.</b> Parte de lo que contaste en tu evaluación.</li>
+     <li><b>Conoce las clases.</b> Te responde y te manda a la clase donde está desarrollado.</li>
+     <li><b>Tiene la experiencia de Semilla.</b> Lo que se ve trabajando la comunicación y la publicidad de muchos proyectos artísticos, actualizado todas las semanas.</li>
+    </ul>
+   </div>
+   <div class="tel">
+    <span class="tt">Respuesta real del asistente a una consulta de ejemplo</span>
+    <div class="q">Quiero empezar a hacer publicidad pero tengo poca plata. ¿Cuánto pongo por día?</div>
+    <div class="r">Un número fijo por día no te lo puedo dar: depende de tu objetivo y de cuánta plata podés poner sin que te duela. Lo que sí hay son referencias de la red: un seguidor sale una mediana de 0,16 USD. Con eso hacés la cuenta inversa.<br><br>Paso concreto: definí un tope total para 3 o 4 semanas, dividilo por los días y arrancá con eso, sin mirar una sola semana.
+     <a href="#grabado">→ Anuncios Avanzados 1 — Arrancar: qué es una campaña y qué no</a></div>
    </div>
   </div>
  </div>
@@ -310,7 +486,7 @@ h2.big{font-size:32px;margin-bottom:18px}
   <div class="grid g3" style="margin-top:26px">
    <div class="card">
     <div class="dia">Marzo</div>
-    <h3>Tus empleados de IA</h3>
+    <h3>IA para artistas: Claude y agentes</h3>
     <p>Armar tus propios asistentes: que contesten los mensajes, ordenen tu contenido y trabajen cuando vos no estás.</p>
    </div>
    <div class="card">
@@ -336,6 +512,38 @@ h2.big{font-size:32px;margin-bottom:18px}
    <span class="pill">Tocar en vivo y que cierre</span>
   </div>
   <p class="lead" style="margin-top:26px">Los Grupos Semilla de los martes y los jueves siguen igual todo el año, pase el tema que pase.</p>
+ </div>
+</section>
+
+<section id="alumnos">
+ <div class="wrap">
+  <div class="eyebrow">Lo que dicen los alumnos</div>
+  <h2 class="big"><em>5,0 en Google</em>, con 13 reseñas.</h2>
+  <p class="lead">Lo que escribieron artistas que ya pasaron por la formación. <a href="https://www.google.com/maps/search/semillaredes+agencia+de+marketing" target="_blank" rel="noopener" style="color:var(--wine);font-weight:700">Ver todas las reseñas en Google →</a></p>
+  <div class="res">
+   <div class="re"><div class="st">★★★★★</div><p>«La formación ofrecida en Semilla Redes es una gran herramienta, una bajada a tierra para desarrollarnos como artistas en este nuevo mundo virtual en el que todos vivimos.»</p><b>Joaquin Bosisio</b><small>Reseña en Google</small></div>
+   <div class="re"><div class="st">★★★★★</div><p>«Muy bueno lo que da Agus para artistas, me hizo ver mi proyecto desde otro lugar y al cambiar las perspectivas el proyecto artístico evoluciona y empecé a tener más claridad y obtener mejores resultados.»</p><b>Mayra Dómine</b><small>Reseña en Google</small></div>
+   <div class="re"><div class="st">★★★★★</div><p>«Si sos artista, Semillaredes es el mejor lugar, te soluciona las redes y sus cursos son amenos y divertidos.»</p><b>Maria Laura Delgue</b><small>Reseña en Google</small></div>
+   <div class="re"><div class="st">★★★★★</div><p>«Excelente! Mucha información específica para artistas y conocimiento del medio. Muy recomendable!!»</p><b>Soledad Lazcano</b><small>Reseña en Google</small></div>
+   <div class="re"><div class="st">★★★★★</div><p>«Muy recomendable esta propuesta!! Excelente la didáctica y generosidad de Agustín.»</p><b>Carolina di Paola</b><small>Reseña en Google</small></div>
+   <div class="re"><div class="st">★★★★★</div><p>«Hace bastante que trabajo mi proyecto con Semillaredes, y realmente es excelente. Lo recomiendo al 100%.»</p><b>A N G E</b><small>Reseña en Google</small></div>
+  </div>
+ </div>
+</section>
+
+<section style="background:var(--cream-dark)">
+ <div class="wrap">
+  <div class="eyebrow">De dónde sale lo que enseñamos</div>
+  <h2 class="big">Del trabajo de todos los días con <em>proyectos reales</em>.</h2>
+  <p class="lead">Lo que vas a aprender no sale de un manual. Sale de llevar la comunicación y la publicidad de artistas que hoy trabajan con el Método Semilla.</p>
+  <div class="proy">
+   <a class="pr" href="https://instagram.com/alansuttonylascriaturitas" target="_blank" rel="noopener"><img src="/assets/clientes/alan-sutton.webp?v=2" alt="Alan Sutton y las Criaturitas" loading="lazy" style="object-position:center 12%"><div><span>Música · Rock</span><b>Alan Sutton y las Criaturitas</b><i>722 mil seguidores</i></div></a>
+   <a class="pr" href="https://instagram.com/federico.andahazi" target="_blank" rel="noopener"><img src="/assets/clientes/federico-andahazi.webp?v=2" alt="Federico Andahazi" loading="lazy" style="object-position:center 20%"><div><span>Literatura</span><b>Federico Andahazi</b><i>104 mil seguidores</i></div></a>
+   <a class="pr" href="https://instagram.com/sinfronterasduo_" target="_blank" rel="noopener"><img src="/assets/clientes/sin-fronteras-duo.webp" alt="Sin Fronteras Dúo" loading="lazy"><div><span>Música · Folklore</span><b>Sin Fronteras Dúo</b><i>31 mil seguidores</i></div></a>
+   <a class="pr" href="https://instagram.com/mariamartacrespo.art" target="_blank" rel="noopener"><img src="/assets/clientes/maria-marta-crespo.webp" alt="María Marta Crespo" loading="lazy"><div><span>Artes visuales</span><b>María Marta Crespo</b><i>30,8 mil seguidores</i></div></a>
+   <a class="pr" href="https://instagram.com/larafichera" target="_blank" rel="noopener"><img src="/assets/clientes/lara-fichera.webp" alt="Lara Fichera" loading="lazy"><div><span>Música · Jazz</span><b>Lara Fichera</b><i>27,8 mil seguidores</i></div></a>
+   <a class="pr" href="https://instagram.com/disparosaguedella" target="_blank" rel="noopener"><img src="/assets/clientes/andrea-guedella.webp?v=2" alt="Andrea Guedella" loading="lazy" style="object-position:center 25%"><div><span>Fotografía</span><b>Andrea Guedella</b><i>12 mil seguidores</i></div></a>
+  </div>
  </div>
 </section>
 
