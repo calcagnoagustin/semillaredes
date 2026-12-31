@@ -473,7 +473,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   `;
 
   // ---------- estado ----------
-  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null, CONV=null, WINFO={}, LANDT=null;
+  let D=null, TAB=LS('tab')||'inicio', SUBM=LS('subm')||'reporte', SUBF=LS('subf2')||'drops', DROPS=[], TJ=null, CTA=null, FECHAS=[], WEBS=[], NOT=[], DIA_SEL=null, WL_I=null, CHAT=[], USOW=null, USOD=[], STK=null, CONT=null, CONV=null, CONVA=null, WINFO={}, LANDT=null;
   const CLASES=[['Modelo de negocio','maletin',[['HE8pjQ0pbV8','Presentación de la Formación'],['1IWynYu2gRI','Tu arte como negocio digital'],['sgggTfqdWjk','Pensá un producto como artista'],['t711FU0w5yk','Ordená tus objetivos y próximos pasos']]],
     ['Comunicación','burbuja',[['84f7zYFQp3E','Excel de negocio: ingresos y gastos'],['8iI_anZtXpQ','Comunicá tu identidad'],['oo9d7a-02xw','Mostrá tu producto para que conecte'],['SN7WmmLunLY','Contenidos sostenibles']]],
     ['Publicidad','megafono',[['ozn7ch2Ui3k','Campaña de lanzamiento: Spotify, Meta y YouTube'],['tv8hQXAMwKc','Configurá Ads Manager y Business Manager'],['Ec_YHoGOq34','Conseguí más seguidores'],['8ANApErBj2M','Campañas de productos'],['OsvHvTZlTk0','Métricas y proyectiva']]]];
@@ -815,7 +815,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     // herramientas
     const vt=tkUlt(), hayVtas=!!(document.querySelector('#app .ventaBox')||(D.cliente||{}).ventas_log_on||(D.ventas_log||[]).length);
     const TOOLS=[
-      {t:'Convocatorias personalizadas',e:im5('convocatorias'),s:'Premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!(CONV&&(CONV.top||[]).length),at:'data-ir="conv"'},
+      {t:'Convocatorias personalizadas',e:im5('convocatorias'),s:'Tu agente busca premios, becas y open calls',c:'#C8502E',b:'Explorar',vivo:!!((CONV&&(CONV.top||[]).length)||(CONVA&&CONVA.perfil)),at:'data-ir="conv"'},
       {t:'Playlists para tu proyecto',e:im5('playlists'),s:'Curadores para tu música',c:'#7B3FC4',b:'Ver playlists',vivo:!!(PLSget().items||[]).length,at:(PLSget().items||[]).length?'id="v4pls"':'data-prox="Playlists para tu proyecto"'},
       {t:'Cargar ventas',e:im5('ventas'),s:'Lo que vendiste este período',c:'#7C8A1E',b:'Cargar',vivo:hayVtas,at:'id="v4vtas"',solo:true},
       {t:'Materiales',e:im5('materiales'),s:'Tus archivos de Semilla',c:'#1F4FB3',b:'Ver archivos',vivo:true,at:'id="v4mat"'},
@@ -933,7 +933,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
     // 22/12 (Agus): Planner de contenido y Tus anuncios (cada publicación/anuncio tal cual sale en Instagram, para aprobar o comentar)
     const PLAN22={'betsy-grinblat':'betsygrinblat','miri-marchese':'mirimarchese','semilla-redes':'semillaredes','piku-yoga':'pikuyoga','lu-glass':'luglass','bodegon-para':'bodegonpara','yamila-beraja':'yamilaberaja','maria-marta-crespo':'mariamartacrespo','hernan-onirico':'hernanonirico','audova':'audova','spam-studio':'spamstudio','alan-sutton':'alansutton','federico-andahazi':'federicoandahazi','mavela':'mavela','felipe-gonzalez':'felipegonzalez','andrea-guedella':'andreaguedella','flor-del-valle':'flordelvalle','sin-fronteras-duo':'sinfronterasduo','sin-fronteras-duo-2':'sinfronterasduo','berco-estudio':'bercoestudio','jimena-mercedes':'jimenamercedes'}[slug];
     if(PLAN22){ Q.push(fila22('agenda','Planner de contenido','Tus próximas publicaciones, para aprobar',`href="/${PLAN22}/planner/?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}&v=${Date.now()}"`)); if(slug!=='semilla-redes') Q.push(fila22('campanas','Tus anuncios','Los anuncios que están al aire',ANUNCIOS_VIVO[slug]?`href="${urlAnun()}" target="_blank" rel="noopener"`:`href="/${PLAN22}/anuncios/"`)); }
-    if(CONV&&(CONV.top||[]).length) Q.push(fila22('convocatorias-personalizadas','Explorar convocatorias',`${nf((CONV.top||[]).length+(CONV.resto||[]).length)} abiertas para vos`,'data-ir="conv"'));
+    if((CONV&&(CONV.top||[]).length)||(CONVA&&CONVA.perfil)) Q.push(fila22('convocatorias-personalizadas','Agente de convocatorias',CONV&&(CONV.top||[]).length?`${nf((CONV.top||[]).length)} abiertas para vos`:'Activalo y te trae hasta 4 por mes','data-ir="conv"'));
     Q.push(pend.length?fila22('tareas','Revisar tareas',`${pend.length} pendiente${pend.length>1?'s':''}`,'data-ir="proyecto"'):fila22('tareas','Sumar una tarea','Anotá lo próximo que tenés que hacer','id="v4tarea"'));
     if(WEBS.length) Q.push(fila22('tus-webs',WEBS.length>1?'Editar tus webs':'Editar tu web',`${WEBS.length} ${WEBS.length>1?'páginas online':'página online'}`,'data-ir="proyecto"'));
     if(dr) Q.push(fila22('archivo','Leer el drop del viernes',esc(dr.titulo),`href="${esc(dr.url)}" target="_blank" rel="noopener"`));
@@ -1910,16 +1910,32 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       const i=+(a.dataset.cp!=null?a.dataset.cp:a.dataset.cg), c=(CONV.top||[])[i]; if(!c) return; const m=document.getElementById('cvm'+i), di=x=>{ if(m){ m.style.display='block'; m.textContent=x; } };
       if(a.dataset.cg!=null){ a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(c.email||'')+'&su='+encodeURIComponent(c.asunto||c.titulo||'')+'&body='+encodeURIComponent(c.mensaje||''); di('Se abrió Gmail con tu presentación lista. Revisala y enviá.'); }
       else if(c.mensaje){ try{ navigator.clipboard.writeText(c.mensaje).then(()=>di(c.postular?'Tu presentación quedó copiada: pegala en el formulario.':'Tu presentación quedó copiada para pegarla donde te la pidan.')).catch(()=>{}); }catch(e){} } }); }
-  function scConv(){ const C=CONV||{top:[],resto:[]};
+  // 30/12 (Agus): las herramientas pasan a ser agentes que se activan con un botón, con tope por mes (convocatorias: 1 búsqueda, hasta 4)
+  function agConv(){ const A=CONVA; if(!A||!A.perfil) return '';
+    const fr=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+' de '+MESL22[d.getMonth()]; };
+    let cu;
+    if(A.buscando) cu=`<b style="display:block;font-size:18px">Tu agente está buscando…</b><small style="display:block;margin-top:6px;color:var(--mute);font-size:14px;line-height:1.4">Tarda unos 10 minutos. Podés cerrar la app: te avisamos cuando estén.</small>`;
+    else if(A.restantes>0) cu=`<b style="display:block;font-size:18px">Activá tu agente</b><small style="display:block;margin:6px 0 12px;color:var(--mute);font-size:14px;line-height:1.4">Revisa más de 100 fuentes y te trae hasta ${A.trae} convocatorias abiertas para vos. ${A.limite===1?'Tenés una búsqueda por mes.':'Te quedan '+A.restantes+' búsquedas este mes.'}</small><button id="agconv" style="width:100%;padding:15px;border:0;border-radius:14px;background:#C8502E;color:#fff;font:700 16px/1 inherit;cursor:pointer">Buscar mis convocatorias</button>`;
+    else cu=`<b style="display:block;font-size:18px">Ya usaste la búsqueda de este mes</b><small style="display:block;margin-top:6px;color:var(--mute);font-size:14px;line-height:1.4">Tu agente vuelve a estar disponible el ${fr(A.renueva)}.</small>`;
+    return `<div class="box" style="margin-top:14px;border:2px solid #C8502E">${cu}<p id="agconvm" style="margin:10px 0 0;font-size:14px;color:#C8502E;display:none"></p></div>`; }
+  if(!window.__agcOn){ window.__agcOn=1;
+    const sondeo=()=>{ fetch(W+'/convocatorias?c='+encodeURIComponent(slug)+'&k='+encodeURIComponent(tok)).then(r=>r.ok?r.json():null).then(j=>{ if(!j) return; CONV=j.hay?j:null; CONVA=j.agente||null; if(TAB==='conv'||document.getElementById('agconvm')) pintar(); if(CONVA&&CONVA.buscando) setTimeout(sondeo,30000); }).catch(()=>{}); };
+    window.__agcSondeo=sondeo;
+    document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('#agconv'); if(!b) return; b.disabled=true; b.textContent='Activando…';
+      fetch(W+'/agente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:slug,k:tok,agente:'convocatorias'})}).then(r=>r.json()).then(r=>{
+        if(r.agente) CONVA=r.agente; if(r.ok){ pintar(); setTimeout(sondeo,30000); } else { const m=document.getElementById('agconvm'); if(m){ m.style.display='block'; m.textContent=r.error||'No se pudo activar.'; } b.disabled=false; b.textContent='Buscar mis convocatorias'; } })
+      .catch(()=>{ b.disabled=false; b.textContent='Probá de nuevo'; }); }); }
+  function scConv(){ if(CONVA&&CONVA.buscando&&!window.__agcPoll){ window.__agcPoll=1; setTimeout(()=>{ window.__agcPoll=0; window.__agcSondeo&&window.__agcSondeo(); },30000); } const C=CONV||{top:[],resto:[]};
     const fd=s=>{ const d=new Date(s+'T12:00:00'); return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear(); }, fl=s=>Math.round((new Date(s+'T12:00:00')-new Date())/864e5);
     const card=(c,i)=>`<div class="cnv"><div class="nr">${i+1}</div><h3>${esc(c.titulo)}</h3><div class="og">${esc(c.organiza||'')}</div>
       <div class="cvd"><div><span>Cierra</span><b>${fd(c.cierre)}</b><small>faltan ${fl(c.cierre)} días</small></div><div><span>Premio</span><b>${esc(c.premio||'—')}</b></div><div><span>Inscripción</span><b>${esc(c.costo||'no dice')}</b></div></div>
       ${c.por_que?`<p class="pq">${esc(c.por_que)}</p>`:''}${c.preparar?`<p class="pr"><span>Qué presentar</span>${esc(c.preparar)}</p>`:''}
       ${cvK(c,i)}<p class="vf">Fecha de cierre verificada en su página</p>${cvBot(c)}</div>`;
     const mas=(C.resto||[]).slice(0,30);
-    return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Convocatorias personalizadas</h1>
-      <p class="sin" style="margin:6px 2px 0">Oportunidades abiertas que van con tu obra. Cada una viene con sus links y con tu presentación ya escrita en el idioma de la convocatoria.</p>
-      ${(C.top||[]).length?C.top.map(card).join(''):'<div class="box" style="margin-top:14px"><div class="vacio">Esta semana no encontramos convocatorias para vos.</div></div>'}
+    return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Tu agente de convocatorias</h1>
+      <p class="sin" style="margin:6px 2px 0">Busca oportunidades abiertas que van con tu obra. Cada una viene con sus links y con tu presentación ya escrita en el idioma de la convocatoria.</p>
+      ${agConv()}
+      ${(C.top||[]).length?C.top.map(card).join(''):(CONVA&&CONVA.buscando?'':'<div class="box" style="margin-top:14px"><div class="vacio">Todavía no hay convocatorias. Activá tu agente y te trae hasta 4.</div></div>')}
       ${mas.length?`<details class="dsp5" style="margin-top:16px"><summary>${I('lista')}<span>Más opciones (${mas.length})</span>${I('chev')}</summary><div class="box">${mas.map(c=>`<div style="padding:4px 0 14px;border-bottom:1px solid var(--linea)"><a class="row" href="${esc(c.url)}" target="_blank" rel="noopener" style="border:0"><span class="tx"><b>${esc(c.titulo)}</b><small>Cierra ${fd(c.cierre)} · ${esc(c.costo||'no dice')}</small></span><span class="go">${I('ext')}</span></a>${cvBot(c)}</div>`).join('')}</div></details>`:''}`; }
   function scShows(){ return `<button class="vol" data-ir="proyecto">${I('atras')}Volver a tu proyecto</button><h1>Shows y entradas</h1>${tkBloque()||'<div class="box"><div class="vacio">Todavía no hay entradas para mostrar.</div></div>'}`; }
   function tkBloque(){ const VT=tkUlt();
@@ -2379,7 +2395,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
       rpc('sub_notifs_get',{p_slug:slug,p_k:tok}).then(j=>{ NOT=(j&&j.notifs)||[]; }).catch(()=>{}),
       fetch(W+'/stock?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ STK=j; }).catch(()=>{}),
       fetch(W+'/contactos?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONT=j; }).catch(()=>{}),
-      fetch(W+'/convocatorias?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONV=j&&j.hay?j:null; }).catch(()=>{}),   // 10/12: skill Convocatorias (en prueba)
+      fetch(W+'/convocatorias?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ CONV=j&&j.hay?j:null; CONVA=(j&&j.agente)||null; }).catch(()=>{}),   // 10/12: skill Convocatorias (en prueba)
       fetch(W+'/uso?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ USOW=j&&j.web; USOD=(j&&j.detalle)||[]; }).catch(()=>{}),
       V22?fetch(W+'/reunion?c='+c+'&k='+k).then(r=>r.ok?r.json():null).then(j=>{ REU22=(j&&j.proxima)||null; }).catch(()=>{}):null,
       cargarFechas()
