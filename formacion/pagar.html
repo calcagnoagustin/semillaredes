@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Entrar a la Formación Semilla</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#F2EDE4;--navy:#1A2456;--rose:#E2767C;--muted:#5E5A52;--line:#D9D0C2;--white:#FDFAF6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#2A2A2A;display:flex;min-height:100vh;align-items:center}
+.wrap{max-width:520px;margin:0 auto;padding:30px 20px;width:100%}
+h1{font-family:'Playfair Display',serif;color:var(--navy);font-size:28px;line-height:1.15;margin-bottom:14px}
+p{font-size:16px;line-height:1.6;color:var(--muted)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:16px 22px;border-radius:999px;margin-top:20px;background:#009EE3;color:#fff}
+.btn.wa{background:#1A2456}
+.det{margin:18px 0 0;padding:16px;background:var(--cream);border-radius:12px;font-size:15px}
+.det b{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<h1 id="t">Entrar a la Formación Semilla</h1>
+<p id="d">Un momento…</p>
+<div class="det" id="det" style="display:none"></div>
+<a id="cta" class="btn wa" href="https://wa.me/5492665242011?text=Hola%20Agus%2C%20quiero%20entrar%20a%20la%20Formaci%C3%B3n%20Semilla">Escribile a Agus y entrás hoy</a>
+</div></div>
+<script>
+var P={formacion_mensual:['Formación Semilla · mensual','$90.000 por mes','Todo: la clase del mes en vivo, los dos Grupos Semilla por semana, la plataforma completa y la app. Sin permanencia.'],
+       formacion_trimestral:['Formación Semilla · tres meses','$240.000 los tres','Lo mismo que el mensual, pagando por adelantado: te sale $80.000 por mes.'],
+       formacion_plataforma:['Formación Semilla · solo plataforma','$45.000 por mes','Todas las clases grabadas, el Curso de Anuncios Avanzados y los materiales, sin los encuentros en vivo.']};
+var k=new URLSearchParams(location.search).get('plan')||'formacion_mensual';
+var p=P[k]||P.formacion_mensual;
+document.getElementById('t').textContent=p[0];
+document.getElementById('d').textContent='El pago por Mercado Pago se habilita en los próximos días. Mientras tanto te damos el alta a mano: escribinos y en el día quedás adentro.';
+var det=document.getElementById('det');
+det.style.display='block';
+det.innerHTML='<b>'+p[1]+'</b><br>'+p[2];
+</script>
+</body>
+</html>
