@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow">
+<title>Entrar · Formación Semilla</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+body{margin:0;font-family:Inter,sans-serif;background:#F2EDE4;color:#1A2456;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
+h1{font-family:'Playfair Display',serif;font-size:30px;margin:0 0 10px}
+p{font-size:17px;line-height:1.5;color:#5E5A52;margin:0 0 22px}
+a.b{display:inline-block;background:#1A2456;color:#FDFAF6;font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px;text-decoration:none}
+</style></head><body><div id="c"><h1>Un momento…</h1><p>Te llevamos a Google para entrar al Aula.</p></div>
+<script>
+/* 31/12/2026: entrada con Google al Aula de la Formación. Google vuelve acá (semillaredes.com) y de acá se pasa al Aula ya con la sesión. */
+(function(){
+  var SB='https://fdrxsjphlvvwwknnrjtx.supabase.co', AULA='https://vm.semillaredes.com/aula/', YO=location.origin+location.pathname;
+  var h=new URLSearchParams((location.hash||'').replace(/^#/,'')), q=new URLSearchParams(location.search);
+  var t=h.get('access_token');
+  if(t){ try{history.replaceState(null,'',location.pathname);}catch(e){} location.replace(AULA+'#sso='+t); return; }
+  if(h.get('error')||q.get('error')){
+    document.getElementById('c').innerHTML='<h1>No pudimos entrar con Google</h1><p>Probá de nuevo, o entrá con tu mail desde el Aula.</p><a class="b" href="'+YO+'">Probar de nuevo</a><p style="margin-top:18px"><a href="'+AULA+'" style="color:#8B1E3F;font-weight:700">Ir al Aula</a></p>';
+    return;
+  }
+  location.replace(SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(YO));
+})();
+</script></body></html>
