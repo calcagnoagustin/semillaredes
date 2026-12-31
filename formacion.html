@@ -73,6 +73,42 @@ h2.big{font-size:32px;margin-bottom:18px}
  .nav-cta{font-size:12px;padding:9px 13px}
  .logo-text{font-size:13px}
 }
+
+/* --- collage (31/12): recortes de grabado sobre crema, etiquetas de papel --- */
+.hero{position:relative;overflow:hidden}
+.hero.collage{background:var(--cream);color:var(--text)}
+.hero.collage h1{color:var(--navy)}
+.hero.collage h1 em{font-style:normal;background:var(--rose-soft);box-shadow:0 0 0 6px var(--rose-soft);border-radius:2px;color:var(--wine)}
+.hero.collage p{color:var(--muted)}
+.hero.collage .eyebrow{color:var(--wine)}
+.col-art{position:relative;min-height:330px}
+.col-art img{position:absolute;filter:drop-shadow(2px 3px 0 rgba(26,36,86,.07))}
+.col-art .c{position:absolute;border-radius:50%;z-index:0}
+.c-rosa{background:var(--rose-soft)}
+.c-oliva{background:#CFCF9A}
+.puntos{position:absolute;width:86px;height:56px;background-image:radial-gradient(var(--olive) 1.6px,transparent 1.6px);background-size:11px 11px;opacity:.65;z-index:0}
+.tira{display:inline-block;background:var(--white);border:1px solid var(--line);padding:9px 18px;font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);transform:rotate(-1.2deg);box-shadow:2px 3px 0 rgba(26,36,86,.06);margin-bottom:24px}
+.tira b{background:var(--rose-soft);padding:0 5px;color:var(--wine)}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 10px;margin-top:10px}
+.chip{text-align:center}
+.chip .ico{position:relative;height:88px;display:flex;align-items:flex-end;justify-content:center}
+.chip .ico i{position:absolute;width:62px;height:62px;border-radius:50%;background:var(--rose-soft);top:6px;left:50%;margin-left:-38px;z-index:0}
+.chip .ico i.ol{background:#CFCF9A;margin-left:-14px;top:18px;width:46px;height:46px}
+.chip .ico img{position:relative;z-index:1;height:84px;width:auto;object-fit:contain;filter:drop-shadow(1px 2px 0 rgba(26,36,86,.08))}
+.chip span{display:inline-block;margin-top:9px;background:var(--white);border:1px solid var(--line);padding:5px 12px;font-family:'Playfair Display',serif;font-weight:700;font-size:14.5px;color:var(--navy);transform:rotate(-.8deg);box-shadow:1px 2px 0 rgba(26,36,86,.06)}
+.chip:nth-child(even) span{transform:rotate(1deg)}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--line);margin-top:40px;padding-top:26px}
+.valores div b{display:block;font-family:'Playfair Display',serif;color:var(--navy);font-size:17px;margin-bottom:5px}
+.valores div p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+@media(max-width:760px){
+ .col-art{min-height:250px;margin-top:6px}
+ .chips{grid-template-columns:repeat(3,1fr);gap:14px 8px}
+ .chip .ico{height:66px}.chip .ico img{height:62px}
+ .chip .ico i{width:48px;height:48px;margin-left:-30px}
+ .chip span{font-size:12.5px;padding:4px 9px}
+ .tira{font-size:15.5px;padding:7px 13px}
+ .valores{grid-template-columns:1fr;gap:16px}
+}
 </style>
 </head>
 <body>
@@ -86,18 +122,50 @@ h2.big{font-size:32px;margin-bottom:18px}
  </div>
 </nav>
 
-<div class="hero">
+<div class="hero collage">
  <div class="wrap">
-  <div class="eyebrow">Formación Semilla</div>
+  <div class="eyebrow">Formación Semilla · 2027</div>
   <h1>Formación integral para <em>artistas</em>.</h1>
   <p>Un programa permanente para profesionalizar tu proyecto artístico: ordenarlo como negocio, comunicarlo con identidad y hacerlo crecer. Entrás cuando querés, te quedás el tiempo que quieras y cada mes hay un tema nuevo.</p>
   <div class="hero-cta">
-   <a href="#precio" class="btn btn-rose">Quiero entrar</a>
-   <a href="#como" class="btn btn-line">Cómo funciona</a>
+   <a href="#precio" class="btn btn-rose">Sumate a la Formación →</a>
+   <a href="#como" class="btn btn-ghost">Conocé el programa</a>
   </div>
-  <img src="/assets/formacion-hero-2.webp" alt="Agus Calcagno" class="hero-img">
+  <div class="col-art">
+   <span class="c c-rosa" style="width:180px;height:180px;right:11%;top:6%"></span>
+   <span class="c c-oliva" style="width:92px;height:92px;right:2%;bottom:14%"></span>
+   <span class="puntos" style="left:4%;top:8%"></span>
+   <span class="puntos" style="right:30%;bottom:2%"></span>
+   <img src="/assets/collage/busto.png" alt="" style="height:260px;right:16%;top:4%">
+   <img src="/assets/collage/vinilo.png" alt="" style="height:130px;left:2%;bottom:6%">
+   <img src="/assets/collage/megafono.png" alt="" style="height:120px;left:30%;top:2%">
+   <img src="/assets/collage/planta.png" alt="" style="height:110px;right:2%;top:2%">
+  </div>
  </div>
 </div>
+
+<section style="padding-top:10px">
+ <div class="wrap">
+  <div class="tira">Aprendé <b>Claude y agentes para artistas</b></div>
+  <div class="chips">
+   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/semilla.png" alt=""></div><span>Modelo de negocio</span></div>
+   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/busto.png" alt=""></div><span>Identidad</span></div>
+   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/ojo.png" alt=""></div><span>Audiencia</span></div>
+   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/megafono.png" alt=""></div><span>Publicidad</span></div>
+   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/mano.png" alt=""></div><span>IA y agentes</span></div>
+   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/vinilo.png" alt=""></div><span>Lanzamientos</span></div>
+   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/maquina.png" alt=""></div><span>Contenido</span></div>
+   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/planta.png" alt=""></div><span>Comunidad</span></div>
+   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/semilla.png" alt=""></div><span>Convocatorias</span></div>
+   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/ojo.png" alt=""></div><span>Métricas</span></div>
+  </div>
+  <div class="valores">
+   <div><b>Enfoque integral</b><p>Arte, comunicación, estrategia y negocio, todo conectado. No son posteos: es tu proyecto entero.</p></div>
+   <div><b>Acompañamiento real</b><p>Dos grupos por semana para traer tu caso, y una clase nueva cada mes.</p></div>
+   <div><b>Sin ataduras</b><p>Es una suscripción: entrás cuando querés y la cortás cuando quieras.</p></div>
+  </div>
+ </div>
+</section>
 
 <section id="como">
  <div class="wrap">
