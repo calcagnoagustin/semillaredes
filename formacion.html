@@ -255,6 +255,59 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
  .re{transform:none!important}
  .proy{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ---- v4: mas visual, menos texto ---- */
+.claro{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.cl{display:flex;align-items:center;gap:14px;background:var(--white);border:1.5px solid var(--navy);border-radius:16px;padding:16px 18px;box-shadow:3px 4px 0 rgba(26,36,86,.13)}
+.cl img{width:74px;height:auto;flex:none}
+.cl b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:21px;line-height:1.15;color:var(--navy)}
+.cl span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.35}
+.sem{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.dd{border-radius:18px;padding:22px 20px 20px;border:1.5px solid var(--navy);background:var(--white);box-shadow:4px 5px 0 rgba(26,36,86,.14);text-align:center;position:relative}
+.dd.c{background:var(--wine);border-color:var(--wine);color:#fff}
+.dd img{height:96px;width:auto;display:block;margin:0 auto 10px}
+.dd .d{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;line-height:1;color:var(--navy)}
+.dd .h{display:inline-block;margin-top:8px;background:var(--rose-soft);color:var(--wine);font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
+.dd .t{font-weight:700;font-size:15.5px;margin-top:12px;color:var(--navy)}
+.dd .x{font-size:13.5px;color:var(--muted);margin-top:3px}
+.dd.c .d,.dd.c .t{color:#fff}.dd.c .x{color:#F0D9DD}.dd.c .h{background:#fff}
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.in{background:var(--white);border:1.5px solid var(--navy);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:3px 4px 0 rgba(26,36,86,.12)}
+.in img{height:78px;width:auto;display:block;margin:0 auto 8px}
+.in b{display:block;font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.2}
+.in span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
+.meses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.mes{position:relative;border-radius:18px;padding:20px 20px 22px;color:#fff;overflow:hidden;min-height:210px;box-shadow:4px 5px 0 rgba(26,36,86,.16)}
+.mes.m1{background:var(--navy)}.mes.m2{background:var(--wine)}.mes.m3{background:#7C7B33}
+.mes .mm{display:inline-block;background:#fff;color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 13px}
+.mes h3{color:#fff;font-size:24px;line-height:1.12;margin-top:74px;max-width:92%}
+.mes img{position:absolute;right:-6px;top:-8px;height:112px;width:auto}
+.vivo2{display:flex;align-items:center;gap:10px;margin-top:34px;font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:var(--navy)}
+.vivo2 i{width:12px;height:12px;border-radius:50%;background:#C32C2C;display:block;animation:lat 1.6s infinite;flex:none}
+.ic2{display:inline-flex;align-items:center;gap:12px;margin-top:20px;background:rgba(253,250,246,.1);border:1px solid rgba(253,250,246,.22);border-radius:14px;padding:12px 16px;font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:var(--cream)}
+.ic2 em{font-style:normal;color:var(--rose);font-size:22px}
+.fuente{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.fu{background:rgba(253,250,246,.08);border:1px solid rgba(253,250,246,.18);border-radius:14px;padding:14px 12px;text-align:center}
+.fu b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:30px;line-height:1;color:var(--rose)}
+.fu span{display:block;font-size:13px;color:#E4DFD4;margin-top:6px;line-height:1.3}
+.tel{position:relative;padding:0;overflow:visible}
+.tel .cab{display:flex;align-items:center;gap:10px;background:var(--white);border-bottom:1px solid var(--line);border-radius:22px 22px 0 0;padding:12px 16px}
+.tel .cab .lg{width:36px;height:36px;flex:none}
+.tel .cab b{display:block;font-size:15px;color:var(--navy);line-height:1.1}
+.tel .cab small{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.tel .cab small i{width:7px;height:7px;border-radius:50%;background:#3BA55D;display:block}
+.tel .cuerpo{display:flex;flex-direction:column;gap:10px;padding:14px 16px 18px}
+.globo{position:absolute;right:-14px;bottom:-22px;width:64px;height:64px;border-radius:50%;background:var(--rose);box-shadow:3px 4px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.globo svg{width:32px;height:32px}
+@media(max-width:760px){
+ .claro,.sem,.meses{grid-template-columns:1fr}
+ .inc{grid-template-columns:repeat(2,1fr)}
+ .fuente{grid-template-columns:repeat(3,1fr)}
+ .fu b{font-size:24px}
+ .mes{min-height:170px}.mes h3{margin-top:56px;font-size:22px}
+ .globo{right:6px;bottom:-26px}
+ .botw{padding-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -277,7 +330,7 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
    <p class="baj">Una formación adaptada a tu perfil de artista, a tus necesidades y a tus objetivos. Entrás y ya tenés 22 horas de clases para ver, un curso nuevo en vivo cada mes y la inteligencia de Semilla para guiarte.</p>
    <div class="hero-cta">
     <a href="#precio" class="btn btn-wine">Sumate a la Formación →</a>
-    <a href="#como" class="btn btn-ghost">Conocé el programa</a>
+    <a href="#como" class="btn btn-ghost">Mirá cómo funciona</a>
    </div>
   </div>
   <div class="col-art"><img class="banda" src="/assets/collage/hero-stickers.webp" alt="Collage de la Formación Semilla"></div>
@@ -309,10 +362,10 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
    <div class="chip"><div class="ico"><img src="/assets/collage/s-camara.webp" alt=""></div><span>Contenido</span></div>
    <div class="chip"><div class="ico"><img src="/assets/collage/s-bandeja.webp" alt=""></div><span>Comunidad</span></div>
   </div>
-  <div class="valores">
-   <div><b>Enfoque integral</b><p>Arte, comunicación, estrategia y negocio, todo conectado. No son posteos: es tu proyecto entero.</p></div>
-   <div><b>Acompañamiento real</b><p>Dos grupos por semana para traer tu caso, y una clase nueva cada mes.</p></div>
-   <div><b>Sin ataduras</b><p>Es una suscripción: entrás cuando querés y la cortás cuando quieras.</p></div>
+  <div class="claro">
+   <div class="cl"><img src="/assets/collage/s-camara.webp" alt=""><div><b>17 clases grabadas</b><span>22 horas, para ver cuando quieras</span></div></div>
+   <div class="cl"><img src="/assets/collage/s-bandeja.webp" alt=""><div><b>3 encuentros en vivo</b><span>todas las semanas, de una hora</span></div></div>
+   <div class="cl"><img src="/assets/collage/s-ticket.webp" alt=""><div><b>Un pago por mes</b><span>te das de baja cuando quieras</span></div></div>
   </div>
  </div>
 </section>
@@ -344,7 +397,7 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
  <div class="wrap">
   <div class="eyebrow">Y lo grabado</div>
   <h2 class="big">Entrás hoy y ya hay <em>22 horas</em> para ver.</h2>
-  <p class="lead">No empezás de cero esperando la próxima clase. Desde el primer día tenés dos cursos completos, para mirar cuando quieras y las veces que quieras. Y cada mes se suman cuatro horas más.</p>
+  <p class="lead">Dos cursos completos desde el primer día. Y cada mes se suman cuatro horas más.</p>
   <div class="cursos">
    <div class="curso">
     <img class="ic" src="/assets/collage/s-brote.webp" alt="">
@@ -408,7 +461,7 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
  <div class="wrap">
   <div class="eyebrow">A tu medida</div>
   <h2 class="big">No es un curso igual para todos. <em>Se adapta a vos.</em></h2>
-  <p class="lead">Un músico que lanza un disco no necesita lo mismo que una pintora que quiere vender obra. Por eso, lo primero que hacés al entrar es contarnos tu proyecto.</p>
+  <p class="lead">Lo primero que hacés al entrar es contarnos tu proyecto.</p>
   <div class="pasos">
    <div class="paso"><span class="n">1</span><img src="/assets/collage/s-mano.webp" alt=""><h3>Contás tu proyecto</h3><p>Una evaluación corta al entrar: qué hacés, dónde estás hoy y qué querés lograr. En cuatro renglones alcanza.</p></div>
    <div class="paso"><span class="n">2</span><img src="/assets/collage/s-saturno.webp" alt=""><h3>La IA de Semilla lo mira</h3><p>Evalúa tu proyecto contra todo el material que hay y te dice, en criollo, qué ve y por dónde conviene que empieces.</p></div>
@@ -430,18 +483,22 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
    <div>
     <div class="eyebrow" style="color:var(--rose)">Tu asistente</div>
     <h2 class="big" style="color:var(--cream)">Preguntale a Semilla lo que quieras.</h2>
-    <p class="lead" style="color:#D6D1C6">Adentro de la plataforma tenés un asistente para tu proyecto. No es un chat genérico: responde con lo que aprendimos trabajando.</p>
-    <ul>
-     <li><b>Conoce tu proyecto.</b> Parte de lo que contaste en tu evaluación.</li>
-     <li><b>Conoce las clases.</b> Te responde y te manda a la clase donde está desarrollado.</li>
-     <li><b>Tiene la experiencia de Semilla.</b> Lo que se ve trabajando la comunicación y la publicidad de muchos proyectos artísticos, actualizado todas las semanas.</li>
-    </ul>
+    <div class="ic2">Inteligencia artificial <em>+</em> inteligencia colectiva</div>
+    <p class="lead" style="color:#D6D1C6;margin-top:18px">No responde de memoria. Responde con lo que funcionó en proyectos reales de artistas.</p>
+    <div class="fuente">
+     <div class="fu"><b>+150</b><span>proyectos de artistas trabajados</span></div>
+     <div class="fu"><b>22 h</b><span>de clases que conoce de punta a punta</span></div>
+     <div class="fu"><b>Vos</b><span>parte de lo que contaste de tu proyecto</span></div>
+    </div>
    </div>
    <div class="tel">
-    <span class="tt">Respuesta real del asistente a una consulta de ejemplo</span>
-    <div class="q">Quiero empezar a hacer publicidad pero tengo poca plata. ¿Cuánto pongo por día?</div>
-    <div class="r">Un número fijo por día no te lo puedo dar: depende de tu objetivo y de cuánta plata podés poner sin que te duela. Lo que sí hay son referencias de la red: un seguidor sale una mediana de 0,16 USD. Con eso hacés la cuenta inversa.<br><br>Paso concreto: definí un tope total para 3 o 4 semanas, dividilo por los días y arrancá con eso, sin mirar una sola semana.
-     <a href="#grabado">→ Anuncios Avanzados 1 — Arrancar: qué es una campaña y qué no</a></div>
+    <div class="cab"><svg class="lg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#C97080" stroke-width="1.5"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7A8A42"/><g fill="#C97080"><circle cx="4" cy="22" r="2.5"/><circle cx="40" cy="22" r="2.5"/><circle cx="22" cy="4" r="2.5"/><circle cx="22" cy="40" r="2.5"/><circle cx="8" cy="8" r="2.5"/><circle cx="36" cy="36" r="2.5"/><circle cx="36" cy="8" r="2.5"/><circle cx="8" cy="36" r="2.5"/></g></svg><div><b>Semilla IA</b><small><i></i>en línea</small></div></div>
+    <div class="cuerpo">
+     <div class="q">Quiero empezar a hacer publicidad pero tengo poca plata. ¿Cuánto pongo por día?</div>
+     <div class="r">Depende de tu objetivo. De referencia: en los proyectos de la red, un seguidor sale una mediana de 0,16 USD. Definí un tope para 3 o 4 semanas y dividilo por los días.
+      <a href="#grabado">→ Clase: Anuncios Avanzados 1</a></div>
+    </div>
+    <span class="globo"><svg viewBox="0 0 24 24" fill="none" stroke="#3A0F1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg></span>
    </div>
   </div>
  </div>
@@ -450,24 +507,11 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
 <section id="como">
  <div class="wrap">
   <div class="eyebrow">Cómo funciona</div>
-  <h2 class="big">Tres encuentros por semana.</h2>
-  <p class="lead">Dos son de trabajo sobre tu proyecto. Uno es la clase del mes, con un tema distinto cada vez. Todo en vivo, todo de una hora.</p>
-  <div class="grid g3">
-   <div class="card">
-    <div class="dia">Martes · 11 a 12 h</div>
-    <h3>Grupo Semilla</h3>
-    <p>Trabajo práctico sobre lo que estás haciendo ahora: tus campañas, tus precios, tu web, lo que no te sale. Traés tu caso y lo miramos entre todos.</p>
-   </div>
-   <div class="card" style="border-color:var(--rose);border-width:2px">
-    <div class="dia" style="color:var(--wine)">Miércoles · 17 a 18 h</div>
-    <h3>La clase del mes</h3>
-    <p>El teórico. Cada mes un tema nuevo, en cuatro clases. Es la puerta de entrada: podés venir por un solo tema que te interesa y después seguir, o no.</p>
-   </div>
-   <div class="card">
-    <div class="dia">Jueves · 15 a 16 h</div>
-    <h3>Grupo Semilla</h3>
-    <p>El mismo espacio que el martes, en otro horario, para que puedas venir al que te quede mejor. O a los dos.</p>
-   </div>
+  <h2 class="big"><em>Tres encuentros</em> por semana, en vivo.</h2>
+  <div class="sem">
+   <div class="dd"><img src="/assets/collage/s-mano.webp" alt=""><div class="d">Martes</div><span class="h">11 a 12 h</span><div class="t">Grupo Semilla</div><div class="x">Traés tu caso y lo trabajamos</div></div>
+   <div class="dd c"><img src="/assets/collage/s-saturno.webp" alt=""><div class="d">Miércoles</div><span class="h">17 a 18 h</span><div class="t">El curso del mes</div><div class="x">Un tema nuevo cada mes</div></div>
+   <div class="dd"><img src="/assets/collage/s-corazon.webp" alt=""><div class="d">Jueves</div><span class="h">15 a 16 h</span><div class="t">Grupo Semilla</div><div class="x">Otro horario, mismo espacio</div></div>
   </div>
  </div>
 </section>
@@ -475,52 +519,38 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
 <section style="background:var(--cream-dark)">
  <div class="wrap">
   <div class="eyebrow">Qué incluye</div>
-  <h2 class="big">Un solo pago por mes, y tenés todo.</h2>
-  <ul class="lista">
-   <li><b>Las clases del mes en vivo</b>, los miércoles, con el tema que esté corriendo.</li>
-   <li><b>Los dos Grupos Semilla por semana</b>, martes y jueves, para trabajar tu proyecto.</li>
-   <li><b>La plataforma completa</b>: todas las clases grabadas de las vueltas al sol anteriores, los materiales y las plantillas.</li>
-   <li><b>El Curso de Anuncios Avanzados en Meta</b>, grabado, que se vende aparte a quien no está en la Formación.</li>
-   <li><b>La app SemillaIA</b> para tu proyecto: planner de contenido, playlists, convocatorias, métricas y tu web.</li>
-   <li><b>El grupo de WhatsApp</b> y los Drops de cada viernes.</li>
-  </ul>
-  <p class="lead" style="margin-top:26px">Mientras pagás, tenés acceso a todo. El día que no quieras más, te das de baja y listo: no hay permanencia, no hay letra chica.</p>
+  <h2 class="big">Un solo pago por mes, y <em>tenés todo</em>.</h2>
+  <div class="inc">
+   <div class="in"><img src="/assets/collage/s-saturno.webp" alt=""><b>El curso del mes</b><span>en vivo, los miércoles</span></div>
+   <div class="in"><img src="/assets/collage/s-mano.webp" alt=""><b>2 Grupos Semilla</b><span>por semana, martes y jueves</span></div>
+   <div class="in"><img src="/assets/collage/s-camara.webp" alt=""><b>22 horas grabadas</b><span>las 17 clases, con materiales</span></div>
+   <div class="in"><img src="/assets/collage/s-cursor.webp" alt=""><b>Anuncios Avanzados</b><span>el curso completo de Meta</span></div>
+   <div class="in"><img src="/assets/collage/s-david.webp" alt=""><b>Semilla IA</b><span>tu evaluación y tu asistente</span></div>
+   <div class="in"><img src="/assets/collage/s-corazon.webp" alt=""><b>La comunidad</b><span>grupo de WhatsApp y Drops</span></div>
+  </div>
  </div>
 </section>
 <section id="temas">
  <div class="wrap">
-  <div class="eyebrow">Los temas</div>
-  <h2 class="big">Un tema nuevo cada mes.</h2>
-  <p class="lead">Cada mes la clase del miércoles cambia de tema. Podés entrar por el que te interesa y quedarte, o venir solo ese mes. Los que ya están confirmados:</p>
-  <div class="grid g3" style="margin-top:26px">
-   <div class="card">
-    <div class="dia">Marzo</div>
-    <h3>IA para artistas: Claude y agentes</h3>
-    <p>Armar tus propios asistentes: que contesten los mensajes, ordenen tu contenido y trabajen cuando vos no estás.</p>
-   </div>
-   <div class="card">
-    <div class="dia">Abril</div>
-    <h3>Vender sin intermediarios</h3>
-    <p>Mecenazgo y venta directa. Cómo se arma una membresía de fans que te sostenga todos los meses, sin depender del algoritmo.</p>
-   </div>
-   <div class="card">
-    <div class="dia">Mayo</div>
-    <h3>Tu lista de correo</h3>
-    <p>El único público que no te pueden sacar. Qué mandar, cada cuánto, y cómo se vuelve el canal que más vende.</p>
-   </div>
+  <div class="eyebrow">Los cursos del mes</div>
+  <h2 class="big">Cada mes, <em>un curso nuevo</em>.</h2>
+  <div class="meses">
+   <div class="mes m1"><span class="mm">Marzo</span><img src="/assets/collage/s-saturno.webp" alt=""><h3>IA para artistas: Claude y agentes</h3></div>
+   <div class="mes m2"><span class="mm">Abril</span><img src="/assets/collage/s-ticket.webp" alt=""><h3>Vender sin intermediarios</h3></div>
+   <div class="mes m3"><span class="mm">Mayo</span><img src="/assets/collage/s-corazon.webp" alt=""><h3>Tu lista de correo</h3></div>
   </div>
-  <p class="lead" style="margin-top:30px"><b>De junio en adelante, lo vamos definiendo sobre la marcha.</b> Esto cambia rápido y no tiene sentido prometer hoy lo que vamos a dar en septiembre. Algunos de los temas que están dando vueltas:</p>
+  <div class="vivo2"><i></i>Y sigue: esto está vivo.</div>
+  <p class="lead" style="margin-top:8px">Los próximos cursos se arman según lo que va pasando y lo que piden los alumnos.</p>
   <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:16px">
-   <span class="pill">Derechos y regalías que no estás cobrando</span>
-   <span class="pill">Cobrar en dólares desde Argentina</span>
+   <span class="pill">Derechos y regalías</span>
+   <span class="pill">Cobrar en dólares</span>
    <span class="pill">Enseñar lo que sabés</span>
-   <span class="pill">IA para producir imagen, video y audio</span>
-   <span class="pill">Convocatorias, becas y residencias</span>
-   <span class="pill">Tu obra como objeto: ediciones y merch</span>
-   <span class="pill">Prensa y medios sin agencia</span>
+   <span class="pill">IA para imagen, video y audio</span>
+   <span class="pill">Convocatorias y becas</span>
+   <span class="pill">Ediciones y merch</span>
+   <span class="pill">Prensa sin agencia</span>
    <span class="pill">Tocar en vivo y que cierre</span>
   </div>
-  <p class="lead" style="margin-top:26px">Los Grupos Semilla de los martes y los jueves siguen igual todo el año, pase el tema que pase.</p>
  </div>
 </section>
 
@@ -544,7 +574,7 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
  <div class="wrap">
   <div class="eyebrow">De dónde sale lo que enseñamos</div>
   <h2 class="big">Del trabajo de todos los días con <em>proyectos reales</em>.</h2>
-  <p class="lead">Lo que vas a aprender no sale de un manual. Sale de llevar la comunicación y la publicidad de artistas que hoy trabajan con el Método Semilla.</p>
+  <p class="lead">Artistas que hoy trabajan con el Método Semilla.</p>
   <div class="proy">
    <a class="pr" href="https://instagram.com/alansuttonylascriaturitas" target="_blank" rel="noopener"><img src="/assets/clientes/alan-sutton.webp?v=2" alt="Alan Sutton y las Criaturitas" style="object-position:center 12%"><div><span>Música · Rock</span><b>Alan Sutton y las Criaturitas</b><i>722 mil seguidores</i></div></a>
    <a class="pr" href="https://instagram.com/federico.andahazi" target="_blank" rel="noopener"><img src="/assets/clientes/federico-andahazi.webp?v=2" alt="Federico Andahazi" style="object-position:center 20%"><div><span>Literatura</span><b>Federico Andahazi</b><i>104 mil seguidores</i></div></a>
