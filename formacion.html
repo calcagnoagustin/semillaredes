@@ -77,40 +77,73 @@ h2.big{font-size:32px;margin-bottom:18px}
  .logo-text{font-size:13px}
 }
 
-/* --- collage (31/12): recortes de grabado sobre crema, etiquetas de papel --- */
-.hero{position:relative;overflow:hidden}
-.hero.collage{background:var(--cream);color:var(--text)}
-.hero.collage h1{color:var(--navy)}
-.hero.collage h1 em{font-style:normal;background:var(--rose-soft);box-shadow:0 0 0 6px var(--rose-soft);border-radius:2px;color:var(--wine)}
-.hero.collage p{color:var(--muted)}
-.hero.collage .eyebrow{color:var(--wine)}
-.col-art{position:relative;min-height:330px}
-.col-art img{position:absolute;filter:drop-shadow(2px 3px 0 rgba(26,36,86,.07))}
-.col-art .c{position:absolute;border-radius:50%;z-index:0}
-.c-rosa{background:var(--rose-soft)}
-.c-oliva{background:#CFCF9A}
-.puntos{position:absolute;width:86px;height:56px;background-image:radial-gradient(var(--olive) 1.6px,transparent 1.6px);background-size:11px 11px;opacity:.65;z-index:0}
-.tira{display:inline-block;background:var(--white);border:1px solid var(--line);padding:9px 18px;font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);transform:rotate(-1.2deg);box-shadow:2px 3px 0 rgba(26,36,86,.06);margin-bottom:24px}
-.tira b{background:var(--rose-soft);padding:0 5px;color:var(--wine)}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin-top:10px}
+/* --- collage sticker (31/12 v2): recortes grandes, manchas rugosas, etiquetas --- */
+.hero{position:relative;overflow:hidden;background:var(--cream);color:var(--text);padding:46px 0 54px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:18px 26px;align-items:center;align-content:center}
+.hero .htxt{grid-column:1}
+.col-art{grid-column:2;grid-row:1;position:relative;min-height:420px;align-self:center}
+.hero h1{font-size:62px;font-weight:900;line-height:.98;color:var(--navy);letter-spacing:-.01em;margin:0}
+.hero h1 .anio{color:var(--wine)}
+.sub{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:27px;color:var(--navy);margin:16px 0 0;padding:2px 12px 4px;z-index:1}
+.sub:before{content:"";position:absolute;left:-4px;right:-6px;top:6px;bottom:2px;background:var(--rose-soft);border-radius:46% 54% 50% 50%/60% 40% 58% 42%;transform:rotate(-1.1deg);z-index:-1}
+.sticker{position:relative;display:inline-block;background:var(--navy);color:var(--cream);font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:24px;line-height:1.22;padding:13px 22px;border-radius:14px;transform:rotate(-1.6deg);margin:26px 0 0 28px;box-shadow:3px 4px 0 rgba(26,36,86,.16)}
+.sticker .ray{position:absolute;left:-30px;top:10px;width:24px;height:34px}
+.sticker .ray span{display:block;height:3px;background:var(--navy);border-radius:3px;margin-bottom:7px}
+.sticker .ray span:nth-child(1){width:20px;transform:rotate(-26deg)}
+.sticker .ray span:nth-child(2){width:24px}
+.sticker .ray span:nth-child(3){width:20px;transform:rotate(26deg)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-wine{background:var(--wine);color:#FFF6F2}
+.hero p.baj{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:520px;margin-top:20px}
+
+/* piezas del collage */
+.col-art img{position:absolute;z-index:2;filter:drop-shadow(2px 3px 0 rgba(26,36,86,.08))}
+.mancha{position:absolute;z-index:0}
+.m-oliva{background:#A9A94E}
+.m-rosa{background:var(--rose)}
+.m-rosac{background:var(--rose-soft)}
+.m-vino{background:var(--wine)}
+.b1{border-radius:58% 42% 45% 55%/48% 56% 44% 52%}
+.b2{border-radius:42% 58% 62% 38%/56% 44% 60% 40%}
+.b3{border-radius:50% 50% 38% 62%/62% 40% 60% 38%}
+.estrella{position:absolute;z-index:1;background:#E2574C;clip-path:polygon(50% 0%,60% 26%,80% 10%,76% 34%,100% 32%,82% 50%,100% 68%,76% 66%,80% 90%,60% 74%,50% 100%,40% 74%,20% 90%,24% 66%,0% 68%,18% 50%,0% 32%,24% 34%,20% 10%,40% 26%)}
+.puntos{position:absolute;background-image:radial-gradient(var(--olive) 1.7px,transparent 1.7px);background-size:11px 11px;opacity:.75;z-index:0}
+.raya{position:absolute;z-index:3;background:var(--rose);border-radius:40% 60% 50% 50%/60% 40% 60% 40%}
+.chispa{position:absolute;z-index:3}
+.chispa span{display:block;height:3px;background:var(--navy);border-radius:3px;margin-bottom:8px}
+
+/* tira y fichas */
+.tira{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-weight:700;font-size:21px;color:var(--navy);padding:4px 10px;margin-bottom:28px;z-index:1}
+.tira b{position:relative;color:var(--wine);padding:0 6px;z-index:1}
+.tira b:before{content:"";position:absolute;left:0;right:0;top:3px;bottom:1px;background:var(--rose-soft);border-radius:48% 52% 50% 50%/58% 42% 58% 42%;transform:rotate(-.8deg);z-index:-1}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 12px;margin-top:6px}
 .chip{text-align:center}
-.chip .ico{position:relative;height:88px;display:flex;align-items:flex-end;justify-content:center}
-.chip .ico i{position:absolute;width:62px;height:62px;border-radius:50%;background:var(--rose-soft);top:6px;left:50%;margin-left:-38px;z-index:0}
-.chip .ico i.ol{background:#CFCF9A;margin-left:-14px;top:18px;width:46px;height:46px}
-.chip .ico img{position:relative;z-index:1;height:84px;width:auto;object-fit:contain;filter:drop-shadow(1px 2px 0 rgba(26,36,86,.08))}
-.chip span{display:inline-block;margin-top:9px;background:var(--white);border:1px solid var(--line);padding:5px 12px;font-family:'Playfair Display',serif;font-weight:700;font-size:14.5px;color:var(--navy);transform:rotate(-.8deg);box-shadow:1px 2px 0 rgba(26,36,86,.06)}
-.chip:nth-child(even) span{transform:rotate(1deg)}
-.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--line);margin-top:40px;padding-top:26px}
+.chip .ico{position:relative;height:118px;display:flex;align-items:flex-end;justify-content:center}
+.chip .ico i{position:absolute;width:98px;height:88px;top:8px;left:50%;margin-left:-49px;z-index:0}
+.chip .ico img{position:relative;z-index:1;height:108px;width:auto;object-fit:contain;filter:drop-shadow(2px 3px 0 rgba(26,36,86,.1))}
+.chip span{display:inline-block;margin-top:12px;background:var(--white);border:1.5px solid var(--navy);padding:6px 14px;border-radius:9px;font-family:'Playfair Display',serif;font-weight:700;font-size:15.5px;color:var(--navy);transform:rotate(-1.4deg);box-shadow:2px 3px 0 rgba(26,36,86,.12)}
+.chip:nth-child(even) span{transform:rotate(1.4deg)}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--line);margin-top:46px;padding-top:26px}
 .valores div b{display:block;font-family:'Playfair Display',serif;color:var(--navy);font-size:17px;margin-bottom:5px}
 .valores div p{font-size:14.5px;line-height:1.55;color:var(--muted)}
 @media(max-width:760px){
- .col-art{min-height:250px;margin-top:6px}
- .chips{grid-template-columns:repeat(2,1fr);gap:16px 8px}
- .chip .ico{height:66px}.chip .ico img{height:62px}
- .chip .ico i{width:48px;height:48px;margin-left:-30px}
- .chip span{font-size:12.5px;padding:4px 9px}
- .tira{font-size:15.5px;padding:7px 13px}
- .valores{grid-template-columns:1fr;gap:16px}
+ .hero{padding:30px 0 36px}
+ .hero .wrap{grid-template-columns:1fr;gap:4px}
+ .hero .htxt,.col-art{grid-column:1}
+ .col-art{grid-row:auto;min-height:300px;margin-top:14px}
+ .hero h1{font-size:40px}
+ .sub{font-size:21px;margin-top:12px}
+ .sticker{font-size:19px;margin:20px 0 0 26px;padding:11px 17px}
+ .hero p.baj{font-size:15.5px;margin-top:16px}
+ .hero-cta{margin-top:20px}
+ .hero-cta .btn{width:100%}
+ .tira{font-size:17px;margin-bottom:20px}
+ .chips{grid-template-columns:repeat(2,1fr);gap:22px 8px}
+ .chip .ico{height:92px}
+ .chip .ico img{height:84px}
+ .chip .ico i{width:76px;height:68px;margin-left:-38px}
+ .chip span{font-size:13.5px;padding:5px 11px}
+ .valores{grid-template-columns:1fr;gap:16px;margin-top:34px}
 }
 </style>
 </head>
@@ -127,22 +160,30 @@ h2.big{font-size:32px;margin-bottom:18px}
 
 <div class="hero collage">
  <div class="wrap">
-  <div class="eyebrow">Formación Semilla · 2027</div>
-  <h1>Formación integral para <em>artistas</em>.</h1>
-  <p>Un programa permanente para profesionalizar tu proyecto artístico: ordenarlo como negocio, comunicarlo con identidad y hacerlo crecer. Entrás cuando querés, te quedás el tiempo que quieras y cada mes hay un tema nuevo.</p>
-  <div class="hero-cta">
-   <a href="#precio" class="btn btn-rose">Sumate a la Formación →</a>
-   <a href="#como" class="btn btn-ghost">Conocé el programa</a>
+  <div class="htxt">
+   <h1>Formación Semilla <span class="anio">2027</span></h1>
+   <div class="sub">Formación integral para artistas.</div>
+   <div class="sticker"><span class="ray"><span></span><span></span><span></span></span>IA para artistas:<br>Claude y agentes</div>
+   <p class="baj">Un programa permanente para profesionalizar tu proyecto: ordenarlo como negocio, comunicarlo con identidad y hacerlo crecer. Entrás cuando querés y cada mes hay un tema nuevo.</p>
+   <div class="hero-cta">
+    <a href="#precio" class="btn btn-wine">Sumate a la Formación →</a>
+    <a href="#como" class="btn btn-ghost">Conocé el programa</a>
+   </div>
   </div>
   <div class="col-art">
-   <span class="c c-rosa" style="width:180px;height:180px;right:11%;top:6%"></span>
-   <span class="c c-oliva" style="width:92px;height:92px;right:2%;bottom:14%"></span>
-   <span class="puntos" style="left:4%;top:8%"></span>
-   <span class="puntos" style="right:30%;bottom:2%"></span>
-   <img src="/assets/collage/busto.png" alt="" style="height:260px;right:16%;top:4%">
-   <img src="/assets/collage/vinilo.png" alt="" style="height:130px;left:2%;bottom:6%">
-   <img src="/assets/collage/megafono.png" alt="" style="height:120px;left:30%;top:2%">
-   <img src="/assets/collage/planta.png" alt="" style="height:110px;right:2%;top:2%">
+   <span class="mancha m-oliva b1" style="width:230px;height:200px;left:16%;bottom:2%"></span>
+   <span class="mancha m-rosac b2" style="width:215px;height:200px;right:14%;top:14%"></span>
+   <span class="estrella" style="width:150px;height:150px;left:0;top:6%"></span>
+   <span class="puntos" style="width:92px;height:56px;left:6%;bottom:10%"></span>
+   <img src="/assets/collage/edificio.png" alt="" style="height:215px;left:14%;top:14%">
+   <img src="/assets/collage/salto.png" alt="" style="height:175px;left:1%;top:2%">
+   <img src="/assets/collage/busto.png" alt="" style="height:300px;right:16%;top:5%">
+   <span class="raya" style="width:150px;height:22px;right:19%;top:33%;transform:rotate(-7deg)"></span>
+   <img src="/assets/collage/ojo.png" alt="" style="height:96px;right:6%;top:0">
+   <img src="/assets/collage/megafono.png" alt="" style="height:140px;right:0;top:22%">
+   <img src="/assets/collage/maquina.png" alt="" style="height:135px;right:2%;bottom:0">
+   <img src="/assets/collage/vinilo.png" alt="" style="height:125px;left:12%;bottom:0">
+   <span class="chispa" style="right:4%;top:14%"><span style="width:20px;transform:rotate(-28deg)"></span><span style="width:24px"></span><span style="width:20px;transform:rotate(28deg)"></span></span>
   </div>
  </div>
 </div>
@@ -151,14 +192,14 @@ h2.big{font-size:32px;margin-bottom:18px}
  <div class="wrap">
   <div class="tira">Aprendé <b>Claude y agentes para artistas</b></div>
   <div class="chips">
-   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/semilla.png" alt=""></div><span>Modelo de negocio</span></div>
-   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/busto.png" alt=""></div><span>Identidad</span></div>
-   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/ojo.png" alt=""></div><span>Audiencia</span></div>
-   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/megafono.png" alt=""></div><span>Publicidad</span></div>
-   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/mano.png" alt=""></div><span>IA y agentes</span></div>
-   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/vinilo.png" alt=""></div><span>Lanzamientos</span></div>
-   <div class="chip"><div class="ico"><i></i><img src="/assets/collage/maquina.png" alt=""></div><span>Contenido</span></div>
-   <div class="chip"><div class="ico"><i class="ol"></i><img src="/assets/collage/planta.png" alt=""></div><span>Comunidad</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-oliva b1"></i><img src="/assets/collage/semilla.png" alt=""></div><span>Modelo de negocio</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-rosac b2"></i><img src="/assets/collage/busto.png" alt=""></div><span>Identidad</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-rosa b3"></i><img src="/assets/collage/ojo.png" alt=""></div><span>Audiencia</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-oliva b2"></i><img src="/assets/collage/megafono.png" alt=""></div><span>Publicidad</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-rosac b1"></i><img src="/assets/collage/mano.png" alt=""></div><span>IA y agentes</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-oliva b3"></i><img src="/assets/collage/vinilo.png" alt=""></div><span>Lanzamientos</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-rosa b1"></i><img src="/assets/collage/maquina.png" alt=""></div><span>Contenido</span></div>
+   <div class="chip"><div class="ico"><i class="mancha m-oliva b2"></i><img src="/assets/collage/gente.png" alt=""></div><span>Comunidad</span></div>
   </div>
   <div class="valores">
    <div><b>Enfoque integral</b><p>Arte, comunicación, estrategia y negocio, todo conectado. No son posteos: es tu proyecto entero.</p></div>
