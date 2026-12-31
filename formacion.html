@@ -79,10 +79,10 @@ h2.big{font-size:32px;margin-bottom:18px}
 
 /* --- collage sticker (31/12 v2): recortes grandes, manchas rugosas, etiquetas --- */
 .hero{position:relative;overflow:hidden;background:var(--cream);color:var(--text);padding:46px 0 54px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px 20px;align-items:center;align-content:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:18px 14px;align-items:center;align-content:center}
 .hero .htxt{grid-column:1}
-.col-art{grid-column:2;grid-row:1;align-self:center;width:100%;min-width:0;display:flex;justify-content:center}
-.col-in{position:relative;width:520px;height:430px;flex:none}
+.col-art{grid-column:2;grid-row:1;align-self:center;width:100%;min-width:0}
+.col-art img.banda{display:block;width:100%;height:auto}
 .hero h1{font-size:62px;font-weight:900;line-height:.98;color:var(--navy);letter-spacing:-.01em;margin:0}
 .hero h1 .anio{color:var(--wine)}
 .sub{position:relative;display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:27px;color:var(--navy);margin:16px 0 0;padding:2px 12px 4px;z-index:1}
@@ -130,8 +130,7 @@ h2.big{font-size:32px;margin-bottom:18px}
  .hero .wrap{grid-template-columns:1fr;gap:4px}
  .hero .htxt,.col-art{grid-column:1}
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
- .col-art{grid-row:auto;margin-top:14px;overflow:hidden;height:314px}
- .col-in{transform:scale(.725);transform-origin:top center}
+ .col-art{grid-row:auto;margin-top:16px}
  .hero h1{font-size:40px}
  .sub{font-size:21px;margin-top:12px}
  .sticker{font-size:19px;margin:20px 0 0 26px;padding:11px 17px}
@@ -144,6 +143,31 @@ h2.big{font-size:32px;margin-bottom:18px}
  .chip .ico img{height:96px}
  .chip span{font-size:13.5px;padding:5px 11px}
  .valores{grid-template-columns:1fr;gap:16px;margin-top:34px}
+}
+
+/* curso del mes en vivo */
+.vivo{background:var(--navy);color:var(--cream);border-radius:20px;padding:30px 32px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center;box-shadow:4px 6px 0 rgba(26,36,86,.18)}
+.vivo .env{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:#3A0F1C;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:14px}
+.vivo .env i{width:8px;height:8px;border-radius:50%;background:#C32C2C;display:block;animation:lat 1.6s infinite}
+@keyframes lat{0%,100%{opacity:1}50%{opacity:.25}}
+.vivo h3{font-family:'Playfair Display',serif;font-style:italic;color:var(--cream);font-size:33px;line-height:1.12;margin:0 0 12px}
+.vivo p{color:#D6D1C6;font-size:15.5px;line-height:1.6;max-width:540px}
+.vivo .datos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.vivo .datos span{background:rgba(253,250,246,.11);border:1px solid rgba(253,250,246,.2);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--cream)}
+.vivo .lado{text-align:center}
+.vivo .lado img{width:100%;max-width:190px;height:auto}
+.vivo .lado .btn{margin-top:14px;width:100%}
+.grab{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.grab .card{display:flex;gap:14px;align-items:flex-start}
+.grab .card img{width:66px;height:auto;flex:none;margin-top:2px}
+.grab .card .n{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:5px}
+.grab .card h3{font-size:18px;margin-bottom:5px}
+@media(max-width:760px){
+ .vivo{grid-template-columns:1fr;padding:24px 20px;gap:18px}
+ .vivo h3{font-size:26px}
+ .vivo .lado img{max-width:150px}
+ .grab{grid-template-columns:1fr}
+ .grab .card img{width:58px}
 }
 </style>
 </head>
@@ -163,29 +187,13 @@ h2.big{font-size:32px;margin-bottom:18px}
   <div class="htxt">
    <h1>Formación Semilla <span class="anio">2027</span></h1>
    <div class="sub">Formación integral para artistas.</div>
-   <div class="sticker"><span class="ray"><span></span><span></span><span></span></span>IA para artistas:<br>Claude y agentes</div>
    <p class="baj">Un programa permanente para profesionalizar tu proyecto: ordenarlo como negocio, comunicarlo con identidad y hacerlo crecer. Entrás cuando querés y cada mes hay un tema nuevo.</p>
    <div class="hero-cta">
     <a href="#precio" class="btn btn-wine">Sumate a la Formación →</a>
     <a href="#como" class="btn btn-ghost">Conocé el programa</a>
    </div>
   </div>
-  <div class="col-art">
-   <div class="col-in">
-    <span class="mancha m-oliva b1" style="width:215px;height:190px;left:14%;bottom:0"></span>
-    <span class="mancha m-rosac b2" style="width:220px;height:205px;right:16%;top:12%"></span>
-    <span class="estrella" style="width:148px;height:148px;left:0;top:4%"></span>
-    <span class="puntos" style="width:92px;height:56px;left:3%;bottom:14%"></span>
-    <img src="/assets/collage/edificio.png" alt="" style="height:195px;left:17%;bottom:2%">
-    <img src="/assets/collage/salto.png" alt="" style="height:172px;left:1%;top:0">
-    <img src="/assets/collage/busto.png" alt="" style="height:290px;right:15%;top:3%">
-    <span class="raya" style="width:148px;height:21px;right:18%;top:30%;transform:rotate(-7deg)"></span>
-    <img src="/assets/collage/ojo.png" alt="" style="height:92px;right:3%;top:0">
-    <img src="/assets/collage/megafono.png" alt="" style="height:134px;right:0;top:25%">
-    <img src="/assets/collage/maquina.png" alt="" style="height:122px;right:1%;bottom:0">
-    <span class="chispa" style="right:1%;top:16%"><span style="width:20px;transform:rotate(-28deg)"></span><span style="width:24px"></span><span style="width:20px;transform:rotate(28deg)"></span></span>
-   </div>
-  </div>
+  <div class="col-art"><img class="banda" src="/assets/collage/hero-collage.png" alt="Collage de la Formación Semilla"></div>
  </div>
 </div>
 
@@ -206,6 +214,50 @@ h2.big{font-size:32px;margin-bottom:18px}
    <div><b>Enfoque integral</b><p>Arte, comunicación, estrategia y negocio, todo conectado. No son posteos: es tu proyecto entero.</p></div>
    <div><b>Acompañamiento real</b><p>Dos grupos por semana para traer tu caso, y una clase nueva cada mes.</p></div>
    <div><b>Sin ataduras</b><p>Es una suscripción: entrás cuando querés y la cortás cuando quieras.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:6px">
+ <div class="wrap">
+  <div class="vivo">
+   <div>
+    <span class="env"><i></i>En vivo · Curso del mes</span>
+    <h3>IA para artistas:<br>Claude y agentes</h3>
+    <p>Todos los miércoles de este mes, en vivo. Armamos juntos tus propios asistentes: que contesten los mensajes, ordenen tu contenido, armen tus placas y trabajen cuando vos no estás. Se arranca de cero, no hace falta saber nada de programación.</p>
+    <div class="datos">
+     <span>Miércoles de 17 a 18 h</span>
+     <span>4 clases en vivo</span>
+     <span>Queda grabado</span>
+     <span>Se entra por este mes solo, si querés</span>
+    </div>
+   </div>
+   <div class="lado">
+    <img src="/assets/collage/f-ia.png" alt="">
+    <a href="#precio" class="btn btn-rose">Entrar a este curso →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:34px">
+ <div class="wrap">
+  <div class="eyebrow">Y lo grabado</div>
+  <h2 class="big">Entrás hoy y ya hay 17 clases para ver.</h2>
+  <p class="lead">No empezás de cero esperando la próxima clase. Desde el primer día tenés todo lo que ya se dio, para mirar cuando quieras y las veces que quieras.</p>
+  <div class="grab">
+   <div class="card">
+    <img src="/assets/collage/f-negocio.png" alt="">
+    <div><div class="n">13 clases</div><h3>El Método Semilla</h3><p>El método completo en sus tres pilares: modelo de negocio, comunicación y publicidad.</p></div>
+   </div>
+   <div class="card">
+    <img src="/assets/collage/f-publicidad.png" alt="">
+    <div><div class="n">4 clases</div><h3>Anuncios Avanzados en Meta</h3><p>El curso grabado de publicidad para proyectos culturales, de punta a punta.</p></div>
+   </div>
+   <div class="card">
+    <img src="/assets/collage/f-contenido.png" alt="">
+    <div><div class="n">Cada mes</div><h3>Las clases que pasaron</h3><p>Cada curso del mes queda grabado y sumado a la plataforma. La biblioteca crece sola.</p></div>
+   </div>
   </div>
  </div>
 </section>
