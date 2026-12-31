@@ -23,7 +23,11 @@
   if (guess !== 'es') { oculto = true; document.documentElement.style.opacity = '0'; setTimeout(mostrar, 1500); }
   function mostrar() { if (oculto) { oculto = false; document.documentElement.style.transition = 'opacity .25s'; document.documentElement.style.opacity = ''; } }
 
+  // 31/12/2026: para probar como si se entrara desde otro país: ?pais=US (no guarda nada)
+  var PRUEBA = (q.match(/[?&]pais=([A-Za-z]{2})/) || [])[1];
+  if (PRUEBA) { elegido = null; }
   function decidir(cb) {
+    if (PRUEBA) { var pp = PRUEBA.toUpperCase(); return cb(HISP.indexOf(pp) >= 0 ? 'es' : (MAPA[pp] || 'en')); }
     if (elegido && NOMBRES[elegido]) return cb(elegido);
     fetch('https://vm.semillaredes.com/web/pais').then(function (r) { return r.json(); }).then(function (j) {
       var p = (j && j.pais || '').toUpperCase();

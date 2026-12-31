@@ -416,6 +416,7 @@ b.disabled=true;m.className='inv-m';m.textContent='Un momento…';
 fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'miri-marchese',mail:v,motivo:'recordatorio-punta-del-este'})})
 .then(function(r){return r.json()}).then(function(j){b.disabled=false;if(j&&j.ok){f.closest('.inv').classList.add('listo');m.className='inv-m ok';m.textContent='¡Listo! Te vamos a escribir a '+v+' antes de la muestra.';try{fbq('track','Lead')}catch(_){}}else{m.textContent=(j&&j.error)||'No pudimos guardarlo. Probá de nuevo.'}})
 .catch(function(){b.disabled=false;m.textContent='No pudimos guardarlo. Probá de nuevo.'});});})();</script>
+<script src="https://semillaredes.com/assets/idioma.js" defer></script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 </body>
 </html>
