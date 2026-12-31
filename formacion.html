@@ -202,7 +202,7 @@ h2.big{font-size:32px;margin-bottom:18px}
     <p style="margin-top:8px">Las clases completas, el Curso de Anuncios Avanzados, los materiales descargables, los encuentros en vivo y la app para tu proyecto. Se ve dentro de la plataforma, mientras estés suscripto.</p>
    </div>
   </div>
-  <div style="margin-top:26px"><a href="/formacion/plataforma.html" class="btn btn-ghost">Entrar a la plataforma</a></div>
+  <div style="margin-top:26px"><a href="https://vm.semillaredes.com/aula/" class="btn btn-ghost">Entrar a la plataforma</a></div>
  </div>
 </section>
 
@@ -238,7 +238,7 @@ h2.big{font-size:32px;margin-bottom:18px}
   <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px">
    <a href="https://semillaredes.com" style="color:var(--muted);text-decoration:none">Servicios</a>
    <a href="https://instagram.com/semillaredes" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none">@semillaredes</a>
-   <a href="/formacion/plataforma.html" style="color:var(--muted);text-decoration:none">Plataforma</a>
+   <a href="https://vm.semillaredes.com/aula/" style="color:var(--muted);text-decoration:none">Plataforma</a>
   </div>
  </div>
 </footer>
@@ -247,7 +247,7 @@ document.querySelectorAll('[data-plan]').forEach(function(a){
   a.addEventListener('click', function(e){
     e.preventDefault();
     var p = a.getAttribute('data-plan');
-    location.href = '/formacion/pagar.html?plan=' + encodeURIComponent(p);
+    location.href = (p === 'formacion_trimestral') ? '/formacion/pagar.html?plan=' + encodeURIComponent(p) : 'https://vm.semillaredes.com/aula/#cuenta';
   });
 });
 </script>
