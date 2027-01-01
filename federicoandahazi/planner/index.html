@@ -80,7 +80,7 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="fd53e8f023";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;var F=document.getElementById('feed');if(F&&F.classList.contains('on'))return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="a1e5064c71";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;var F=document.getElementById('feed');if(F&&F.classList.contains('on'))return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>federico.andahazi</b><span class="pl">Planner</span></div>
 <div class="pf"><div class="pr"><img class="a" src="/federicoandahazi/perfil.jpg" alt=""><div class="ct"><div><b>1.209</b><small>publicaciones</small></div><div><b>114.742</b><small>seguidores</small></div><div><b>1.474</b><small>seguidos</small></div></div></div>
@@ -358,9 +358,11 @@ window.plAplica=function(a,media,texto,quieto){if(typeof a==='string')a=document
  function caja(a){var b=a.querySelector('.pbar');if(!b){var ref=a.querySelector('.ok3')||a.lastElementChild;b=document.createElement('div');b.className='pbar';b.innerHTML='<i></i>';var t=document.createElement('p');t.className='pbt';ref.parentNode.insertBefore(b,ref.nextSibling);b.parentNode.insertBefore(t,b.nextSibling)}return b}
  function quita(a){var b=a.querySelector('.pbar'),t=a.querySelector('.pbt');if(b)b.remove();if(t)t.remove();if(a._pb){clearInterval(a._pb);a._pb=null}}
  /* cambio corto (texto, imagen): avanza sola hasta el 92 % en «seg» segundos y se completa cuando llega la respuesta */
- window.plBarra=function(a,seg){quita(a);var b=caja(a),i=b.firstChild,t0=Date.now();a.querySelector('.pbt').textContent='';
-  a._pb=setInterval(function(){var p=Math.min(92,(Date.now()-t0)/(seg*1000)*92);i.style.width=p+'%'},400);
-  return{fin:function(){clearInterval(a._pb);a._pb=null;i.style.width='100%';setTimeout(function(){if(!a._pbr)quita(a)},700)}}};
+ window.plBarra=function(a,seg){quita(a);var b=caja(a),i=b.firstChild,tx=a.querySelector('.pbt'),t0=Date.now();
+  /* 1/1/2027 (Agus): dice qué está haciendo y el porcentaje. Sube parejo hasta el 90 % en «seg» segundos y después sigue de a poco hasta el 99 %, sin frenarse */
+  function pinta(){var s=(Date.now()-t0)/1000,p=s<=seg?s/seg*90:90+9*(1-Math.exp(-(s-seg)/(seg*1.5)));p=Math.max(1,Math.min(99,p));i.style.width=p+'%';tx.textContent='✦ Haciendo el cambio que pediste… '+Math.round(p)+' %'}
+  pinta();a._pb=setInterval(pinta,400);
+  return{fin:function(){clearInterval(a._pb);a._pb=null;i.style.width='100%';tx.textContent='✓ Cambio hecho · 100 %';setTimeout(function(){if(!a._pbr)quita(a)},1200)}}};
  /* reel: minutos reales (lo que lleva sobre lo estimado), nunca llega al 100 % hasta que está */
  window.plBarraReel=function(a,total,lleva){if(typeof a==='string')a=document.querySelector('.it[data-id="'+a+'"]');if(!a)return;if(a._pbr&&a._pb)return;quita(a);var b=caja(a),i=b.firstChild,tx=a.querySelector('.pbt'),t0=Date.now()-lleva*1000;a._pbr=1;
   function pinta(){var s=(Date.now()-t0)/1000,p=Math.min(96,s/total*96),f=Math.max(1,Math.ceil((total-s)/60));i.style.width=p+'%';tx.textContent='✦ Armando el reel… '+Math.round(p)+' %'+(s<total?' · falta '+f+' min':' · ya casi')}
