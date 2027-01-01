@@ -80,10 +80,10 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="5813a12858";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;var F=document.getElementById('feed');if(F&&F.classList.contains('on'))return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="fd8e2335c1";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;var F=document.getElementById('feed');if(F&&F.classList.contains('on'))return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>disparosaguedella</b><span class="pl">Planner</span></div>
-<div class="pf"><div class="pr"><img class="a" src="/andreaguedella/perfil.jpg" alt=""><div class="ct"><div><b>110</b><small>publicaciones</small></div><div><b>14.400</b><small>seguidores</small></div><div><b>8.251</b><small>seguidos</small></div></div></div>
+<div class="pf"><div class="pr"><img class="a" src="/andreaguedella/perfil.jpg" alt=""><div class="ct"><div><b>110</b><small>publicaciones</small></div><div><b>14.401</b><small>seguidores</small></div><div><b>8.251</b><small>seguidos</small></div></div></div>
 <p class="nmb">Andrea Guedella</p><p class="bio">Andrea Guedella<br>Fotografías con Artificio Inteligente.<br>Ficciones construidas desde la realidad<br>Cuerpo / performance/ autorretrato<br>Crear y creer🌈</p><a class="wb" href="https://www.disparosaguedella.com" target="_blank" rel="noopener">www.disparosaguedella.com</a>
 <div class="btns"><span>Seguir</span><span>Enviar mensaje</span></div></div>
 <div class="mes"><div class="mtabs"><button type="button" class="mtab on" data-mes="2027-01">Enero</button></div><h2 id="mtit"></h2><div class="mres" id="mres"></div>
@@ -554,4 +554,23 @@ try{window.plVivo()}catch(e){}
    se abre en la misma publicación donde estabas. Ver nozoom.js. */
 (function(){var h=(location.hash||'').match(/pl=([^&]+)/);if(!h)return;var id;try{id=decodeURIComponent(h[1])}catch(e){return}
  setTimeout(function(){var t=document.querySelector('.gr [data-m="m_'+id.replace(/["\\]/g,'')+'"]');if(t)t.click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}},350)})();
+
+/* 1/1/2027 (Agus): botón «Subir material» — fotos y videos a la carpeta de material del artista (manda para el contenido) */
+(function(){var P=window.plCK;if(!P||!P.k)return;var tabs=document.querySelector('.tabs');if(!tabs)return;
+ var sem=(P.c==='semilla-redes'||P.c==='vigia'),T=sem?'#1B2559':'#111';
+ var st=document.createElement('style');st.textContent='.smat{margin:6px 12px 14px;border:1.5px dashed '+T+';border-radius:14px;padding:12px 14px;text-align:center}.smat label{display:inline-block;background:'+T+';color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:11px 22px;cursor:pointer}.smat p{margin:8px 0 0;font-size:13px;line-height:1.35;color:#555}.smat .sb{height:8px;border-radius:99px;background:#E9E4DA;overflow:hidden;margin:10px 0 0;display:none}.smat .sb i{display:block;height:100%;width:0;background:'+T+';border-radius:99px}';document.head.appendChild(st);
+ var b=document.createElement('div');b.className='smat';b.innerHTML='<label><input type="file" accept="image/*,video/*" multiple hidden>＋ Subir material</label><div class="sb"><i></i></div><p class="sm">Fotos y videos tuyos para armar tus publicaciones.</p>';
+ tabs.parentNode.insertBefore(b,tabs);var inp=b.querySelector('input'),msg=b.querySelector('.sm'),bar=b.querySelector('.sb'),lb=b.querySelector('label');
+ function txt(j){return 'Tenés '+j.fotos+' foto'+(j.fotos===1?'':'s')+' y '+j.videos+' video'+(j.videos===1?'':'s')+' en tu material.'}
+ fetch(P.v+'planner-material?c='+encodeURIComponent(P.c)+'&k='+encodeURIComponent(P.k)).then(function(r){return r.json()}).then(function(j){if(j.ok&&(j.fotos||j.videos))msg.textContent=txt(j)}).catch(function(){});
+ inp.onchange=function(){var F=[].slice.call(inp.files||[]);if(!F.length)return;var i=0,okn=0,mal=[],ult=null;lb.style.opacity=.5;lb.style.pointerEvents='none';bar.style.display='block';
+  function fin(){lb.style.opacity=1;lb.style.pointerEvents='';bar.style.display='none';inp.value='';
+   msg.textContent=(okn?'✓ Subí '+okn+' archivo'+(okn===1?'':'s')+'. ':'')+(mal.length?'No se pudo: '+mal.join(' · ')+'. ':'')+(ult?txt(ult):'')}
+  function sig(){if(i>=F.length)return fin();var f=F[i++];msg.textContent='Subiendo '+i+' de '+F.length+'…';bar.firstChild.style.width='0';
+   var x=new XMLHttpRequest();x.open('POST',P.v+'planner-material?c='+encodeURIComponent(P.c)+'&k='+encodeURIComponent(P.k)+'&nom='+encodeURIComponent(f.name));
+   x.setRequestHeader('Content-Type',f.type||'application/octet-stream');x.upload.onprogress=function(e){if(e.lengthComputable)bar.firstChild.style.width=Math.round(e.loaded/e.total*100)+'%'};
+   x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(e){j={error:x.status===413?'muy pesado':'no se pudo subir'}}if(j.ok){okn++;ult=j}else mal.push(f.name+' ('+(j.error||'error')+')');sig()};
+   x.onerror=function(){mal.push(f.name+' (sin conexión)');sig()};x.send(f)}
+  sig()};
+})();
 </script></body></html>
