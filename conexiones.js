@@ -28,12 +28,12 @@
   '.srcx .nm{font-weight:700;color:#1A2456;font-size:15px;line-height:34px}'+
   '.srcx .st{font-size:14px;color:#24242C;margin-top:-4px}.srcx .st b{color:#1A2456}'+
   '.srcx .ok{color:#5E7A1E;font-weight:700}.srcx .mute{color:#6B6878}'+
-  '.srcx .err{color:#7A1F3A;font-size:13.5px;margin-top:8px;line-height:1.45}'+
+  '.srcx .err{color:#8B1E3F;font-size:13.5px;margin-top:8px;line-height:1.45}'+
   '.srcx .frm{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}'+
   '.srcx .frm input{flex:1;min-width:170px;border:1px solid #D9D1C0;background:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:#24242C}'+
   '.srcx button.pri{border:0;background:#1A2456;color:#fff;font:600 14px/1 Inter,sans-serif;border-radius:10px;padding:11px 15px;cursor:pointer}'+
   '.srcx button.pri[disabled]{opacity:.55;cursor:default}'+
-  '.srcx button.lnk{border:0;background:none;color:#7A1F3A;font:600 13px/1 Inter,sans-serif;padding:6px 0;cursor:pointer;margin-right:14px}'+
+  '.srcx button.lnk{border:0;background:none;color:#8B1E3F;font:600 13px/1 Inter,sans-serif;padding:6px 0;cursor:pointer;margin-right:14px}'+
   '.srcx details.ay{margin-top:6px}.srcx details.ay summary{font-size:13px;color:#87863A;cursor:pointer}'+
   '.srcx details.ay ol{margin:6px 0 0 18px;padding:0;font-size:13.5px;color:#4A4756;line-height:1.55}';
   document.head.appendChild(css);
@@ -69,7 +69,7 @@
     function pintar(){
       var n=FUENTES.filter(function(F){ return F.id!=='meta'&&st.L[F.id]&&st.L[F.id].estado==='conectado'; }).length;
       var h='<details class="srcx"'+(st.abierto?' open':'')+'><summary><span class="fl">▸</span>Tus conexiones<span class="cnt">'+n+' de '+(FUENTES.length-1)+'</span></summary>'+
-        (st.gestion?'<p class="bj">Tus redes las conecta Semilla por vos. Si querés sumar una, escribile a Agus.</p>':'')+'<p class="bj"'+(st.gestion?' style="display:none"':'')+'>Conectá tus redes una sola vez y SemillaIA trae tus números sola. Todo es de solo lectura: nunca publicamos ni tocamos nada. <a href="https://semillaredes.com/conectar-redes.html" target="_blank" rel="noopener" style="color:#7A1F3A;font-weight:600">Guía paso a paso</a></p>';
+        (st.gestion?'<p class="bj">Tus redes las conecta Semilla por vos. Si querés sumar una, escribile a Agus.</p>':'')+'<p class="bj"'+(st.gestion?' style="display:none"':'')+'>Conectá tus redes una sola vez y SemillaIA trae tus números sola. Todo es de solo lectura: nunca publicamos ni tocamos nada. <a href="https://semillaredes.com/conectar-redes.html" target="_blank" rel="noopener" style="color:#8B1E3F;font-weight:600">Guía paso a paso</a></p>';
       FUENTES.forEach(function(F){
         if(st.gestion&&F.id==='meta') return;   // a los clientes los conecta Semilla: no ven el botón de Meta
         var c=st.L[F.id], f=F.id, conectado=c&&c.estado==='conectado', semilla=c&&c.via==='semilla';

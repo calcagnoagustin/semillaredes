@@ -2,7 +2,7 @@
    Se monta arriba del panel clásico: usa los mismos datos (window.__D) y mueve el panel clásico adentro de "Métricas > Ver todo". */
 (function(){
   if(window.V3) return;
-  const NAVY='#1A2456', VINO='#7A1F3A', OLIVA='#87863A';
+  const NAVY='#1A2456', VINO='#8B1E3F', OLIVA='#87863A';
   /* PERFILES (10/11/2026): cada proyecto ve las funciones de su perfil. musico · artista · formador (profesional/formador) · negocio.
      Sin perfil = ve todo (Semilla Redes, pruebas). Una sola línea por proyecto: se puede tener más de un perfil. */
   const PERFILES={"koino":["musico"],"lu-glass":["musico"],"hernan-onirico":["musico"],"hernan-onirico-2":["musico"],"sin-fronteras-duo":["musico"],"lara-fichera":["musico"],"flor-scott":["musico"],"marcos-cifuentes":["musico"],"felipe-gonzalez":["musico"],"alan-sutton":["musico"],"los-soplafortune":["musico"],"eupatridas":["musico"],"eupatridas-1":["musico"],"emma-avila":["musico"],"juabru":["musico"],"pancha":["musico"],"cerrodeoro":["musico"],"urieldepaz":["musico"],"abel-maldonado":["musico"],"flor-del-valle":["musico","formador"],
@@ -86,7 +86,7 @@
   #v3 .lzc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}#v3 .lzc:empty{display:none}#v3 .lzc span{padding:4px 10px;border-radius:999px;background:#ECEAD6;color:#4E5726;font:600 12px/1.3 Inter,sans-serif}
   #v3 .lz2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 0}
   #v3 .lzf #v3lzok{display:block;width:100%;height:50px;margin:16px 0 0;border:0;border-radius:12px;background:${NAVY};color:#fff;font:700 15px/1 Inter,sans-serif;cursor:pointer}#v3 .lzf #v3lzok:disabled{opacity:.6}
-  #v3 .lze{margin:10px 0 0;font-size:13.5px;color:#7A1F3A}
+  #v3 .lze{margin:10px 0 0;font-size:13.5px;color:#8B1E3F}
   #v3 .lzm{margin:0 0 10px;padding:12px 14px;border-radius:12px;background:#E6F2EA;color:#1E5C36;font-size:14px;line-height:1.45}#v3 .lzm a{color:#1E5C36;font-weight:600}
   #v3 .lzl{margin-top:10px}#v3 .lzi{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:start;padding:14px}
   #v3 .lzi img,#v3 .lzi .sin{width:60px;height:60px;border-radius:10px;object-fit:cover;background:#E8E1D3;display:block}
@@ -101,7 +101,7 @@
   #v3 .flg img{display:block;width:100%;height:auto}
   #v3 .flg figcaption{display:flex;justify-content:space-between;gap:6px;padding:10px 10px 12px}#v3 .flg figcaption a,#v3 .flg figcaption button{padding:0;border:0;background:none;font:600 12.5px/1.3 Inter,sans-serif;color:${NAVY};text-decoration:none;cursor:pointer}#v3 .flg figcaption .del{color:#9A4A4A}
   #v3 .flg .esp div{display:grid;place-items:center;aspect-ratio:4/5;padding:16px;text-align:center;font-size:13.5px;line-height:1.4;color:#6B6878}
-  #v3 .flg .esp.error div{color:#7A1F3A}
+  #v3 .flg .esp.error div{color:#8B1E3F}
   #v3 .cab .ver{margin-left:8px;padding:4px 7px;border-radius:999px;background:#ECEAD6;color:#5F6A30;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.3px;white-space:nowrap}
   #v3 .acum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
   #v3 .acum .ac{padding:16px 16px 14px}#v3 .acum .ac+.ac{border-left:1px solid #EDE6D8}
@@ -320,7 +320,7 @@
   @media (max-width:380px){#v3 .cjl .cg.cv b{font-size:17px}}
   #v3 .cjl .cf b{color:#24242C;font-weight:600}
   #v3 .cjt{background:#EDE6D8;border-radius:22px;padding:20px 16px 18px;margin:0 0 26px}
-  #v3 .cjt .k{margin:0 2px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#7A1F3A}
+  #v3 .cjt .k{margin:0 2px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#8B1E3F}
   #v3 .cjt h3{margin:6px 2px 0;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.15;color:${NAVY}}
   #v3 .cjt .b{margin:6px 2px 14px;font-size:13.5px;color:#6B6878;line-height:1.45}
   #v3 .cjl .card.tt{background:${NAVY};border-color:${NAVY}}
@@ -517,7 +517,7 @@
   #v3 .rru{margin-top:16px;display:grid;grid-template-columns:34px 1px 1fr;column-gap:14px;align-items:center;padding:16px;border-radius:18px;background:#F9E6E2;border:1px solid #EDC7C0}
   #v3 .rru>svg{justify-self:center}
   #v3 .rru>i{align-self:stretch;background:#E3B9B1}
-  #v3 .rru h4{margin:0 0 6px;font:600 10px/1.2 Inter,sans-serif;letter-spacing:1.1px;white-space:nowrap;text-transform:uppercase;color:#7A1F3A}
+  #v3 .rru h4{margin:0 0 6px;font:600 10px/1.2 Inter,sans-serif;letter-spacing:1.1px;white-space:nowrap;text-transform:uppercase;color:#8B1E3F}
   #v3 .rru p{margin:0;font-size:15px;line-height:1.5;color:${NAVY}}
   #v3 .rbt{display:grid;gap:10px;margin-top:20px}
   #v3 .rbt button{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 20px;cursor:pointer;font:600 17px/1 'Playfair Display',serif}
@@ -1181,7 +1181,7 @@
        +'<div class="card" style="padding:16px">'
        +(armando?'<p style="margin:0;font-size:15px;color:'+NAVY+';font-weight:600">Armando tu landing…</p><p style="margin:4px 0 0;font-size:13.5px;color:#6B6878">'+esc(L.paso||'')+'. Tarda alrededor de un minuto.</p>'
         :'<button id="v3lbt" style="display:block;width:100%;height:52px;border:0;border-radius:12px;background:'+NAVY+';color:#fff;font:700 15px/1 Inter,sans-serif;letter-spacing:.6px;cursor:pointer">CREÁ TU LANDING</button>'
-         +(L.estado==='error'?'<p style="margin:10px 0 0;font-size:13.5px;color:#7A1F3A">'+esc(L.error||'')+'</p>':''))
+         +(L.estado==='error'?'<p style="margin:10px 0 0;font-size:13.5px;color:#8B1E3F">'+esc(L.error||'')+'</p>':''))
        +'</div>';
       const b=W.querySelector('#v3lbt'); if(b) b.onclick=async()=>{ b.disabled=true; b.textContent='Arrancando…';
         window.SRE&&window.SRE('landing_crear',{});
@@ -1355,14 +1355,14 @@
            +'<p style="margin:2px 0 0;font-size:13px;color:#6B6878">Curada por '+esc(x.owner||'?')+' · '+fmtN(x.followers)+' seguidores</p>'
            +(x.razon?'<p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#3A3846">'+esc(x.razon)+'</p>':'')
            +'<p style="margin:8px 0 0;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 14px"><a href="'+esc(x.spotify_url)+'" target="_blank" rel="noopener" style="color:'+NAVY+';font-weight:600">Abrir en Spotify</a>'
-           +(x.instagram?'<a href="https://instagram.com/'+esc(x.instagram)+'" target="_blank" rel="noopener" style="color:#7A1F3A;font-weight:600">Escribile: @'+esc(x.instagram)+'</a>':(x.email?'<a href="mailto:'+esc(x.email)+'" style="color:#7A1F3A;font-weight:600">Escribile: '+esc(x.email)+'</a>':''))+'</p></div>').join(''); };
+           +(x.instagram?'<a href="https://instagram.com/'+esc(x.instagram)+'" target="_blank" rel="noopener" style="color:#8B1E3F;font-weight:600">Escribile: @'+esc(x.instagram)+'</a>':(x.email?'<a href="mailto:'+esc(x.email)+'" style="color:#8B1E3F;font-weight:600">Escribile: '+esc(x.email)+'</a>':''))+'</p></div>').join(''); };
       const pintarPl=(estado,msg)=>{ const g=lsg(PK);
         let cuerpo;
         if(estado==='buscando') cuerpo='<p style="margin:0;font-size:15px;color:'+NAVY+';font-weight:600">Buscando curadores para tu música…</p><p id="v3plp" style="margin:4px 0 0;font-size:13.5px;color:#6B6878">Escuchando tu música. Tarda uno o dos minutos.</p>';
         else if(g&&g.d) cuerpo='<p style="margin:0 0 10px;font-size:12.5px;color:#6B6878">Búsqueda del '+esc(g.f||'')+'</p>'+(SH&&SH.nuevas&&SH.sync===g.f?'<p style="margin:0 0 10px;font-size:13.5px;color:#1E7A46;font-weight:600">Sumamos '+SH.nuevas+(SH.nuevas===1?' curador nuevo':' curadores nuevos')+' a tu planilla.</p>':'')+lista(g.d)+planillaHTML()+'<button id="v3plb" style="display:block;width:100%;height:48px;margin-top:14px;border:1px solid #E1D9C9;border-radius:12px;background:#fff;color:'+NAVY+';font:600 15px/1 Inter,sans-serif;cursor:pointer">Buscar de nuevo</button>';
         else cuerpo='<button id="v3plb" style="display:block;width:100%;height:52px;border:0;border-radius:12px;background:'+NAVY+';color:#fff;font:700 15px/1 Inter,sans-serif;letter-spacing:.6px;cursor:pointer">BUSCÁ CURADORES PARA TU MÚSICA</button>'+planillaHTML();
         plEl.innerHTML='<div class="tit2"><h2>Playlists para tu música</h2></div><p class="bj" style="margin:0 0 12px;font-size:14.5px">SemillaIA escucha tu Spotify y tu Instagram y te trae el contacto de 10 curadores de playlists activas y sin bots, para que les escribas y entres en sus listas. Cada búsqueda suma los curadores nuevos a tu planilla, en Tus activos.</p>'
-          +'<div class="card" style="padding:16px">'+cuerpo+(msg?'<p style="margin:10px 0 0;font-size:13.5px;color:#7A1F3A">'+esc(msg)+'</p>':'')+'</div>';
+          +'<div class="card" style="padding:16px">'+cuerpo+(msg?'<p style="margin:10px 0 0;font-size:13.5px;color:#8B1E3F">'+esc(msg)+'</p>':'')+'</div>';
         const b=plEl.querySelector('#v3plb'); if(b) b.onclick=buscarPl; };
       const PASOS=['Escuchando tu Spotify…','Mirando tu Instagram…','Entendiendo tu sonido y tus referencias…','Buscando entre miles de playlists verificadas…','Descartando las infladas y las abandonadas…','Eligiendo los 10 curadores que mejor te calzan…'];
       const buscarPl=async()=>{ const c=await datos();
@@ -1700,7 +1700,7 @@
       <div class="card" style="padding:16px" id="v3acc">${(()=>{ let g=null; try{ g=JSON.parse(localStorage.getItem('sb-fdrxsjphlvvwwknnrjtx-auth-token')||'null'); }catch(e){}
         const mail=g&&g.user&&g.user.email;
         return mail
-          ? `<p style="margin:0 0 12px;font-size:14.5px;line-height:1.45;color:#3A3846">Entrás con tu cuenta de Google <b>${esc(mail)}</b>.</p><a class="cpL" href="/app.html?elegir=1" style="display:inline-block;text-decoration:none;margin-right:8px">Cambiar de proyecto</a><a class="cpL" href="/app.html?salir=1" style="display:inline-block;text-decoration:none;background:transparent;color:#7A1F3A">Cerrar sesión</a><button class="cpL oculto" id="v3cpl"></button>`
+          ? `<p style="margin:0 0 12px;font-size:14.5px;line-height:1.45;color:#3A3846">Entrás con tu cuenta de Google <b>${esc(mail)}</b>.</p><a class="cpL" href="/app.html?elegir=1" style="display:inline-block;text-decoration:none;margin-right:8px">Cambiar de proyecto</a><a class="cpL" href="/app.html?salir=1" style="display:inline-block;text-decoration:none;background:transparent;color:#8B1E3F">Cerrar sesión</a><button class="cpL oculto" id="v3cpl"></button>`
           : `<p style="margin:0 0 12px;font-size:14.5px;line-height:1.45;color:#3A3846">Entrás con un link privado. Vinculalo a tu cuenta (Google o mail) para entrar desde cualquier dispositivo.</p><a class="cpL" href="/app.html?c=${encodeURIComponent(slug)}&k=${encodeURIComponent(tok)}" style="display:inline-block;text-decoration:none;margin-right:8px">Crear mi cuenta</a><button class="cpL" id="v3cpl" style="background:transparent;color:#1A2456">Copiar mi link</button>`; })()}</div>`);
     const pcx=h.querySelector('#v3pcx'); if(pcx){ const ir=()=>window.SRConexiones.montar(pcx,{slug,k:tok,plegado:false}); if(window.SRConexiones) ir(); else { const sc=document.createElement('script'); sc.src='/conexiones.js?v='+(window.SR_VER||Date.now()); sc.onload=ir; document.head.appendChild(sc); } }
     const b=h.querySelector('#v3cpl'); if(b) b.onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText(link); ok=true; }catch(e){} b.textContent=ok?'Copiado':'No se pudo copiar'; setTimeout(()=>b.textContent='Copiar mi link',1600); };

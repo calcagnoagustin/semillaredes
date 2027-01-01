@@ -44,7 +44,7 @@ PLANES = [
               ("si", "Son 3 meses. <b>Pagando todo junto, $900.000</b>")])
 ]
 
-LOGO = '<svg viewBox="0 0 44 44" fill="none"><g stroke="#D8434F" stroke-width="1.6"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7B8A32"/><g fill="#D8434F"><circle cx="4" cy="22" r="2.6"/><circle cx="40" cy="22" r="2.6"/><circle cx="22" cy="4" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="8" cy="8" r="2.6"/><circle cx="36" cy="36" r="2.6"/><circle cx="36" cy="8" r="2.6"/><circle cx="8" cy="36" r="2.6"/></g></svg>'
+LOGO = '<svg viewBox="0 0 44 44" fill="none"><g stroke="#8B1E3F" stroke-width="1.6"><line x1="22" y1="22" x2="4" y2="22"/><line x1="22" y1="22" x2="40" y2="22"/><line x1="22" y1="22" x2="22" y2="4"/><line x1="22" y1="22" x2="22" y2="40"/><line x1="22" y1="22" x2="8" y2="8"/><line x1="22" y1="22" x2="36" y2="36"/><line x1="22" y1="22" x2="36" y2="8"/><line x1="22" y1="22" x2="8" y2="36"/></g><path d="M22,10 C26,14 28,18 28,22 C28,26 26,30 22,34 C18,30 16,26 16,22 C16,18 18,14 22,10Z" fill="#7B8A32"/><g fill="#8B1E3F"><circle cx="4" cy="22" r="2.6"/><circle cx="40" cy="22" r="2.6"/><circle cx="22" cy="4" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="8" cy="8" r="2.6"/><circle cx="36" cy="36" r="2.6"/><circle cx="36" cy="8" r="2.6"/><circle cx="8" cy="36" r="2.6"/></g></svg>'
 ICO_SI = '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>'
 ICO_NO = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'
 ICO_WEB = '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><circle cx="6.3" cy="6.8" r=".6"/><circle cx="8.6" cy="6.8" r=".6"/></svg>'
@@ -58,10 +58,10 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>{titulo}</title>
 <meta name="description" content="{desc}"/>
-<meta name="theme-color" content="#F8F0E2"/>
+<meta name="theme-color" content="#F2EDE4"/>
 <meta property="og:title" content="{titulo}"/>
 <meta property="og:description" content="{desc}"/>
-<meta property="og:image" content="https://semillaredes.com/og-image.jpg"/>
+<meta property="og:image" content="https://semillaredes.com/og-image-2.jpg"/>
 <link rel="apple-touch-icon" href="/icon-180.png?v=4"/>
 <link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png?v=4"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -73,7 +73,7 @@ HEAD = """<!DOCTYPE html>
 fbq('init','953367820005998');fbq('track','PageView');{pixel}
 </script>
 <style>
-:root{{--bg:#F8F0E2;--paper:#FBF6EC;--navy:#16215A;--red:#D8434F;--red-dark:#BF3440;--rose-soft:#F6D5D2;--rose-bg:#F8E3DE;--olive:#7B7C2E;--olive-soft:#E4E0BE;--olive-bg:#EFEAD7;--text:#2B2B33;--muted:#5A5862;--line:#E6DCCB}}
+:root{{--bg:#F2EDE4;--paper:#FDFAF6;--navy:#1A2456;--red:#8B1E3F;--red-dark:#6E1631;--rose-soft:#F3D6D4;--rose-bg:#F8E3DE;--olive:#87863A;--olive-soft:#E4E0BE;--olive-bg:#EFEAD7;--text:#2B2B33;--muted:#5A5862;--line:#E6DCCB}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.4;-webkit-font-smoothing:antialiased}}
 a{{color:inherit;text-decoration:none}}

@@ -14,7 +14,7 @@
 <title>Tu proyecto · Semilla Redes</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--crema:#F2EDE4;--navy:#1A2456;--vino:#7A1F3A;--rosa:#E2767C;--oliva:#87863A;--tinta:#24242C;--mute:#8A8697;--linea:#E5DFD2}
+:root{--crema:#F2EDE4;--navy:#1A2456;--vino:#8B1E3F;--rosa:#E2767C;--oliva:#87863A;--tinta:#24242C;--mute:#8A8697;--linea:#E5DFD2}
 *{box-sizing:border-box}
 html{background:#F2EDE4}
 body{margin:0;background:var(--crema);color:var(--tinta);font-family:Inter,system-ui,sans-serif;line-height:1.55}
@@ -646,7 +646,7 @@ function linea(datos, etiquetas, color, invertido){
 
 function multi(R){
   const series=[
-    {k:'ig_followers_total',lab:'Instagram',color:'#7A1F3A'},
+    {k:'ig_followers_total',lab:'Instagram',color:'#8B1E3F'},
     {k:(R.filter(r=>r.metricas.sp_oyentes_perfil!=null).length>1?'sp_oyentes_perfil':'sp_monthly'),lab:'Spotify',color:'#87863A'},
     {k:'yt_views',lab:'YouTube',color:'#E2767C'}
   ].map(x=>{
@@ -785,7 +785,7 @@ const costoGeneral=x=>{ const i=Number(x.cal_inversion||0)-Number(x.fam_inversio
 function multiCamp(R,et,costo){
   if(costo&&R.length>8){ R=R.slice(-8); et=et.slice(-8); }   // las ultimas 8 mediciones, para que se lean los numeros
   // 03/12 (pedido de Agus): Total, Calificadas, Ejecutivo y Famosos (sin Don Julio ni Fogón)
-  const base=[{k:'tot',lab:'Total',color:'#7A1F3A'},{k:'cal',lab:'Calificadas',color:'#C9A227'},{k:'ej',lab:'Ejecutivo',color:'#1A2456'},{k:'fam',lab:'Famosos',color:'#E2767C'}];
+  const base=[{k:'tot',lab:'Total',color:'#8B1E3F'},{k:'cal',lab:'Calificadas',color:'#C9A227'},{k:'ej',lab:'Ejecutivo',color:'#1A2456'},{k:'fam',lab:'Famosos',color:'#E2767C'}];
   const totM=x=>(x.ej_mensajes==null&&x.cal_mensajes==null)?null:Number(x.ej_mensajes||0)+Number(x.cal_mensajes||0)+Number(x.esp_mensajes||0);
   const totI=x=>Number(x.ej_inversion||0)+Number(x.cal_inversion||0)+Number(x.esp_inversion||0);
   const val=(r,k)=>{ const x=r.metricas; if(k==='tot'){ const n=totM(x); if(!costo) return n; return n>0&&totI(x)>0?Math.round(totI(x)/n*100)/100:null; } if(!costo) return x[k+'_mensajes']??null; const v=x[k+'_costo_mensaje']; return (v==null||!(Number(v)>0))?null:Number(v); };
@@ -1334,7 +1334,7 @@ function pintarSemilla(d){
       ${hay('ig_inversion')?card('Invertido', mon(m.ig_inversion,2), [m.ig_inversion, ma.ig_inversion],2):''}
       ${hay('ig_alcance')?card('Personas alcanzadas', fmt(m.ig_alcance), [m.ig_alcance, ma.ig_alcance]):''}
     </div>`;
-    c+=graficoLinea('Seguidores nuevos por semana','Cuántos seguidores nuevos entraron cada semana.',serie('ig_followers_nuevos'),et,'#7A1F3A',0);
+    c+=graficoLinea('Seguidores nuevos por semana','Cuántos seguidores nuevos entraron cada semana.',serie('ig_followers_nuevos'),et,'#8B1E3F',0);
     c+=graficoLinea('Costo por seguidor','Cuánto costó cada seguidor nuevo, en dólares. Mientras más baja la línea, mejor.',serie('ig_costo_follower'),et,'#1A2456',2);
     c+=graficoLinea('Inversión en seguidores','Lo que se puso en la campaña de seguidores cada semana, en dólares.',serie('ig_inversion'),et,'#87863A',0);
     h+=desplMulti('Seguidores',[
@@ -1375,7 +1375,7 @@ function pintarSemilla(d){
     </div>`;
     c+=graficoLinea('Visitas a la página por semana','Gente que llegó a la página de la Formación cada semana.',serie('frm_visitas'),et,'#1A2456',0);
     c+=graficoLinea('Mensajes por semana','Consultas que llegaron por la Formación cada semana.',serie('frm_mensajes'),et,'#E2767C',0);
-    c+=graficoLinea('Inversión en Formación','Lo que se puso en la pauta de la Formación cada semana, en dólares.',serie('frm_inversion'),et,'#7A1F3A',0);
+    c+=graficoLinea('Inversión en Formación','Lo que se puso en la pauta de la Formación cada semana, en dólares.',serie('frm_inversion'),et,'#8B1E3F',0);
     h+=desplMulti('Formación',[
       {lbl:'Ventas', txt:fmt(nv), v:nv, ant:nvA, sentido:1},
       {lbl:'Costo por venta', txt:cpv!=null?mon(cpv,2):'—', v:cpv, ant:cpvA, sentido:-1}], c);
@@ -1456,7 +1456,7 @@ function pintarVentas(d){
       ${card('Costo por seguidor', mon(m.ig_costo_follower,3), [m.ig_costo_follower, ma.ig_costo_follower],3,true,true)}
     </div>`;
     h+=conjIG(u);
-    h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
+    h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#8B1E3F');
     h+=grafico('Costo por seguidor','Cuánto cuesta cada seguidor nuevo. Mientras más baja la línea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
     h+=grafNuevos(R,et);h+=grafConv(R,et);
     h+=segRegion(R)+zonaPerfil(R);
@@ -1535,7 +1535,7 @@ function pintarVentas(d){
   else h+=bloqueVentas(d, m.vta_nombre||'Campaña de venta', Number((u&&u.metricas.vta_inversion)||0));
 
   if(R.filter(r=>r.metricas.vta_ventas!=null).length>1){
-    h+=grafico('Ventas','Cuántas ventas trajo la campaña en cada período.',R.map(r=>r.metricas.vta_ventas),et,'#7A1F3A');
+    h+=grafico('Ventas','Cuántas ventas trajo la campaña en cada período.',R.map(r=>r.metricas.vta_ventas),et,'#8B1E3F');
     if(R.filter(r=>r.metricas.vta_roas!=null).length>1)
       h+=grafico('ROAS','Cuánto vuelve por cada peso invertido. Cuanto más alta la línea, mejor.',R.map(r=>r.metricas.vta_roas),et,'#87863A');
     if(R.filter(r=>r.metricas.vta_costo_venta!=null).length>1)
@@ -1630,7 +1630,7 @@ function pintarMixto(d){
 
   h+=conjIG(u);
   if(R.filter(r=>r.metricas.ig_followers_total!=null).length>1)
-    h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
+    h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#8B1E3F');
   if(R.filter(r=>r.metricas.ig_costo_follower!=null).length>1)
     h+=grafico('Costo por seguidor','Cuánto cuesta cada seguidor nuevo. Mientras más baja la línea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
   else if(R.filter(r=>r.metricas.ig_inversion!=null).length>1 && R.filter(r=>r.metricas.ig_followers_total!=null).length<2)
@@ -1660,7 +1660,7 @@ function pintarMixto(d){
       ${(u&&u.metricas.ytad_reproducciones!=null)?card('Reproducciones del video', fmt(m.ytad_reproducciones), [m.ytad_reproducciones, ma.ytad_reproducciones]):''}
     </div>`;
     if(R.filter(r=>r.metricas.ytad_visitas!=null).length>1)
-      h+=grafico('Visitas al canal','Gente que llegó a YouTube desde los anuncios.',R.map(r=>r.metricas.ytad_visitas??null),et,'#7A1F3A');
+      h+=grafico('Visitas al canal','Gente que llegó a YouTube desde los anuncios.',R.map(r=>r.metricas.ytad_visitas??null),et,'#8B1E3F');
   }
 
   // --- segunda cuenta de Instagram del mismo cliente (prefijo ed_), agrupada con su campaña de mensajes ---
@@ -1725,7 +1725,7 @@ function pintarMixto(d){
       const VV=M.map(y=>{const v=vm(y); return v?v.n:null});
       if(VV.filter(v=>v!=null).length>1) h+=grafico('Vendidos por mes','Cuántos talleres se vendieron cada mes.',VV,eM,'#1A2456');
       const RR=M.map(y=>{const v=vm(y); return (v&&y.inversion)?Math.round(v.ing/y.inversion*100)/100:null});
-      if(RR.filter(v=>v!=null).length>1) h+=grafico('ROAS por mes','Por cada dólar invertido, cuántos volvieron en ventas.',RR,eM,'#7A1F3A');
+      if(RR.filter(v=>v!=null).length>1) h+=grafico('ROAS por mes','Por cada dólar invertido, cuántos volvieron en ventas.',RR,eM,'#8B1E3F');
     }
   }
   if(hayConsultas){
@@ -1759,7 +1759,7 @@ function pintarMixto(d){
     if(u) h+=bloqueVentas(d, tkClave, Number(m.tk_inversion||0), {titulo:'Lo que facturó la obra en el período',
       que:'Cargá cuánto facturó '+(m.tk_nombre||'la obra')+' del '+fd(u.desde)+' al '+fd(u.hasta)+' y el ROAS se calcula solo. Cada período se carga aparte.'});
     if(R.filter(r=>r.metricas.tk_tickets!=null).length>1)
-      h+=grafico('Ventas','Cuántas entradas se vendieron en cada período.',R.map(r=>r.metricas.tk_tickets),et,'#7A1F3A');
+      h+=grafico('Ventas','Cuántas entradas se vendieron en cada período.',R.map(r=>r.metricas.tk_tickets),et,'#8B1E3F');
     if(R.filter(r=>r.metricas.tk_costo_ticket!=null).length>1)
       h+=grafico('Costo por venta','Cuánto cuesta cada entrada vendida. Mientras más baja la línea, mejor.',R.map(r=>r.metricas.tk_costo_ticket),et,'#E2767C',true);
   }
@@ -1895,7 +1895,7 @@ function pintarSteam(d){
     ${card('Inversi&oacute;n diaria', mon(m.ig_inversion_diaria,2), [m.ig_inversion_diaria, ma.ig_inversion_diaria],2)}
   </div>`;
   h+=conjIG(u);
-  h+=grafico('Seguidores','C&oacute;mo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
+  h+=grafico('Seguidores','C&oacute;mo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#8B1E3F');
   h+=grafico('Costo por seguidor','Cu&aacute;nto cuesta cada seguidor nuevo. Mientras m&aacute;s baja la l&iacute;nea, mejor.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
   h+=grafNuevos(R,et);h+=grafConv(R,et);
   h+=segRegion(R)+zonaPerfil(R);
@@ -1978,7 +1978,7 @@ function pintar(d){ window.__D=d; if(MONEDA[slug]) d.cliente.moneda=MONEDA[slug]
     ${hayCF?card('Costo por seguidor', mon(m.ig_costo_follower,2), [m.ig_costo_follower, ma.ig_costo_follower],2,true,true):''}
   </div>`;
   h+=conjIG(u);
-  h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#7A1F3A');
+  h+=grafico('Seguidores','Cómo viene creciendo la cuenta.',R.map(r=>r.metricas.ig_followers_total),et,'#8B1E3F');
   if(hay('ig_costo_follower')) h+=grafico('Costo por seguidor','Mientras más baja la línea, mejor: cada seguidor nuevo te sale menos.',R.map(r=>r.metricas.ig_costo_follower),et,'#1A2456',true);
   h+=grafNuevos(R,et);h+=grafConv(R,et);
   h+=segRegion(R)+zonaPerfil(R);
@@ -2007,7 +2007,7 @@ function pintar(d){ window.__D=d; if(MONEDA[slug]) d.cliente.moneda=MONEDA[slug]
       h+=grafico('Agregados a playlists','Cuántas veces sumaron tus temas a una playlist en cada período.',R.map(r=>r.metricas.sp_playlists??null),et,'#E2767C');
     // inversion en la campania a Spotify, en los mismos periodos que los streams
     if(R.filter(r=>r.metricas.sp_inversion!=null).length>1)
-      h+=grafico('Inversión en la campaña a Spotify','Lo que se invirtió en llevar gente a Spotify, en los mismos períodos que los streams.',R.map(r=>r.metricas.sp_inversion!=null?Math.round(r.metricas.sp_inversion):null),et,'#7A1F3A');
+      h+=grafico('Inversión en la campaña a Spotify','Lo que se invirtió en llevar gente a Spotify, en los mismos períodos que los streams.',R.map(r=>r.metricas.sp_inversion!=null?Math.round(r.metricas.sp_inversion):null),et,'#8B1E3F');
   }
 
   // campaña de Meta que lleva gente a Spotify
@@ -2052,7 +2052,7 @@ function pintar(d){ window.__D=d; if(MONEDA[slug]) d.cliente.moneda=MONEDA[slug]
       ${hay('yt_ads_subs')?card('Suscriptores que trajo', fmt(m.yt_ads_subs), [m.yt_ads_subs, ma.yt_ads_subs]):''}
     </div>`;
     if(R.filter(r=>r.metricas.yt_views_ads!=null).length>1)
-      h+=grafico('Views del anuncio','Cuánta gente vio el anuncio en cada período.',R.map(r=>r.metricas.yt_views_ads),et,'#7A1F3A');
+      h+=grafico('Views del anuncio','Cuánta gente vio el anuncio en cada período.',R.map(r=>r.metricas.yt_views_ads),et,'#8B1E3F');
   }
 
   const hayLan = R.some(r=>r.metricas.lan_visitas!=null);
@@ -2565,7 +2565,7 @@ document.addEventListener('change', e=>{
   t.textContent=x.inv?`Inversión en publicidad de ${x.nom}: $ ${fmt(x.inv,0)}${x.completo?'':` (con datos hasta el ${x.hasta?+x.hasta.slice(8,10)+'/'+(+x.hasta.slice(5,7)):'—'})`}. El ROAS se calcula solo.`:'Cargalo en pesos.';
 });
 const PRODUCTOS=window.PRODUCTOS={'piku-yoga':['Posgrado','Curso del mes','Grupo','Mentoría','Hatha Yoga','Retiros','Plan Yogui']};
-const PCOL=['#7A1F3A','#1A2456','#87863A','#E2767C','#2F5D62','#C48A2C'];
+const PCOL=['#8B1E3F','#1A2456','#87863A','#E2767C','#2F5D62','#C48A2C'];
 function bloqueProductos(d, L, u, inv, camp, R, et, ini){
   const per=u.desde+'/'+u.hasta, V=d.cliente.ventas||{}, vk=p=>V['Producto · '+p+' · '+per];
   const num=(x,dc)=>x==null?'':Number(x).toLocaleString('es-AR',{minimumFractionDigits:dc||0,maximumFractionDigits:dc||0});

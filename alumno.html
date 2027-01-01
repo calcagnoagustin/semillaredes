@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--crema:#F2EDE4;--navy:#1A2456;--vino:#7A1F3A;--rosa:#E2767C;--oliva:#87863A;--tinta:#24242C;--mute:#6B6878;--linea:#DDD6C7}
+:root{--crema:#F2EDE4;--navy:#1A2456;--vino:#8B1E3F;--rosa:#E2767C;--oliva:#87863A;--tinta:#24242C;--mute:#6B6878;--linea:#DDD6C7}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{margin:0;background:var(--crema);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
@@ -255,9 +255,9 @@ function pintar(){
     const S=k=>R.map(r=>({f:r.hasta,v:r.c[k]??null}));
     h+=linea('Seguidores','Cómo viene creciendo tu cuenta.',S('ig_total'),'#1A2456');
     h+=linea('Costo por seguidor','Mientras más baja la línea, mejor.',S('ig_costo'),'#87863A',v=>'$'+nf(v));
-    if(M.mensajes) h+=linea('Mensajes','Cuánta gente te escribió en cada período.',S('msj_mensajes'),'#7A1F3A');
+    if(M.mensajes) h+=linea('Mensajes','Cuánta gente te escribió en cada período.',S('msj_mensajes'),'#8B1E3F');
     if(M.spotify){ h+=linea('Oyentes mensuales','Cómo viene tu Spotify.',S('sp_monthly'),'#87863A'); h+=linea('Streams','Cuántas veces se escucharon tus temas en cada período.',S('sp_streams'),'#1A2456'); }
-    if(M.youtube) h+=linea('Visualizaciones en YouTube','Cuántas veces se vieron tus videos en cada período.',S('yt_views'),'#7A1F3A');
+    if(M.youtube) h+=linea('Visualizaciones en YouTube','Cuántas veces se vieron tus videos en cada período.',S('yt_views'),'#8B1E3F');
     if(M.mensajes||M.ventas) h+=linea('Facturación','Lo que vendiste en cada período.',S('facturacion'),'#E2767C',v=>'$'+nf(v));
   }
 
