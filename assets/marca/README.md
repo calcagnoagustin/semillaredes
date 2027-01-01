@@ -37,3 +37,8 @@ Tamaño: cambiar `font-size` del `.sm-logo` (todo escala con eso). Fondo oscuro:
 2. Aire alrededor: al menos el ancho de un punto del isotipo.
 3. No deformar ni cambiar el orden. El texto va siempre a la derecha del isotipo.
 4. Para cambiar algo: editar `gen.py` / `marca.css`, correr `gen.py` y después `./publicar.sh`.
+
+## Música de la marca (01/01/2027, decisión de Agus)
+- `musica/semillaredes-tema.mp3` — **el tema de Semilla Redes** (17 s, compuesto por Agus; sin problemas de derechos). Es la música de **todos los reels de Semilla**.
+- En la VM está copiado en `~/musica_reels/semilla-redes/` (de ahí lo toma el editor de reels, que lo repite en bucle y lo baja cuando hay voz) y en `semilla_webs/datos/semilla-redes/branding/musica/`.
+- No usar la biblioteca genérica (`~/musica_reels/_semilla/`) en reels de Semilla.
