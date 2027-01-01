@@ -362,6 +362,15 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
 .dd img.ag{width:104px;height:104px;border-width:5px;margin:0 auto 12px}
 .sub{max-width:100%}
 @media(max-width:760px){.consul .lado img.ag{width:104px;height:104px;margin:0}.sub{font-size:23px;line-height:1.25}}
+.pq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pqt{position:relative;border-radius:18px;padding:16px 16px 18px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:3px 4px 0 rgba(26,36,86,.16)}
+.pqt img{position:absolute;top:10px;right:8px;width:96px;height:96px;object-fit:contain;transform:rotate(6deg)}
+.pqt b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:24px;line-height:1.08}
+.pqt span{display:block;margin-top:5px;font-size:14.5px;line-height:1.35;font-weight:500}
+.pq-n{background:var(--navy);color:var(--cream)}.pq-w{background:var(--wine);color:#FFF1EE}.pq-o{background:var(--olive);color:#FBFAEC}
+.pq-c{background:#E8604C;color:#3B0D07}.pq-r{background:#F2A7A0;color:#4A1020}
+.pqfin{text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:21px;color:var(--wine);margin-top:24px}
+@media(max-width:760px){.pq{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pqt{min-height:168px;padding:13px 13px 15px}.pqt img{width:78px;height:78px;top:8px;right:4px}.pqt b{font-size:21px}.pqt span{font-size:14px}.pqfin{font-size:19px}}
 </style>
 </head>
 <body>
@@ -402,6 +411,25 @@ h2.big em:before{content:"";position:absolute;left:-6px;right:-6px;top:10%;botto
   </div>
  </div>
 </section>
+<section id="paraquien" style="padding-top:10px">
+ <div class="wrap">
+  <div class="eyebrow">Para quién es</div>
+  <h2 class="big" style="margin-bottom:10px">Para todo proyecto <em>artístico</em>.</h2>
+  <p style="font-size:18px;line-height:1.5;color:var(--navy);margin:0 0 24px">Si hacés arte y querés vivir de eso, es para vos.</p>
+  <div class="pq">
+    <div class="pqt pq-n"><img src="/assets/collage/s-bandeja.webp" alt=""><b>Música</b><span>Lanzamientos, shows, giras</span></div>
+    <div class="pqt pq-w"><img src="/assets/collage/s-corazon.webp" alt=""><b>Teatro</b><span>Obras, funciones, entradas</span></div>
+    <div class="pqt pq-c"><img src="/assets/collage/s-mano.webp" alt=""><b>Libros</b><span>Publicar, presentar, vender</span></div>
+    <div class="pqt pq-o"><img src="/assets/collage/s-david.webp" alt=""><b>Artes visuales</b><span>Obra, muestras, encargos</span></div>
+    <div class="pqt pq-r"><img src="/assets/collage/s-brote.webp" alt=""><b>Clases y talleres</b><span>Llenar cupos todo el año</span></div>
+    <div class="pqt pq-n"><img src="/assets/collage/s-ticket.webp" alt=""><b>Shows</b><span>Vender fechas y entradas</span></div>
+    <div class="pqt pq-w"><img src="/assets/collage/s-camara.webp" alt=""><b>Danza y cine</b><span>Funciones, estrenos, público</span></div>
+    <div class="pqt pq-o"><img src="/assets/collage/s-saturno.webp" alt=""><b>Espacios culturales</b><span>Salas, festivales, ferias</span></div>
+  </div>
+  <div class="pqfin">¿No está el tuyo? Si es arte, entra.</div>
+ </div>
+</section>
+
 
 <section style="padding-top:10px">
  <div class="wrap">
