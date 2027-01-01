@@ -80,7 +80,7 @@ body{background:#fff;color:#000}.vapp{display:flex;align-items:center;justify-co
 .ted{width:100%;min-height:160px;border:1.5px solid #DBDBDB;border-radius:10px;padding:10px;font:15px/1.45 Inter;resize:vertical}
 .tb{display:flex;gap:8px;margin-top:8px}.tb button{flex:1;border:0;border-radius:10px;padding:12px;font:600 15px Inter;cursor:pointer}.tb .g{background:#0095F6;color:#fff}.tb .c{background:#EFEFEF}
 .fin{text-align:center;color:#737373;font-size:14px;padding:26px 0}.x2{margin-top:10px;border:0;background:#EFEFEF;border-radius:8px;font:600 14px Inter;padding:10px 16px;cursor:pointer}</style>
-<script>(function(){var B="ecf7cc5124";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;var F=document.getElementById('feed');if(F&&F.classList.contains('on'))return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
+<script>(function(){var B="b8c31e0169";function chk(){var t=document.activeElement;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')&&t.value)return;var F=document.getElementById('feed');if(F&&F.classList.contains('on'))return;fetch('ver.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==B){var k='plv_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}chk();setInterval(chk,30000)})();</script></head><body>
 <a class="vapp" href="../" onclick="if(history.length>1){history.back();return false}">← Volver a la app</a>
 <div class="bar"><b>spam_studios</b><span class="pl">Planner</span></div>
 <div class="pf"><div class="pr"><img class="a" src="/spamstudio/perfil.jpg" alt=""><div class="ct"><div><b>46</b><small>publicaciones</small></div><div><b>5.901</b><small>seguidores</small></div><div><b>105</b><small>seguidos</small></div></div></div>
@@ -392,7 +392,8 @@ document.getElementById('pce').onclick=env;document.getElementById('pcf').onclic
  })}
  function carga(){return q('planner-tomas?c='+encodeURIComponent(C)+'&k='+encodeURIComponent(K)).then(function(j){if(!j.ok)return;var antes=JSON.stringify(R);R=j.reels||{};pinta();
   var ed=Object.keys(R).some(function(i){return R[i].estado==='editando'});if(ed)vigila();else clearTimeout(polling);
-  if(antes!=='{}'&&antes.indexOf('"editando"')>=0&&!ed)setTimeout(function(){location.reload()},4000)})}
+  if(antes!=='{}'&&antes.indexOf('"editando"')>=0&&!ed){var pid='';try{var A0=JSON.parse(antes);pid=Object.keys(A0).filter(function(i){return A0[i].estado==='editando'})[0]||''}catch(e){}
+   setTimeout(function(){if(pid){try{history.replaceState(null,'',location.pathname+location.search+'#pl='+encodeURIComponent(pid))}catch(e){}}location.reload()},4000)}})}
  function vigila(){clearTimeout(polling);polling=setTimeout(carga,15000)}
  window.plReelVigila=function(){carga()};
  carga();})();
@@ -540,4 +541,9 @@ window.plAplica=function(a,media,texto,quieto){if(typeof a==='string')a=document
    x.querySelector('.no').onclick=function(){x.innerHTML=''};
    x.querySelector('.pe').onclick=function(){this.disabled=true;post({id:id,accion:'publicar',simular:!!window.plSimular}).then(function(j){if(j&&j.ok)sigue();else di((j&&j.error)||'No se pudo.',1)}).catch(function(){di('No se pudo. Revisá tu conexión.',1)})}};
  })})();
+
+/* 1/1/2027 (Agus: «tiene que seguir vivo»): si la app vuelve a abrir el planner (el teléfono la había cerrado, o terminó de armarse un reel),
+   se abre en la misma publicación donde estabas. Ver nozoom.js. */
+(function(){var h=(location.hash||'').match(/pl=([^&]+)/);if(!h)return;var id;try{id=decodeURIComponent(h[1])}catch(e){return}
+ setTimeout(function(){var t=document.querySelector('.gr [data-m="m_'+id.replace(/["\\]/g,'')+'"]');if(t)t.click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}},350)})();
 </script></body></html>
