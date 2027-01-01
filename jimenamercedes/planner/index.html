@@ -337,7 +337,7 @@ function env(){var ta=document.getElementById('pct'),bt=document.getElementById(
   if(j.vista){Object.keys(j.vista).forEach(function(i){window.plAplica(i,j.vista[i].media,j.vista[i].texto)})}
   CH.push({rol:'ia',texto:j.respuesta||j.error||'No pude responder.',nota:n});try{localStorage.setItem('pl_chat_'+C,JSON.stringify(CH.slice(-30)))}catch(e){}pint()})
  .catch(function(){bt.disabled=false;CH.push({rol:'ia',texto:'No pude responder ahora. Probá de nuevo.'});pint()})}
-try{if(!sessionStorage.getItem('pl_chat_vio_'+C)){sessionStorage.setItem('pl_chat_vio_'+C,'1');setTimeout(function(){document.getElementById('pcw').classList.add('on');pint()},1200)}}catch(e){}
+/* 1/1/2027 (Agus): el chat no se abre solo */
 document.getElementById('pch').onclick=function(){document.getElementById('pcw').classList.add('on');pint();setTimeout(function(){document.getElementById('pct').focus()},100)};
 document.getElementById('pcx').onclick=function(){document.getElementById('pcw').classList.remove('on')};
 document.getElementById('pce').onclick=env;document.getElementById('pct').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();env()}};
