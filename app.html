@@ -137,6 +137,7 @@ body.portada .wrap{max-width:none;padding:0}
 .tel .nav{position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:8px;color:var(--mute)}
 .tel .nav span:first-child{color:var(--navy);font-weight:700}
 </style>
+<link rel="stylesheet" href="/assets/marca/marca.css?v=3">
 </head>
 <body>
 <div class="wrap" id="app"><p class="cargando">Cargando…</p></div>
@@ -153,7 +154,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const Q=new URLSearchParams(location.search);
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const ORIGEN={cliente:'Cliente de Semilla',alumno:'Formación Semilla',independiente:'Proyecto propio'};
-const LOCK=`<div class="lock"><img class="mk" src="/assets/marca-semilla-oliva.png" alt=""><span class="sr"><b>SEMILLA</b><i>REDES</i></span><span class="dv"></span><span class="ia">semilla<b>IA</b></span></div>`;
+const LOCK=`<div class="lock"><img class="sm-ia-img" src="/assets/marca/semilla-ia-beta.png" alt="Semilla IA, de Semilla Redes"></div>`;
 const cab=(salir)=>{ document.body.classList.remove('portada'); return `<div class="cab">${LOCK}<span class="esp"></span>${salir?'<button class="sal" id="salir">Salir</button>':''}</div>`; };
 const IC={
   redes:'<svg viewBox="0 0 24 24" fill="none" stroke="#5F0B24" stroke-width="2" stroke-linecap="round"><path d="M5 20v-5M10 20V9M15 20v-8M20 20V5"/></svg>',
