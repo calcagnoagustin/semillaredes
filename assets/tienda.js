@@ -1,11 +1,10 @@
 /* Tienda Agus Calcagno (Tiendup): header, menú, home y pie con la estética Semilla.
    Se carga desde Códigos personalizados de Tiendup (head). Estilos: tienda.css */
-(function(){
+(function(){ /* SIN_CURSOS_2027: cursos de Tiendup sacados el 1/1/2027 */
   var BASE='https://semillaredes.com';
   var STORE_HOME='/';
   var NAV=[
     ['Inicio','/'],
-    ['Cursos','/c/curso'],
     ['Auditoría','/s/auditoria-inicial-con-agus'],
     ['Recursos<span class="dd"> (Drops)</span>',BASE+'/drops/'],
     ['Sobre mí','/page/quien-soy']
@@ -73,14 +72,12 @@
     '<section class="t-hero"><div class="t-wrap"><div class="t-hero-txt"><span class="t-eyebrow">Estrategia digital para proyectos creativos</span>'+
       '<h1>Música, arte y cultura que conectan<i>.</i></h1>'+
       '<p class="lead">Te ayudo a convertir tu talento en un proyecto sostenible, con estrategia digital, publicidad y herramientas prácticas para que tu arte llegue más lejos.</p>'+
-      '<a class="t-btn" href="/c/curso">Conocé mis cursos '+ARROW+'</a>'+
+      '<a class="t-btn" href="/s/auditoria-inicial-con-agus">Agendá tu auditoría '+ARROW+'</a>'+
       '<div class="t-proof"><span class="av">'+av+'</span><span>Más de 150 artistas, músicos y<br>proyectos culturales ya pasaron por el proceso</span></div></div>'+
       '<div class="t-art"><img alt="Agus Calcagno" src="'+A+'home-hero.webp"></div></div></section>'+
     '<section class="t-sec"><div class="t-wrap"><div class="t-sec-head"><h2>Mis propuestas<br>para impulsar tu proyecto</h2><p>Formación, acompañamiento y recursos prácticos para artistas, músicos y proyectos culturales que quieren crecer en el mundo digital.</p></div>'+
       '<div class="t-cards">'+
-      card('Curso online','Formación<br>Semilla','Para artistas que quieren gestionar, crecer y profesionalizar su proyecto online.','Ver curso','/p/formacion-semilla-grupo','card-formacion')+
       card('Sesiones 1 a 1','Auditoría<br>con Agus','Una hora para ordenar tu proyecto, comunicación y estrategia digital.','Reservar sesión','/s/auditoria-inicial-con-agus','card-auditoria')+
-      card('Curso online','Anuncios en<br>Meta Ads','Publicidad digital para músicos, artistas y proyectos culturales.','Ver curso','/curso/curso-de-anuncios-en-meta-ads-instagram-y-facebook-para-arte-y-cultura','card-metaads')+
       '</div></div></section>'+
     '<section class="t-sec"><div class="t-wrap"><div class="t-sec-head"><h2>Lo que dicen<br>en Google</h2><p>Artistas, músicos y proyectos culturales que trabajaron con Semilla.</p></div><div data-semilla-resenas style="max-width:900px"></div></div></section>'+
     '<section class="t-sec alt"><div class="t-wrap"><div class="t-drops"><div class="t-drops-intro"><h2>Últimos drops</h2><p>Ideas, herramientas y reflexiones para artistas que quieren llevar su proyecto más lejos.</p><a class="more" href="'+BASE+'/drops/">Ver todos los drops →</a></div><div id="t-drops-list" style="display:contents"></div></div></div></section>';
@@ -97,7 +94,7 @@
       '<p class="lead">Trabajo con músicos, artistas y proyectos culturales para convertir su talento en negocios digitales que funcionan. Soy el creador de Semilla Redes, un método que parte de una pregunta simple: ¿qué vendés, a quién y por qué alguien pagaría?</p>'+
       '<p class="lead">Desde ahí construimos todo: marca, redes, publicidad y modelo de negocio. Me especializo en estrategia digital, Meta Ads, YouTube Ads y Spotify Ads para proyectos culturales.</p>'+
       '<p class="lead">Más de 150 artistas ya pasaron por el proceso. El árbol ya está en la semilla. Yo te ayudo a encontrarlo.</p>'+
-      '<div class="t-actions"><a class="t-btn" href="/s/auditoria-inicial-con-agus">Agendá tu auditoría '+ARROW+'</a><a class="t-btn line" href="/c/curso">Conocé mis cursos</a></div></div>'+
+      '<div class="t-actions"><a class="t-btn" href="/s/auditoria-inicial-con-agus">Agendá tu auditoría '+ARROW+'</a></div></div>'+
       '<div class="t-art"><img alt="Agus Calcagno" src="'+BASE+'/assets/tienda/dash-hero.webp"></div></div></section>';
     document.title='Sobre mí — Agus Calcagno';
   }
