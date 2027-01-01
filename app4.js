@@ -1304,7 +1304,7 @@ var REELS23={'lu-glass':'luglass'};   // 23/12 (Agus): clientes con «Clips y re
   `;
 
   // ===================== Semilla Recap 2026 (14/12, Agus): historias tipo Wrapped con su diseño y su música. Datos: reportes + /web/recap (recap_gen.py) =====================
-  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas','yamila-beraja','maria-marta-crespo','berco-estudio','felipe-gonzalez','federico-andahazi','spam-studio','flor-del-valle','piku-yoga','andrea-guedella','hernan-onirico','lu-glass','sin-fronteras-duo','alan-sutton','koino','flor-scott','lara-fichera','betsy-grinblat','silvina','jimena-mercedes','miri-marchese','xoan-curiel','emma-avila','los-soplafortune'];   // habilitado; el resto solo con &recap=1
+  const RECAP_ON=['semilla-redes','eupatridas-1','eupatridas','yamila-beraja','maria-marta-crespo','berco-estudio','felipe-gonzalez','federico-andahazi','spam-studio','flor-del-valle','piku-yoga','andrea-guedella','hernan-onirico','lu-glass','sin-fronteras-duo','alan-sutton','koino','flor-scott','lara-fichera','betsy-grinblat','silvina','jimena-mercedes','miri-marchese','xoan-curiel','emma-avila','los-soplafortune','audova','bodegon-para','capilla-del-lago-vcp','hernan-onirico-2','marcos-cifuentes','mora','tuncha'];   // 1/1/2027 (Agus): en todos   // habilitado; el resto solo con &recap=1
   const RECAP_VER=()=>/[?&]recap=1/.test(location.search)||(RECAP_ON.includes(slug)&&new Date()>=new Date('2026-12-31T00:00:00-03:00'));   // 25/12 (Agus): el Recap sale el 31/12
   let RCX=null;
   function recapDatos(){ const Y='2026', m=r=>r.metricas||{}, num=v=>{ const n=Number(v); return v!=null&&v!==''&&isFinite(n)?n:null; };
