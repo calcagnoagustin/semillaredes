@@ -1,0 +1,587 @@
+{
+  "version": "2027-01-01",
+  "source_commit": "25af62d7209b9cd9d20c66cacda17c88dd282d98",
+  "assets": [
+    {
+      "path": "assets/marca/elementos/stickers/s-bandeja.webp",
+      "source": "assets/collage/s-bandeja.webp",
+      "sha": "cfe445731a02c9fcd27718859daaffa9ec63c742",
+      "bytes": 65766,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-brote.webp",
+      "source": "assets/collage/s-brote.webp",
+      "sha": "5c1670dc1a8dda9e11af1a82260b9f8279c25cc2",
+      "bytes": 64312,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-camara.webp",
+      "source": "assets/collage/s-camara.webp",
+      "sha": "e9e5c4dd0034571513fb2254e7ddc7a6878c283d",
+      "bytes": 48360,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-corazon.webp",
+      "source": "assets/collage/s-corazon.webp",
+      "sha": "b58d9647c3718bfb3c87c31f2397258f753e593d",
+      "bytes": 56650,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-cursor.webp",
+      "source": "assets/collage/s-cursor.webp",
+      "sha": "f3e82eb19fbb086ff66d6c80418796b8585c7aa2",
+      "bytes": 29434,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-david.webp",
+      "source": "assets/collage/s-david.webp",
+      "sha": "305aeb12eb2f9747972e1e7559c0f6a6d5b0968c",
+      "bytes": 38064,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-mano.webp",
+      "source": "assets/collage/s-mano.webp",
+      "sha": "0f366df58314543d76411d480170b2fa59df473c",
+      "bytes": 43452,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-salto.webp",
+      "source": "assets/collage/s-salto.webp",
+      "sha": "c0b869ff2f53795ff9caf520954e644aca5afaa1",
+      "bytes": 80732,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-saturno.webp",
+      "source": "assets/collage/s-saturno.webp",
+      "sha": "860d431d8258ab78bafe5402c9df2fa7a5ecae0a",
+      "bytes": 48812,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/stickers/s-ticket.webp",
+      "source": "assets/collage/s-ticket.webp",
+      "sha": "0cd50bc421943874de52822645d809be86428c7e",
+      "bytes": 42368,
+      "category": "stickers"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/busto.png",
+      "source": "assets/collage/busto.png",
+      "sha": "6a3378e4964bc96ab00d53ce4e926bc5d6516b7f",
+      "bytes": 377210,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/edificio.png",
+      "source": "assets/collage/edificio.png",
+      "sha": "8e12a78f4f39dd91596a5f3dd75da530670f8e5d",
+      "bytes": 707827,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/gente.png",
+      "source": "assets/collage/gente.png",
+      "sha": "32a8ac3db8136835941b1acc79f8d8f374b0b907",
+      "bytes": 807063,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/mano.png",
+      "source": "assets/collage/mano.png",
+      "sha": "29a4f211e48436b81ec7bf4c464e14b6529930ad",
+      "bytes": 228381,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/maquina.png",
+      "source": "assets/collage/maquina.png",
+      "sha": "579698ef1ce7add2188174eab644cb290ff9393e",
+      "bytes": 482989,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/megafono.png",
+      "source": "assets/collage/megafono.png",
+      "sha": "21fe26e613303cae9e9b28024476edced873ad1a",
+      "bytes": 343166,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/ojo.png",
+      "source": "assets/collage/ojo.png",
+      "sha": "21f9bc7a467034c17981464df8e50e8aa6385777",
+      "bytes": 433684,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/planta.png",
+      "source": "assets/collage/planta.png",
+      "sha": "23bd15b7c8d0c4bbe4b96c405d3d55c55240ab1e",
+      "bytes": 321404,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/salto.png",
+      "source": "assets/collage/salto.png",
+      "sha": "2446dc61b72d6bcdb8d55332d37ff8c0be9609de",
+      "bytes": 260298,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/semilla.png",
+      "source": "assets/collage/semilla.png",
+      "sha": "51df355dc9d978c09fe82859dc87d1529e625a50",
+      "bytes": 178448,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/recortes/vinilo.png",
+      "source": "assets/collage/vinilo.png",
+      "sha": "3acb1eb2d3e019bbc828aa5f9732afc8cd859e50",
+      "bytes": 566485,
+      "category": "recortes"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-audiencia.png",
+      "source": "assets/collage/f-audiencia.png",
+      "sha": "10f7c3e741f13a2389da02b6db6f65fa4412296d",
+      "bytes": 517369,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-comunidad.png",
+      "source": "assets/collage/f-comunidad.png",
+      "sha": "eeb684b34787ddc4bbb0c66e6a806e5b8d4187af",
+      "bytes": 677766,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-contenido.png",
+      "source": "assets/collage/f-contenido.png",
+      "sha": "78580113ce1818fdbe28d895213629b03e841b79",
+      "bytes": 653419,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-ia.png",
+      "source": "assets/collage/f-ia.png",
+      "sha": "9c984298b854f42e37394a81a2ce6d68680f7f22",
+      "bytes": 360973,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-identidad.png",
+      "source": "assets/collage/f-identidad.png",
+      "sha": "e8392f102e3ee483ce16a736cae1fcbea3898ae7",
+      "bytes": 619598,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-lanzamien.png",
+      "source": "assets/collage/f-lanzamien.png",
+      "sha": "b382b3f4a6a665e54ce04a22d9e4ccee874534f8",
+      "bytes": 633174,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-negocio.png",
+      "source": "assets/collage/f-negocio.png",
+      "sha": "3223ae67eb344b1df778b4a8be2ca57d5a4ae001",
+      "bytes": 517062,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/f-publicidad.png",
+      "source": "assets/collage/f-publicidad.png",
+      "sha": "9b811e799c065deafeb93598e225f29738d9a441",
+      "bytes": 505767,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/hero-collage.png",
+      "source": "assets/collage/hero-collage.png",
+      "sha": "af12a2ccba9c94ad79ca2323a085901a44528cb4",
+      "bytes": 1505946,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/hero-stickers.webp",
+      "source": "assets/collage/hero-stickers.webp",
+      "sha": "0ffcbc2f1a1ca3c28a051a4a058cc961b5232291",
+      "bytes": 316656,
+      "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/home/home-eje-contenidos.webp",
+      "source": "assets/home-eje-contenidos.webp",
+      "sha": "81ca0e3afd8072837936e09e5b5a379a1935e7cd",
+      "bytes": 5740,
+      "category": "home"
+    },
+    {
+      "path": "assets/marca/elementos/home/home-eje-estrategia.webp",
+      "source": "assets/home-eje-estrategia.webp",
+      "sha": "664fcae935204ef50dee0a6aa4cd6bb126d4f143",
+      "bytes": 2392,
+      "category": "home"
+    },
+    {
+      "path": "assets/marca/elementos/home/home-eje-publicidad.webp",
+      "source": "assets/home-eje-publicidad.webp",
+      "sha": "9b1915d3a5f4fbafb4dc64c2ccd285287ded4e6a",
+      "bytes": 5682,
+      "category": "home"
+    },
+    {
+      "path": "assets/marca/elementos/home/home-hero.webp",
+      "source": "assets/home-hero.webp",
+      "sha": "e3719edf8b83516925f6ea3f07f977dcc4f3debb",
+      "bytes": 69240,
+      "category": "home"
+    },
+    {
+      "path": "assets/marca/elementos/setup/ico-acompanamiento.webp",
+      "source": "assets/ico-acompanamiento.webp",
+      "sha": "b0c1eba3b52de86fb3e00b8ecfd4e97fbc4d674d",
+      "bytes": 4532,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/ico-campanas.webp",
+      "source": "assets/ico-campanas.webp",
+      "sha": "8c988c1777a5090e4f625aa6808d86947a137810",
+      "bytes": 3570,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/ico-contenido.webp",
+      "source": "assets/ico-contenido.webp",
+      "sha": "8f4e22b013acb243a50d1444bc9e9843518fbe57",
+      "bytes": 1978,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/ico-diagnostico.webp",
+      "source": "assets/ico-diagnostico.webp",
+      "sha": "ff1c6c86d1bff116c525b595e4b01ea0671643e9",
+      "bytes": 2976,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/ico-metricas.webp",
+      "source": "assets/ico-metricas.webp",
+      "sha": "b472f0397579a517fd18fdfb41ae549a6042e80f",
+      "bytes": 2678,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/ico-presencia.webp",
+      "source": "assets/ico-presencia.webp",
+      "sha": "35f78a951e2cffa504d25e74bb0d57eaf333ae73",
+      "bytes": 3534,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/setup-cta-left.webp",
+      "source": "assets/setup-cta-left.webp",
+      "sha": "c5cbadd4bde92e4b6e7ac615e7173abb4219779e",
+      "bytes": 11138,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/setup-cta-right.webp",
+      "source": "assets/setup-cta-right.webp",
+      "sha": "97ba0613b554c544a3a802034c235aebd2f1eb0d",
+      "bytes": 14036,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/setup-hero.webp",
+      "source": "assets/setup-hero.webp",
+      "sha": "c00f990607826475cda10270ae919875ec792cd5",
+      "bytes": 28642,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/setup/setup-hero2.webp",
+      "source": "assets/setup-hero2.webp",
+      "sha": "c7ce4d15d647714cf05b4178ff0521be1eb4b6dd",
+      "bytes": 58354,
+      "category": "setup"
+    },
+    {
+      "path": "assets/marca/elementos/auditoria/agus-auditoria-hero.webp",
+      "source": "assets/agus-auditoria-hero.webp",
+      "sha": "6189f8e2c2b01e56a84b8aa1ea286e1b3d1a81d9",
+      "bytes": 68512,
+      "category": "auditoria"
+    },
+    {
+      "path": "assets/marca/elementos/auditoria/agus-auditoria-m.webp",
+      "source": "assets/agus-auditoria-m.webp",
+      "sha": "695589e49b9025f3b434c28c6cf88a6f7e92315f",
+      "bytes": 36294,
+      "category": "auditoria"
+    },
+    {
+      "path": "assets/marca/elementos/auditoria/cta-hojas-der.webp",
+      "source": "assets/cta-hojas-der.webp",
+      "sha": "0dc880e697c14ae99a69d5b5f32cbf7fd5860de3",
+      "bytes": 8284,
+      "category": "auditoria"
+    },
+    {
+      "path": "assets/marca/elementos/auditoria/cta-hojas-izq.webp",
+      "source": "assets/cta-hojas-izq.webp",
+      "sha": "6aa290a676a92d39e46c45350dcbbb8b8fe24a75",
+      "bytes": 7370,
+      "category": "auditoria"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-2026-b.png",
+      "source": "assets/agus-2026-b.png",
+      "sha": "f9ce6c93b0ab6022e34ea5a9ba4f0ea97780998c",
+      "bytes": 2307485,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-2026.png",
+      "source": "assets/agus-2026.png",
+      "sha": "7f012deb0d356dc44e9808076d056a6677663605",
+      "bytes": 1974348,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-avatar.png",
+      "source": "assets/agus-avatar.png",
+      "sha": "aa5f266d77714e78d6f5be73cdb6f6a92788745e",
+      "bytes": 286500,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-avatar.webp",
+      "source": "assets/agus-avatar.webp",
+      "sha": "ea33b656199ef11d80efda7f730d2ea5828e0ca1",
+      "bytes": 42738,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-charla.png",
+      "source": "assets/agus-charla.png",
+      "sha": "3bf1a72a36ffed16402404c4f6905b388dba756d",
+      "bytes": 1094520,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-charla.webp",
+      "source": "assets/agus-charla.webp",
+      "sha": "9136b930bc5cadc337d047aa05cacf61b4f218f6",
+      "bytes": 118624,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-hero.png",
+      "source": "assets/agus-hero.png",
+      "sha": "5f17024c3c8e8ecdd999a0782876c24f5385d37d",
+      "bytes": 1452137,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus-hero.webp",
+      "source": "assets/agus-hero.webp",
+      "sha": "343c92f88949ee7d92461388d117a79db3452639",
+      "bytes": 176424,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus.webp",
+      "source": "assets/collage/agus.webp",
+      "sha": "fdc5fd9e869174aaaa49872954d7ba8c29b9e74b",
+      "bytes": 33308,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-arco-esferas.png",
+      "source": "assets/ilu-arco-esferas.png",
+      "sha": "0db8f30769bf1c512bdffcce5e8c788c591695a1",
+      "bytes": 317812,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-bifurcacion-pilares.png",
+      "source": "assets/ilu-bifurcacion-pilares.png",
+      "sha": "07cd5ab3215f2b644f89a1fe2a8e181542dda045",
+      "bytes": 1010068,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-brote-anillo.png",
+      "source": "assets/ilu-brote-anillo.png",
+      "sha": "02c226591f3e35d9f4cec80c5eb668f3055e79e2",
+      "bytes": 1204959,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-emblema-orbital.png",
+      "source": "assets/ilu-emblema-orbital.png",
+      "sha": "6fb7ca088fa04013cb357affcb3c345784fcceef",
+      "bytes": 873974,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-embudo-lineas.png",
+      "source": "assets/ilu-embudo-lineas.png",
+      "sha": "6f0767c8b495a88e7b55476ef7785718c6f32100",
+      "bytes": 3231028,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-embudo-tejido.png",
+      "source": "assets/ilu-embudo-tejido.png",
+      "sha": "e5dba542b43bff1f36c33aa6ad7be7d447a3a78a",
+      "bytes": 2447736,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-hojas-decrecientes.png",
+      "source": "assets/ilu-hojas-decrecientes.png",
+      "sha": "7744d28e71e16760a05d2573979d4b12ce52e298",
+      "bytes": 1111881,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-ondas.png",
+      "source": "assets/ilu-ondas.png",
+      "sha": "ff043de5e4026f0a3caac86878253ef364ce1bc5",
+      "bytes": 536089,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-raiz-tejida.png",
+      "source": "assets/ilu-raiz-tejida.png",
+      "sha": "65cedbca68e99c427fddab37e56261f87866da76",
+      "bytes": 2135267,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-semilla-hojas-disco.png",
+      "source": "assets/ilu-semilla-hojas-disco.png",
+      "sha": "ff043de5e4026f0a3caac86878253ef364ce1bc5",
+      "bytes": 536089,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/tramas-raiz/ilu-tres-hojas.png",
+      "source": "assets/ilu-tres-hojas.png",
+      "sha": "096e5b1b58879acf79ac0bc3a281ba40844965f5",
+      "bytes": 2039372,
+      "category": "tramas-raiz"
+    },
+    {
+      "path": "assets/marca/elementos/marca-menor/semillita-navy.png",
+      "source": "assets/semillita-navy.png",
+      "sha": "dd57a5d74439c09eb9f794bde61590b094ba8bf7",
+      "bytes": 408,
+      "category": "marca-menor"
+    },
+    {
+      "path": "assets/marca/elementos/marca-menor/semillita-oliva.png",
+      "source": "assets/semillita-oliva.png",
+      "sha": "ee8562c4b7b31f9599b7a70cf8f3473b8acddec6",
+      "bytes": 406,
+      "category": "marca-menor"
+    },
+    {
+      "path": "assets/marca/elementos/marca-menor/semillita-rosa.png",
+      "source": "assets/semillita-rosa.png",
+      "sha": "64f11b23ac700644fb9d43eba22cff684c27ee12",
+      "bytes": 408,
+      "category": "marca-menor"
+    },
+    {
+      "path": "assets/marca/elementos/marca-menor/semillita-vino.png",
+      "source": "assets/semillita-vino.png",
+      "sha": "f5856cd4dbc7d5b5daad78c5781956c68258f1ca",
+      "bytes": 409,
+      "category": "marca-menor"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/app-semillaia.webp",
+      "source": "assets/app-semillaia.webp",
+      "sha": "eca6e0d4cfb91c1299f145e8635e6b1c6236bb95",
+      "bytes": 65414,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/arte-estatua.webp",
+      "source": "assets/arte-estatua.webp",
+      "sha": "1d6430e5d5b4d9858b93e380ffcab5c5f8573202",
+      "bytes": 43306,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/drop-vinilo.webp",
+      "source": "assets/drop-vinilo.webp",
+      "sha": "ea1326e726ec7daa54f38ee87f96d0e0565d986c",
+      "bytes": 27358,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/formacion-hero-2.webp",
+      "source": "assets/formacion-hero-2.webp",
+      "sha": "c21301d1f319a22478174129e0c8485c39b9efcb",
+      "bytes": 259896,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/formacion-hero-editorial.webp",
+      "source": "assets/formacion-hero-editorial.webp",
+      "sha": "ef0778397b1bb6943615f2601344b1011381e882",
+      "bytes": 12784,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/formacion-hero.webp",
+      "source": "assets/formacion-hero.webp",
+      "sha": "7c92c9bc09eeefd4ac18e5f3082cc5cdf284e45a",
+      "bytes": 60242,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/formacion-mockup.jpg",
+      "source": "assets/formacion-mockup.jpg",
+      "sha": "8b5fa37c6bb93c5baa9d0f6529dce29e89df19b0",
+      "bytes": 194328,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/formacion-mockup.webp",
+      "source": "assets/formacion-mockup.webp",
+      "sha": "5911c89d4d8aa54825184e1ab02020b82ed86663",
+      "bytes": 96296,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/og-auditoria.jpg",
+      "source": "assets/og-auditoria.jpg",
+      "sha": "e5ddd4554491b31b798fc566628c71c56ae69133",
+      "bytes": 108204,
+      "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/referencias/og-formacion.jpg",
+      "source": "assets/og-formacion.jpg",
+      "sha": "57598d4d701ed8f13cb939cfe43270fab60bcc66",
+      "bytes": 84469,
+      "category": "referencias"
+    }
+  ]
+}
