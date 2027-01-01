@@ -318,20 +318,6 @@
       "category": "setup"
     },
     {
-      "path": "assets/marca/elementos/auditoria/agus-auditoria-hero.webp",
-      "source": "assets/agus-auditoria-hero.webp",
-      "sha": "6189f8e2c2b01e56a84b8aa1ea286e1b3d1a81d9",
-      "bytes": 68512,
-      "category": "auditoria"
-    },
-    {
-      "path": "assets/marca/elementos/auditoria/agus-auditoria-m.webp",
-      "source": "assets/agus-auditoria-m.webp",
-      "sha": "695589e49b9025f3b434c28c6cf88a6f7e92315f",
-      "bytes": 36294,
-      "category": "auditoria"
-    },
-    {
       "path": "assets/marca/elementos/auditoria/cta-hojas-der.webp",
       "source": "assets/cta-hojas-der.webp",
       "sha": "0dc880e697c14ae99a69d5b5f32cbf7fd5860de3",
@@ -344,69 +330,6 @@
       "sha": "6aa290a676a92d39e46c45350dcbbb8b8fe24a75",
       "bytes": 7370,
       "category": "auditoria"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-2026-b.png",
-      "source": "assets/agus-2026-b.png",
-      "sha": "f9ce6c93b0ab6022e34ea5a9ba4f0ea97780998c",
-      "bytes": 2307485,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-2026.png",
-      "source": "assets/agus-2026.png",
-      "sha": "7f012deb0d356dc44e9808076d056a6677663605",
-      "bytes": 1974348,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-avatar.png",
-      "source": "assets/agus-avatar.png",
-      "sha": "aa5f266d77714e78d6f5be73cdb6f6a92788745e",
-      "bytes": 286500,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-avatar.webp",
-      "source": "assets/agus-avatar.webp",
-      "sha": "ea33b656199ef11d80efda7f730d2ea5828e0ca1",
-      "bytes": 42738,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-charla.png",
-      "source": "assets/agus-charla.png",
-      "sha": "3bf1a72a36ffed16402404c4f6905b388dba756d",
-      "bytes": 1094520,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-charla.webp",
-      "source": "assets/agus-charla.webp",
-      "sha": "9136b930bc5cadc337d047aa05cacf61b4f218f6",
-      "bytes": 118624,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-hero.png",
-      "source": "assets/agus-hero.png",
-      "sha": "5f17024c3c8e8ecdd999a0782876c24f5385d37d",
-      "bytes": 1452137,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus-hero.webp",
-      "source": "assets/agus-hero.webp",
-      "sha": "343c92f88949ee7d92461388d117a79db3452639",
-      "bytes": 176424,
-      "category": "retratos"
-    },
-    {
-      "path": "assets/marca/elementos/retratos/agus.webp",
-      "source": "assets/collage/agus.webp",
-      "sha": "fdc5fd9e869174aaaa49872954d7ba8c29b9e74b",
-      "bytes": 33308,
-      "category": "retratos"
     },
     {
       "path": "assets/marca/elementos/tramas-raiz/ilu-arco-esferas.png",
@@ -583,5 +506,12 @@
       "bytes": 84469,
       "category": "referencias"
     }
-  ]
+  ],
+  "portrait_policy": {
+    "canonical_path": "assets/marca/elementos/retratos/agus.webp",
+    "approved_source": "Imagen de ChatGPT 1 ene 2027, 05_16_03 p.m.webp",
+    "expected_git_blob_sha": "056601bcfe401a267dd69b0b60e337bd7e080941",
+    "status": "pending_binary_upload",
+    "rule": "Únicamente el retrato aprobado por Agus, pelado con anteojos transparentes, camisa blanca y remera navy. No usar retratos anteriores ni variantes."
+  }
 }
