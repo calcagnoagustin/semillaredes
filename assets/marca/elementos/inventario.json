@@ -494,9 +494,9 @@
     },
     {
       "path": "assets/marca/elementos/referencias/og-auditoria.jpg",
-      "source": "assets/og-auditoria.jpg",
-      "sha": "e5ddd4554491b31b798fc566628c71c56ae69133",
-      "bytes": 108204,
+      "source": "assets/og-auditoria-2027.jpg",
+      "sha": "1965df156ba73a1bbd679d0d199b29899abf409c",
+      "bytes": 161942,
       "category": "referencias"
     },
     {
@@ -505,13 +505,50 @@
       "sha": "57598d4d701ed8f13cb939cfe43270fab60bcc66",
       "bytes": 84469,
       "category": "referencias"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus.webp",
+      "source": "Imagen de ChatGPT 1 ene 2027, 05_16_03 p.m.png (adjunta por Agus)",
+      "sha": "6906b8b183683e77cad700262a85aa3ffc5bd6f1",
+      "bytes": 317356,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/agus.png",
+      "source": "Imagen de ChatGPT 1 ene 2027, 05_16_03 p.m.png (original, 1122x1402)",
+      "sha": "1eabecf6c6bb5438222eef02b2b90cf87d5d6436",
+      "bytes": 1867604,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/composiciones/agus-collage-2027.webp",
+      "source": "Imagen de ChatGPT 1 ene 2027, 05_10_53 p.m.png (collage con Agus, 1672x941)",
+      "sha": "ef9c343c519be402450f56c92ac98df110096a9c",
+      "bytes": 486614,
+      "category": "composiciones"
     }
   ],
   "portrait_policy": {
     "canonical_path": "assets/marca/elementos/retratos/agus.webp",
-    "approved_source": "Imagen de ChatGPT 1 ene 2027, 05_16_03 p.m.webp",
-    "expected_git_blob_sha": "056601bcfe401a267dd69b0b60e337bd7e080941",
-    "status": "pending_binary_upload",
-    "rule": "Únicamente el retrato aprobado por Agus, pelado con anteojos transparentes, camisa blanca y remera navy. No usar retratos anteriores ni variantes."
+    "approved_source": "Imagen de ChatGPT 1 ene 2027, 05_16_03 p.m.png",
+    "status": "uploaded",
+    "rule": "Únicamente el retrato aprobado por Agus, pelado con anteojos transparentes, camisa blanca y remera navy. No usar retratos anteriores ni variantes.",
+    "original_png": "assets/marca/elementos/retratos/agus.png",
+    "original_png_git_blob_sha": "1eabecf6c6bb5438222eef02b2b90cf87d5d6436",
+    "git_blob_sha": "6906b8b183683e77cad700262a85aa3ffc5bd6f1",
+    "composition": "assets/marca/elementos/composiciones/agus-collage-2027.webp",
+    "derived": [
+      "assets/agus-auditoria-hero.webp",
+      "assets/agus-auditoria-m.webp",
+      "assets/og-auditoria-2027.jpg",
+      "assets/collage/agus.webp",
+      "assets/agus-charla.(png|webp)",
+      "assets/agus-avatar.(png|webp)",
+      "assets/agus-hero.(png|webp)",
+      "assets/agus-2026.png",
+      "assets/agus-2026-b.png",
+      "Agus.png",
+      "assets/tienda/agus-cuadrada.jpg"
+    ]
   }
 }
