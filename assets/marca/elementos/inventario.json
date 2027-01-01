@@ -526,6 +526,27 @@
       "sha": "ef9c343c519be402450f56c92ac98df110096a9c",
       "bytes": 486614,
       "category": "composiciones"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/gestos/hoja-original-sin-ropa.png",
+      "source": "Collage_de_gestos_expresivos_con_stickers_vintage_1.png (ChatGPT, hoja original sin ropa, 1448x1086)",
+      "sha": "f21bdd930ba4417946fadde46735ae818dbde94f",
+      "bytes": 3460072,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/gestos/hoja-con-ropa-chatgpt.png",
+      "source": "Hoja_de_stickers_del_hombre_expresivo.png (ChatGPT, con ropa, caras redibujadas, 1448x1086)",
+      "sha": "9ada2b13aaec78a4ef309263ef00bf0b0c0f828c",
+      "bytes": 3262865,
+      "category": "retratos"
+    },
+    {
+      "path": "assets/marca/elementos/retratos/gestos/hoja-con-ropa-caras-originales.png",
+      "source": "armar.py: hoja con ropa + caras de la hoja original (pendiente de OK de Agus)",
+      "sha": "c26b93b106a913a568d5f4336cd7e760308a1d3b",
+      "bytes": 3201218,
+      "category": "retratos"
     }
   ],
   "portrait_policy": {
