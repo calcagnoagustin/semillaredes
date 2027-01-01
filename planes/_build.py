@@ -95,7 +95,7 @@ footer{{padding:26px 0 34px}}
 footer .wrap{{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}}
 {css}
 </style>
-<link rel="stylesheet" href="/assets/marca/marca.css?v=3">
+<link rel="stylesheet" href="/assets/marca/marca.css?v=4">
 </head>
 <body>
 <nav><div class="wrap">
