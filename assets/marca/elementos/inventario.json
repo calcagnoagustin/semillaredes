@@ -353,6 +353,99 @@
       "category": "retratos-derivados",
       "bytes": 54930,
       "sha": "f11020d7398ba0c85acbb0e0d777411d242c9d7b"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-serio.webp",
+      "category": "gestos",
+      "bytes": 347252,
+      "sha": "d1af9fa18399d8110e3139ac13a0a70f23753db2",
+      "gesto": "serio, de frente, neutro",
+      "uso": "presentaciones, temas serios, \"hablemos en serio\""
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-risa.webp",
+      "category": "gestos",
+      "bytes": 366914,
+      "sha": "2c7c32805b533425ad76458d2dd474ddb5abde2a",
+      "gesto": "riendo con la mano en el mentón",
+      "uso": "humor, anécdotas, buenas noticias"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-ok.webp",
+      "category": "gestos",
+      "bytes": 396154,
+      "sha": "79cf7a8864d8ca8ef1b99b3c85c4ace0af5b229f",
+      "gesto": "sonrisa tranquila y OK con la mano",
+      "uso": "cierres, \"así sí\", aprobaciones"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-sorpresa.webp",
+      "category": "gestos",
+      "bytes": 433462,
+      "sha": "2453a61766cbac449db74d07fd4771e834dbf8e3",
+      "gesto": "sorprendido, ojos bien abiertos, OK con la mano",
+      "uso": "datos que llaman la atención, novedades"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-rock.webp",
+      "category": "gestos",
+      "bytes": 385798,
+      "sha": "173cadcf7b1f46ce2899b4330f4d0d83d9bc7f96",
+      "gesto": "guiño y cuernitos",
+      "uso": "música, shows, lanzamientos"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-gracias.webp",
+      "category": "gestos",
+      "bytes": 351110,
+      "sha": "2ad40bff818691a88bbeed51d42b2c024bfbd706",
+      "gesto": "ojos cerrados y mano en el pecho",
+      "uso": "agradecimientos, comunidad"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-ojo.webp",
+      "category": "gestos",
+      "bytes": 402100,
+      "sha": "d5245cc8956ea388a1a5ff97021582a9ecb31623",
+      "gesto": "ceja levantada y dedo índice arriba",
+      "uso": "consejos, \"ojo con esto\", bajar línea"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-pensativo.webp",
+      "category": "gestos",
+      "bytes": 368718,
+      "sha": "13c878efcab641feb5f9be9efa8f9a01368a06ea",
+      "gesto": "mirada hacia abajo, serio",
+      "uso": "errores comunes, cosas para repensar"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-festejo.webp",
+      "category": "gestos",
+      "bytes": 394158,
+      "sha": "7607d7c48b83806606cba8792c5e30903dcff040",
+      "gesto": "gritando de alegría con el puño cerrado",
+      "uso": "logros, números, resultados"
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-ternura.webp",
+      "category": "gestos",
+      "bytes": 412572,
+      "sha": "3b3494f46206cf04f7ceb97b664c8a4a604bd9e1",
+      "gesto": "ojos cerrados, sonrisa y hombros encogidos",
+      "uso": "orgullo, cariño, \"qué lindo\""
+    },
+    {
+      "path": "assets/marca/elementos/gestos/agus-taza.webp",
+      "category": "gestos",
+      "bytes": 355706,
+      "sha": "6d7d78d400303cfa7fbb90a1ed5d67a5b683c8fd",
+      "gesto": "media sonrisa con una taza",
+      "uso": "posteos relajados, charlas, clases en vivo"
     }
-  ]
+  ],
+  "gestos_policy": {
+    "folder": "assets/marca/elementos/gestos/",
+    "rule": "Stickers de Agus con gestos (camisa verde oliva sobre remera blanca), aprobados por Agus el 1/1/2027. Son los únicos gestos permitidos: no generar ni recortar otros. Máximo 2 piezas con la imagen de Agus cada 9 publicaciones, y el gesto se elige por lo que dice la pieza.",
+    "format": "WebP con fondo transparente, 1122 x 1402"
+  }
 }

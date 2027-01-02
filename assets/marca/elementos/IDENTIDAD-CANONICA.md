@@ -40,3 +40,22 @@ Retratos anteriores (pelo y camisa a cuadros, mano en el mentón), los recortes 
 2. Usar las rutas del inventario; si un elemento falta, pedirlo, no inventarlo.
 3. No duplicar archivos: si una pieza necesita un recorte nuevo, se suma una vez, se anota acá y en el inventario.
 4. Un cambio de color o de retrato se hace en la fuente y se verifica en las páginas.
+
+## Gestos de Agus (2027-01-01)
+Carpeta: `gestos/` (once stickers, WebP con fondo transparente, 1122 × 1402, con borde blanco de sticker). Los subió Agus: son los únicos gestos permitidos; no generar ni recortar otros. Ropa: camisa verde oliva sobre remera blanca. El retrato canónico (`retratos/agus.webp`) sigue siendo el único retrato para portadas y páginas.
+
+Reglas de uso: máximo 2 piezas con la imagen de Agus cada 9 publicaciones (en los reels ya aparece él), y el gesto se elige por lo que dice la pieza.
+
+| Archivo | Gesto | Cuándo va |
+|---|---|---|
+| `gestos/agus-serio.webp` | Serio, de frente, neutro | Presentaciones, temas serios, "hablemos en serio" |
+| `gestos/agus-risa.webp` | Riendo con la mano en el mentón | Humor, anécdotas, buenas noticias |
+| `gestos/agus-ok.webp` | Sonrisa tranquila y OK con la mano | Cierres, "así sí", aprobaciones |
+| `gestos/agus-sorpresa.webp` | Sorprendido, ojos bien abiertos, OK con la mano | Datos que llaman la atención, novedades |
+| `gestos/agus-rock.webp` | Guiño y cuernitos | Música, shows, lanzamientos |
+| `gestos/agus-gracias.webp` | Ojos cerrados y mano en el pecho | Agradecimientos, comunidad |
+| `gestos/agus-ojo.webp` | Ceja levantada y dedo índice arriba | Consejos, "ojo con esto", bajar línea |
+| `gestos/agus-pensativo.webp` | Mirada hacia abajo, serio | Errores comunes, cosas para repensar |
+| `gestos/agus-festejo.webp` | Gritando de alegría con el puño cerrado | Logros, números, resultados |
+| `gestos/agus-ternura.webp` | Ojos cerrados, sonrisa y hombros encogidos | Orgullo, cariño, "qué lindo" |
+| `gestos/agus-taza.webp` | Media sonrisa con una taza | Posteos relajados, charlas, clases en vivo |
