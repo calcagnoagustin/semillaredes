@@ -27,7 +27,8 @@ Collage editorial: grabado y foto vintage con grano, recortes de papel crema, fo
 
 ## 5. Elementos (dónde está cada uno)
 - **Stickers**: `/assets/collage/s-*.webp` (diez) y `/assets/collage/hero-stickers.webp`.
-- **Retrato de Agus**: `retratos/agus.webp` (recorte, 1122 × 1402) y `retratos/agus.png` (original). Es el único permitido: pelado, anteojos transparentes, camisa blanca abierta, remera azul marino.
+- **Imagen canónica de Agus (desde el 01/01/2027, decisión de Agus): los once gestos de `gestos/`** (ver «Gestos de Agus» más abajo). Pelado, anteojos de marco transparente, barba canosa, camisa verde oliva sobre remera blanca. Toda pieza nueva que lleve a Agus usa uno de esos once; el de frente y neutro es `gestos/agus-serio.webp`.
+- **Retrato anterior** (camisa blanca abierta, remera azul marino): `retratos/agus.webp` y `retratos/agus.png`. Ya no es el canónico. Sigue en las páginas donde está publicado hasta que se reemplace; no usarlo en piezas nuevas.
 - **Collage con Agus**: `composiciones/agus-collage-2027.webp` (1672 × 941).
 - **Recortes del retrato para usos puntuales** (salen de los dos anteriores; no crear otros sin necesidad): `/assets/agus-auditoria-hero.webp` y `-m.webp` (portada de Auditoría), `/assets/og-auditoria-2027.jpg` (miniatura al compartir), `/assets/collage/agus.webp` (cuadrado), `/assets/agus-avatar.webp` (cabeza sin fondo), `/assets/formacion-hero.webp` (placas), `/assets/tienda/home-hero.webp` y `dash-hero.webp`.
 - **Home, Setup, tramas, semillitas**: en `/assets/`, listados en `inventario.json`.
@@ -42,7 +43,7 @@ Retratos anteriores (pelo y camisa a cuadros, mano en el mentón), los recortes 
 4. Un cambio de color o de retrato se hace en la fuente y se verifica en las páginas.
 
 ## Gestos de Agus (2027-01-01)
-Carpeta: `gestos/` (once stickers, WebP con fondo transparente, 1122 × 1402, con borde blanco de sticker). Los subió Agus: son los únicos gestos permitidos; no generar ni recortar otros. Ropa: camisa verde oliva sobre remera blanca. El retrato canónico (`retratos/agus.webp`) sigue siendo el único retrato para portadas y páginas.
+Carpeta: `gestos/` (once stickers, WebP con fondo transparente, 1122 × 1402, con borde blanco de sticker). Los subió Agus y el 01/01/2027 los dejó como **la imagen canónica de Agus**: son los únicos permitidos en piezas nuevas; no generar, recortar ni reconstruir otros. Ropa: camisa verde oliva sobre remera blanca.
 
 Reglas de uso: máximo 2 piezas con la imagen de Agus cada 9 publicaciones (en los reels ya aparece él), y el gesto se elige por lo que dice la pieza.
 

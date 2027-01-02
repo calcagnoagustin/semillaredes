@@ -1,15 +1,19 @@
 {
-  "version": "2027-01-01b",
+  "version": "2027-01-01c",
   "regla": "Cada elemento existe una sola vez, en la ruta que usan las paginas. Este archivo es un indice, no una copia.",
   "portrait_policy": {
-    "canonical_path": "assets/marca/elementos/retratos/agus.webp",
-    "approved_source": "Imagen de ChatGPT 1 ene 2027, 05_16_03 p.m.png",
-    "status": "uploaded",
-    "rule": "Únicamente el retrato aprobado por Agus, pelado con anteojos transparentes, camisa blanca y remera navy. No usar retratos anteriores ni variantes.",
-    "original_png": "assets/marca/elementos/retratos/agus.png",
-    "original_png_git_blob_sha": "1eabecf6c6bb5438222eef02b2b90cf87d5d6436",
-    "git_blob_sha": "6906b8b183683e77cad700262a85aa3ffc5bd6f1",
-    "composition": "assets/marca/elementos/composiciones/agus-collage-2027.webp"
+    "canonical_folder": "assets/marca/elementos/gestos/",
+    "canonical_default": "assets/marca/elementos/gestos/agus-serio.webp",
+    "status": "canonical since 2027-01-01",
+    "rule": "La imagen canónica de Agus son los once gestos de gestos/ (pelado, anteojos de marco transparente, barba canosa, camisa verde oliva sobre remera blanca). Toda pieza nueva con Agus usa uno de esos once, elegido por lo que dice la pieza. Máximo 2 piezas con su imagen cada 9 publicaciones. No generar ni recortar otros.",
+    "previous": {
+      "note": "Retrato anterior (camisa blanca, remera navy). Ya no es canónico; sigue en las páginas publicadas hasta que se reemplace. No usar en piezas nuevas.",
+      "path": "assets/marca/elementos/retratos/agus.webp",
+      "original_png": "assets/marca/elementos/retratos/agus.png",
+      "composition": "assets/marca/elementos/composiciones/agus-collage-2027.webp",
+      "git_blob_sha": "6906b8b183683e77cad700262a85aa3ffc5bd6f1",
+      "original_png_git_blob_sha": "1eabecf6c6bb5438222eef02b2b90cf87d5d6436"
+    }
   },
   "assets": [
     {
